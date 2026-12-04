@@ -260,88 +260,237 @@ const OtherCalcs = {
   },
 
   // =========================================================================
-  // 40. Grade Calculator
+  // 40. Grade Calculator (Final Exam Needed + Weighted Syllabus)
   // =========================================================================
-  calcGrade() {
-    const currentGrade = parseFloat(document.getElementById('grade-current')?.value || '85');
-    const desiredGrade = parseFloat(document.getElementById('grade-target')?.value || '90');
-    const finalWeight = parseFloat(document.getElementById('grade-weight')?.value || '20');
+  gradeMode: 'final',
+  gradeCategories: [
+    { id: 1, name: 'Homework & Labs', weight: 25, score: 92 },
+    { id: 2, name: 'Midterm Exams', weight: 40, score: 82 },
+    { id: 3, name: 'Quizzes', weight: 10, score: 88 },
+    { id: 4, name: 'Final Exam', weight: 25, score: 85 }
+  ],
 
-    if (isNaN(currentGrade) || isNaN(desiredGrade) || isNaN(finalWeight) || finalWeight <= 0 || finalWeight > 100) return;
+  setGradeMode(mode) {
+    this.gradeMode = mode === 'weighted' ? 'weighted' : 'final';
+    const finalDiv = document.getElementById('grade-final-inputs');
+    const weightedDiv = document.getElementById('grade-weighted-inputs');
+    const btnFinal = document.getElementById('grade-mode-final');
+    const btnWeighted = document.getElementById('grade-mode-weighted');
+    if (finalDiv) finalDiv.style.display = this.gradeMode === 'final' ? 'block' : 'none';
+    if (weightedDiv) weightedDiv.style.display = this.gradeMode === 'weighted' ? 'block' : 'none';
+    if (btnFinal) btnFinal.className = this.gradeMode === 'final' ? 'btn-primary' : 'btn-subtle';
+    if (btnWeighted) btnWeighted.className = this.gradeMode === 'weighted' ? 'btn-primary' : 'btn-subtle';
+    if (this.gradeMode === 'weighted') {
+      this.renderGradeCategories();
+      this.calcWeightedGrade();
+    } else {
+      this.calcFinalGrade();
+    }
+  },
 
-    const wFinal = finalWeight / 100;
+  getLetterForPct(pct) {
+    if (pct >= 93) return 'A';
+    if (pct >= 90) return 'A-';
+    if (pct >= 87) return 'B+';
+    if (pct >= 83) return 'B';
+    if (pct >= 80) return 'B-';
+    if (pct >= 77) return 'C+';
+    if (pct >= 73) return 'C';
+    if (pct >= 70) return 'C-';
+    if (pct >= 60) return 'D';
+    return 'F';
+  },
+
+  calcFinalGrade() {
+    const currentGrade = parseFloat(document.getElementById('grade-current')?.value);
+    const desiredGrade = parseFloat(document.getElementById('grade-desired')?.value);
+    const finalWeight = parseFloat(document.getElementById('grade-weight')?.value);
+
+    const cur = isNaN(currentGrade) ? 84 : currentGrade;
+    const des = isNaN(desiredGrade) ? 90 : desiredGrade;
+    const wPct = isNaN(finalWeight) || finalWeight <= 0 ? 25 : Math.min(100, finalWeight);
+
+    const wFinal = wPct / 100;
     const wCurrent = 1 - wFinal;
-    const finalNeeded = (desiredGrade - (currentGrade * wCurrent)) / wFinal;
-    const roundedFinal = Math.round(finalNeeded * 10) / 10;
+    const needed = (des - cur * wCurrent) / wFinal;
+    const rounded = Math.round(needed * 10) / 10;
+    const lockedIn = cur * wCurrent;
+    const maxAttainable = lockedIn + 100 * wFinal;
 
     const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-    setT('grade-res-needed', roundedFinal + '%');
+    setT('res-grade-title', 'Score Needed on Final Exam');
+    setT('res-grade-primary', rounded.toFixed(1) + '%');
 
-    const banner = document.getElementById('grade-banner');
-    if (banner) {
-      if (roundedFinal <= 0) {
-        banner.innerHTML = '<strong style="color:#10b981;">🎉 Guaranteed Goal:</strong> You already have enough points to earn ' + desiredGrade + '% even with a 0% on the final!';
-      } else if (roundedFinal <= 100) {
-        banner.innerHTML = '<strong style="color:#38bdf8;">🎯 Target Achievable:</strong> You need to score <strong>' + roundedFinal + '%</strong> on your final exam (' + finalWeight + '% of grade) to secure a ' + desiredGrade + '% in the course.';
+    const statusEl = document.getElementById('res-grade-status');
+    const letter = this.getLetterForPct(des);
+    if (statusEl) {
+      if (rounded <= 0) {
+        statusEl.style.color = '#10b981';
+        statusEl.textContent = `🎉 Already locked in! Even 0% on the final secures ${des.toFixed(1)}%`;
+      } else if (rounded <= 100) {
+        statusEl.style.color = '#059669';
+        statusEl.textContent = `🎯 Achievable: score ${rounded.toFixed(1)}% on the final for a ${letter} (${des.toFixed(0)}%)`;
       } else {
-        banner.innerHTML = '<strong style="color:#ef4444;">⚠️ Extra Credit Needed:</strong> You need <strong>' + roundedFinal + '%</strong> on the final exam. You will need extra credit to reach your ' + desiredGrade + '% target.';
+        statusEl.style.color = '#f59e0b';
+        statusEl.textContent = `⚠️ Extra credit needed to achieve ${letter} (${des.toFixed(0)}%)`;
       }
     }
 
-    // Letter grade equivalence
-    let letter = 'A';
-    if (desiredGrade >= 93) letter = 'A';
-    else if (desiredGrade >= 90) letter = 'A-';
-    else if (desiredGrade >= 87) letter = 'B+';
-    else if (desiredGrade >= 83) letter = 'B';
-    else if (desiredGrade >= 80) letter = 'B-';
-    else if (desiredGrade >= 77) letter = 'C+';
-    else if (desiredGrade >= 70) letter = 'C';
-    else letter = 'Passing';
-    setT('grade-res-letter', letter);
+    setT('res-grade-target-stat', `${des.toFixed(1)}% (Letter ${letter})`);
+    setT('res-grade-impact', `${wPct}% of Course Grade`);
+    setT('res-grade-locked', `${lockedIn.toFixed(1)} / ${(100 - wPct).toFixed(1)} Pts`);
+    setT('res-grade-max', `${maxAttainable.toFixed(1)}% (with 100% Final)`);
+
+    const calcFor = (target) => {
+      const req = (target - lockedIn) / wFinal;
+      return req <= 0 ? '0.0% (Locked)' : req.toFixed(1) + '%';
+    };
+    setT('scale-a', calcFor(90));
+    setT('scale-b', calcFor(80));
+    setT('scale-c', calcFor(70));
+    setT('scale-d', calcFor(60));
+  },
+
+  calcGrade() {
+    this.calcFinalGrade();
+  },
+
+  renderGradeCategories() {
+    const list = document.getElementById('grade-category-list');
+    if (!list) return;
+    list.innerHTML = this.gradeCategories.map(cat => `
+      <div style="display:grid; grid-template-columns:1.6fr 1fr 1fr auto; gap:0.4rem; align-items:center;">
+        <input type="text" class="form-input" value="${cat.name}" placeholder="Category" onchange="OtherCalcs.updateGradeCategory(${cat.id}, 'name', this.value)">
+        <input type="number" class="form-input" value="${cat.weight}" min="0" max="100" step="1" placeholder="Wt %" oninput="OtherCalcs.updateGradeCategory(${cat.id}, 'weight', parseFloat(this.value) || 0)">
+        <input type="number" class="form-input" value="${cat.score}" min="0" max="150" step="0.5" placeholder="Score %" oninput="OtherCalcs.updateGradeCategory(${cat.id}, 'score', parseFloat(this.value) || 0)">
+        <button type="button" class="remove-course-btn" onclick="OtherCalcs.removeGradeCategory(${cat.id})" title="Remove">×</button>
+      </div>
+    `).join('');
+  },
+
+  addGradeCategory() {
+    this.gradeCategories.push({
+      id: Date.now(),
+      name: `Category ${this.gradeCategories.length + 1}`,
+      weight: 10,
+      score: 85
+    });
+    this.renderGradeCategories();
+    this.calcWeightedGrade();
+  },
+
+  removeGradeCategory(id) {
+    if (this.gradeCategories.length <= 1) return;
+    this.gradeCategories = this.gradeCategories.filter(c => c.id !== id);
+    this.renderGradeCategories();
+    this.calcWeightedGrade();
+  },
+
+  updateGradeCategory(id, field, val) {
+    const cat = this.gradeCategories.find(c => c.id === id);
+    if (cat) {
+      cat[field] = val;
+      if (this.gradeMode === 'weighted') this.calcWeightedGrade();
+    }
+  },
+
+  calcWeightedGrade() {
+    let totalWeight = 0;
+    let earnedPoints = 0;
+    this.gradeCategories.forEach(c => {
+      const w = parseFloat(c.weight) || 0;
+      const s = parseFloat(c.score) || 0;
+      totalWeight += w;
+      earnedPoints += (w / 100) * s;
+    });
+    const avg = totalWeight > 0 ? (earnedPoints / (totalWeight / 100)) : 0;
+    const letter = this.getLetterForPct(avg);
+    const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setT('res-grade-title', 'Weighted Course Average');
+    setT('res-grade-primary', avg.toFixed(1) + '%');
+    const statusEl = document.getElementById('res-grade-status');
+    if (statusEl) {
+      statusEl.style.color = avg >= 70 ? '#059669' : '#f59e0b';
+      statusEl.textContent = `Letter Grade: ${letter} • Total Weight: ${totalWeight.toFixed(0)}%`;
+    }
+    setT('res-grade-target-stat', `${avg.toFixed(1)}% (Letter ${letter})`);
+    setT('res-grade-impact', `${totalWeight.toFixed(0)}% Graded`);
+    setT('res-grade-locked', `${earnedPoints.toFixed(1)} / ${totalWeight.toFixed(1)} Pts`);
+    const remaining = Math.max(0, 100 - totalWeight);
+    setT('res-grade-max', `${(earnedPoints + remaining).toFixed(1)}% Max Potential`);
   },
 
   // =========================================================================
-  // 41. Bra Size Calculator
+  // 41. Bra Size Calculator (International ABTF Standards)
   // =========================================================================
-  calcBraSize() {
-    const under = parseFloat(document.getElementById('bra-under')?.value || '32');
-    const bust = parseFloat(document.getElementById('bra-bust')?.value || '36');
-    const unit = document.getElementById('bra-unit')?.value || 'in';
+  braUnit: 'in',
 
-    if (isNaN(under) || isNaN(bust) || under <= 0 || bust <= under) return;
-
-    let underInches = under;
-    let bustInches = bust;
-    if (unit === 'cm') {
-      underInches = under / 2.54;
-      bustInches = bust / 2.54;
+  setBraUnit(unit) {
+    const nextUnit = unit === 'cm' ? 'cm' : 'in';
+    if (this.braUnit !== nextUnit) {
+      const factor = nextUnit === 'cm' ? 2.54 : (1 / 2.54);
+      ['bra-snug', 'bra-loose', 'bra-standing', 'bra-leaning'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.value) {
+          el.value = (parseFloat(el.value) * factor).toFixed(1);
+        }
+      });
     }
+    this.braUnit = nextUnit;
+    const btnIn = document.getElementById('bra-unit-in');
+    const btnCm = document.getElementById('bra-unit-cm');
+    if (btnIn) btnIn.className = nextUnit === 'in' ? 'btn-primary' : 'btn-subtle';
+    if (btnCm) btnCm.className = nextUnit === 'cm' ? 'btn-primary' : 'btn-subtle';
+    document.querySelectorAll('.bra-unit-label').forEach(el => { el.textContent = nextUnit; });
+    this.calcBraSize();
+  },
 
-    // Standard snug measurement + rounding
-    let band = Math.round(underInches);
-    if (band % 2 !== 0) band += 1; // Round to nearest even band
+  calcBraSize() {
+    const snugRaw = parseFloat(document.getElementById('bra-snug')?.value || '31.5');
+    const looseRaw = parseFloat(document.getElementById('bra-loose')?.value || '32.5');
+    const standRaw = parseFloat(document.getElementById('bra-standing')?.value || '36.5');
+    const leanRaw = parseFloat(document.getElementById('bra-leaning')?.value || '37.5');
 
-    const diff = Math.round(bustInches - band);
-    const cupLetters = ['AA', 'A', 'B', 'C', 'D', 'DD / E', 'DDD / F', 'G', 'H', 'I', 'J', 'K'];
-    const cupIdx = Math.max(0, Math.min(cupLetters.length - 1, diff));
-    const cup = cupLetters[cupIdx];
+    if ([snugRaw, looseRaw, standRaw, leanRaw].some(v => isNaN(v) || v <= 0)) return;
 
-    const usUkSize = band + cup;
-    const euBand = Math.round(band * 2.54 / 5) * 5;
-    const euSize = euBand + cup;
+    const toIn = (v) => this.braUnit === 'cm' ? (v / 2.54) : v;
+    const snug = toIn(snugRaw);
+    const loose = toIn(looseRaw);
+    const avgUnder = (snug + loose) / 2;
+    const avgBust = (toIn(standRaw) + toIn(leanRaw)) / 2;
 
-    // Sister sizes: down band + up cup, up band + down cup
-    const sisterDown = (band - 2) + (cupLetters[cupIdx + 1] || cup);
-    const sisterUp = (band + 2) + (cupLetters[Math.max(0, cupIdx - 1)] || cup);
+    let band = Math.round(avgUnder);
+    if (band % 2 !== 0) band += 1;
+    band = Math.max(26, Math.min(54, band));
+
+    const diff = Math.max(0, Math.round(avgBust - band));
+    const ukCups = ['AA', 'A', 'B', 'C', 'D', 'DD', 'E', 'F', 'FF', 'G', 'GG', 'H'];
+    const usCups = ['AA', 'A', 'B', 'C', 'D', 'DD', 'DDD', 'G', 'H', 'I', 'J', 'K'];
+    const euCups = ['AA', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K'];
+
+    const idx = Math.min(ukCups.length - 1, diff);
+    const usSize = band + usCups[idx];
+    const ukSize = band + ukCups[idx];
+    const euBand = Math.round((band * 2.54) / 5) * 5 - 10;
+    const euSize = Math.max(60, euBand) + euCups[idx];
+    const auBand = Math.max(4, band - 22);
+    const auSize = auBand + ukCups[idx];
+
+    const sisterUp = (band + 2) + usCups[Math.max(0, idx - 1)];
+    const sisterDown = Math.max(24, band - 2) + usCups[Math.min(usCups.length - 1, idx + 1)];
 
     const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-    setT('bra-res-usuk', usUkSize);
-    setT('bra-res-eu', euSize);
-    setT('bra-res-band', band + ' in (' + Math.round(band * 2.54) + ' cm)');
-    setT('bra-res-cup', cup + ' (Diff: ' + diff + '")');
-    setT('bra-res-sister-down', sisterDown + ' (Tighter band)');
-    setT('bra-res-sister-up', sisterUp + ' (Looser band)');
+    setT('res-bra-primary', `${ukSize} (US / UK)`);
+    setT('res-bra-eu-text', `European Equivalent: ${euSize}`);
+    setT('res-bra-us', usSize);
+    setT('res-bra-uk', ukSize);
+    setT('res-bra-eu', euSize);
+    setT('res-bra-au', auSize);
+
+    const sisEl = document.getElementById('res-bra-sister-sizes');
+    if (sisEl) {
+      sisEl.innerHTML = `<div><strong>Band Up (Looser Band):</strong> ${sisterUp}</div><div><strong>Band Down (Snugger Band):</strong> ${sisterDown}</div>`;
+    }
   },
 
   // =========================================================================
@@ -466,17 +615,15 @@ const OtherCalcs = {
     this.calcDensity();
 
     // 5. Grade Calculator
-    ['grade-goal', 'grade-weight', 'grade-current'].forEach(id => {
+    ['grade-desired', 'grade-weight', 'grade-current'].forEach(id => {
       document.getElementById(id)?.addEventListener('input', () => this.calcFinalGrade());
     });
-    document.getElementById('add-category-btn')?.addEventListener('click', () => this.addGradeCategory());
     this.renderGradeCategories();
     this.calcFinalGrade();
 
     // 6. Bra Size Calculator
-    ['bra-underbust', 'bra-bust', 'bra-unit'].forEach(id => {
+    ['bra-snug', 'bra-loose', 'bra-standing', 'bra-leaning'].forEach(id => {
       document.getElementById(id)?.addEventListener('input', () => this.calcBraSize());
-      document.getElementById(id)?.addEventListener('change', () => this.calcBraSize());
     });
     this.calcBraSize();
 

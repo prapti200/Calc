@@ -391,6 +391,159 @@ const FinancialCalcs = {
     this.calcHELOC();
   },
 
+  toggleHelocTable() {
+    this.helocTableExpanded = !this.helocTableExpanded;
+    const wrap = document.getElementById('heloc-table-wrap');
+    const btn = document.getElementById('btn-toggle-heloc-table');
+    if (wrap) {
+      wrap.style.maxHeight = this.helocTableExpanded ? 'none' : '360px';
+    }
+    if (btn) {
+      const totalYears = (parseInt(document.getElementById('heloc-draw-years')?.value, 10) || 10) +
+                         (parseInt(document.getElementById('heloc-repay-years')?.value, 10) || 20);
+      btn.textContent = this.helocTableExpanded
+        ? 'Collapse Schedule Table ▲'
+        : `Show Full ${totalYears}-Year Table ▼`;
+    }
+  },
+
+  calcHELOC() {
+    const drawAmt = Math.max(0, parseFloat(document.getElementById('heloc-draw-amount')?.value) || 0);
+    const apr = Math.max(0, parseFloat(document.getElementById('heloc-rate')?.value) || 0);
+    const drawYears = Math.max(1, Math.min(20, parseInt(document.getElementById('heloc-draw-years')?.value, 10) || 10));
+    const repayYears = Math.max(1, Math.min(35, parseInt(document.getElementById('heloc-repay-years')?.value, 10) || 20));
+    const extraPay = Math.max(0, parseFloat(document.getElementById('heloc-extra-payment')?.value) || 0);
+
+    const homeVal = Math.max(0, parseFloat(document.getElementById('heloc-home-value')?.value) || 0);
+    const mortgageBal = Math.max(0, parseFloat(document.getElementById('heloc-mortgage')?.value) || 0);
+    const maxCltv = Math.max(0, Math.min(100, parseFloat(document.getElementById('heloc-max-cltv')?.value) || 80));
+
+    const fmtUsd = (v) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtWhole = (v) => '$' + Math.round(v).toLocaleString('en-US');
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+    setText('heloc-draw-amount-val', fmtWhole(drawAmt));
+    setText('heloc-rate-val', `${apr.toFixed(2)}%`);
+    setText('heloc-extra-payment-val', `${fmtWhole(extraPay)} / mo`);
+    setText('heloc-home-value-val', fmtWhole(homeVal));
+    setText('heloc-mortgage-val', fmtWhole(mortgageBal));
+    setText('heloc-max-cltv-val', `${maxCltv}%`);
+
+    const availEquity = Math.max(0, homeVal - mortgageBal);
+    const maxLine = Math.max(0, (homeVal * (maxCltv / 100)) - mortgageBal);
+
+    const r = (apr / 100) / 12;
+    const repayMonths = repayYears * 12;
+
+    const simulate = (extraMonthly) => {
+      let bal = drawAmt;
+      let totalInterest = 0;
+      let totalPaid = 0;
+      const drawInitialPay = drawAmt * r + extraMonthly;
+      const yearlyData = [];
+
+      for (let yr = 1; yr <= drawYears; yr++) {
+        const startBal = bal;
+        let yrInt = 0;
+        let yrPrin = 0;
+        let yrPaid = 0;
+        for (let m = 0; m < 12; m++) {
+          if (bal <= 0.005) break;
+          const interestM = bal * r;
+          const principalM = Math.min(bal, extraMonthly);
+          bal = Math.max(0, bal - principalM);
+          yrInt += interestM;
+          yrPrin += principalM;
+          yrPaid += interestM + principalM;
+        }
+        totalInterest += yrInt;
+        totalPaid += yrPaid;
+        yearlyData.push({
+          year: yr,
+          phase: 'Draw (Interest-Only)',
+          startBal,
+          interest: yrInt,
+          principal: yrPrin,
+          totalPaid: yrPaid,
+          endBal: bal
+        });
+      }
+
+      let repayMonthly = 0;
+      if (bal > 0.005) {
+        if (r === 0) {
+          repayMonthly = bal / repayMonths;
+        } else {
+          const factor = Math.pow(1 + r, repayMonths);
+          repayMonthly = (bal * r * factor) / (factor - 1);
+        }
+      }
+
+      for (let yr = 1; yr <= repayYears; yr++) {
+        const startBal = bal;
+        let yrInt = 0;
+        let yrPrin = 0;
+        let yrPaid = 0;
+        for (let m = 0; m < 12; m++) {
+          if (bal <= 0.005) break;
+          const interestM = bal * r;
+          let principalM = repayMonthly - interestM;
+          if (principalM > bal) principalM = bal;
+          bal = Math.max(0, bal - principalM);
+          yrInt += interestM;
+          yrPrin += principalM;
+          yrPaid += interestM + principalM;
+        }
+        totalInterest += yrInt;
+        totalPaid += yrPaid;
+        yearlyData.push({
+          year: drawYears + yr,
+          phase: 'Repayment (P&I)',
+          startBal,
+          interest: yrInt,
+          principal: yrPrin,
+          totalPaid: yrPaid,
+          endBal: bal
+        });
+      }
+
+      return { drawInitialPay, repayMonthly, totalInterest, totalPaid, yearlyData };
+    };
+
+    const baseSim = simulate(0);
+    const activeSim = extraPay > 0 ? simulate(extraPay) : baseSim;
+
+    const shockJump = activeSim.repayMonthly - activeSim.drawInitialPay;
+    const shockPct = activeSim.drawInitialPay > 0 ? (shockJump / activeSim.drawInitialPay) * 100 : 0;
+    const shockSign = shockJump >= 0 ? '+' : '-';
+
+    setText('res-heloc-shock', `${shockSign}${fmtUsd(Math.abs(shockJump))} Jump / mo`);
+    setText('res-heloc-shock-sub', `Monthly payment resets from ${fmtUsd(activeSim.drawInitialPay)} to ${fmtUsd(activeSim.repayMonthly)} (${shockSign}${Math.abs(shockPct).toFixed(1)}% change at Year ${drawYears})`);
+    setText('res-heloc-draw-payment', `${fmtUsd(activeSim.drawInitialPay)} / mo`);
+    setText('res-heloc-repay-payment', `${fmtUsd(activeSim.repayMonthly)} / mo`);
+    setText('res-heloc-max-line', fmtUsd(maxLine));
+    setText('res-heloc-equity', fmtUsd(availEquity));
+    setText('res-heloc-total-interest', fmtUsd(activeSim.totalInterest));
+    setText('res-heloc-total-cost', fmtUsd(activeSim.totalPaid));
+    setText('heloc-legend-draw', `Draw Payment (${fmtUsd(activeSim.drawInitialPay)})`);
+    setText('heloc-legend-repay', `Repayment (${fmtUsd(activeSim.repayMonthly)})`);
+
+    const extraBox = document.getElementById('res-heloc-extra-savings-box');
+    const extraTxt = document.getElementById('res-heloc-extra-savings-text');
+    if (extraBox && extraTxt) {
+      if (extraPay > 0) {
+        const interestSaved = Math.max(0, baseSim.totalInterest - activeSim.totalInterest);
+        extraBox.style.display = 'block';
+        extraTxt.textContent = `Saves ${fmtUsd(interestSaved)} in lifetime interest and lowers Phase 2 payment from ${fmtUsd(baseSim.repayMonthly)}/mo to ${fmtUsd(activeSim.repayMonthly)}/mo.`;
+      } else {
+        extraBox.style.display = 'none';
+      }
+    }
+
+    this.renderHelocChart(activeSim.drawInitialPay, activeSim.repayMonthly, drawAmt, activeSim.totalInterest, drawYears, repayYears, activeSim.yearlyData);
+    this.renderHelocTable(activeSim.yearlyData);
+  },
+
   useMaxHelocLine() {
     const maxLine = parseFloat(document.getElementById('res-heloc-max-line')?.textContent.replace(/[^0-9.]/g, '')) || 70000;
     this.setHelocMode('payment');

@@ -194,6 +194,7 @@ export default function RootLayout({ children }) {
         <meta httpEquiv="Expires" content="0" />
         <link rel="stylesheet" href="/css/style.css?v=20261117_v73" />
         <link rel="stylesheet" href="/css/calculators.css?v=20261117_v73" />
+        <link rel="stylesheet" href="/css/pawora-theme.css?v=20261201_v1" />
         <script dangerouslySetInnerHTML={{ __html: earlyBootstrapScript }} />
       </head>
       <body>

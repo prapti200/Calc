@@ -88,7 +88,13 @@
   const settingsOpenHistory = document.getElementById('settings-open-history');
   const settingsClearHistory = document.getElementById('settings-clear-history');
 
+  let lastSettingsToggleTime = 0;
   function toggleSettings(forceClose = false) {
+    const now = Date.now();
+    if (!forceClose && now - lastSettingsToggleTime < 250) {
+      return;
+    }
+    lastSettingsToggleTime = now;
     if (!settingsPopover) return;
     const wasOpen = settingsPopover.classList.contains('open');
     if (forceClose || wasOpen) {
@@ -2121,6 +2127,197 @@
     } else {
       setup();
     }
+  })();
+
+
+
+  // ==========================================================================
+  // PAWORA STUDIO HUB CONTROLLER (Favorites, 45-Tool Filter, Search, Newsletter)
+  // ==========================================================================
+  (function initPaworaHub() {
+    const FAV_KEY = 'calc_favorites_v1';
+    let currentFilter = 'all';
+    let currentQuery = '';
+
+    function getFavorites() {
+      try {
+        const raw = localStorage.getItem(FAV_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveFavorites(list) {
+      try {
+        localStorage.setItem(FAV_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    function syncFavoriteUI() {
+      const favs = new Set(getFavorites());
+      const badge = document.getElementById('favorites-count-badge');
+      if (badge) badge.textContent = String(favs.size);
+      const pillCount = document.getElementById('paw-saved-count');
+      if (pillCount) pillCount.textContent = String(favs.size);
+
+      document.querySelectorAll('.paw-fav-btn').forEach(btn => {
+        const cid = btn.getAttribute('data-calc-id');
+        const active = favs.has(cid);
+        btn.classList.toggle('favorited', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        const svg = btn.querySelector('svg');
+        if (svg) svg.setAttribute('fill', active ? 'currentColor' : 'none');
+      });
+    }
+
+    function applyHubFilters() {
+      const cards = document.querySelectorAll('#paw-hub-products-grid .pawora-calc-card');
+      const compactLinks = document.querySelectorAll('#paw-hub-compact-list .compact-calc-link');
+      const favs = new Set(getFavorites());
+      const q = (currentQuery || '').trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach(card => {
+        const cat = (card.getAttribute('data-category') || '').toLowerCase();
+        const isPopular = card.getAttribute('data-popular') === 'true';
+        const cid = card.getAttribute('data-calc-id') || '';
+        const text = (card.textContent || '').toLowerCase() + ' ' + (card.getAttribute('data-keywords') || '').toLowerCase();
+
+        let catMatch = true;
+        if (currentFilter === 'popular') catMatch = isPopular;
+        else if (currentFilter === 'saved') catMatch = favs.has(cid);
+        else if (currentFilter !== 'all') catMatch = (cat === currentFilter);
+
+        const searchMatch = !q || text.includes(q);
+        const show = catMatch && searchMatch;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visible++;
+      });
+
+      compactLinks.forEach(link => {
+        const cat = (link.getAttribute('data-category') || '').toLowerCase();
+        const isPopular = link.getAttribute('data-popular') === 'true';
+        const cid = link.getAttribute('data-calc-id') || '';
+        const text = (link.textContent || '').toLowerCase() + ' ' + (link.getAttribute('data-keywords') || '').toLowerCase();
+
+        let catMatch = true;
+        if (currentFilter === 'popular') catMatch = isPopular;
+        else if (currentFilter === 'saved') catMatch = favs.has(cid);
+        else if (currentFilter !== 'all') catMatch = (cat === currentFilter);
+
+        const searchMatch = !q || text.includes(q);
+        link.style.display = (catMatch && searchMatch) ? 'flex' : 'none';
+      });
+
+      const noRes = document.getElementById('paw-hub-no-results');
+      if (noRes) {
+        if (visible === 0) {
+          noRes.style.display = 'block';
+          const msg = document.getElementById('paw-hub-no-results-msg');
+          if (msg) {
+            msg.textContent = currentFilter === 'saved' && !q
+              ? 'No saved calculators yet. Click the heart icon on any calculator to save it here.'
+              : 'No matching calculators found. Try another keyword or switch back to All (45).';
+          }
+        } else {
+          noRes.style.display = 'none';
+        }
+      }
+
+      const countPill = document.getElementById('paw-active-count-label');
+      if (countPill) {
+        countPill.textContent = `Showing ${visible} of 45 tools`;
+      }
+    }
+
+    window.toggleFavoriteCalc = function (calcId, btnEl, e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      if (!calcId) return;
+      const favs = getFavorites();
+      const idx = favs.indexOf(calcId);
+      let added = false;
+      if (idx === -1) {
+        favs.push(calcId);
+        added = true;
+      } else {
+        favs.splice(idx, 1);
+      }
+      saveFavorites(favs);
+      syncFavoriteUI();
+      if (currentFilter === 'saved') applyHubFilters();
+      if (window.showToast) {
+        window.showToast(added ? 'Saved to favorites ♥' : 'Removed from favorites');
+      }
+    };
+
+    window.filterPaworaCatalog = function (filterKey, btnEl) {
+      currentFilter = filterKey || 'all';
+      document.querySelectorAll('.paw-filter-pill').forEach(p => {
+        const match = (btnEl && p === btnEl) || (!btnEl && p.getAttribute('data-filter') === currentFilter);
+        p.classList.toggle('active', !!match);
+      });
+      applyHubFilters();
+    };
+
+    window.searchPaworaCatalog = function (val) {
+      currentQuery = val || '';
+      const clearBtn = document.getElementById('paw-hub-search-clear');
+      if (clearBtn) clearBtn.style.display = currentQuery ? 'flex' : 'none';
+      applyHubFilters();
+    };
+
+    window.clearPaworaSearch = function () {
+      const inp = document.getElementById('paw-hub-search');
+      if (inp) inp.value = '';
+      window.searchPaworaCatalog('');
+    };
+
+    window.setPawHubViewMode = function (mode, btnEl) {
+      const isList = mode === 'list';
+      document.querySelectorAll('.paw-view-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === (isList ? 'list' : 'grid')));
+      const grid = document.getElementById('paw-hub-products-grid');
+      const list = document.getElementById('paw-hub-compact-list');
+      if (grid) grid.style.setProperty('display', isList ? 'none' : 'grid', 'important');
+      if (list) list.style.setProperty('display', isList ? 'grid' : 'none', 'important');
+    };
+
+    window.scrollToHubSection = function (sectionId) {
+      const hub = document.getElementById('view-zenith-hub');
+      if (hub && !hub.classList.contains('active') && window.backToZenithHub) {
+        window.backToZenithHub();
+      }
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    };
+
+    window.openSavedCalculators = function () {
+      window.scrollToHubSection('paw-hub-catalog-section');
+      const btn = document.querySelector('.paw-filter-pill[data-filter="saved"]');
+      window.filterPaworaCatalog('saved', btn);
+    };
+
+    window.handleNewsletterSubmit = function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const form = e ? e.target : null;
+      const input = form ? form.querySelector('input[type="email"]') : null;
+      const email = input ? input.value.trim() : '';
+      if (!email || !email.includes('@')) {
+        if (window.showToast) window.showToast('Please enter a valid email address', '!');
+        return false;
+      }
+      if (window.showToast) window.showToast('Subscribed! Thank you for joining CALC• updates.');
+      if (form && typeof form.reset === 'function') form.reset();
+      return false;
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      syncFavoriteUI();
+      applyHubFilters();
+    });
   })();
 
 })();

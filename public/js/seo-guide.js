@@ -128,7 +128,7 @@
         { title: 'Set Repayment Tenure (Years or Months)', desc: 'Adjust your loan term (e.g. 3 years for bikes, 5 years for cars) to see immediate monthly payments.' }
       ],
       formulaName: 'Reducing Balance Loan Amortization Formula (Standard EMI)',
-      formulaExpr: 'EMI = P 	imes rac{r(1 + r)^n}{(1 + r)^n - 1}',
+      formulaExpr: 'EMI = P × r × (1 + r)ⁿ / ((1 + r)ⁿ − 1)',
       formulaExplanation: 'Where P is the principal loan amount (₹1,00,000), r is the periodic monthly interest rate (annual rate divided by 12 and 100), and n is the total number of monthly repayment periods (tenure in years &times; 12).',
       example: '<strong>Worked Example:</strong> Borrowing <strong>₹1,00,000</strong> for a two-wheeler bike loan at an annual interest rate of <strong>11.5%</strong> for <strong>3 years (36 months)</strong> yields a fixed monthly payment of <strong>₹3,298.05</strong>. Across the entire term, you will repay ₹1,00,000 in principal and <strong>₹18,729.85</strong> in cumulative interest, resulting in a total payment of ₹1,18,729.85.',
       faqs: [
@@ -191,7 +191,7 @@
         { title: 'Input Current Maternal Weight', desc: 'Compare your current gain against upper and lower IOM healthy weight bounds.' }
       ],
       formulaName: 'Institute of Medicine Maternal Target Envelope',
-      formulaExpr: '\\text{Target Gain} = \\text{1st Trimester Gain} + [(\\text{Week} - 13) \\times \\text{Weekly Rate}]',
+      formulaExpr: 'Target Gain = 1st Trimester Gain + [(Week − 13) × Weekly Rate]',
       formulaExplanation: 'First trimester target is 1.1–4.4 lbs (0.5–2.0 kg). Subsequent 2nd & 3rd trimester rate: Normal BMI = 1.0 lb/wk; Overweight = 0.6 lb/wk; Obese = 0.5 lb/wk.',
       example: '<strong>Clinical Example:</strong> A woman with a normal pre-pregnancy BMI (22.0) expecting a singleton has a total recommended weight gain of <strong>25 to 35 lbs (11.5 to 16.0 kg)</strong>. At Week 24, expected cumulative gain spans 14 to 18 lbs.',
       faqs: [
@@ -219,7 +219,7 @@
         { title: 'Review 6-Day Fertile Window & Peak Days', desc: 'Target intercourse during peak fertility days (ovulation day minus 2 days and minus 1 day).' }
       ],
       formulaName: 'Luteal Phase Back-Calculation Equation',
-      formulaExpr: '\\text{Ovulation Day} = \\text{Cycle Length} - \\text{Luteal Phase (Default 14 days)}',
+      formulaExpr: 'Ovulation Day = Cycle Length − Luteal Phase (Default 14 days)',
       formulaExplanation: 'While follicular phase length varies widely among women, the post-ovulatory luteal phase remains biologically consistent at 12 to 14 days.',
       example: '<strong>Fertility Example:</strong> In a 30-day cycle with LMP starting on June 1st, ovulation occurs on <strong>June 17th</strong> (Day 17). Peak conception intercourse days are <strong>June 15th, 16th, and 17th</strong>.',
       faqs: [
@@ -247,7 +247,7 @@
         { title: 'Review 6-Month Menstrual Calendar', desc: 'Inspect projected future period dates, fertile windows, and PMS onset windows.' }
       ],
       formulaName: 'Periodic Menstrual Recurrence Algorithm',
-      formulaExpr: '\\text{Next Period Date}_k = \\text{LMP} + (k \\times \\text{Cycle Length}), \\quad \\text{PMS Window} = \\text{Period Start} - 5 \\text{ days}',
+      formulaExpr: 'Next Period Date = LMP + (k × Cycle Length)  |  PMS Window = Period Start − 5 days',
       formulaExplanation: 'Where k represents the cycle sequence index (1, 2, 3...) and the PMS window occurs during late luteal progesterone drop.',
       example: '<strong>Cycle Example:</strong> An LMP of July 1st with a 28-day cycle forecasts upcoming period onset dates on <strong>July 29th, August 26th, September 23rd, and October 21st</strong>, with PMS alerts beginning 5 days prior to each date.',
       faqs: [
@@ -275,7 +275,7 @@
         { title: 'Review Per-Meal Leucine Dosing', desc: 'Distribute daily protein across 3 to 5 meals (0.4 g/kg/meal) to repeatedly stimulate Muscle Protein Synthesis.' }
       ],
       formulaName: 'ISSN Target Protein Dosing Model',
-      formulaExpr: '\\text{Protein (g)} = \\text{Body Weight (kg)} \\times \\text{Factor (g/kg)}, \\quad \\text{Per-Meal} = \\frac{\\text{Protein (g)}}{\\text{Meals}}',
+      formulaExpr: 'Protein (g) = Body Weight (kg) × Factor (g/kg)  |  Per Meal = Total Protein / Meals',
       formulaExplanation: 'RDA baseline = 0.8 g/kg; Athletic maintenance = 1.2–1.6 g/kg; Optimal hypertrophy = 1.6–2.2 g/kg; Aggressive cut = 2.0–2.4 g/kg.',
       example: '<strong>Hypertrophy Example:</strong> An 80 kg strength athlete targeting muscle growth at 2.0 g/kg requires <strong>160 grams of protein daily (640 kcal)</strong>, distributed across 4 meals of 40 grams each.',
       faqs: [
@@ -303,7 +303,7 @@
         { title: 'Benchmark Against Reference Standard', desc: 'Compare your BSA against the standard clinical reference adult value of 1.73 m².' }
       ],
       formulaName: 'Mosteller and Du Bois Clinical BSA Equations',
-      formulaExpr: '\\text{BSA}_{\\text{Mosteller}} = \\sqrt{\\frac{H_{\\text{cm}} \\times W_{\\text{kg}}}{3600}}, \\quad \\text{BSA}_{\\text{Du Bois}} = 0.007184 \\times W_{\\text{kg}}^{0.425} \\times H_{\\text{cm}}^{0.725}',
+      formulaExpr: 'BSA (Mosteller) = √((Height cm × Weight kg) / 3600)  |  BSA (Du Bois) = 0.007184 × W^0.425 × H^0.725',
       formulaExplanation: 'Mosteller\'s equation is preferred in clinical oncology due to its mathematical simplicity and high correlation with the classic Du Bois model.',
       example: '<strong>Clinical Example:</strong> An adult weighing 70 kg at a height of 175 cm has a Mosteller BSA of <strong>1.84 m²</strong> and a Du Bois BSA of <strong>1.85 m²</strong>, slightly above the 1.73 m² population reference baseline.',
       faqs: [
@@ -331,7 +331,7 @@
         { title: 'Export or Copy Results', desc: 'Click the display number to copy it to your clipboard or download a complete computation PDF report.' }
       ],
       formulaName: 'Algebraic Order of Operations (PEMDAS/BODMAS)',
-      formulaExpr: 'f(x) \in \{\sin(\theta), \cos(\theta), \tan(\theta), x^y, \log_{10}(x), \ln(x), \sqrt{x}\}',
+      formulaExpr: 'f(x) ∈ { sin(θ), cos(θ), tan(θ), xʸ, log₁₀(x), ln(x), √x }',
       formulaExplanation: 'Calculations follow algebraic operator hierarchy: Parentheses, Exponents, Multiplication & Division, Addition & Subtraction.',
       example: '<strong>Example:</strong> Calculating <code>sin(30°) = 0.5</code>, <code>2^10 = 1024</code>, or <code>log10(1000) = 3</code> instantaneously with IEEE 754 double precision.',
       faqs: [
@@ -362,7 +362,7 @@
         { title: 'View Immediate Results', desc: 'Inspect the resulting value, percentage delta, and step-by-step arithmetic breakdown.' }
       ],
       formulaName: 'Percentage & Change Formulas',
-      formulaExpr: 'P = \frac{X}{100} \times Y, \quad \Delta \% = \frac{V_2 - V_1}{|V_1|} \times 100\%',
+      formulaExpr: 'P = (X / 100) × Y  |  Δ% = ((V₂ − V₁) / |V₁|) × 100%',
       formulaExplanation: 'Where P is the percentage amount, V1 is the original value, and V2 is the final value.',
       example: '<strong>Example:</strong> An increase from $80 to $100 is <code>((100 - 80) / 80) * 100 = +25%</code>.',
       faqs: [
@@ -385,7 +385,7 @@
         { title: 'View Semester & Cumulative GPA', desc: 'Inspect your exact GPA score and credit hour summation.' }
       ],
       formulaName: 'Credit-Weighted Grade Point Average',
-      formulaExpr: '\text{GPA} = \frac{\sum (\text{Grade Points}_i \times \text{Credits}_i)}{\sum \text{Credits}_i}',
+      formulaExpr: 'GPA = Σ(Grade Points × Credits) / Σ(Credits)',
       formulaExplanation: 'Where each letter grade corresponds to numerical points multiplied by the course credit value.',
       example: '<strong>Example:</strong> Taking a 4-credit course with grade A (4.0) and a 3-credit course with grade B (3.0) gives: <code>(16 + 9) / 7 = 3.57 GPA</code>.',
       faqs: [
@@ -584,7 +584,7 @@
         { title: 'Copy or Share Output', desc: `Click on any computed value to copy it directly to your clipboard or use Copy Direct Link to save the exact configuration.` }
       ],
       formulaName: 'Standard Computational Methodology',
-      formulaExpr: '\\text{Result} = f(\\text{Input Parameters})',
+      formulaExpr: 'Result = f(Input Parameters)',
       formulaExplanation: `All calculations follow established mathematical, engineering, or clinical standards with verified rounding rules and high floating-point precision.`,
       example: `<strong>Usage Example:</strong> Enter your baseline figures into the inputs above; the engine recalculates instantaneously on every keystroke with zero server delay.`,
       faqs: ensureEightFaqs(initialFaqs, title, catName)
@@ -763,8 +763,8 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
                 </li>
                 <li style="margin-bottom:0.6rem;">
                   <strong>Waist Circumference:</strong>
-                  <br>&bull; <em>For Men:</em> Measure horizontally at the level of the navel (belly button) at the end of a normal, relaxed exhalation without sucking in your abdomen.
-                  <br>&bull; <em>For Women:</em> Measure at the narrowest point of the torso (natural waistline, usually 1 to 2 inches above the navel).
+                  <br>&bull; <strong>For Men:</strong> Measure horizontally at the level of the navel (belly button) at the end of a normal, relaxed exhalation without sucking in your abdomen.
+                  <br>&bull; <strong>For Women:</strong> Measure at the narrowest point of the torso (natural waistline, usually 1 to 2 inches above the navel).
                 </li>
                 <li style="margin-bottom:0.6rem;">
                   <strong>Hip Circumference (Women Only):</strong> Wrap the tape horizontally around the widest, fullest point of the hips and buttocks while standing with feet close together.
@@ -884,13 +884,13 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.25rem 0;">
                 <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:1rem;">
                   <h4 style="margin:0 0 0.5rem 0; font-size:0.9rem; font-weight:700; color:#1e293b;">U.S. Navy Male Formula (Hodgdon &amp; Beckett)</h4>
-                  <div style="font-family:monospace; font-size:0.8rem; background:#ffffff; padding:0.65rem; border-radius:6px; border:1px solid #cbd5e1; color:#0f172a; overflow-x:auto;">
+                  <div style="font-family: inherit; font-size:0.8rem; background:#ffffff; padding:0.65rem; border-radius:6px; border:1px solid #cbd5e1; color:#0f172a; overflow-x:auto;">
                     BFP = 495 / (1.0324 - 0.19077 &times; log10(waist - neck) + 0.15456 &times; log10(height)) - 450
                   </div>
                 </div>
                 <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:1rem;">
                   <h4 style="margin:0 0 0.5rem 0; font-size:0.9rem; font-weight:700; color:#1e293b;">U.S. Navy Female Formula (Hodgdon &amp; Beckett)</h4>
-                  <div style="font-family:monospace; font-size:0.8rem; background:#ffffff; padding:0.65rem; border-radius:6px; border:1px solid #cbd5e1; color:#0f172a; overflow-x:auto;">
+                  <div style="font-family: inherit; font-size:0.8rem; background:#ffffff; padding:0.65rem; border-radius:6px; border:1px solid #cbd5e1; color:#0f172a; overflow-x:auto;">
                     BFP = 495 / (1.29579 - 0.35004 &times; log10(waist + hip - neck) + 0.22100 &times; log10(height)) - 450
                   </div>
                 </div>
@@ -899,7 +899,7 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
               <!-- Deurenberg BMI Formula Box -->
               <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:1rem; margin-bottom:1.25rem;">
                 <h4 style="margin:0 0 0.5rem 0; font-size:0.9rem; font-weight:700; color:#1e293b;">Deurenberg BMI-Based Body Fat Formula</h4>
-                <div style="font-family:monospace; font-size:0.8rem; background:#ffffff; padding:0.65rem; border-radius:6px; border:1px solid #cbd5e1; color:#0f172a; overflow-x:auto;">
+                <div style="font-family: inherit; font-size:0.8rem; background:#ffffff; padding:0.65rem; border-radius:6px; border:1px solid #cbd5e1; color:#0f172a; overflow-x:auto;">
                   Male: BFP = (1.20 &times; BMI) + (0.23 &times; Age) - 16.2<br>
                   Female: BFP = (1.20 &times; BMI) + (0.23 &times; Age) - 5.4
                 </div>
@@ -917,7 +917,7 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
                     <li><strong>Inputs:</strong> Neck = 39 cm, Waist = 86 cm, Height = 178 cm, Weight = 80 kg.</li>
                     <li><strong>Waist &minus; Neck:</strong> 86 &minus; 39 = 47 cm.</li>
                     <li><strong>Log Calculations:</strong> log10(47) &approx; 1.6721; log10(178) &approx; 2.2504.</li>
-                    <li><strong>Body Fat %:</strong> <strong>16.4%</strong> (ACE Category: <em>Fitness</em>).</li>
+                    <li><strong>Body Fat %:</strong> <strong>16.4%</strong> (ACE Category: <strong>Fitness</strong>).</li>
                     <li><strong>Body Fat Mass:</strong> 80 &times; 0.164 = <strong>13.1 kg</strong> (28.9 lbs).</li>
                     <li><strong>Lean Body Mass:</strong> 80 &minus; 13.1 = <strong>66.9 kg</strong> (147.5 lbs).</li>
                     <li><strong>BMI Comparison:</strong> BMI is 25.2 (classified "overweight" by BMI, but body fat reveals lean athletic fitness!).</li>
@@ -930,7 +930,7 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
                     <li><strong>Inputs:</strong> Neck = 33 cm, Waist = 72 cm, Hip = 98 cm, Height = 165 cm, Weight = 62 kg.</li>
                     <li><strong>Waist + Hip &minus; Neck:</strong> 72 + 98 &minus; 33 = 137 cm.</li>
                     <li><strong>Log Calculations:</strong> log10(137) &approx; 2.1367; log10(165) &approx; 2.2175.</li>
-                    <li><strong>Body Fat %:</strong> <strong>26.9%</strong> (ACE Category: <em>Average / Healthy</em>).</li>
+                    <li><strong>Body Fat %:</strong> <strong>26.9%</strong> (ACE Category: <strong>Average / Healthy</strong>).</li>
                     <li><strong>Body Fat Mass:</strong> 62 &times; 0.269 = <strong>16.7 kg</strong> (36.8 lbs).</li>
                     <li><strong>Lean Body Mass:</strong> 62 &minus; 16.7 = <strong>45.3 kg</strong> (99.9 lbs).</li>
                     <li><strong>Ideal Range (Age 20-39):</strong> 21% – 32% (comfortably inside healthy baseline).</li>
@@ -1118,7 +1118,7 @@ if (data.id === 'sec-salary-calc' || (data.title && data.title.includes('Salary 
                 <p>
                   Our free <strong>salary calculator</strong> and <strong>in hand salary calculator</strong> converts total annual Cost to Company (CTC) into exact monthly net cash deposited into your bank account:
                 </p>
-                <div class="formula-box" style="background:var(--bg-tertiary); padding:1rem; border-radius:8px; margin:0.8rem 0; border:1px solid var(--card-border); font-family:monospace; font-size:0.875rem;">
+                <div class="formula-box" style="background:var(--bg-tertiary); padding:1rem; border-radius:8px; margin:0.8rem 0; border:1px solid var(--card-border); font-family: inherit; font-size:0.875rem;">
                   <strong>Take-Home Pay Formula:</strong><br>
                   In-Hand Salary = Gross Salary &minus; (Employee PF + Professional Tax + Income Tax/TDS)
                 </div>
@@ -1155,7 +1155,7 @@ if (data.id === 'sec-salary-calc' || (data.title && data.title.includes('Salary 
                 <p>
                   The <strong>adp salary calculator</strong> mode models standard US payroll withholding workflows, isolating statutory and voluntary deductions across any pay frequency:
                 </p>
-                <div class="formula-box" style="background:var(--bg-tertiary); padding:1rem; border-radius:8px; margin:0.8rem 0; border:1px solid var(--card-border); font-family:monospace; font-size:0.875rem;">
+                <div class="formula-box" style="background:var(--bg-tertiary); padding:1rem; border-radius:8px; margin:0.8rem 0; border:1px solid var(--card-border); font-family: inherit; font-size:0.875rem;">
                   <strong>Gross-to-Net Paycheck Formula:</strong><br>
                   Net Paycheck = Gross Pay &minus; Pre-Tax 401(k) &minus; FICA (Social Security 6.2% + Medicare 1.45%) &minus; Income Tax
                 </div>
@@ -1194,7 +1194,7 @@ if (data.id === 'sec-salary-calc' || (data.title && data.title.includes('Salary 
                 Our built-in <strong>8th pay commission salary calculator</strong> models expected salary revisions for Central Government employees and defense personnel. When a new Pay Commission is implemented, the accumulated Dearness Allowance (DA, currently ~63%) is merged with basic pay using an approved fitment factor, resetting DA to 0% on the date of implementation:
               </p>
               
-              <div class="formula-box" style="background:var(--bg-tertiary); padding:1rem; border-radius:8px; margin:0.8rem 0; border:1px solid var(--card-border); font-family:monospace; font-size:0.875rem;">
+              <div class="formula-box" style="background:var(--bg-tertiary); padding:1rem; border-radius:8px; margin:0.8rem 0; border:1px solid var(--card-border); font-family: inherit; font-size:0.875rem;">
                 <strong>8th Central Pay Commission (8th CPC) Revision Formula:</strong><br>
                 Revised Basic Pay = Existing 7th CPC Basic Pay &times; Fitment Factor<br>
                 Projected Gross Salary = Revised Basic Pay + Revised HRA (X/Y/Z City) + Transport Allowance (TA)
@@ -1222,7 +1222,7 @@ if (data.id === 'sec-salary-calc' || (data.title && data.title.includes('Salary 
                   </tbody>
                 </table>
               </div>
-              <p style="font-size:0.75rem; color:var(--text-secondary); margin-top:0.4rem; font-style:italic;">
+              <p style="font-size:0.75rem; color:var(--text-secondary); margin-top:0.4rem; font-style: normal;">
                 *Note: Final 8th CPC fitment factors and pay matrices await official Union Cabinet approval. Projections reflect recommendations submitted to the Ministry of Finance.
               </p>
             </div>
@@ -1387,7 +1387,7 @@ if (data.id === 'sec-heloc-calc') {
                     <div class="seo-step-num" style="min-width:24px; height:24px; border-radius:50%; background:var(--accent-primary); color:#fff; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700;">1</div>
                     <div class="seo-step-content">
                       <strong style="color:var(--text-primary);">Specify HELOC Borrowing Amount:</strong>
-                      <span style="display:block; font-size:0.85rem; color:var(--text-secondary); margin-top:2px;">Enter your planned draw balance (default <code>$50,000</code>). You can also switch to the <em>Max HELOC Credit Line</em> tab to calculate available equity based on your home's market value and existing mortgage.</span>
+                      <span style="display:block; font-size:0.85rem; color:var(--text-secondary); margin-top:2px;">Enter your planned draw balance (default <code>$50,000</code>). You can also switch to the <strong>Max HELOC Credit Line</strong> tab to calculate available equity based on your home's market value and existing mortgage.</span>
                     </div>
                   </div>
                   <div class="seo-step-item" style="display:flex; gap:0.75rem; align-items:flex-start;">
@@ -1805,7 +1805,7 @@ if (data.id === 'sec-heloc-calc') {
                     <div class="seo-step-num" style="min-width:24px; height:24px; border-radius:50%; background:var(--primary-color); color:#fff; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700;">1</div>
                     <div class="seo-step-content">
                       <strong style="color:var(--text-primary);">Select Calculation Mode &amp; Base Amount:</strong>
-                      <span style="display:block; font-size:0.85rem; color:var(--text-secondary); margin-top:2px;">Choose <em>Future Cost</em> (to see what ₹X today will cost in the future) or <em>Past Value</em> (to see what past money is worth today). Enter your capital using the direct input or touch-friendly slider.</span>
+                      <span style="display:block; font-size:0.85rem; color:var(--text-secondary); margin-top:2px;">Choose <strong>Future Cost</strong> (to see what ₹X today will cost in the future) or <strong>Past Value</strong> (to see what past money is worth today). Enter your capital using the direct input or touch-friendly slider.</span>
                     </div>
                   </div>
                   <div class="seo-step-item" style="display:flex; gap:0.75rem; align-items:flex-start;">

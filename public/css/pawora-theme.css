@@ -1,0 +1,2066 @@
+/* ==========================================================================
+   CALC• MODERN CALCULATOR — WARM EDITORIAL STUDIO THEME (PAWORA-INSPIRED)
+   Clean white & warm cream surfaces, charcoal ink, editorial typography,
+   logo-first 45-calculator cards, and matching inner calculator workspaces.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --paw-cream: #FAF8F2;
+  --paw-cream-deep: #F4EFE4;
+  --paw-white: #FFFFFF;
+  --paw-surface: #F7F6F2;
+  --paw-surface-soft: #F8F8FA;
+  --paw-border: #ECEAE3;
+  --paw-border-strong: #DFDCD3;
+  --paw-ink: #18181B;
+  --paw-ink-soft: #52525B;
+  --paw-muted: #71717A;
+  --paw-eyebrow: #8B857C;
+  --paw-obsidian: #141414;
+  --paw-obsidian-hover: #27272A;
+  --paw-gold: #F59E0B;
+  --paw-coral: #E11D48;
+  --paw-emerald: #059669;
+  --paw-font: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Override Light Theme Canvas to Pure White & Charcoal Editorial */
+[data-theme="light"] {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F7F6F2;
+  --card-bg: #FFFFFF;
+  --card-bg-solid: #FFFFFF;
+  --card-border: #E8E6DF;
+  --card-hover-border: #18181B;
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --accent-primary: #18181B;
+  --accent-primary-hover: #27272A;
+  --btn-active-bg: #141414;
+  --btn-active-border: #141414;
+  --btn-active-text: #FFFFFF;
+  --font-main: var(--paw-font);
+}
+
+[data-theme="light"] body {
+  background-color: #FFFFFF !important;
+  color: #18181B !important;
+  font-family: var(--paw-font) !important;
+}
+
+/* ==========================================================================
+   1. MINIMALIST STICKY HEADER
+   ========================================================================== */
+.app-header {
+  height: 68px !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  border-bottom: 1px solid rgba(24, 24, 27, 0.06) !important;
+  box-shadow: none !important;
+  padding: 0 2rem !important;
+}
+
+[data-theme="dark"] .app-header {
+  background: rgba(11, 19, 41, 0.88) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.app-header-inner {
+  max-width: 1280px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1.5rem !important;
+}
+
+.brand-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.65rem !important;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.brand-logo-frame {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .brand-logo-frame {
+  background: #1e293b !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+}
+
+.brand-logo-img {
+  width: 28px !important;
+  height: 28px !important;
+  object-fit: contain;
+}
+
+.brand-title {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  color: #18181B !important;
+  line-height: 1.1 !important;
+}
+
+[data-theme="dark"] .brand-title {
+  color: #F8FAFC !important;
+}
+
+.brand-part-ca,
+.brand-part-lc {
+  color: inherit !important;
+}
+
+.brand-neon-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #18181B;
+  margin-left: 2px;
+  vertical-align: middle;
+}
+
+[data-theme="dark"] .brand-neon-dot {
+  background: #38BDF8;
+}
+
+.zenith-brand-subtitle {
+  display: none !important;
+}
+
+/* Airy Center Navigation Links */
+.zenith-header-nav {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.25rem !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.zenith-nav-dropdown {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.35rem !important;
+  padding: 0.42rem 0.78rem !important;
+  border-radius: 9999px !important;
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  color: #52525B !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: all 0.18s ease !important;
+  white-space: nowrap;
+}
+
+.zenith-nav-dropdown .nav-tab-icon {
+  display: none !important;
+}
+
+.zenith-nav-dropdown:hover {
+  color: #18181B !important;
+  background: #F5F4F0 !important;
+}
+
+.zenith-nav-dropdown.active {
+  color: #18181B !important;
+  background: #F5F4F0 !important;
+  font-weight: 600 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .zenith-nav-dropdown {
+  color: #94A3B8 !important;
+}
+[data-theme="dark"] .zenith-nav-dropdown:hover,
+[data-theme="dark"] .zenith-nav-dropdown.active {
+  color: #F8FAFC !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.zenith-nav-search-wrap {
+  width: 210px !important;
+  height: 36px !important;
+  border-radius: 9999px !important;
+  background: #F7F6F2 !important;
+  border: 1px solid #ECEAE3 !important;
+  padding: 0 0.65rem 0 0.75rem !important;
+  margin-left: 0.5rem !important;
+  transition: all 0.2s ease !important;
+}
+
+.zenith-nav-search-wrap:focus-within {
+  width: 245px !important;
+  background: #FFFFFF !important;
+  border-color: #18181B !important;
+  box-shadow: 0 2px 10px rgba(24, 24, 27, 0.06) !important;
+}
+
+[data-theme="dark"] .zenith-nav-search-wrap {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+  flex-shrink: 0;
+}
+
+.header-action-btn,
+.header-settings-btn {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: #3F3F46 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative;
+  transition: all 0.16s ease !important;
+}
+
+.header-action-btn:hover,
+.header-settings-btn:hover {
+  background: #F5F4F0 !important;
+  color: #18181B !important;
+}
+
+.settings-btn-label {
+  display: none !important;
+}
+
+.header-action-btn .badge-count {
+  position: absolute !important;
+  top: 1px !important;
+  right: 0px !important;
+  min-width: 16px !important;
+  height: 16px !important;
+  padding: 0 4px !important;
+  border-radius: 9999px !important;
+  background: #141414 !important;
+  color: #FFFFFF !important;
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="dark"] .header-action-btn,
+[data-theme="dark"] .header-settings-btn {
+  color: #CBD5E1 !important;
+}
+[data-theme="dark"] .header-action-btn:hover,
+[data-theme="dark"] .header-settings-btn:hover {
+  background: rgba(255,255,255,0.08) !important;
+  color: #FFFFFF !important;
+}
+[data-theme="dark"] .header-action-btn .badge-count {
+  background: #38BDF8 !important;
+  color: #0F172A !important;
+}
+
+/* ==========================================================================
+   2. MAIN WORKSPACE WRAPPER
+   ========================================================================== */
+.main-wrapper {
+  padding: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  flex: 1 0 auto;
+}
+
+#view-zenith-hub.view-section.active {
+  display: block !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+}
+
+/* ==========================================================================
+   3. WARM CREAM HERO BANNER (Centered Scientific Showcase Only)
+   ========================================================================== */
+.paw-hero {
+  background: linear-gradient(180deg, #FAF7F0 0%, #FBF9F4 62%, #FFFFFF 100%);
+  padding: 4.5rem 1.5rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(24, 24, 27, 0.04);
+}
+
+[data-theme="dark"] .paw-hero {
+  background: linear-gradient(180deg, #0F172A 0%, #0B1329 85%, transparent 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+.paw-hero-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.paw-eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--paw-eyebrow);
+  margin-bottom: 1rem;
+}
+
+[data-theme="dark"] .paw-eyebrow {
+  color: #94A3B8;
+}
+
+.paw-hero-title {
+  font-size: clamp(2.4rem, 5.2vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -0.032em;
+  line-height: 1.1;
+  color: #18181B;
+  margin: 0 auto 1.15rem;
+}
+
+[data-theme="dark"] .paw-hero-title {
+  color: #F8FAFC;
+}
+
+.paw-hero-subtitle {
+  max-width: 520px;
+  margin: 0 auto 1.9rem;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: #71717A;
+  font-weight: 400;
+}
+
+[data-theme="dark"] .paw-hero-subtitle {
+  color: #94A3B8;
+}
+
+.paw-hero-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.75rem;
+}
+
+.paw-btn-obsidian {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.7rem;
+  border-radius: 9999px;
+  background: #141414;
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border: 1px solid #141414;
+  box-shadow: 0 6px 18px rgba(20, 20, 20, 0.14);
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+}
+
+.paw-btn-obsidian:hover {
+  background: #27272A;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(20, 20, 20, 0.2);
+}
+
+.paw-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1.45rem;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #18181B;
+  font-size: 0.86rem;
+  font-weight: 500;
+  border: 1px solid #E5E2D9;
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+
+.paw-btn-ghost:hover {
+  border-color: #18181B;
+  background: #FAF8F2;
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .paw-btn-obsidian {
+  background: #F8FAFC;
+  color: #0F172A;
+  border-color: #F8FAFC;
+}
+[data-theme="dark"] .paw-btn-obsidian:hover {
+  background: #E2E8F0;
+}
+[data-theme="dark"] .paw-btn-ghost {
+  background: rgba(255,255,255,0.06);
+  color: #F8FAFC;
+  border-color: rgba(255,255,255,0.16);
+}
+
+/* Centered Single Scientific Hero Card Peeking Over White Edge */
+.paw-hero-showcase {
+  max-width: 460px;
+  margin: 0 auto;
+  position: relative;
+  padding-top: 0.25rem;
+}
+
+.paw-hero-stage-single {
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+  position: relative;
+}
+
+.paw-peek-card {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid #EAE6DC;
+  border-bottom: none;
+  border-radius: 22px 22px 0 0;
+  padding: 1.45rem 1.55rem 1.85rem;
+  text-align: left;
+  box-shadow: 0 18px 45px rgba(24, 24, 27, 0.1);
+  transition: transform 0.25s ease;
+  cursor: pointer;
+}
+
+.paw-peek-card:hover {
+  transform: translateY(-5px);
+}
+
+.paw-peek-card-dark {
+  background: #161618;
+  border-color: #27272A;
+  color: #FFFFFF;
+}
+
+.paw-peek-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.24rem 0.7rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #E4E4E7;
+  margin-bottom: 0.9rem;
+}
+
+.paw-peek-metric {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  margin-bottom: 0.25rem;
+}
+
+.paw-peek-label {
+  font-size: 0.8rem;
+  color: #A1A1AA;
+  margin-bottom: 1rem;
+}
+
+.paw-peek-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+}
+
+.paw-peek-key {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 0.45rem 0;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #E4E4E7;
+}
+
+.paw-peek-key.accent {
+  background: #FAF7F0;
+  color: #141414;
+}
+
+.paw-hero-ledge {
+  height: 22px;
+  background: #FFFFFF;
+  border-top: 1px solid #F0EDE5;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 -10px 24px rgba(255, 255, 255, 0.92);
+}
+
+[data-theme="dark"] .paw-peek-card-dark {
+  background: #131F3A;
+  border-color: rgba(255,255,255,0.12);
+}
+[data-theme="dark"] .paw-hero-ledge {
+  background: #0B1329;
+  border-top-color: rgba(255,255,255,0.08);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   4. SECTION CONTAINERS & SHARED EDITORIAL HEADERS
+   ========================================================================== */
+.paw-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3.5rem 1.75rem 4.25rem;
+}
+
+.paw-section-header {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto 2.65rem;
+}
+
+.paw-section-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.18;
+  color: #18181B;
+  margin: 0 0 0.75rem;
+}
+
+.paw-section-subtitle {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #71717A;
+  margin: 0;
+}
+
+[data-theme="dark"] .paw-section-title { color: #F8FAFC; }
+[data-theme="dark"] .paw-section-subtitle { color: #94A3B8; }
+
+/* ==========================================================================
+   5. ALL 45 CALCULATORS — HIGHLIGHTED LOGO + NAME STUDIO CARDS (CLEAN & PRO)
+   ========================================================================== */
+.paw-catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.65rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid #EFECE6;
+}
+
+[data-theme="dark"] .paw-catalog-toolbar {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.paw-filter-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.paw-filter-pill {
+  padding: 0.46rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #52525B;
+  background: #F6F5F1;
+  border: 1px solid transparent;
+  transition: all 0.16s ease;
+  cursor: pointer;
+}
+
+.paw-filter-pill:hover {
+  background: #ECEAE3;
+  color: #18181B;
+}
+
+.paw-filter-pill.active {
+  background: #141414;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .paw-filter-pill {
+  background: rgba(255,255,255,0.06);
+  color: #CBD5E1;
+}
+[data-theme="dark"] .paw-filter-pill.active {
+  background: #F8FAFC;
+  color: #0F172A;
+}
+
+.paw-catalog-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.paw-inline-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 245px;
+}
+
+.paw-inline-search svg {
+  position: absolute;
+  left: 0.85rem;
+  color: #8B857C;
+  pointer-events: none;
+}
+
+.paw-inline-search input {
+  width: 100%;
+  height: 38px;
+  padding: 0 2rem 0 2.3rem;
+  border-radius: 9999px;
+  background: #F6F5F1;
+  border: 1px solid #E7E4DC;
+  font-size: 0.82rem;
+  color: #18181B;
+  transition: all 0.16s ease;
+}
+
+.paw-inline-search input:focus {
+  background: #FFFFFF;
+  border-color: #18181B;
+  box-shadow: 0 2px 10px rgba(24, 24, 27, 0.06);
+}
+
+[data-theme="dark"] .paw-inline-search input {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.12);
+  color: #F8FAFC;
+}
+
+/* 3-Column Clean Executive Grid: Highlighted Logo Left + Name Right */
+.paw-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.pawora-calc-card.paw-logo-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1rem !important;
+  padding: 1rem 1.15rem !important;
+  border-radius: 16px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #EBE8DF !important;
+  box-shadow: 0 2px 10px rgba(24, 24, 27, 0.025) !important;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease !important;
+}
+
+.pawora-calc-card.paw-logo-card:hover {
+  transform: translateY(-3px);
+  background: #FCFBF8 !important;
+  border-color: #141414 !important;
+  box-shadow: 0 12px 26px rgba(24, 24, 27, 0.08) !important;
+}
+
+[data-theme="dark"] .pawora-calc-card.paw-logo-card {
+  background: #131E36 !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+}
+[data-theme="dark"] .pawora-calc-card.paw-logo-card:hover {
+  background: #192847 !important;
+  border-color: #38BDF8 !important;
+}
+
+.paw-logo-card-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  flex: 1;
+}
+
+/* Highlighted Professional Logo Emblem */
+.paw-logo-emblem {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  border: 1px solid rgba(24, 24, 27, 0.08);
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.paw-logo-emblem.tone-financial {
+  background: linear-gradient(145deg, #FAF5E8 0%, #F0E6CE 100%);
+  color: #18181B;
+  border-color: #E3D6B8;
+}
+
+.paw-logo-emblem.tone-fitness {
+  background: linear-gradient(145deg, #ECF7F1 0%, #D9EFE2 100%);
+  color: #047857;
+  border-color: #BCE2CC;
+}
+
+.paw-logo-emblem.tone-math {
+  background: linear-gradient(145deg, #EEF3FF 0%, #DDE7FE 100%);
+  color: #1D4ED8;
+  border-color: #C7D7FE;
+}
+
+.paw-logo-emblem.tone-other {
+  background: linear-gradient(145deg, #ECF7F6 0%, #D6ECE9 100%);
+  color: #0F766E;
+  border-color: #B8DFDA;
+}
+
+.paw-logo-emblem.tone-standard {
+  background: linear-gradient(145deg, #27272A 0%, #141414 100%);
+  color: #FAF7F0;
+  border-color: #141414;
+  box-shadow: 0 6px 14px rgba(20, 20, 20, 0.18);
+}
+
+.pawora-calc-card.paw-logo-card:hover .paw-logo-emblem {
+  transform: scale(1.06);
+  box-shadow: 0 8px 18px rgba(24, 24, 27, 0.12);
+}
+
+[data-theme="dark"] .paw-logo-emblem.tone-financial {
+  background: linear-gradient(145deg, rgba(245,158,11,0.22), rgba(217,119,6,0.12));
+  color: #FCD34D;
+  border-color: rgba(245,158,11,0.3);
+  box-shadow: none;
+}
+[data-theme="dark"] .paw-logo-emblem.tone-fitness {
+  background: linear-gradient(145deg, rgba(16,185,129,0.22), rgba(5,150,105,0.12));
+  color: #6EE7B7;
+  border-color: rgba(16,185,129,0.3);
+  box-shadow: none;
+}
+[data-theme="dark"] .paw-logo-emblem.tone-math {
+  background: linear-gradient(145deg, rgba(56,189,248,0.22), rgba(37,99,235,0.14));
+  color: #7DD3FC;
+  border-color: rgba(56,189,248,0.3);
+  box-shadow: none;
+}
+[data-theme="dark"] .paw-logo-emblem.tone-other {
+  background: linear-gradient(145deg, rgba(20,184,166,0.22), rgba(15,118,110,0.14));
+  color: #5EEAD4;
+  border-color: rgba(20,184,166,0.3);
+  box-shadow: none;
+}
+
+.paw-logo-card-name {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #18181B;
+  letter-spacing: -0.015em;
+  line-height: 1.32;
+  word-break: break-word;
+}
+
+[data-theme="dark"] .paw-logo-card-name {
+  color: #F8FAFC;
+}
+
+.paw-logo-card-right {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.paw-card-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: #FAF8F2;
+  border: 1px solid #E8E5DC;
+  color: #71717A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.paw-card-icon-btn:hover {
+  transform: scale(1.06);
+  color: #18181B;
+  border-color: #18181B;
+  background: #FFFFFF;
+}
+
+.paw-card-icon-btn.favorited {
+  color: #E11D48;
+  border-color: rgba(225, 29, 72, 0.25);
+  background: #FFF1F2;
+}
+
+.paw-logo-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #A1A1AA;
+  font-size: 0.9rem;
+  transition: transform 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.pawora-calc-card.paw-logo-card:hover .paw-logo-arrow {
+  color: #FFFFFF;
+  background: #141414;
+  transform: translateX(2px);
+}
+
+[data-theme="dark"] .paw-card-icon-btn {
+  background: #1E293B;
+  border-color: rgba(255,255,255,0.14);
+  color: #CBD5E1;
+}
+[data-theme="dark"] .pawora-calc-card.paw-logo-card:hover .paw-logo-arrow {
+  background: #38BDF8;
+  color: #0F172A;
+}
+
+.paw-catalog-bottom-cta {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+/* ==========================================================================
+   6. WHY CALC• EDITORIAL NUMBERED LIST
+   ========================================================================== */
+.paw-why-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4.25rem 1.75rem;
+  border-top: 1px solid #EFECE6;
+}
+
+[data-theme="dark"] .paw-why-section {
+  border-top-color: rgba(255,255,255,0.08);
+}
+
+.paw-why-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.paw-why-title {
+  font-size: clamp(1.85rem, 3.3vw, 2.55rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #18181B;
+  margin: 0;
+}
+
+.paw-why-title span {
+  display: block;
+  color: #9CA3AF;
+}
+
+.paw-why-intro {
+  max-width: 340px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #71717A;
+  margin: 0;
+}
+
+.paw-why-list {
+  border-top: 1px solid #EFECE6;
+}
+
+.paw-why-row {
+  display: grid;
+  grid-template-columns: 44px 44px 1.1fr 1.6fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.4rem 0.5rem;
+  border-bottom: 1px solid #EFECE6;
+  transition: background 0.16s ease;
+}
+
+.paw-why-row:hover {
+  background: #FAF9F6;
+}
+
+.paw-why-num {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #A1A1AA;
+  font-variant-numeric: tabular-nums;
+}
+
+.paw-why-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #F6F5F1;
+  color: #18181B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paw-why-row-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #18181B;
+}
+
+.paw-why-row-desc {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #71717A;
+}
+
+.paw-why-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 6px;
+  background: #F6F5F1;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #52525B;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .paw-why-title { color: #F8FAFC; }
+[data-theme="dark"] .paw-why-list,
+[data-theme="dark"] .paw-why-row { border-color: rgba(255,255,255,0.08); }
+[data-theme="dark"] .paw-why-row:hover { background: rgba(255,255,255,0.03); }
+[data-theme="dark"] .paw-why-row-title { color: #F8FAFC; }
+[data-theme="dark"] .paw-why-icon,
+[data-theme="dark"] .paw-why-pill {
+  background: rgba(255,255,255,0.08);
+  color: #E2E8F0;
+}
+
+/* ==========================================================================
+   7. USER LOVE / COMMUNITY TESTIMONIALS
+   ========================================================================== */
+.paw-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+}
+
+.paw-review-card {
+  background: #FFFFFF;
+  border: 1px solid #EFECE6;
+  border-radius: 16px;
+  padding: 1.6rem 1.55rem;
+  box-shadow: 0 4px 18px rgba(24, 24, 27, 0.03);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.paw-stars {
+  color: #F59E0B;
+  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+}
+
+.paw-review-quote {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: #52525B;
+  margin: 0.75rem 0 0;
+}
+
+.paw-review-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.paw-review-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: #141414;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.paw-review-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #18181B;
+}
+
+.paw-review-role {
+  font-size: 0.73rem;
+  color: #8B857C;
+}
+
+[data-theme="dark"] .paw-review-card {
+  background: #131E36;
+  border-color: rgba(255,255,255,0.08);
+}
+[data-theme="dark"] .paw-review-quote { color: #CBD5E1; }
+[data-theme="dark"] .paw-review-name { color: #F8FAFC; }
+
+/* ==========================================================================
+   8. NEWSLETTER / UPDATES CARD
+   ========================================================================== */
+.paw-newsletter-wrap {
+  max-width: 780px;
+  margin: 0 auto 4.5rem;
+  padding: 0 1.75rem;
+}
+
+.paw-newsletter-card {
+  background: #F8F8FA;
+  border: 1px solid #EFECE6;
+  border-radius: 20px;
+  padding: 3.1rem 2rem;
+  text-align: center;
+}
+
+.paw-newsletter-title {
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: #18181B;
+  margin: 0 0 1.5rem;
+}
+
+.paw-newsletter-form {
+  max-width: 440px;
+  margin: 0 auto 0.9rem;
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1px solid #E5E2D9;
+  border-radius: 9999px;
+  padding: 0.32rem 0.32rem 0.32rem 1.15rem;
+  box-shadow: 0 2px 10px rgba(24, 24, 27, 0.03);
+}
+
+.paw-newsletter-form input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  font-size: 0.85rem;
+  color: #18181B;
+}
+
+.paw-newsletter-form button {
+  padding: 0.62rem 1.25rem;
+  border-radius: 9999px;
+  background: #141414;
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background 0.16s ease;
+  cursor: pointer;
+}
+
+.paw-newsletter-form button:hover {
+  background: #27272A;
+}
+
+.paw-newsletter-note {
+  font-size: 0.72rem;
+  color: #8B857C;
+  max-width: 380px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+[data-theme="dark"] .paw-newsletter-card {
+  background: #131E36;
+  border-color: rgba(255,255,255,0.08);
+}
+[data-theme="dark"] .paw-newsletter-title { color: #F8FAFC; }
+[data-theme="dark"] .paw-newsletter-form {
+  background: #0F172A;
+  border-color: rgba(255,255,255,0.14);
+}
+[data-theme="dark"] .paw-newsletter-form input { color: #F8FAFC; }
+
+/* ==========================================================================
+   9. MINIMALIST EDITORIAL FOOTER
+   ========================================================================== */
+.app-footer.paw-footer {
+  background: #F8F8FA !important;
+  border-top: 1px solid #ECEAE4 !important;
+  padding: 3.5rem 2rem 2rem !important;
+  color: #52525B !important;
+}
+
+[data-theme="dark"] .app-footer.paw-footer {
+  background: #091022 !important;
+  border-top-color: rgba(255,255,255,0.08) !important;
+  color: #94A3B8 !important;
+}
+
+.paw-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.paw-footer-top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid #E8E6DF;
+}
+
+[data-theme="dark"] .paw-footer-top {
+  border-bottom-color: rgba(255,255,255,0.08);
+}
+
+.paw-footer-brand-desc {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #71717A;
+  max-width: 280px;
+  margin: 0.85rem 0 1.25rem;
+}
+
+.paw-footer-col-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #18181B;
+  margin-bottom: 0.9rem;
+}
+
+[data-theme="dark"] .paw-footer-col-title { color: #F8FAFC; }
+
+.paw-footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.paw-footer-links a {
+  font-size: 0.82rem;
+  color: #71717A;
+  transition: color 0.15s ease;
+}
+
+.paw-footer-links a:hover {
+  color: #18181B;
+}
+
+[data-theme="dark"] .paw-footer-links a:hover { color: #F8FAFC; }
+
+.paw-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.35rem;
+  font-size: 0.76rem;
+  color: #8B857C;
+}
+
+.paw-footer-legal-links {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  flex-wrap: wrap;
+}
+
+.paw-footer-legal-links a:hover {
+  color: #18181B;
+}
+
+/* ==========================================================================
+   10. REDESIGNED OPENED CALCULATOR WORKSPACES & DETAIL VIEWS
+   (Matches the Warm Editorial Studio Theme for Area, Volume, Finance, Health, etc.)
+   ========================================================================== */
+[data-theme="light"] #view-financial,
+[data-theme="light"] #view-fitness,
+[data-theme="light"] #view-math,
+[data-theme="light"] #view-other,
+[data-theme="light"] #view-standard {
+  background: linear-gradient(180deg, #FAF7F0 0%, #FFFFFF 320px) !important;
+  padding: 2rem 1.5rem 4rem !important;
+}
+
+[data-theme="light"] .calc-workspace-container {
+  max-width: 1260px !important;
+  margin: 0 auto !important;
+}
+
+/* Top Active Calculator Header Card */
+[data-theme="light"] .calc-detail-header-card,
+[data-theme="light"] #standard-active-header {
+  background: #FFFFFF !important;
+  border: 1px solid #EAE6DC !important;
+  border-radius: 18px !important;
+  padding: 1.15rem 1.4rem !important;
+  box-shadow: 0 6px 24px rgba(24, 24, 27, 0.04) !important;
+  margin-bottom: 1.35rem !important;
+}
+
+[data-theme="light"] .calc-active-main-title,
+[data-theme="light"] #std-active-calc-title,
+[data-theme="light"] #fin-active-calc-title,
+[data-theme="light"] #fit-active-calc-title,
+[data-theme="light"] #math-active-calc-title,
+[data-theme="light"] #other-active-calc-title {
+  color: #18181B !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  font-size: 1.65rem !important;
+}
+
+[data-theme="light"] .calc-category-badge,
+[data-theme="light"] .topic-count-pill {
+  background: #FAF7F0 !important;
+  color: #18181B !important;
+  border: 1px solid #E5DFD2 !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="light"] .calc-status-dot {
+  background: #059669 !important;
+}
+
+[data-theme="light"] .calc-instant-badge {
+  color: #71717A !important;
+}
+
+[data-theme="light"] .calc-nav-action-btn {
+  background: #FAF8F2 !important;
+  border: 1px solid #E5E2D9 !important;
+  color: #18181B !important;
+  border-radius: 9999px !important;
+  padding: 0.45rem 0.9rem !important;
+  font-weight: 500 !important;
+  transition: all 0.16s ease !important;
+}
+
+[data-theme="light"] .calc-nav-action-btn:hover {
+  background: #141414 !important;
+  color: #FFFFFF !important;
+  border-color: #141414 !important;
+}
+
+/* Full-Width Centered Detail Workspace (No Left Detail Sidebar) */
+.calc-detail-body-layout {
+  display: block !important;
+  grid-template-columns: 1fr !important;
+  width: 100% !important;
+  max-width: 1120px !important;
+  margin: 0.5rem auto 0 !important;
+}
+
+aside.calc-detail-sidebar,
+.calc-detail-sidebar {
+  display: none !important;
+}
+
+.calc-detail-main-content {
+  width: 100% !important;
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+}
+
+[data-theme="light"] .calc-detail-header-card,
+[data-theme="light"] .calc-seo-guide-container,
+.calc-detail-header-card,
+.calc-seo-guide-container {
+  max-width: 1120px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Detail Sidebar & High-Specificity Obsidian Active Pill */
+[data-theme="light"] .calc-detail-sidebar,
+[data-theme="light"] .calc-directory-sidebar {
+  background: #FFFFFF !important;
+  border: 1px solid #EAE6DC !important;
+  border-radius: 18px !important;
+  padding: 1rem !important;
+  box-shadow: 0 6px 24px rgba(24, 24, 27, 0.035) !important;
+}
+
+[data-theme="light"] .detail-sidebar-search-wrap,
+[data-theme="light"] .sidebar-search-wrap {
+  background: #F7F6F2 !important;
+  border: 1px solid #E8E5DC !important;
+  border-radius: 9999px !important;
+}
+
+[data-theme="light"] aside.calc-detail-sidebar .switcher-pill-group button.switcher-pill,
+[data-theme="light"] .calc-detail-sidebar .switcher-pill {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: #52525B !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  padding: 0.5rem 0.78rem !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="light"] aside.calc-detail-sidebar .switcher-pill-group button.switcher-pill:hover,
+[data-theme="light"] .calc-detail-sidebar .switcher-pill:hover {
+  background: #FAF8F2 !important;
+  color: #18181B !important;
+}
+
+[data-theme="light"] aside.calc-detail-sidebar .switcher-pill-group button.switcher-pill.active,
+[data-theme="light"] .calc-detail-sidebar .switcher-pill.active,
+[data-theme="light"] #standard-active-header .switcher-pill.active,
+[data-theme="light"] .switcher-pill.active,
+[data-theme="light"] .btn-primary,
+[data-theme="light"] .fin-filter-pill.active,
+[data-theme="light"] .fit-filter-pill.active,
+[data-theme="light"] .math-filter-pill.active,
+[data-theme="light"] .other-filter-pill.active,
+[data-theme="light"] .view-mode-btn.active {
+  background: #141414 !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  border-color: #141414 !important;
+  box-shadow: 0 4px 12px rgba(20, 20, 20, 0.16) !important;
+}
+
+[data-theme="light"] .sidebar-category-header-pill {
+  color: #8B857C !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.1em !important;
+}
+
+/* Main Opened Calculator Panel (e.g. Area, Volume, HELOC, Salary, Body Fat, GPA) */
+[data-theme="light"] #fin-detail-view .calc-panel,
+[data-theme="light"] #fit-detail-view .calc-panel,
+[data-theme="light"] #math-detail-view .calc-panel,
+[data-theme="light"] #other-detail-view .calc-panel,
+[data-theme="light"] #view-standard .calc-panel {
+  background: #FFFFFF !important;
+  border: 1px solid #EAE6DC !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 34px rgba(24, 24, 27, 0.045) !important;
+  margin-bottom: 1.5rem !important;
+}
+
+[data-theme="light"] #fin-detail-view .calc-panel:hover,
+[data-theme="light"] #fit-detail-view .calc-panel:hover,
+[data-theme="light"] #math-detail-view .calc-panel:hover,
+[data-theme="light"] #other-detail-view .calc-panel:hover {
+  border-color: #D8D3C6 !important;
+}
+
+/* Warm Cream Panel Header */
+[data-theme="light"] .calc-panel .panel-header {
+  padding: 1.35rem 1.75rem !important;
+  background: linear-gradient(180deg, #FAF8F2 0%, #FFFFFF 100%) !important;
+  border-bottom: 1px solid #EFECE6 !important;
+  gap: 0.85rem !important;
+  flex-wrap: wrap !important;
+}
+
+[data-theme="light"] .calc-panel .panel-header h2,
+[data-theme="light"] .calc-panel .panel-header .section-heading,
+[data-theme="light"] .calc-panel .panel-title-group h2,
+[data-theme="light"] .calc-panel h2.section-heading {
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  color: #18181B !important;
+  letter-spacing: -0.022em !important;
+}
+
+[data-theme="light"] .calc-panel .panel-subtitle {
+  font-size: 0.86rem !important;
+  color: #71717A !important;
+  line-height: 1.55 !important;
+  margin-top: 0.25rem !important;
+}
+
+/* Spacious Two-Column Split Workspace */
+[data-theme="light"] .calc-panel .calc-split-layout {
+  display: grid !important;
+  grid-template-columns: 1.05fr 0.95fr !important;
+  align-items: stretch !important;
+}
+
+[data-theme="light"] .calc-panel .calc-inputs-side {
+  padding: 1.65rem 1.75rem !important;
+  gap: 1.05rem !important;
+  background: #FFFFFF !important;
+  border-right: 1px solid #EFECE6 !important;
+}
+
+[data-theme="light"] .calc-panel .calc-results-side {
+  padding: 1.65rem 1.75rem !important;
+  gap: 1rem !important;
+  background: #FCFBF8 !important;
+}
+
+@media (max-width: 860px) {
+  [data-theme="light"] .calc-panel .calc-split-layout {
+    grid-template-columns: 1fr !important;
+  }
+  [data-theme="light"] .calc-panel .calc-inputs-side {
+    border-right: none !important;
+    border-bottom: 1px solid #EFECE6 !important;
+  }
+}
+
+/* Generous Form Controls inside Opened Calculators */
+[data-theme="light"] .calc-panel .form-group {
+  gap: 0.42rem !important;
+}
+
+[data-theme="light"] .calc-panel .form-label-row label,
+[data-theme="light"] .calc-panel .form-group > label,
+[data-theme="light"] .calc-panel label {
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  color: #3F3F46 !important;
+  letter-spacing: -0.005em !important;
+}
+
+[data-theme="light"] .calc-panel .input-with-affix {
+  height: 42px !important;
+  min-height: 42px !important;
+  background: #FAF9F6 !important;
+  border: 1px solid #E5E2D9 !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+[data-theme="light"] .calc-panel .input-with-affix:focus-within {
+  background: #FFFFFF !important;
+  border-color: #141414 !important;
+  box-shadow: 0 0 0 3px rgba(20, 20, 20, 0.08) !important;
+}
+
+[data-theme="light"] .calc-panel .form-input,
+[data-theme="light"] .calc-panel .form-select,
+[data-theme="light"] .calc-panel input[type="number"],
+[data-theme="light"] .calc-panel input[type="text"],
+[data-theme="light"] .calc-panel select {
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0.45rem 0.85rem !important;
+  font-size: 0.92rem !important;
+  font-weight: 500 !important;
+  background: #FAF9F6 !important;
+  border: 1px solid #E5E2D9 !important;
+  border-radius: 10px !important;
+  color: #18181B !important;
+  transition: all 0.16s ease !important;
+}
+
+[data-theme="light"] .calc-panel .input-with-affix .form-input,
+[data-theme="light"] .calc-panel .input-with-affix input {
+  border: none !important;
+  background: transparent !important;
+  height: 40px !important;
+  min-height: 40px !important;
+}
+
+[data-theme="light"] .calc-panel .form-input:focus,
+[data-theme="light"] .calc-panel .form-select:focus,
+[data-theme="light"] .calc-panel input[type="number"]:focus,
+[data-theme="light"] .calc-panel input[type="text"]:focus,
+[data-theme="light"] .calc-panel select:focus {
+  background: #FFFFFF !important;
+  border-color: #141414 !important;
+  box-shadow: 0 0 0 3px rgba(20, 20, 20, 0.08) !important;
+}
+
+[data-theme="light"] .calc-panel .affix {
+  background: #F3EFE6 !important;
+  color: #52525B !important;
+  font-size: 0.82rem !important;
+  padding: 0 0.75rem !important;
+  height: 100% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  border-color: #E5E2D9 !important;
+}
+
+/* Radio Pills & Presets inside Calculators */
+[data-theme="light"] .calc-panel .radio-pill-btn {
+  background: #F6F5F1 !important;
+  border: 1px solid #E6E3DA !important;
+  color: #52525B !important;
+  border-radius: 9999px !important;
+  padding: 0.42rem 0.85rem !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-theme="light"] .calc-panel .radio-pill-btn:hover {
+  border-color: #18181B !important;
+  color: #18181B !important;
+}
+
+[data-theme="light"] .calc-panel .radio-pill-btn.active {
+  background: #141414 !important;
+  border-color: #141414 !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+
+/* Formula Banner, Primary Result Card, Stat Boxes & Step Box */
+[data-theme="light"] .calc-panel .equation-preview-box {
+  background: #FAF7F0 !important;
+  border: 1px solid #E5DFD2 !important;
+  color: #18181B !important;
+  border-radius: 12px !important;
+  padding: 0.78rem 1rem !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+}
+
+[data-theme="light"] .calc-panel .result-card-primary {
+  background: linear-gradient(145deg, #FAF7F0 0%, #F2ECE0 100%) !important;
+  border: 1px solid #E3DCCE !important;
+  border-radius: 16px !important;
+  padding: 1.35rem 1.25rem !important;
+  box-shadow: 0 4px 16px rgba(24, 24, 27, 0.03) !important;
+}
+
+[data-theme="light"] .calc-panel .result-card-primary::before,
+[data-theme="light"] .result-card-primary::before {
+  display: none !important;
+}
+
+[data-theme="light"] .calc-panel .result-label {
+  color: #78716C !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.1em !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="light"] .calc-panel .result-value-huge {
+  color: #18181B !important;
+  font-size: 2.1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  margin-top: 0.25rem !important;
+}
+
+[data-theme="light"] .calc-panel .result-stat-grid {
+  gap: 0.75rem !important;
+}
+
+[data-theme="light"] .calc-panel .stat-box {
+  background: #FFFFFF !important;
+  border: 1px solid #ECEAE3 !important;
+  border-radius: 12px !important;
+  padding: 0.85rem 1rem !important;
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.02) !important;
+  transition: transform 0.16s ease, border-color 0.16s ease !important;
+}
+
+[data-theme="light"] .calc-panel .stat-box:hover {
+  border-color: #D6D1C4 !important;
+  transform: translateY(-1px);
+}
+
+[data-theme="light"] .calc-panel .stat-box-label {
+  color: #71717A !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="light"] .calc-panel .stat-box-val {
+  color: #18181B !important;
+  font-size: 1.02rem !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="light"] .calc-panel .step-box {
+  background: #F7F5EF !important;
+  border: 1px solid #EAE5D9 !important;
+  border-left: 3px solid #141414 !important;
+  border-radius: 10px !important;
+  padding: 0.9rem 1.05rem !important;
+  color: #3F3F46 !important;
+  font-size: 0.84rem !important;
+  line-height: 1.55 !important;
+}
+
+/* Suite Catalog Views & SEO Guides */
+[data-theme="light"] .feature-big-box {
+  background: #FFFFFF !important;
+  border: 1px solid #EBE8DF !important;
+  border-radius: 18px !important;
+  box-shadow: 0 4px 18px rgba(24, 24, 27, 0.03) !important;
+}
+
+[data-theme="light"] .feature-big-box:hover {
+  border-color: #141414 !important;
+  box-shadow: 0 12px 28px rgba(24, 24, 27, 0.07) !important;
+}
+
+[data-theme="light"] .seo-guide-card {
+  background: #FFFFFF !important;
+  border: 1px solid #EAE6DC !important;
+  border-radius: 18px !important;
+}
+
+/* Keypad Theme Alignment */
+[data-theme="light"] .key-btn.equals {
+  background: #141414 !important;
+  border-color: #141414 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(20, 20, 20, 0.22) !important;
+}
+
+[data-theme="light"] .key-btn.operator {
+  background: #FAF7F0 !important;
+  border-color: #E5DFD2 !important;
+  color: #18181B !important;
+}
+
+[data-theme="light"] .key-btn.operator:hover {
+  background: #EFE9DC !important;
+  border-color: #141414 !important;
+}
+
+/* ==========================================================================
+   11. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .paw-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .paw-why-row {
+    grid-template-columns: 36px 36px 1fr;
+    gap: 0.75rem;
+  }
+  .paw-why-row-desc {
+    grid-column: 1 / -1;
+  }
+  .paw-why-pill {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .paw-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+  .paw-footer-top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: 0 1rem !important;
+  }
+  .zenith-header-nav {
+    display: none !important;
+  }
+  .paw-hero {
+    padding: 3rem 1.1rem 0;
+  }
+  .paw-section {
+    padding: 2.5rem 1.15rem 3.25rem;
+  }
+  .paw-products-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .paw-inline-search {
+    width: 100%;
+  }
+  .paw-footer-top {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+/* ==========================================================================
+   12. UNIFIED TYPOGRAPHY, ZERO-ITALICS & ATTRACTIVE DOWNWARD GUIDES
+   Ensures every calculator panel, table, formula, and downward guide uses
+   one consistent editorial font, zero italics, and crisp uniform alignment.
+   ========================================================================== */
+
+/* Enforce ONE clean font family & zero italics across all workspaces and guides */
+[data-theme="light"] .calc-workspace-container,
+[data-theme="light"] .calc-workspace-container *,
+[data-theme="light"] .calc-seo-guide-container,
+[data-theme="light"] .calc-seo-guide-container * {
+  font-family: var(--paw-font) !important;
+  font-style: normal !important;
+}
+
+/* Keep keypad digits tabular and crisp using the same editorial font family */
+[data-theme="light"] .calc-panel .result-value-huge,
+[data-theme="light"] .calc-panel .stat-box-val,
+[data-theme="light"] .calc-panel .equation-preview-box,
+[data-theme="light"] .calc-panel code,
+[data-theme="light"] .calc-seo-guide-container code,
+[data-theme="light"] .seo-formula-code,
+[data-theme="light"] .formula-box {
+  font-family: var(--paw-font) !important;
+  font-style: normal !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Downward Guide Wrapper Alignment (Matches Calculator Panel Width) */
+[data-theme="light"] .calc-seo-guide-container {
+  max-width: 1120px !important;
+  margin: 2rem auto 3rem !important;
+}
+
+[data-theme="light"] .calc-seo-guide-wrap {
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+  gap: 1.35rem !important;
+}
+
+/* Clean Editorial Header Row */
+[data-theme="light"] .seo-header-row {
+  background: #FFFFFF !important;
+  border: 1px solid #EAE6DC !important;
+  border-radius: 18px !important;
+  padding: 1.45rem 1.75rem !important;
+  box-shadow: 0 4px 18px rgba(24, 24, 27, 0.03) !important;
+}
+
+[data-theme="light"] .seo-category-pill {
+  display: inline-block !important;
+  padding: 0.25rem 0.72rem !important;
+  border-radius: 9999px !important;
+  background: #FAF7F0 !important;
+  border: 1px solid #E5DFD2 !important;
+  color: #52525B !important;
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 0.55rem !important;
+}
+
+[data-theme="light"] .seo-main-heading {
+  font-size: 1.45rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.022em !important;
+  color: #18181B !important;
+  line-height: 1.25 !important;
+  margin: 0 0 0.35rem !important;
+}
+
+[data-theme="light"] .seo-tagline {
+  font-size: 0.92rem !important;
+  color: #71717A !important;
+  line-height: 1.55 !important;
+  margin: 0 !important;
+  max-width: none !important;
+}
+
+/* Even 2-Column Grids */
+[data-theme="light"] .seo-guide-grid,
+[data-theme="light"] .seo-two-col-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1.35rem !important;
+  align-items: stretch !important;
+}
+
+@media (max-width: 860px) {
+  [data-theme="light"] .seo-guide-grid,
+  [data-theme="light"] .seo-two-col-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Unified Editorial Guide Cards */
+[data-theme="light"] .seo-card {
+  background: #FFFFFF !important;
+  border: 1px solid #EAE6DC !important;
+  border-radius: 18px !important;
+  padding: 1.55rem 1.75rem !important;
+  box-shadow: 0 6px 24px rgba(24, 24, 27, 0.03) !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+[data-theme="light"] .seo-card-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.85rem !important;
+  margin-bottom: 1.1rem !important;
+  padding-bottom: 0.85rem !important;
+  border-bottom: 1px solid #EFECE6 !important;
+}
+
+[data-theme="light"] .seo-card-icon-wrap {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 11px !important;
+  background: #FAF7F0 !important;
+  border: 1px solid #E5DFD2 !important;
+  color: #18181B !important;
+  flex-shrink: 0 !important;
+}
+
+[data-theme="light"] .seo-card-title {
+  font-size: 1.08rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  color: #18181B !important;
+  margin: 0 !important;
+  line-height: 1.3 !important;
+}
+
+[data-theme="light"] .seo-card-body,
+[data-theme="light"] .seo-paragraph,
+[data-theme="light"] .seo-formula-desc {
+  font-size: 0.9rem !important;
+  line-height: 1.65 !important;
+  color: #52525B !important;
+}
+
+[data-theme="light"] .seo-card-body p,
+[data-theme="light"] .seo-card-body li {
+  font-size: 0.9rem !important;
+  line-height: 1.65 !important;
+  color: #52525B !important;
+}
+
+[data-theme="light"] .seo-step-list {
+  padding-left: 1.25rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.65rem !important;
+}
+
+/* Step Numbers & Step Items */
+[data-theme="light"] .seo-step-num {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  background: #141414 !important;
+  color: #FFFFFF !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+[data-theme="light"] .seo-step-title {
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  color: #18181B !important;
+}
+
+[data-theme="light"] .seo-step-desc {
+  font-size: 0.85rem !important;
+  line-height: 1.55 !important;
+  color: #71717A !important;
+}
+
+/* Formula Banners & Worked Example Callout */
+[data-theme="light"] .seo-formula-banner,
+[data-theme="light"] .formula-box {
+  background: #FAF7F0 !important;
+  border: 1px solid #E5DFD2 !important;
+  border-left: 3px solid #141414 !important;
+  border-radius: 12px !important;
+  padding: 1rem 1.25rem !important;
+  color: #18181B !important;
+  font-size: 0.92rem !important;
+  line-height: 1.6 !important;
+}
+
+[data-theme="light"] .seo-formula-label {
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: #78716C !important;
+}
+
+[data-theme="light"] .seo-formula-code {
+  font-size: 1.02rem !important;
+  font-weight: 600 !important;
+  color: #18181B !important;
+  letter-spacing: -0.01em !important;
+}
+
+[data-theme="light"] .seo-example-box {
+  background: #FAF8F2 !important;
+  border: 1px solid #EAE5D9 !important;
+  border-left: 3px solid #141414 !important;
+  border-radius: 10px !important;
+  padding: 0.95rem 1.15rem !important;
+  color: #3F3F46 !important;
+  font-size: 0.88rem !important;
+  line-height: 1.6 !important;
+}
+
+[data-theme="light"] .seo-card code,
+[data-theme="light"] .calc-panel code {
+  background: #F4EFE4 !important;
+  color: #18181B !important;
+  padding: 0.12rem 0.42rem !important;
+  border-radius: 6px !important;
+  font-size: 0.86em !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="light"] .seo-formula-banner code.seo-formula-code {
+  background: transparent !important;
+  padding: 0 !important;
+  font-size: 1.02rem !important;
+}
+
+/* Uniform Editorial Tables Inside Calculators & Guides */
+[data-theme="light"] .calc-panel table,
+[data-theme="light"] .calc-seo-guide-container table,
+[data-theme="light"] .breakdown-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 0.86rem !important;
+}
+
+[data-theme="light"] .calc-panel table th,
+[data-theme="light"] .calc-seo-guide-container table th,
+[data-theme="light"] .breakdown-table th {
+  background: #FAF7F0 !important;
+  color: #18181B !important;
+  font-weight: 600 !important;
+  padding: 0.72rem 0.95rem !important;
+  border-bottom: 1px solid #E5DFD2 !important;
+}
+
+[data-theme="light"] .calc-panel table td,
+[data-theme="light"] .calc-seo-guide-container table td,
+[data-theme="light"] .breakdown-table td {
+  padding: 0.68rem 0.95rem !important;
+  border-bottom: 1px solid #EFECE6 !important;
+  color: #3F3F46 !important;
+}
+
+/* FAQs Accordion */
+[data-theme="light"] .seo-faq-item {
+  background: #FAF9F6 !important;
+  border: 1px solid #E8E5DC !important;
+  border-radius: 12px !important;
+}
+
+[data-theme="light"] .seo-faq-item[open] {
+  background: #FFFFFF !important;
+  border-color: #D8D3C6 !important;
+}
+
+[data-theme="light"] .seo-faq-question {
+  font-size: 0.94rem !important;
+  font-weight: 600 !important;
+  color: #18181B !important;
+  padding: 1rem 1.25rem !important;
+}
+
+[data-theme="light"] .seo-faq-answer,
+[data-theme="light"] .seo-faq-answer p {
+  font-size: 0.89rem !important;
+  line-height: 1.65 !important;
+  color: #52525B !important;
+}
+
+/* Client-Side Privacy Banner */
+[data-theme="light"] .seo-privacy-banner {
+  background: linear-gradient(145deg, #FAF7F0 0%, #F4EFE4 100%) !important;
+  border: 1px solid #E3DCCE !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 16px rgba(24, 24, 27, 0.03) !important;
+  padding: 1.35rem 1.6rem !important;
+}
+
+[data-theme="light"] .seo-privacy-icon-box {
+  background: #141414 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+[data-theme="light"] .seo-privacy-title {
+  color: #18181B !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="light"] .seo-privacy-text {
+  color: #52525B !important;
+}
