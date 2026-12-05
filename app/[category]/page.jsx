@@ -71,8 +71,81 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
   }
 
   if (STANDALONE_PAGES[category]) {
+    const p = STANDALONE_PAGES[category];
+    if (p.key === 'about') {
+      return {
+        title: 'About CALC • Free Modern Online Calculator Suite (45+ Tools)',
+        description: 'CALC is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools across finance, health, math, daily utilities, and scientific calculations.',
+        keywords: ['free online calculator suite', 'privacy-first calculator', 'modern online calculator', 'client-side calculator'],
+        alternates: { canonical: `/${p.slug}` },
+      };
+    }
+    if (p.key === 'privacy') {
+      return {
+        title: 'Privacy Policy • CALC Modern Calculator',
+        description: 'Privacy Policy for CALC Modern Calculator: 100% client-side browser processing, localStorage preferences disclosure, and Google AdSense & cookie compliance.',
+        alternates: { canonical: '/privacy-policy' },
+      };
+    }
+    if (p.key === 'methodology') {
+      return {
+        title: 'Formula & Accuracy Standards • Verified Calculator Math | CALC',
+        description: 'Explore accurate online calculator formulas and verified financial calculator math on CALC, including US Navy body fat & EMI formula standards, IOM clinical targets, and IEEE 754 precision.',
+        keywords: ['accurate online calculator formulas', 'verified financial calculator math', 'US Navy body fat & EMI formula standards', 'IEEE 754 calculator precision'],
+        alternates: { canonical: '/methodology' },
+      };
+    }
+    if (p.key === 'security') {
+      return {
+        title: 'Security Architecture • Client-Side Browser Calculator | CALC',
+        description: 'Zero-server, zero telemetry online calculator architecture. CALC is a client-side browser calculator and private financial calculator with no data stored on remote servers.',
+        keywords: ['client-side browser calculator', 'private financial calculator no data stored', 'zero telemetry online calculator', 'local browser sandbox calculator'],
+        alternates: { canonical: '/security' },
+      };
+    }
+    if (p.key === 'contact') {
+      return {
+        title: 'Contact & Tool Requests • CALC Support | CALC',
+        description: 'Contact CALC support to request a custom calculator, report formula bugs, or share free online calculator feedback with our engineering studio.',
+        keywords: ['request a custom calculator', 'CALC support', 'free online calculator feedback', 'report calculator bug'],
+        alternates: { canonical: '/contact' },
+      };
+    }
+    if (p.key === 'terms') {
+      return {
+        title: 'Terms of Service • CALC Modern Calculator',
+        description: 'Review CALC terms of service and free online calculator usage terms governing client-side tools, PDF exports, disclaimers, intellectual property, and AdSense compliance.',
+        keywords: ['CALC terms of service', 'free online calculator usage terms', 'CALC legal compliance', 'client-side calculator terms'],
+        alternates: { canonical: '/terms' },
+      };
+    }
+    if (p.key === 'disclaimer') {
+      return {
+        title: 'Financial & Medical Disclaimer • CALC Modern Calculator',
+        description: 'Important financial calculator disclaimer, loan EMI estimate disclaimer, and BMI and body fat medical disclaimer. CALC provides automated educational mathematical estimates only.',
+        keywords: ['financial calculator disclaimer', 'BMI and body fat medical disclaimer', 'loan EMI estimate disclaimer', 'YMYL calculator disclaimer'],
+        alternates: { canonical: '/disclaimer' },
+      };
+    }
+    if (p.key === 'cookie') {
+      return {
+        title: 'Cookie Policy • CALC Modern Calculator',
+        description: 'CALC cookie policy explaining localStorage calculation history and favorites on your device versus Google AdSense advertising cookies and how to opt out.',
+        keywords: ['CALC cookie policy', 'localStorage calculation history', 'Google AdSense advertising cookies', 'DoubleClick DART opt out'],
+        alternates: { canonical: '/cookie-policy' },
+      };
+    }
+    const descMap = {
+      methodology: 'Detailed breakdown of audited formulas used across CALC•: reducing-balance amortization, US Navy body composition, IOM guidelines, MoSPI CPI, and IEEE 754 precision.',
+      contact: 'Contact CALC Studio for support, bug reports, or custom calculator feature requests.',
+      terms: 'Terms of Service governing usage, intellectual property, and limitations of liability on CALC• Modern Calculator.',
+      disclaimer: 'Financial, tax, loan, and medical/health disclaimer for CALC• calculators.',
+      cookie: 'Cookie Policy explaining client-side localStorage preferences versus third-party analytics and advertising cookies.',
+    };
     return {
-      title: `${STANDALONE_PAGES[category].title} | CALC• Modern Calculator`,
+      title: `${p.title} | CALC• Modern Calculator`,
+      description: descMap[p.key] || `${p.title} for CALC• Modern Calculator.`,
+      alternates: { canonical: `/${p.slug}` },
     };
   }
 
@@ -92,9 +165,17 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
     other: 'Daily Utilities & Tools | CALC• Modern Calculator',
     standard: 'Standard & Scientific Calculator | CALC• Modern Calculator',
   };
+  const suiteDescs = {
+    financial: 'Free client-side financial calculators for Loan EMI, In-Hand Salary, HELOC, Inflation, SIP, ROI, and Price Discounts.',
+    fitness: 'Free health and body composition calculators including US Navy Body Fat, Protein Intake, BSA, Ovulation, and Pregnancy Weight Gain.',
+    math: '22 interactive math and geometry solvers for percentages, statistics, logs, roots, GCD/LCM, volume, area, and triangles.',
+    other: 'Everyday utility calculators for GPA, Final Grade, Bra Size, Fuel Cost, Mileage, Staircases, Gravel, and Density.',
+    standard: 'Precision scientific and standard keypads with history tape, memory registers, and keyboard support.',
+  };
 
   return {
     title: titles[normalized] || 'CALC• Modern Calculator',
+    description: suiteDescs[normalized] || 'Free 100% client-side calculators on CALC• Modern Calculator.',
   };
 }
 
@@ -103,6 +184,42 @@ export default function CategoryPage({ params }) {
   const html = getAppHtml(category);
   
   const isBf = (category || '').toLowerCase() === 'body-fat-calculator' || (category || '').toLowerCase() === 'body-fat';
+  const isAbout = (category || '').toLowerCase() === 'about' || (category || '').toLowerCase() === 'about-us';
+  const isMethodology = (category || '').toLowerCase() === 'methodology' || (category || '').toLowerCase() === 'formula-standards';
+
+  const methodologySchema = isMethodology ? {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Formula & Accuracy Standards — Verified Financial, Clinical & IEEE 754 Calculator Math",
+    "name": "Formula & Accuracy Standards • Verified Calculator Math | CALC",
+    "description": "Technical verification standards for accurate online calculator formulas, reducing-balance EMI amortization, US Navy body fat & EMI formula standards, IOM maternal targets, and IEEE 754 floating-point precision.",
+    "keywords": "accurate online calculator formulas, verified financial calculator math, US Navy body fat & EMI formula standards, IEEE 754 precision",
+    "dateModified": "2026-12-01",
+    "url": "https://calcmoderncalcultor.vercel.app/methodology",
+    "author": {
+      "@type": "Organization",
+      "name": "CALC Studio",
+      "url": "https://calcmoderncalcultor.vercel.app/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "CALC Studio",
+      "url": "https://calcmoderncalcultor.vercel.app/"
+    }
+  } : null;
+
+  const aboutPageSchema = isAbout ? {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About CALC • Free Modern Online Calculator Suite (45+ Tools)",
+    "url": "https://calcmoderncalcultor.vercel.app/about",
+    "description": "CALC is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools across finance, health, math, daily utilities, and scientific computation.",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "CALC Studio",
+      "url": "https://calcmoderncalcultor.vercel.app/"
+    }
+  } : null;
 
   const bfSoftwareSchema = {
     "@context": "https://schema.org",
@@ -185,6 +302,18 @@ export default function CategoryPage({ params }) {
 
   return (
     <>
+      {aboutPageSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }}
+        />
+      )}
+      {methodologySchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(methodologySchema) }}
+        />
+      )}
       {isBf && (
         <>
           <script

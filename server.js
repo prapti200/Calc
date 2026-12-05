@@ -59,26 +59,18 @@ const server = http.createServer((req, res) => {
       if (!err && stats.isFile()) {
         servePath(safePath);
       } else {
-        // Check if clean URL has a corresponding .html file (e.g. /privacy-policy -> privacy-policy.html)
-        const htmlPath = safePath + '.html';
-        fs.stat(htmlPath, (hErr, hStats) => {
-          if (!hErr && hStats.isFile()) {
-            servePath(htmlPath);
-          } else {
-            // SPA Fallback: Any route without a physical file is rewritten to index.html
-            const indexPath = path.join(ROOT, 'index.html');
-            fs.readFile(indexPath, (readErr, content) => {
-              if (readErr) {
-                res.writeHead(500, { 'Content-Type': 'text/plain' });
-                return res.end('500 Internal Server Error: index.html not found');
-              }
-              res.writeHead(200, {
-                'Content-Type': 'text/html; charset=UTF-8',
-                'Cache-Control': 'no-cache'
-              });
-              res.end(content);
-            });
+        // SPA Fallback: Any extensionless route falls back to index.html so AppRouter & clean URLs work consistently
+        const indexPath = path.join(ROOT, 'index.html');
+        fs.readFile(indexPath, (readErr, content) => {
+          if (readErr) {
+            res.writeHead(500, { 'Content-Type': 'text/plain' });
+            return res.end('500 Internal Server Error: index.html not found');
           }
+          res.writeHead(200, {
+            'Content-Type': 'text/html; charset=UTF-8',
+            'Cache-Control': 'no-cache'
+          });
+          res.end(content);
         });
       }
     });

@@ -38,9 +38,9 @@ const earlyBootstrapScript = `
       if (!key) return 'all';
       key = String(key).toLowerCase().trim();
       if (key === 'finance' || key === 'financial' || key === 'fin') return 'financial';
-      if (key === 'health' || key === 'fitness' || key === 'fit') return 'fitness';
-      if (key === 'math' || key === 'mathematics') return 'math';
-      if (key === 'utility' || key === 'utilities' || key === 'other' || key === 'everyday' || key === 'internet' || key === 'weather' || key === 'transportation' || key === 'entertainment') return 'other';
+      if (key === 'health' || key === 'fitness' || key === 'fit' || key === 'health-fitness') return 'fitness';
+      if (key === 'math' || key === 'mathematics' || key === 'math-solvers') return 'math';
+      if (key === 'utility' || key === 'utilities' || key === 'other' || key === 'everyday' || key === 'daily-utilities' || key === 'internet' || key === 'weather' || key === 'transportation' || key === 'entertainment') return 'other';
       if (key === 'standard' || key === 'scientific') return 'standard';
       if (key === 'zenith-hub' || key === 'hub' || key === 'all') return 'all';
       return key;
@@ -182,6 +182,23 @@ const earlyBootstrapScript = `
         history.back();
       }
     };
+
+    window.toggleSettings = function(e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      if (window.__appSettingsReady && typeof window.__appToggleSettings === 'function') {
+        window.__appToggleSettings(e === true);
+        return;
+      }
+      var pop = document.getElementById('settings-popover');
+      var btn = document.getElementById('settings-toggle-btn');
+      if (!pop) return;
+      var willOpen = (e === true) ? false : !pop.classList.contains('open');
+      pop.classList.toggle('open', willOpen);
+      if (btn) {
+        btn.classList.toggle('active', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      }
+    };
   })();
 `;
 
@@ -192,25 +209,25 @@ export default function RootLayout({ children }) {
         <meta httpEquiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
         <meta httpEquiv="Pragma" content="no-cache" />
         <meta httpEquiv="Expires" content="0" />
-        <link rel="stylesheet" href="/css/style.css?v=20261117_v73" />
-        <link rel="stylesheet" href="/css/calculators.css?v=20261117_v73" />
-        <link rel="stylesheet" href="/css/pawora-theme.css?v=20261201_v1" />
+        <link rel="stylesheet" href="/css/style.css?v=20261205_v13" />
+        <link rel="stylesheet" href="/css/calculators.css?v=20261205_v13" />
+        <link rel="stylesheet" href="/css/pawora-theme.css?v=20261205_v13" />
         <script dangerouslySetInnerHTML={{ __html: earlyBootstrapScript }} />
       </head>
       <body>
         {children}
 
         {/* Calculation Engines & App Logic */}
-        <script src="/js/router.js?v=20261117_v73" />
-        <script src="/js/standard-calc.js?v=20261117_v73" />
-        <script src="/js/financial-calcs.js?v=20261117_v73" />
-        <script src="/js/fitness-calcs.js?v=20261117_v73" />
-        <script src="/js/math-calcs.js?v=20261117_v73" />
-        <script src="/js/other-calcs.js?v=20261117_v73" />
-        <script src="/js/seo-guide.js?v=20261117_v73" />
+        <script src="/js/router.js?v=20261205_v13" />
+        <script src="/js/standard-calc.js?v=20261205_v13" />
+        <script src="/js/financial-calcs.js?v=20261205_v13" />
+        <script src="/js/fitness-calcs.js?v=20261205_v13" />
+        <script src="/js/math-calcs.js?v=20261205_v13" />
+        <script src="/js/other-calcs.js?v=20261205_v13" />
+        <script src="/js/seo-guide.js?v=20261205_v13" />
         <script src="/js/html2pdf.bundle.min.js" />
         <script src="/js/pdf-report.js" />
-        <script src="/js/app.js?v=20261117_v73" />
+        <script src="/js/app.js?v=20261205_v13" />
       </body>
     </html>
   );

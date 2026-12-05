@@ -350,7 +350,7 @@
       ]
     },
 
-    'sec-percentage-calc': {
+    'sec-pct-calc': {
       title: 'Percentage Calculator & Delta Solver',
       category: 'Financial & Mathematical Analysis',
       badge: 'Percentage & Ratio Benchmark',
@@ -535,6 +535,361 @@
     return faqs.slice(0, 8);
   }
 
+
+  // Complete mathematical formulas, steps, and worked numerical examples for remaining tools
+  const EXTRA_CALC_GUIDES = {
+    'sec-roi-calc': {
+      category: 'Financial Planning',
+      formulaName: 'Return on Investment (ROI) & Annualized CAGR Formula',
+      formulaExpr: 'ROI (%) = ((Net Return − Cost of Investment) / Cost of Investment) × 100',
+      formulaExplanation: 'Measures total net gain relative to initial capital deployed, alongside annualized compound return over holding years.',
+      example: '<strong>Worked Example:</strong> Investing <strong>₹1,00,000</strong> that grows to <strong>₹1,45,000</strong> over 3 years yields a Net Profit of <strong>₹45,000</strong>, Total ROI of <strong>45.00%</strong>, and Annualized ROI of <strong>13.19%</strong>.'
+    },
+    'sec-sip-calc': {
+      category: 'Mutual Fund & Wealth Planning',
+      formulaName: 'Systematic Investment Plan (SIP) Future Value Formula',
+      formulaExpr: 'FV = P × [((1 + i)^n − 1) / i] × (1 + i)',
+      formulaExplanation: 'Where P is the monthly SIP installment, i is the expected monthly return rate (annual rate / 12 / 100), and n is total monthly installments.',
+      example: '<strong>Worked Example:</strong> Investing <strong>₹10,000/month</strong> for <strong>10 years (120 months)</strong> at <strong>12%</strong> annual return invests ₹12,00,000 principal and grows to approximately <strong>₹23,23,391</strong>.'
+    },
+    'sec-disc-calc': {
+      category: 'Retail & Savings',
+      formulaName: 'Sale Price Discount & Tax Computation',
+      formulaExpr: 'Final Price = (Original Price × (1 − Discount% / 100)) × (1 + Tax% / 100)',
+      formulaExplanation: 'Applies percentage markdown first to determine net discounted price, then optionally adds GST or sales tax.',
+      example: '<strong>Worked Example:</strong> An item priced at <strong>₹2,000</strong> with a <strong>25%</strong> discount saves <strong>₹500</strong>, giving a sale price of <strong>₹1,500</strong> before tax.'
+    },
+    'sec-pregnancy-weight-calc': {
+      category: 'Maternal Health (IOM Guidelines)',
+      formulaName: 'Pre-Pregnancy BMI & IOM Target Weight Gain Range',
+      formulaExpr: 'BMI = Weight (kg) / Height (m)²  |  Target Gain = IOM Band by Baseline BMI',
+      formulaExplanation: 'Follows Institute of Medicine (IOM) guidelines: 12.5–18 kg (Underweight), 11.5–16 kg (Normal), 7–11.5 kg (Overweight), and 5–9 kg (Obese).',
+      example: '<strong>Worked Example:</strong> At a pre-pregnancy BMI of <strong>21.5 kg/m²</strong> (Normal) and gestational week <strong>20</strong>, recommended cumulative weight gain is roughly <strong>5.2–7.4 kg</strong> toward an 11.5–16 kg full-term range.'
+    },
+    'sec-bsa-calc': {
+      category: 'Clinical Physiology',
+      formulaName: 'Mosteller & Du Bois Body Surface Area Formulas',
+      formulaExpr: 'BSA (m²) = √((Height (cm) × Weight (kg)) / 3600)',
+      formulaExplanation: 'Computes human external surface area in square meters for clinical cardiac index and oncology dosing normalization.',
+      example: '<strong>Worked Example:</strong> An adult measuring <strong>175 cm</strong> and weighing <strong>70 kg</strong> has a Mosteller BSA of √(12250 / 3600) = <strong>1.84 m²</strong>.'
+    },
+    'sec-gcd-calc': {
+      category: 'Number Theory',
+      formulaName: 'Euclidean Algorithm for Greatest Common Divisor',
+      formulaExpr: 'gcd(a, b) = gcd(b, a mod b)  until remainder = 0',
+      formulaExplanation: 'Repeatedly divides the larger integer by the smaller integer until the remainder reaches zero; the last non-zero divisor is the GCD.',
+      example: '<strong>Worked Example:</strong> For <strong>48</strong> and <strong>18</strong>: 48 mod 18 = 12, 18 mod 12 = 6, 12 mod 6 = 0 → <strong>GCD = 6</strong> and <strong>LCM = 144</strong>.'
+    },
+    'sec-stats-calc': {
+      category: 'Descriptive Statistics',
+      formulaName: 'Sample Mean & Standard Deviation Formula',
+      formulaExpr: 'Mean (x̄) = Σx / n  |  Sample SD (s) = √(Σ(x − x̄)² / (n − 1))',
+      formulaExplanation: 'Summarizes central tendency (mean, median, mode) and dispersion (variance, range, standard deviation) across a numeric dataset.',
+      example: '<strong>Worked Example:</strong> For the dataset <strong>[10, 20, 30, 40, 50]</strong>: Mean = <strong>30</strong>, Median = <strong>30</strong>, Range = <strong>40</strong>, and Sample SD = <strong>15.81</strong>.'
+    },
+    'sec-binary-calc': {
+      category: 'Computer Science & Base-2 Arithmetic',
+      formulaName: 'Positional Base-2 Binary Conversion & Bitwise Operations',
+      formulaExpr: 'Decimal = Σ (b_k × 2^k)  for bits b_k ∈ {0, 1}',
+      formulaExplanation: 'Converts between base-2 binary strings and decimal integers while computing arithmetic and bitwise AND, OR, XOR operations.',
+      example: '<strong>Worked Example:</strong> Binary <strong>1010₂</strong> (1×8 + 0×4 + 1×2 + 0×1 = 10) + <strong>0101₂</strong> (5) = <strong>1111₂</strong> (<strong>15₁₀</strong>).'
+    },
+    'sec-hex-calc': {
+      category: 'Computer Science & Base-16 Arithmetic',
+      formulaName: 'Positional Base-16 Hexadecimal Expansion',
+      formulaExpr: 'Decimal = Σ (d_k × 16^k)  for digits 0–9, A–F',
+      formulaExplanation: 'Translates hexadecimal nibbles (4-bit groups) into decimal and binary representations and performs exact integer arithmetic.',
+      example: '<strong>Worked Example:</strong> Hex <strong>1A₁₆</strong> = (1 × 16) + 10 = <strong>26₁₀</strong>; adding <strong>0F₁₆</strong> (15) equals <strong>29₁₆</strong> (<strong>41₁₀</strong>).'
+    },
+    'sec-half-life-calc': {
+      category: 'Physics & Exponential Decay',
+      formulaName: 'Exponential Radioactive & Pharmacokinetic Decay Formula',
+      formulaExpr: 'N(t) = N₀ × (1/2)^(t / t½)',
+      formulaExplanation: 'Calculates remaining quantity N(t) after elapsed time t given initial quantity N₀ and half-life duration t½.',
+      example: '<strong>Worked Example:</strong> Starting with <strong>100 g</strong> of material with a <strong>10-year</strong> half-life, after <strong>30 years</strong> (3 half-lives), 100 × (0.5)³ = <strong>12.5 g</strong> remains.'
+    },
+    'sec-log-calc': {
+      category: 'Algebra & Transcendental Functions',
+      formulaName: 'Change-of-Base Logarithm Identity',
+      formulaExpr: 'log_b(x) = ln(x) / ln(b)',
+      formulaExplanation: 'Evaluates common (base-10), natural (base-e), binary (base-2), or arbitrary positive base logarithms with IEEE 754 precision.',
+      example: '<strong>Worked Example:</strong> Solving <strong>log₂(64)</strong> = ln(64) / ln(2) = <strong>6</strong>, because 2⁶ = 64.'
+    },
+    'sec-ratio-calc': {
+      category: 'Proportions & Scaling',
+      formulaName: 'Cross-Multiplication Proportion Rule',
+      formulaExpr: 'A : B = C : D  ⇒  A × D = B × C',
+      formulaExplanation: 'Solves for any missing fourth term in equivalent ratios or simplifies aspect ratios using greatest common divisors.',
+      example: '<strong>Worked Example:</strong> Scaling <strong>16 : 9</strong> to a width of <strong>1920</strong> yields height D = (9 × 1920) / 16 = <strong>1080</strong>.'
+    },
+    'sec-root-calc': {
+      category: 'Algebra & Radicals',
+      formulaName: 'Principal n-th Root Exponential Identity',
+      formulaExpr: 'ⁿ√x = x^(1 / n)',
+      formulaExplanation: 'Calculates square roots, cube roots, or arbitrary positive real n-th roots immediately.',
+      example: '<strong>Worked Example:</strong> The cube root of <strong>125</strong> is 125^(1/3) = <strong>5</strong>, and √144 = <strong>12</strong>.'
+    },
+    'sec-lcm-calc': {
+      category: 'Number Theory',
+      formulaName: 'Least Common Multiple via GCD Reduction',
+      formulaExpr: 'LCM(a, b) = |a × b| / GCD(a, b)',
+      formulaExplanation: 'Finds the smallest positive integer divisible by every integer in your set without remainder.',
+      example: '<strong>Worked Example:</strong> For <strong>12</strong> and <strong>18</strong>, GCD is 6, so LCM = (12 × 18) / 6 = <strong>36</strong>.'
+    },
+    'sec-gcf-calc': {
+      category: 'Number Theory',
+      formulaName: 'Greatest Common Factor (Prime & Euclidean Decomposition)',
+      formulaExpr: 'GCF(a, b, c) = gcd(gcd(a, b), c)',
+      formulaExplanation: 'Determines the largest positive integer factor shared across two or more whole numbers.',
+      example: '<strong>Worked Example:</strong> For <strong>24, 36, and 60</strong>, the shared prime factors are 2² × 3, yielding <strong>GCF = 12</strong>.'
+    },
+    'sec-factor-calc': {
+      category: 'Number Theory',
+      formulaName: 'Fundamental Theorem of Arithmetic (Prime Factorization)',
+      formulaExpr: 'n = p₁^a₁ × p₂^a₂ × … × p_k^a_k',
+      formulaExplanation: 'Enumerates every positive divisor pair and breaks composite numbers down into unique prime powers.',
+      example: '<strong>Worked Example:</strong> Factoring <strong>36</strong> lists divisors <strong>1, 2, 3, 4, 6, 9, 12, 18, 36</strong> and prime factorization <strong>2² × 3²</strong>.'
+    },
+    'sec-sci-notation-calc': {
+      category: 'Engineering & Scientific Notation',
+      formulaName: 'Normalized Base-10 Scientific Representation',
+      formulaExpr: 'x = m × 10^n   (where 1 ≤ |m| < 10)',
+      formulaExplanation: 'Normalizes extreme decimal values into mantissa-and-exponent notation for physics, chemistry, and engineering.',
+      example: '<strong>Worked Example:</strong> Speed of light <strong>299,792,458</strong> converts to <strong>2.99792458 × 10⁸</strong>.'
+    },
+    'sec-volume-calc': {
+      category: '3D Solid Geometry',
+      formulaName: '3D Solid Volume Equations (Sphere, Cylinder, Cone, Cube)',
+      formulaExpr: 'V_sphere = (4/3)πr³  |  V_cylinder = πr²h  |  V_box = l × w × h',
+      formulaExplanation: 'Computes exact internal cubic capacity for common 3D geometric solids using π ≈ 3.14159265.',
+      example: '<strong>Worked Example:</strong> A cylinder with radius <strong>r = 5</strong> and height <strong>h = 10</strong> has volume V = π × 25 × 10 ≈ <strong>785.40 cubic units</strong>.'
+    },
+    'sec-slope-calc': {
+      category: 'Coordinate Geometry',
+      formulaName: 'Two-Point Slope & Slope-Intercept Line Equation',
+      formulaExpr: 'm = (y₂ − y₁) / (x₂ − x₁)  |  y = mx + b',
+      formulaExplanation: 'Computes rise-over-run gradient m, y-intercept b, angle of inclination, and Euclidean segment length.',
+      example: '<strong>Worked Example:</strong> Points <strong>(1, 2)</strong> and <strong>(4, 8)</strong> produce slope m = (8 − 2) / (4 − 1) = <strong>2</strong> and line equation <strong>y = 2x</strong>.'
+    },
+    'sec-area-calc': {
+      category: '2D Euclidean Geometry',
+      formulaName: '2D Plane Area Formulas (Rectangle, Triangle, Circle, Trapezoid)',
+      formulaExpr: 'A_rect = l × w  |  A_tri = ½ × b × h  |  A_circle = πr²',
+      formulaExplanation: 'Calculates exact planar surface area across standard polygon and circular shapes.',
+      example: '<strong>Worked Example:</strong> A triangle with base <strong>12 units</strong> and height <strong>5 units</strong> has area ½ × 12 × 5 = <strong>30 sq units</strong>.'
+    },
+    'sec-distance-calc': {
+      category: 'Analytic Geometry',
+      formulaName: '2D & 3D Euclidean Distance Metric',
+      formulaExpr: 'd = √((x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²)',
+      formulaExplanation: 'Applies the Pythagorean metric in 2D or 3D Cartesian space to compute straight-line distance.',
+      example: '<strong>Worked Example:</strong> Between <strong>(0, 0)</strong> and <strong>(3, 4)</strong>, distance d = √(3² + 4²) = <strong>5 units</strong>.'
+    },
+    'sec-circle-calc': {
+      category: 'Plane Geometry',
+      formulaName: 'Circle Circumference, Diameter & Area Identities',
+      formulaExpr: 'd = 2r  |  C = 2πr  |  A = πr²',
+      formulaExplanation: 'Derives diameter, circumference, and area simultaneously from any single known circle property.',
+      example: '<strong>Worked Example:</strong> A circle of radius <strong>r = 7</strong> has diameter <strong>14</strong>, circumference ≈ <strong>43.98</strong>, and area ≈ <strong>153.94</strong>.'
+    },
+    'sec-surface-area-calc': {
+      category: '3D Solid Geometry',
+      formulaName: 'Total External Surface Area of 3D Solids',
+      formulaExpr: 'SA_sphere = 4πr²  |  SA_cylinder = 2πr(r + h)  |  SA_box = 2(lw + lh + wh)',
+      formulaExplanation: 'Sums lateral and base surface areas to find total exterior material needed for coating or packaging.',
+      example: '<strong>Worked Example:</strong> A cube with side <strong>4</strong> has surface area 6 × 4² = <strong>96 sq units</strong>.'
+    },
+    'sec-pythagorean-calc': {
+      category: 'Trigonometry & Triangles',
+      formulaName: 'Pythagorean Right-Triangle Identity',
+      formulaExpr: 'a² + b² = c²  ⇒  c = √(a² + b²)',
+      formulaExplanation: 'Solves for hypotenuse c or missing leg a/b in any Euclidean right-angled triangle.',
+      example: '<strong>Worked Example:</strong> Legs <strong>a = 5</strong> and <strong>b = 12</strong> give hypotenuse c = √(25 + 144) = <strong>13</strong>.'
+    },
+    'sec-right-triangle-calc': {
+      category: 'Trigonometry & Triangles',
+      formulaName: 'Right-Triangle Sides, Angles & Area Relations',
+      formulaExpr: 'sin(α) = a / c  |  cos(α) = b / c  |  Area = ½ × a × b',
+      formulaExplanation: 'Computes missing side lengths, acute angles in degrees, perimeter, and triangle area from two known measurements.',
+      example: '<strong>Worked Example:</strong> Right legs <strong>6</strong> and <strong>8</strong> yield hypotenuse <strong>10</strong>, acute angles <strong>36.87° & 53.13°</strong>, and area <strong>24</strong>.'
+    },
+    'sec-stair-calc': {
+      category: 'Architectural Carpentry',
+      formulaName: 'Staircase Riser & Tread Code Geometry (IRC 7-11 Rule)',
+      formulaExpr: 'Risers = round(Total Rise / Target Riser)  |  Total Run = (Risers − 1) × Tread Depth',
+      formulaExplanation: 'Calculates uniform step rise, step count, horizontal run, stringer length, and stairwell pitch angle.',
+      example: '<strong>Worked Example:</strong> A total rise of <strong>108 inches</strong> at 7.25" target riser uses <strong>15 risers</strong> of <strong>7.20"</strong> each and <strong>14 treads</strong>.'
+    },
+    'sec-gravel-calc': {
+      category: 'Landscaping & Construction',
+      formulaName: 'Aggregate Volume & Tonnage Estimation',
+      formulaExpr: 'Volume (yd³) = (Length × Width × Depth_ft) / 27  |  Weight ≈ Volume × 1.4 tons/yd³',
+      formulaExplanation: 'Converts rectangular area dimensions and compacted depth into cubic yards, cubic meters, and estimated crushed stone tonnage.',
+      example: '<strong>Worked Example:</strong> A <strong>20 ft × 10 ft</strong> driveway at <strong>3 in (0.25 ft)</strong> depth needs 50 ft³ ≈ <strong>1.85 cubic yards</strong> (<strong>~2.6 tons</strong>).'
+    },
+    'sec-density-calc': {
+      category: 'Physical Science & Engineering',
+      formulaName: 'Mass-Volume Material Density Equation',
+      formulaExpr: 'ρ = m / V   (Mass divided by Volume)',
+      formulaExplanation: 'Solves for any one of density, mass, or volume given the other two physical quantities across metric and imperial units.',
+      example: '<strong>Worked Example:</strong> A metal block of mass <strong>785 g</strong> occupying <strong>100 cm³</strong> has density ρ = <strong>7.85 g/cm³</strong> (steel).'
+    },
+    'sec-grade-calc': {
+      category: 'Academic Grading',
+      formulaName: 'Weighted Course Average & Final Exam Target Formula',
+      formulaExpr: 'Final Needed = (Target Grade − Current Grade × (1 − w)) / w',
+      formulaExplanation: 'Computes both weighted category grades and exact minimum exam score required to hit a desired semester grade.',
+      example: '<strong>Worked Example:</strong> With an <strong>88%</strong> current average worth 80% and a final worth <strong>20%</strong> (w = 0.20), hitting <strong>90%</strong> requires (90 − 88 × 0.8) / 0.2 = <strong>98%</strong>.'
+    },
+    'sec-bra-size-calc': {
+      category: 'Apparel Sizing & Measurement',
+      formulaName: 'Band & Cup Volume Differential Sizing Formula',
+      formulaExpr: 'Cup Index = Bust Measurement − Band Size  (1" = A, 2" = B, 3" = C, 4" = D, 5" = DD/E)',
+      formulaExplanation: 'Standardizes band and bust measurements in inches or centimeters into US, UK, and EU sizing matrices.',
+      example: '<strong>Worked Example:</strong> A <strong>32"</strong> underbust band with a <strong>37"</strong> full bust has a 5-inch difference, mapping to <strong>32DD (US / UK)</strong>.'
+    },
+    'sec-fuel-cost-calc': {
+      category: 'Transportation & Budgeting',
+      formulaName: 'Trip Fuel Consumption & Expense Formula',
+      formulaExpr: 'Trip Cost = (Distance / Fuel Efficiency) × Fuel Price per Unit',
+      formulaExplanation: 'Estimates total fuel volume required and trip expense across mpg, km/L, and L/100km metrics.',
+      example: '<strong>Worked Example:</strong> A <strong>300 km</strong> trip in a car averaging <strong>15 km/L</strong> consumes <strong>20 L</strong>; at ₹100/L total fuel cost is <strong>₹2,000</strong>.'
+    },
+    'sec-mileage-calc': {
+      category: 'Reimbursement & Commute Economics',
+      formulaName: 'Mileage Reimbursement & Commute Expense Formula',
+      formulaExpr: 'Reimbursement = Total Business Miles × Approved Rate per Mile',
+      formulaExplanation: 'Totals reimbursable distance across business trips and compares tax-exempt mileage payouts against actual operating cost.',
+      example: '<strong>Worked Example:</strong> Driving <strong>500 business miles</strong> at the standard <strong>$0.70/mile</strong> rate yields a reimbursement claim of <strong>$350.00</strong>.'
+    },
+    'box-std-mode': {
+      category: 'Standard Arithmetic Keypad',
+      formulaName: 'Four-Function Arithmetic & Memory Register Operations',
+      formulaExpr: 'Result = Operand₁ (+, −, ×, ÷) Operand₂  with M+ / M− / MR Registers',
+      formulaExplanation: 'Executes immediate arithmetic evaluation with percentage calculation, reciprocal, sign flip, and persistent calculation tape.',
+      example: '<strong>Worked Example:</strong> Calculating <strong>1250 × 18%</strong> yields <strong>225</strong>, which can be stored via <strong>M+</strong> and restored anytime from History.'
+    },
+    'box-sci-mode': {
+      category: 'Scientific & Engineering Keypad',
+      formulaName: 'Trigonometric, Logarithmic & Power Evaluation',
+      formulaExpr: 'sin(θ), cos(θ), tan(θ), ln(x), log₁₀(x), xʸ, n!  (DEG / RAD)',
+      formulaExplanation: 'Supports degree and radian angle modes, hyperbolic/trigonometric functions, factorials, roots, and IEEE 754 precision.',
+      example: '<strong>Worked Example:</strong> In <strong>DEG</strong> mode, <strong>sin(45°) = 0.70710678</strong>; switching to <strong>RAD</strong> evaluates sin(π/4) equivalently.'
+    }
+  };
+
+  function getAppCategoryForSchema(category) {
+    const c = (category || '').toLowerCase();
+    if (c.includes('finan') || c.includes('payroll') || c.includes('mortgage') || c.includes('wealth') || c.includes('mutual') || c.includes('retail')) {
+      return 'FinanceApplication';
+    }
+    if (c.includes('fit') || c.includes('health') || c.includes('maternal') || c.includes('clinical') || c.includes('nutrition')) {
+      return 'HealthApplication';
+    }
+    if (c.includes('math') || c.includes('number') || c.includes('algebra') || c.includes('geometry') || c.includes('trig') || c.includes('stat') || c.includes('computer') || c.includes('scientific') || c.includes('academic')) {
+      return 'EducationalApplication';
+    }
+    return 'UtilitiesApplication';
+  }
+
+  function buildRelatedCalcsHtml(calcId, category) {
+    const fallbackItems = {
+      financial: [
+        { id: 'sec-loan-calc', cat: 'financial', slug: 'bike-emi-calculator', title: 'Bike & Loan EMI Calculator', desc: 'Monthly installment & amortization table.' },
+        { id: 'sec-salary-calc', cat: 'financial', slug: 'salary-calculator', title: 'In-Hand Salary Calculator', desc: 'CTC-to-net pay, ADP & 8th CPC projections.' },
+        { id: 'sec-inflation-calc', cat: 'financial', slug: 'inflation-calculator', title: 'Inflation Calculator', desc: 'CPI-adjusted purchasing power estimator.' },
+        { id: 'sec-heloc-calc', cat: 'financial', slug: 'heloc-calculator', title: 'HELOC Calculator', desc: 'Interest-only draw vs. repayment shock.' },
+        { id: 'sec-sip-calc', cat: 'financial', slug: 'sip-calculator', title: 'SIP Investment Calculator', desc: 'Monthly mutual fund compound growth.' },
+        { id: 'sec-roi-calc', cat: 'financial', slug: 'roi-calculator', title: 'ROI & Profit Margin', desc: 'Net return percentage & annualized CAGR.' }
+      ],
+      fitness: [
+        { id: 'sec-bf-calc', cat: 'fitness', slug: 'body-fat-calculator', title: 'Body Fat Calculator', desc: 'US Navy & BMI fat vs. lean mass.' },
+        { id: 'sec-protein-calc', cat: 'fitness', slug: 'protein-calculator', title: 'Protein Intake Calculator', desc: 'Daily amino targets by fitness goal.' },
+        { id: 'sec-bsa-calc', cat: 'fitness', slug: 'bsa-calculator', title: 'Body Surface Area (BSA)', desc: 'Mosteller & Du Bois m² surface area.' },
+        { id: 'sec-ovulation-calc', cat: 'fitness', slug: 'ovulation-calculator', title: 'Ovulation Calculator', desc: 'Cycle fertile window & due date tracking.' },
+        { id: 'sec-pregnancy-weight-calc', cat: 'fitness', slug: 'pregnancy-weight-gain-calculator', title: 'Pregnancy Weight Gain', desc: 'IOM clinical gestational targets.' }
+      ],
+      math: [
+        { id: 'sec-pct-calc', cat: 'math', slug: 'percentage-calculator', title: 'Percentage Calculator', desc: '3-in-1 percent change & proportion solver.' },
+        { id: 'sec-area-calc', cat: 'math', slug: 'area-calculator', title: 'Area Calculator', desc: 'Instant 2D plane area geometry.' },
+        { id: 'sec-volume-calc', cat: 'math', slug: 'volume-calculator', title: 'Volume Calculator', desc: '3D cylinder, sphere, cone & prism solver.' },
+        { id: 'sec-stats-calc', cat: 'math', slug: 'statistics-calculator', title: 'Statistics Calculator', desc: 'Mean, median, variance & SD analyzer.' },
+        { id: 'sec-slope-calc', cat: 'math', slug: 'slope-calculator', title: 'Slope Calculator', desc: 'Two-point gradient & line equation.' }
+      ],
+      other: [
+        { id: 'sec-gpa-calc', cat: 'utility', slug: 'gpa-calculator', title: 'GPA Calculator', desc: 'Weighted & cumulative college GPA.' },
+        { id: 'sec-grade-calc', cat: 'utility', slug: 'grade-calculator', title: 'Final Grade Calculator', desc: 'Required exam score & weighted average.' },
+        { id: 'sec-fuel-cost-calc', cat: 'other', slug: 'fuel-cost-calculator', title: 'Fuel Cost Calculator', desc: 'Trip mileage consumption & fuel budget.' },
+        { id: 'sec-mileage-calc', cat: 'other', slug: 'mileage-calculator', title: 'Mileage Reimbursement', desc: 'Business travel payout & commute tracking.' },
+        { id: 'sec-stair-calc', cat: 'other', slug: 'stair-calculator', title: 'Staircase Calculator', desc: 'Code riser height, tread & stringer run.' }
+      ],
+      standard: [
+        { id: 'box-sci-mode', cat: 'standard', slug: 'scientific-calculator', title: 'Scientific Calculator', desc: 'Trig, logs, powers & tape history.' },
+        { id: 'box-std-mode', cat: 'standard', slug: 'standard-calculator', title: 'Standard Keypad', desc: 'Clean 4-function arithmetic & memory.' },
+        { id: 'sec-pct-calc', cat: 'math', slug: 'percentage-calculator', title: 'Percentage Calculator', desc: 'Quick markup, discount & ratio math.' },
+        { id: 'sec-loan-calc', cat: 'financial', slug: 'bike-emi-calculator', title: 'Loan EMI Calculator', desc: 'Monthly loan repayment estimator.' }
+      ]
+    };
+
+    const normCat = (category === 'utility' || category === 'internet' || category === 'weather' || category === 'transportation' || category === 'entertainment' || category === 'everyday')
+      ? 'other'
+      : (fallbackItems[category] ? category : 'financial');
+
+    const reg = Array.isArray(window.CALC_REGISTRY) ? window.CALC_REGISTRY : [];
+    let siblings = reg.filter(item => {
+      if (!item || item.id === calcId) return false;
+      const icat = (item.cat === 'utility' || item.cat === 'internet' || item.cat === 'weather' || item.cat === 'transportation' || item.cat === 'entertainment') ? 'other' : item.cat;
+      return icat === normCat;
+    }).slice(0, 4).map(item => ({
+      id: item.id,
+      cat: item.cat,
+      slug: item.slug,
+      title: (item.title || '').split('–')[0].split(' - ')[0].trim(),
+      desc: `Open ${(item.title || '').split('–')[0].split(' - ')[0].trim()} locally in browser.`
+    }));
+
+    if (siblings.length < 3) {
+      const fb = (fallbackItems[normCat] || fallbackItems.financial).filter(it => it.id !== calcId);
+      const seenIds = new Set(siblings.map(s => s.id));
+      for (const f of fb) {
+        if (!seenIds.has(f.id) && siblings.length < 4) {
+          siblings.push(f);
+          seenIds.add(f.id);
+        }
+      }
+    }
+
+    const cards = siblings.slice(0, 4).map(item => {
+      const url = item.cat ? `/${item.cat}/${item.slug}` : `/${item.slug}`;
+      const openCat = (item.cat === 'utility') ? 'other' : item.cat;
+      return `
+        <a href="${url}" class="seo-related-card" onclick="if(window.openZenithCalc){event.preventDefault();window.openZenithCalc('${openCat}', '${item.id}');}else if(window.AppRouter){event.preventDefault();window.AppRouter.navigate('${url}');}">
+          <div class="seo-related-title">${item.title}</div>
+          <div class="seo-related-desc">${item.desc}</div>
+        </a>
+      `;
+    }).join('');
+
+    return `
+      <article class="seo-card seo-related-card-wrap">
+        <div class="seo-card-header">
+          <div class="seo-card-icon-wrap">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </div>
+          <h3 class="seo-card-title">Related Calculators in This Suite</h3>
+        </div>
+        <div class="seo-related-grid">
+          ${cards}
+        </div>
+      </article>
+    `;
+  }
+
   function generateFallbackGuide(calcId, category) {
     // Attempt to extract title from registry or DOM
     let title = 'Calculator';
@@ -571,22 +926,25 @@
       }
     ];
 
+    const extra = EXTRA_CALC_GUIDES[calcId] || null;
     return {
+      id: calcId,
+      catKey: category || 'financial',
       title: title,
-      category: `${catName} Suite`,
-      badge: 'Scientific & Algorithmic Standard',
+      category: extra?.category || `${catName} Suite`,
+      badge: 'Audited Client-Side Formula',
       tagline: `Instant, accurate computation for ${title} with interactive controls and verified mathematical logic.`,
-      overview: `The <strong>${title}</strong> is a dedicated calculation utility providing fast, reliable, and mathematically verified answers. Engineered for precision and ease of use, it features real-time dynamic inputs, interactive range sliders, and instant result computation designed to assist users in making informed, data-driven decisions.`,
+      overview: `The <strong>${title}</strong> is a dedicated calculation utility providing fast, reliable, and mathematically verified answers. Engineered for precision and ease of use, it features real-time dynamic inputs, interactive range sliders, and instant result computation designed to assist users in making informed decisions.`,
       steps: [
         { title: 'Configure Calculation Inputs', desc: `Provide your initial parameters and values into the designated input fields.` },
         { title: 'Adjust Settings or Sliders', desc: `Fine-tune your calculation parameters using interactive sliders or dropdown selectors for real-time adjustments.` },
         { title: 'Review Real-Time Results', desc: `Inspect immediate visual results, breakdown summaries, and comparative statistics generated instantaneously.` },
-        { title: 'Copy or Share Output', desc: `Click on any computed value to copy it directly to your clipboard or use Copy Direct Link to save the exact configuration.` }
+        { title: 'Save History or Export PDF', desc: `Bookmark to Favorites, view saved History, or export a formatted PDF summary locally in your browser.` }
       ],
-      formulaName: 'Standard Computational Methodology',
-      formulaExpr: 'Result = f(Input Parameters)',
-      formulaExplanation: `All calculations follow established mathematical, engineering, or clinical standards with verified rounding rules and high floating-point precision.`,
-      example: `<strong>Usage Example:</strong> Enter your baseline figures into the inputs above; the engine recalculates instantaneously on every keystroke with zero server delay.`,
+      formulaName: extra?.formulaName || 'Standard Computational Methodology',
+      formulaExpr: extra?.formulaExpr || 'Result = f(Input Parameters)',
+      formulaExplanation: extra?.formulaExplanation || `All calculations follow established mathematical, engineering, or clinical standards with verified rounding rules and IEEE 754 floating-point precision.`,
+      example: extra?.example || `<strong>Usage Example:</strong> Enter your baseline figures into the inputs above; the engine recalculates instantaneously on every keystroke with zero server delay.`,
       faqs: ensureEightFaqs(initialFaqs, title, catName)
     };
   }
@@ -660,7 +1018,7 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
         "@type": "SoftwareApplication",
         "name": isInflation ? "Inflation Calculator India" : (isHeloc ? "HELOC Calculator" : (isBike ? "Bike EMI Calculator" : (data.title || "CALC• Modern Calculator"))),
         "operatingSystem": "Any",
-        "applicationCategory": "FinanceApplication",
+        "applicationCategory": getAppCategoryForSchema(data.category),
         "description": isInflation
           ? "Free Inflation Calculator India to check future value of money, purchasing power loss, and real returns using RBI & MoSPI CPI rates. Fast, accurate & mobile-ready."
           : isHeloc
@@ -2162,6 +2520,8 @@ if (data.id === 'sec-heloc-calc') {
               ${loanFaqsHtml}
             </div>
           </article>
+
+          ${buildRelatedCalcsHtml('sec-loan-calc', 'financial')}
         </section>
       `;
     }
@@ -2275,6 +2635,9 @@ if (data.id === 'sec-heloc-calc') {
           </div>
         </article>
 
+        <!-- Related Calculators Widget -->
+        ${buildRelatedCalcsHtml(data.id, data.catKey || data.category)}
+
         <!-- Client-Side Security & Privacy Highlight Banner (User Requested) -->
         <div class="seo-privacy-banner" style="margin-top: 1rem;">
           <div class="seo-privacy-icon-box">
@@ -2342,8 +2705,9 @@ if (data.id === 'sec-heloc-calc') {
     if (!container) return;
 
     // Fetch data from curated DB or generate dynamic fallback
-    const guideData = SEO_DATABASE[calcId] || generateFallbackGuide(calcId, category);
-    
+    const baseData = SEO_DATABASE[calcId] || generateFallbackGuide(calcId, category);
+    const guideData = Object.assign({}, baseData, { id: baseData.id || calcId, catKey: category || baseData.catKey });
+
     // Strict 8 FAQs enforcement
     guideData.faqs = ensureEightFaqs(guideData.faqs || [], guideData.title, guideData.category);
 
@@ -2351,8 +2715,12 @@ if (data.id === 'sec-heloc-calc') {
     container.innerHTML = buildGuideHtml(guideData);
     container.style.display = 'block';
 
-    // Inject / Update Schema.org FAQPage structured data for Google SEO Rich Snippets
-    updateFaqSchema(guideData);
+    // Only overwrite document <head> schemas when viewing a calculator route (preserve homepage FAQ schema on '/')
+    const hubEl = document.getElementById('view-zenith-hub');
+    const onHub = hubEl && hubEl.classList.contains('active') && (window.location.pathname === '/' || window.location.pathname === '');
+    if (!onHub) {
+      updateFaqSchema(guideData);
+    }
   }
 
   // Expose to window

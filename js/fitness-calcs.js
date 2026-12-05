@@ -1050,7 +1050,7 @@ const FitnessCalcs = {
       } else if (filterKey === 'body') {
         badge.textContent = `${visibleCount} Body & Frame Calculators`;
       } else if (filterKey === 'all') {
-        badge.textContent = '23 Clinical, Maternal & Fitness Tools';
+        badge.textContent = `${visibleCount} Clinical, Maternal & Fitness Tools`;
       } else {
         badge.textContent = `${visibleCount} Calculators`;
       }

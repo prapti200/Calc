@@ -30,38 +30,30 @@
   window.showToast = showToast;
 
   // --- 2. THEME SWITCHER (Day / Night Mode) ---
-  const storedTheme = localStorage.getItem('filezenith_theme') || 'light';
-  const themeBtnLight = document.getElementById('theme-btn-light');
-  const themeBtnDark = document.getElementById('theme-btn-dark');
+  function getStoredTheme() {
+    try { return localStorage.getItem('filezenith_theme') || 'light'; } catch (_) { return 'light'; }
+  }
 
   function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    if (document.body) document.body.setAttribute('data-theme', theme);
-    localStorage.setItem('filezenith_theme', theme);
-    if (themeBtnLight) themeBtnLight.classList.toggle('active', theme === 'light');
-    if (themeBtnDark) themeBtnDark.classList.toggle('active', theme === 'dark');
-  }
-
-  applyTheme(storedTheme);
-
-  if (themeBtnLight) {
-    themeBtnLight.addEventListener('click', () => {
-      applyTheme('light');
-      showToast('Switched to Day (Light) Mode');
-    });
-  }
-  if (themeBtnDark) {
-    themeBtnDark.addEventListener('click', () => {
-      applyTheme('dark');
-      showToast('Switched to Night (Dark) Mode');
-    });
+    const t = (theme === 'dark') ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    if (document.body) document.body.setAttribute('data-theme', t);
+    try { localStorage.setItem('filezenith_theme', t); } catch (_) {}
+    const themeBtnLight = document.getElementById('theme-btn-light');
+    const themeBtnDark = document.getElementById('theme-btn-dark');
+    if (themeBtnLight) themeBtnLight.classList.toggle('active', t === 'light');
+    if (themeBtnDark) themeBtnDark.classList.toggle('active', t === 'dark');
   }
 
   // --- 3. SOUND TOGGLE (Settings & FX) ---
-  const soundSwitch = document.getElementById('settings-sound-switch');
-  let soundEnabled = localStorage.getItem('omnicalc_sound') !== 'false';
+  function getStoredSound() {
+    try { return localStorage.getItem('omnicalc_sound') !== 'false'; } catch (_) { return true; }
+  }
+  let soundEnabled = getStoredSound();
 
   function updateSoundState() {
+    soundEnabled = getStoredSound();
+    const soundSwitch = document.getElementById('settings-sound-switch');
     if (soundSwitch) {
       soundSwitch.checked = soundEnabled;
     }
@@ -70,31 +62,23 @@
     }
   }
 
-  updateSoundState();
-
-  if (soundSwitch) {
-    soundSwitch.addEventListener('change', () => {
-      soundEnabled = soundSwitch.checked;
-      localStorage.setItem('omnicalc_sound', soundEnabled);
-      updateSoundState();
-      showToast(soundEnabled ? 'Key click sounds enabled' : 'Key click sounds muted');
-    });
+  // --- 4. SETTINGS POPOVER MENU ---
+  function syncSettingsUI() {
+    applyTheme(getStoredTheme());
+    updateSoundState();
+    const currSel = document.getElementById('global-currency-select');
+    if (currSel) {
+      let curr = window.FinancialCalcs?.currency;
+      if (!curr) {
+        try { curr = localStorage.getItem('omnicalc_currency') || '₹'; } catch (_) { curr = '₹'; }
+      }
+      currSel.value = curr;
+    }
   }
 
-  // --- 4. SETTINGS POPOVER MENU ---
-  const settingsToggleBtn = document.getElementById('settings-toggle-btn');
-  const settingsPopover = document.getElementById('settings-popover');
-  const settingsCloseBtn = document.getElementById('settings-close-btn');
-  const settingsOpenHistory = document.getElementById('settings-open-history');
-  const settingsClearHistory = document.getElementById('settings-clear-history');
-
-  let lastSettingsToggleTime = 0;
   function toggleSettings(forceClose = false) {
-    const now = Date.now();
-    if (!forceClose && now - lastSettingsToggleTime < 250) {
-      return;
-    }
-    lastSettingsToggleTime = now;
+    const settingsPopover = document.getElementById('settings-popover');
+    const settingsToggleBtn = document.getElementById('settings-toggle-btn');
     if (!settingsPopover) return;
     const wasOpen = settingsPopover.classList.contains('open');
     if (forceClose || wasOpen) {
@@ -107,6 +91,11 @@
       if (typeof window.closeMobileNavMenu === 'function') {
         window.closeMobileNavMenu(false);
       }
+      const navDrop = document.getElementById('nav-search-dropdown');
+      if (navDrop) navDrop.style.display = 'none';
+      const pawDrop = document.getElementById('paw-hub-search-dropdown');
+      if (pawDrop) pawDrop.style.display = 'none';
+      syncSettingsUI();
       settingsPopover.classList.add('open');
       if (settingsToggleBtn) {
         settingsToggleBtn.classList.add('active');
@@ -114,29 +103,122 @@
       }
     }
   }
+
+  window.__appToggleSettings = toggleSettings;
+  window.__appSettingsReady = true;
   window.toggleSettings = function (e) {
+    if (e === true) {
+      toggleSettings(true);
+      return;
+    }
     if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
-    toggleSettings();
+    toggleSettings(false);
   };
 
-  if (settingsToggleBtn) {
-    settingsToggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleSettings();
-    });
+  function bindSettingsControls() {
+    syncSettingsUI();
+
+    const themeBtnLight = document.getElementById('theme-btn-light');
+    if (themeBtnLight && !themeBtnLight.dataset.bound) {
+      themeBtnLight.dataset.bound = '1';
+      themeBtnLight.addEventListener('click', () => {
+        applyTheme('light');
+        showToast('Switched to Day (Light) Mode');
+      });
+    }
+
+    const themeBtnDark = document.getElementById('theme-btn-dark');
+    if (themeBtnDark && !themeBtnDark.dataset.bound) {
+      themeBtnDark.dataset.bound = '1';
+      themeBtnDark.addEventListener('click', () => {
+        applyTheme('dark');
+        showToast('Switched to Night (Dark) Mode');
+      });
+    }
+
+    const soundSwitch = document.getElementById('settings-sound-switch');
+    if (soundSwitch && !soundSwitch.dataset.bound) {
+      soundSwitch.dataset.bound = '1';
+      soundSwitch.addEventListener('change', () => {
+        soundEnabled = soundSwitch.checked;
+        try { localStorage.setItem('omnicalc_sound', String(soundEnabled)); } catch (_) {}
+        updateSoundState();
+        showToast(soundEnabled ? 'Key click sounds enabled' : 'Key click sounds muted');
+      });
+    }
+
+    const currSelect = document.getElementById('global-currency-select');
+    if (currSelect && !currSelect.dataset.appCurrBound) {
+      currSelect.dataset.appCurrBound = '1';
+      currSelect.addEventListener('change', (e) => {
+        const val = e.target.value;
+        try { localStorage.setItem('omnicalc_currency', val); } catch (_) {}
+        if (window.FinancialCalcs && typeof window.FinancialCalcs.setCurrency === 'function') {
+          if (!currSelect.dataset.currBound) {
+            window.FinancialCalcs.setCurrency(val, true);
+            showToast(`Currency set to ${val}`);
+          }
+        } else {
+          document.querySelectorAll('.curr-symbol').forEach(el => { el.textContent = val; });
+          showToast(`Currency set to ${val}`);
+        }
+      });
+    }
+
+    const settingsToggleBtn = document.getElementById('settings-toggle-btn');
+    if (settingsToggleBtn && !settingsToggleBtn.getAttribute('onclick') && !settingsToggleBtn.dataset.bound) {
+      settingsToggleBtn.dataset.bound = '1';
+      settingsToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleSettings(false);
+      });
+    }
+
+    const settingsCloseBtn = document.getElementById('settings-close-btn');
+    if (settingsCloseBtn && !settingsCloseBtn.dataset.bound) {
+      settingsCloseBtn.dataset.bound = '1';
+      settingsCloseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleSettings(true);
+      });
+    }
+
+    const settingsOpenHistory = document.getElementById('settings-open-history');
+    if (settingsOpenHistory && !settingsOpenHistory.dataset.bound) {
+      settingsOpenHistory.dataset.bound = '1';
+      settingsOpenHistory.addEventListener('click', () => {
+        toggleSettings(true);
+        openHistory();
+      });
+    }
+
+    const settingsClearHistory = document.getElementById('settings-clear-history');
+    if (settingsClearHistory && !settingsClearHistory.dataset.bound) {
+      settingsClearHistory.dataset.bound = '1';
+      settingsClearHistory.addEventListener('click', () => {
+        try { localStorage.removeItem('omnicalc_history'); } catch (_) {}
+        if (window.stdCalc && typeof window.stdCalc.clearHistory === 'function') {
+          window.stdCalc.clearHistory();
+        } else {
+          const badge = document.getElementById('history-count-badge');
+          if (badge) badge.textContent = '0';
+          const list = document.getElementById('history-list');
+          if (list) list.innerHTML = '<div class="history-empty">No calculations recorded yet.<br>Do some math to see history here!</div>';
+          showToast('Calculation history cleared');
+        }
+      });
+    }
   }
 
-  if (settingsCloseBtn) {
-    settingsCloseBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleSettings(true);
-    });
-  }
+  bindSettingsControls();
+  document.addEventListener('DOMContentLoaded', bindSettingsControls);
 
   // Close Settings on clicking outside
   document.addEventListener('click', (e) => {
+    const settingsPopover = document.getElementById('settings-popover');
+    const settingsToggleBtn = document.getElementById('settings-toggle-btn');
     if (settingsPopover && settingsPopover.classList.contains('open')) {
-      if (!settingsPopover.contains(e.target) && !settingsToggleBtn.contains(e.target)) {
+      if (!settingsPopover.contains(e.target) && (!settingsToggleBtn || !settingsToggleBtn.contains(e.target))) {
         toggleSettings(true);
       }
     }
@@ -149,25 +231,6 @@
       closeHistory();
     }
   });
-
-  if (settingsOpenHistory) {
-    settingsOpenHistory.addEventListener('click', () => {
-      toggleSettings(true);
-      openHistory();
-    });
-  }
-
-  if (settingsClearHistory) {
-    settingsClearHistory.addEventListener('click', () => {
-      const clearBtn = document.getElementById('clear-history-btn');
-      if (clearBtn) {
-        clearBtn.click();
-      } else if (window.stdCalc && typeof window.stdCalc.clearHistory === 'function') {
-        window.stdCalc.clearHistory();
-      }
-      showToast('Calculation history cleared');
-    });
-  }
 
   // --- 5. HISTORY DRAWER ---
   const historyToggleBtn = document.getElementById('history-toggle-btn');
@@ -963,16 +1026,19 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // --- STANDALONE PAGES (Privacy, About, Contact, Terms, etc.) ---
+  // --- STANDALONE PAGES (Privacy, About, Methodology, Contact, Terms, Disclaimer, Cookie Policy) ---
   window.navigateToPage = function (pageKey, pushHistory = true) {
     const pageMeta = {
-      about: { slug: '/about-us', file: 'about-us.html', title: 'About Us & Mission' },
-      contact: { slug: '/contact', file: 'contact.html', title: 'Contact & Support' },
-      privacy: { slug: '/privacy-policy', file: 'privacy-policy.html', title: 'Privacy Policy' },
-      terms: { slug: '/terms-of-service', file: 'terms-of-service.html', title: 'Terms of Service' },
+      about: { slug: '/about', file: 'about-us.html', title: 'About CALC • Free Modern Online Calculator Suite (45+ Tools)' },
+      methodology: { slug: '/methodology', file: 'editorial-policy.html', title: 'Formula & Accuracy Standards • Verified Calculator Math | CALC' },
+      contact: { slug: '/contact', file: 'contact.html', title: 'Contact & Tool Requests • CALC Support | CALC' },
+      privacy: { slug: '/privacy-policy', file: 'privacy-policy.html', title: 'Privacy Policy • CALC Modern Calculator' },
+      terms: { slug: '/terms', file: 'terms-of-service.html', title: 'Terms of Service • CALC Modern Calculator' },
+      disclaimer: { slug: '/disclaimer', file: 'terms-of-service.html', title: 'Financial & Medical Disclaimer • CALC Modern Calculator' },
+      cookie: { slug: '/cookie-policy', file: 'privacy-policy.html', title: 'Cookie Policy • CALC Modern Calculator' },
       editorial: { slug: '/editorial-policy', file: 'editorial-policy.html', title: 'Editorial Policy & Standards' },
       affiliate: { slug: '/affiliate-disclosure', file: 'affiliate-disclosure.html', title: 'Affiliate Disclosure' },
-      security: { slug: '/security', file: 'security.html', title: 'Security Architecture' }
+      security: { slug: '/security', file: 'security.html', title: 'Security Architecture • Client-Side Browser Calculator | CALC' }
     };
 
     const targetId = `view-page-${pageKey}`;
@@ -1008,7 +1074,42 @@
         window.AppRouter.setAddressUrl(info.slug, info.title);
       } catch (e) {}
     } else {
-      document.title = `${info.title} | CALC• Modern Calculator`;
+      document.title = (pageKey === 'about' || pageKey === 'privacy' || pageKey === 'methodology' || pageKey === 'security' || pageKey === 'contact' || pageKey === 'terms' || pageKey === 'disclaimer' || pageKey === 'cookie')
+        ? info.title
+        : `${info.title} | CALC• Modern Calculator`;
+    }
+    if (pageKey === 'about') {
+      let aboutLd = document.getElementById('calc-about-schema-ld');
+      if (!aboutLd) {
+        aboutLd = document.createElement('script');
+        aboutLd.id = 'calc-about-schema-ld';
+        aboutLd.type = 'application/ld+json';
+        document.head.appendChild(aboutLd);
+      }
+      aboutLd.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": "About CALC • Free Modern Online Calculator Suite (45+ Tools)",
+        "url": "https://calcmoderncalcultor.vercel.app/about",
+        "description": "CALC is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools."
+      });
+    } else if (pageKey === 'methodology') {
+      let methLd = document.getElementById('calc-methodology-schema-ld');
+      if (!methLd) {
+        methLd = document.createElement('script');
+        methLd.id = 'calc-methodology-schema-ld';
+        methLd.type = 'application/ld+json';
+        document.head.appendChild(methLd);
+      }
+      methLd.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Formula & Accuracy Standards — Verified Financial, Clinical & IEEE 754 Calculator Math",
+        "name": "Formula & Accuracy Standards • Verified Calculator Math | CALC",
+        "url": "https://calcmoderncalcultor.vercel.app/methodology",
+        "description": "Technical verification standards for accurate online calculator formulas, verified financial calculator math, and US Navy body fat & EMI formula standards.",
+        "dateModified": "2026-12-01"
+      });
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1674,38 +1775,19 @@
   });
 
 
-      // Keyboard shortcut '/' or Ctrl+K / Cmd+K to jump to active view search bar
+      // Keyboard shortcut '/' or Ctrl+K / Cmd+K to jump to visible search bar
     window.addEventListener('keydown', (e) => {
       const isInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
       if ((e.key === '/' || ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')))) {
-        if (isInput && (e.key === '/' || document.activeElement.classList.contains('zenith-hero-search-input'))) {
-          return;
-        }
-        e.preventDefault();
-
-        const activeSec = document.querySelector('.view-section.active');
-        let target = globalSearchInput;
-
-        if (activeSec) {
-          if (activeSec.id === 'view-financial') {
-            target = document.getElementById('fin-catalog-search') || globalSearchInput;
-          } else if (activeSec.id === 'view-fitness') {
-            target = document.getElementById('fit-catalog-search') || globalSearchInput;
-          } else if (activeSec.id === 'view-math') {
-            target = document.getElementById('math-catalog-search') || globalSearchInput;
-          } else if (activeSec.id === 'view-other') {
-            target = document.getElementById('other-catalog-search') || globalSearchInput;
-          }
-        }
-
+        if (isInput) return;
+        const navInput = document.getElementById('nav-search-input');
+        const pawInput = document.getElementById('paw-hub-search');
+        const target = (navInput && navInput.offsetParent !== null) ? navInput : pawInput;
         if (target) {
+          e.preventDefault();
           target.focus();
           target.select();
         }
-      } else if (e.key === 'Escape') {
-        document.querySelectorAll('.zenith-hero-search-input').forEach(inp => {
-          if (document.activeElement === inp) inp.blur();
-        });
       }
     });
 
@@ -1905,9 +1987,9 @@
     if (!modal) return;
 
     // Normalizing aliases
-    if (tabKey === 'verification') tabKey = 'editorial';
+    if (tabKey === 'verification' || tabKey === 'methodology') tabKey = 'editorial';
     if (tabKey === 'disclaimer') tabKey = 'terms';
-    if (tabKey === 'cookies' || tabKey === 'accessibility') tabKey = 'privacy';
+    if (tabKey === 'cookies' || tabKey === 'cookie' || tabKey === 'cookie-policy' || tabKey === 'accessibility') tabKey = 'privacy';
 
     // Update active tab buttons
     modal.querySelectorAll('.legal-nav-tab').forEach(tab => {
@@ -1936,6 +2018,91 @@
     return false;
   };
 
+  window.handleContactPageSubmit = function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const form = document.getElementById('contact-request-form');
+    const errEl = document.getElementById('contact-form-error');
+    const confirmBox = document.getElementById('contact-confirmation-box');
+    const summaryEl = document.getElementById('contact-confirm-summary');
+    const mailtoEl = document.getElementById('contact-mailto-fallback');
+
+    const reqType = (document.getElementById('contact-req-type')?.value || 'General Feedback').trim();
+    const name = (document.getElementById('contact-name')?.value || '').trim();
+    const email = (document.getElementById('contact-email')?.value || '').trim();
+    const calcName = (document.getElementById('contact-calc-name')?.value || '').trim();
+    const message = (document.getElementById('contact-message')?.value || '').trim();
+
+    const showErr = (msg) => {
+      if (!errEl) return false;
+      errEl.textContent = msg;
+      errEl.style.display = 'block';
+      return false;
+    };
+
+    if (!name || name.length < 2) return showErr('Please enter your name (at least 2 characters).');
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr('Please enter a valid email address so we can reply.');
+    if (!message || message.length < 10) return showErr('Please enter a brief description (at least 10 characters).');
+
+    if (errEl) errEl.style.display = 'none';
+
+    const subject = encodeURIComponent(`[CALC ${reqType}] ${calcName ? calcName + ' — ' : ''}${name}`);
+    const bodyLines = [
+      `Request Type: ${reqType}`,
+      `Name: ${name}`,
+      `Reply Email: ${email}`,
+      calcName ? `Calculator / Category: ${calcName}` : null,
+      '',
+      'Details:',
+      message
+    ].filter(v => v !== null).join('\n');
+    if (mailtoEl) {
+      mailtoEl.setAttribute('href', `mailto:support@calcstudio.app?subject=${subject}&body=${encodeURIComponent(bodyLines)}`);
+    }
+    if (summaryEl) {
+      summaryEl.textContent = `Logged locally for "${reqType}" from ${name} (${email}). Use the button below if you also want to send a direct copy via your mail app.`;
+    }
+    if (form) form.style.display = 'none';
+    if (confirmBox) confirmBox.style.display = 'block';
+
+    if (window.showToast) {
+      window.showToast('✓ Request logged! Thank you for your feedback.', '✉️');
+    }
+    return false;
+  };
+
+  window.resetContactPageForm = function () {
+    const form = document.getElementById('contact-request-form');
+    const confirmBox = document.getElementById('contact-confirmation-box');
+    const errEl = document.getElementById('contact-form-error');
+    if (form) {
+      form.reset();
+      form.style.display = '';
+    }
+    if (confirmBox) confirmBox.style.display = 'none';
+    if (errEl) errEl.style.display = 'none';
+  };
+
+  window.copySupportEmail = function () {
+    const addr = 'support@calcstudio.app';
+    const btn = document.getElementById('contact-copy-email-btn');
+    const markCopied = () => {
+      if (btn) {
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Copy Email';
+          btn.classList.remove('copied');
+        }, 2000);
+      }
+      if (window.showToast) window.showToast('Copied support@calcstudio.app', '📋');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(addr).then(markCopied).catch(markCopied);
+    } else {
+      markCopied();
+    }
+  };
+
   // Keyboard and backdrop dismiss for legal modal
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -1956,176 +2123,381 @@
 
 
   // ==========================================================================
-  // ZENITH NAV SEARCH ENGINE (Small Size Search on Right Hand Side of Scientific)
+  // UNIFIED GLASSMORPHISM SEARCH ENGINE & LIVE SUGGESTIONS POPUP (NAV + HUB)
   // ==========================================================================
-  (function initZenithNavSearch() {
-    function setup() {
-      const navInput = document.getElementById('nav-search-input');
-      const navWrap = document.getElementById('nav-search-wrapper');
-      const navClear = document.getElementById('nav-search-clear');
-      const navDropdown = document.getElementById('nav-search-dropdown');
+  (function initGlassSearchEngine() {
+    const categoryLabels = {
+      financial: 'Finance',
+      fitness: 'Fitness',
+      math: 'Math',
+      other: 'Utility',
+      utility: 'Utility',
+      standard: 'Scientific'
+    };
 
-      if (!navInput || !navDropdown) return;
+    const POPULAR_IDS = [
+      'sec-loan-calc',
+      'sec-sip-calc',
+      'sec-inflation-calc',
+      'sec-heloc-calc',
+      'sec-bf-calc',
+      'sec-pct-calc',
+      'sec-gpa-calc',
+      'box-sci-mode'
+    ];
 
-      function getCleanTitle(title) {
-        if (!title) return '';
-        return title.split('–')[0].split('-')[0].trim();
+    function getCleanTitle(title) {
+      if (!title) return '';
+      return title.split('–')[0].split(' - ')[0].trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+    }
+
+    function buildSearchIndex() {
+      const map = new Map();
+      const registry = window.CALC_REGISTRY || [];
+
+      registry.forEach(item => {
+        const id = item.id || item.slug;
+        const cat = item.cat || 'other';
+        const targetUrl = item.cat ? `/${item.cat}/${item.slug}` : `/${item.slug}`;
+        const cleanTitle = getCleanTitle(item.title);
+        map.set(id, {
+          id,
+          cat,
+          slug: item.slug || '',
+          title: item.title || cleanTitle,
+          cleanTitle,
+          keywords: [item.keywords || '', (item.aliases || []).join(' ')].join(' ').trim(),
+          targetUrl
+        });
+      });
+
+      // Enrich with all 45 DOM cards so every hub tool & keyword is searchable
+      document.querySelectorAll('#paw-hub-products-grid .pawora-calc-card').forEach(card => {
+        const cid = card.getAttribute('data-calc-id') || '';
+        const cat = (card.getAttribute('data-category') || 'other').toLowerCase();
+        const nameEl = card.querySelector('.paw-logo-card-name');
+        const domTitle = (nameEl?.textContent || '').trim();
+        const domKw = (card.getAttribute('data-keywords') || '').trim();
+        if (!cid) return;
+
+        if (map.has(cid)) {
+          const existing = map.get(cid);
+          existing.keywords = `${existing.keywords} ${domTitle} ${domKw}`.trim();
+          if (!existing.cleanTitle && domTitle) existing.cleanTitle = domTitle;
+        } else {
+          map.set(cid, {
+            id: cid,
+            cat,
+            slug: cid.replace(/^sec-/, '').replace(/-calc$/, '-calculator'),
+            title: domTitle || cid,
+            cleanTitle: domTitle || cid,
+            keywords: domKw,
+            targetUrl: ''
+          });
+        }
+      });
+
+      return Array.from(map.values());
+    }
+
+    function rankSearchResults(rawQuery) {
+      const q = (rawQuery || '').trim().toLowerCase();
+      const items = buildSearchIndex();
+      if (!q) {
+        const byId = new Map(items.map(it => [it.id, it]));
+        return {
+          isPopular: true,
+          matches: POPULAR_IDS.map(id => byId.get(id)).filter(Boolean)
+        };
       }
 
-      function renderNavResults(rawQuery) {
-        const q = (rawQuery || '').trim().toLowerCase();
-        if (!q) {
-          navDropdown.style.display = 'none';
-          navDropdown.innerHTML = '';
-          if (navClear) navClear.style.display = 'none';
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const scored = [];
+
+      for (const item of items) {
+        const cleanLower = item.cleanTitle.toLowerCase();
+        const titleLower = item.title.toLowerCase();
+        const slugLower = item.slug.toLowerCase();
+        const kwLower = item.keywords.toLowerCase();
+        const catLower = (categoryLabels[item.cat] || item.cat || '').toLowerCase();
+        const combined = `${cleanLower} ${titleLower} ${slugLower} ${kwLower} ${catLower}`;
+
+        if (!tokens.every(t => combined.includes(t))) continue;
+
+        let score = 0;
+        if (cleanLower === q || titleLower === q) score += 1200;
+        else if (cleanLower.startsWith(q) || titleLower.startsWith(q)) score += 700;
+        else if (cleanLower.split(/[\s\-/]+/).some(w => w.startsWith(q))) score += 450;
+        else if (slugLower.startsWith(q)) score += 350;
+        else if (cleanLower.includes(q) || titleLower.includes(q)) score += 260;
+        else if (slugLower.includes(q)) score += 180;
+        else if (kwLower.includes(q)) score += 120;
+        else score += 60;
+
+        scored.push({ item, score });
+      }
+
+      scored.sort((a, b) => b.score - a.score || a.item.cleanTitle.localeCompare(b.item.cleanTitle));
+      return {
+        isPopular: false,
+        total: scored.length,
+        matches: scored.slice(0, 8).map(s => s.item)
+      };
+    }
+
+    window.onNavSearchResultClick = function (event, calcId, targetUrl, cat) {
+      if (event) event.preventDefault();
+      document.querySelectorAll('.zenith-nav-search-dropdown, .paw-search-dropdown').forEach(d => {
+        d.style.display = 'none';
+      });
+      if (window.AppRouter && targetUrl) {
+        window.AppRouter.navigate(targetUrl);
+      } else if (typeof window.openZenithCalc === 'function' && calcId) {
+        const viewCat = (cat === 'utility') ? 'other' : (cat || 'financial');
+        window.openZenithCalc(viewCat, calcId);
+      }
+    };
+
+    window.applySearchToCatalog = function (query) {
+      document.querySelectorAll('.zenith-nav-search-dropdown, .paw-search-dropdown').forEach(d => {
+        d.style.display = 'none';
+      });
+      const q = (query || '').trim();
+      const hubInput = document.getElementById('paw-hub-search');
+      if (hubInput) hubInput.value = q;
+      if (typeof window.filterPaworaCatalog === 'function') {
+        const allBtn = document.querySelector('.paw-filter-pill[data-filter="all"]');
+        window.filterPaworaCatalog('all', allBtn);
+      }
+      if (typeof window.searchPaworaCatalog === 'function') {
+        window.searchPaworaCatalog(q);
+      }
+      if (typeof window.scrollToHubSection === 'function') {
+        window.scrollToHubSection('paw-hub-catalog-section');
+      }
+    };
+
+    function attachGlassSearchPopup({ inputId, wrapId, clearId, dropdownId, isHubInline = false }) {
+      const inputEl = document.getElementById(inputId);
+      const wrapEl = document.getElementById(wrapId);
+      const clearEl = document.getElementById(clearId);
+      const dropdownEl = document.getElementById(dropdownId);
+      if (!inputEl || !dropdownEl || inputEl.dataset.glassSearchBound) return;
+      inputEl.dataset.glassSearchBound = '1';
+
+      let activeIdx = -1;
+
+      function updateActiveItem(nextIdx) {
+        const rows = dropdownEl.querySelectorAll('.zenith-nav-search-dropdown-item');
+        if (!rows.length) { activeIdx = -1; return; }
+        if (nextIdx < 0) nextIdx = rows.length - 1;
+        if (nextIdx >= rows.length) nextIdx = 0;
+        activeIdx = nextIdx;
+        rows.forEach((row, idx) => {
+          const isAct = idx === activeIdx;
+          row.classList.toggle('active', isAct);
+          if (isAct && typeof row.scrollIntoView === 'function') {
+            row.scrollIntoView({ block: 'nearest' });
+          }
+        });
+      }
+
+      function renderDropdown(rawQuery, showWhenEmpty = false) {
+        const q = (rawQuery || '').trim();
+        if (clearEl) clearEl.style.display = q ? 'flex' : 'none';
+
+        if (!q && !showWhenEmpty) {
+          dropdownEl.style.display = 'none';
+          dropdownEl.innerHTML = '';
+          activeIdx = -1;
           return;
         }
 
-        if (navClear) navClear.style.display = 'flex';
+        const { isPopular, total, matches } = rankSearchResults(q);
+        activeIdx = matches.length > 0 && !isPopular ? 0 : -1;
 
-        const registry = window.CALC_REGISTRY || [];
-        const matches = [];
-
-        for (const item of registry) {
-          const titleLower = (item.title || '').toLowerCase();
-          const cleanTitleLower = getCleanTitle(item.title).toLowerCase();
-          const slugLower = (item.slug || '').toLowerCase();
-          const kwLower = (item.keywords || '').toLowerCase();
-          const aliasesLower = (item.aliases || []).join(' ').toLowerCase();
-
-          let score = 0;
-          if (cleanTitleLower === q || titleLower === q) score += 1000;
-          else if (cleanTitleLower.startsWith(q) || titleLower.startsWith(q)) score += 500;
-          else if (slugLower === q) score += 400;
-          else if (slugLower.startsWith(q)) score += 300;
-          else if (titleLower.includes(q)) score += 200;
-          else if (slugLower.includes(q)) score += 150;
-          else if (kwLower.includes(q)) score += 100;
-          else if (aliasesLower.includes(q)) score += 80;
-
-          if (score > 0) {
-            matches.push({ item, score });
-          }
-        }
-
-        matches.sort((a, b) => b.score - a.score);
-        const topMatches = matches.slice(0, 8);
-
-        if (topMatches.length === 0) {
-          navDropdown.innerHTML = `
+        if (!matches.length) {
+          dropdownEl.innerHTML = `
             <div class="zenith-nav-search-empty">
-              No calculators found for "<strong>${q.replace(/[<>&"]/g, '')}</strong>".<br>
-              <span style="font-size:0.75rem; color:#94a3b8; margin-top:4px; display:inline-block;">Press Enter to search all 44 tools</span>
+              No calculators found for "<strong>${escapeHtml(q)}</strong>".<br>
+              <span style="font-size:0.74rem; opacity:0.8; margin-top:4px; display:inline-block;">Try: EMI, SIP, BMI, Tax, GPA, Slope, Area</span>
             </div>
           `;
-          navDropdown.style.display = 'block';
+          dropdownEl.style.display = 'block';
           return;
         }
 
-        const categoryLabels = {
-          financial: 'Finance',
-          fitness: 'Fitness',
-          math: 'Math',
-          other: 'Utility',
-          standard: 'Scientific'
-        };
+        let html = isPopular
+          ? '<div class="zenith-nav-search-section-label">Popular Suggestions</div>'
+          : '';
 
-        let html = '';
-        topMatches.forEach(({ item }) => {
+        matches.forEach((item, idx) => {
           const catLabel = categoryLabels[item.cat] || item.cat || 'Tool';
-          const targetUrl = item.cat ? `/${item.cat}/${item.slug}` : `/${item.slug}`;
-          const cleanTitle = getCleanTitle(item.title);
+          const href = item.targetUrl || '#';
+          const isActClass = (!isPopular && idx === 0) ? ' active' : '';
           html += `
-            <a class="zenith-nav-search-dropdown-item" href="${targetUrl}" onclick="window.onNavSearchResultClick(event, '${item.id || ''}', '${targetUrl}')">
+            <a class="zenith-nav-search-dropdown-item${isActClass}"
+               href="${escapeHtml(href)}"
+               data-calc-id="${escapeHtml(item.id)}"
+               data-target-url="${escapeHtml(item.targetUrl)}"
+               data-cat="${escapeHtml(item.cat)}"
+               role="option">
               <div class="zenith-nav-search-item-info">
-                <span class="zenith-nav-search-item-title">${cleanTitle}</span>
+                <span class="zenith-nav-search-item-title">${escapeHtml(item.cleanTitle)}</span>
               </div>
-              <span class="zenith-nav-search-item-badge">${catLabel}</span>
+              <span class="zenith-nav-search-item-badge">${escapeHtml(catLabel)}</span>
             </a>
           `;
         });
 
-        html += `
-          <div class="zenith-nav-search-footer">
-            <span>${topMatches.length} matching tool${topMatches.length > 1 ? 's' : ''}</span>
-            <span>Press ↵ to view all</span>
-          </div>
-        `;
+        if (isPopular) {
+          html += `
+            <div class="zenith-nav-search-footer">
+              <span>45 calculators ready</span>
+              <span>Type to filter • ↑↓ ↵</span>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="zenith-nav-search-footer">
+              <span>${total} match${total === 1 ? '' : 'es'} found</span>
+              <button type="button" class="zenith-nav-search-viewall-btn">Filter in catalog →</button>
+            </div>
+          `;
+        }
 
-        navDropdown.innerHTML = html;
-        navDropdown.style.display = 'block';
+        dropdownEl.innerHTML = html;
+        dropdownEl.style.display = 'block';
+
+        dropdownEl.querySelectorAll('.zenith-nav-search-dropdown-item').forEach((row, idx) => {
+          row.addEventListener('mouseenter', () => {
+            activeIdx = idx;
+            dropdownEl.querySelectorAll('.zenith-nav-search-dropdown-item').forEach((r, i) => {
+              r.classList.toggle('active', i === idx);
+            });
+          });
+          row.addEventListener('click', (ev) => {
+            window.onNavSearchResultClick(
+              ev,
+              row.getAttribute('data-calc-id'),
+              row.getAttribute('data-target-url'),
+              row.getAttribute('data-cat')
+            );
+          });
+        });
+
+        const viewAllBtn = dropdownEl.querySelector('.zenith-nav-search-viewall-btn');
+        if (viewAllBtn) {
+          viewAllBtn.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            window.applySearchToCatalog(inputEl.value);
+          });
+        }
       }
 
-      navInput.addEventListener('input', (e) => {
-        renderNavResults(e.target.value);
-      });
-
-      navInput.addEventListener('focus', () => {
-        if (navInput.value.trim()) {
-          renderNavResults(navInput.value);
+      inputEl.addEventListener('input', (e) => {
+        const val = e.target.value;
+        if (isHubInline && typeof window.searchPaworaCatalog === 'function') {
+          window.searchPaworaCatalog(val);
         }
+        renderDropdown(val, true);
       });
 
-      navInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          navDropdown.style.display = 'none';
-          navInput.blur();
+      inputEl.addEventListener('focus', () => {
+        renderDropdown(inputEl.value, true);
+      });
+
+      inputEl.addEventListener('keydown', (e) => {
+        const rows = dropdownEl.querySelectorAll('.zenith-nav-search-dropdown-item');
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (dropdownEl.style.display === 'none') {
+            renderDropdown(inputEl.value, true);
+          } else {
+            updateActiveItem(activeIdx + 1);
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (dropdownEl.style.display === 'none') {
+            renderDropdown(inputEl.value, true);
+          } else {
+            updateActiveItem(activeIdx - 1);
+          }
+        } else if (e.key === 'Escape') {
+          dropdownEl.style.display = 'none';
+          activeIdx = -1;
+          inputEl.blur();
         } else if (e.key === 'Enter') {
           e.preventDefault();
-          const query = navInput.value.trim();
-          navDropdown.style.display = 'none';
-          if (window.SuiteSearchEngine) {
-            window.SuiteSearchEngine.search('hub', query);
-            const globalInput = document.getElementById('global-search-input');
-            if (globalInput) globalInput.value = query;
-          }
-        }
-      });
-
-      // Close on outside click
-      document.addEventListener('click', (e) => {
-        if (navWrap && !navWrap.contains(e.target)) {
-          navDropdown.style.display = 'none';
-        }
-      });
-
-      window.clearNavSearch = function() {
-        navInput.value = '';
-        renderNavResults('');
-        if (window.SuiteSearchEngine) {
-          window.SuiteSearchEngine.search('hub', '');
-        }
-        navInput.focus();
-      };
-
-      window.onNavSearchResultClick = function(event, calcId, targetUrl) {
-        navDropdown.style.display = 'none';
-        if (window.AppRouter && targetUrl) {
-          event.preventDefault();
-          window.AppRouter.navigate(targetUrl);
-        }
-      };
-
-      // Keyboard shortcut: Ctrl+K, Cmd+K, or / to focus the nav search input
-      window.addEventListener('keydown', (e) => {
-        const isInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
-        if ((e.key === '/' || ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')))) {
-          if (isInput && document.activeElement === navInput) {
+          if (e.shiftKey) {
+            window.applySearchToCatalog(inputEl.value);
             return;
           }
-          if (!isInput) {
-            e.preventDefault();
-            navInput.focus();
-            navInput.select();
+          const chosen = rows[activeIdx >= 0 ? activeIdx : 0];
+          if (chosen && (activeIdx >= 0 || inputEl.value.trim())) {
+            window.onNavSearchResultClick(
+              e,
+              chosen.getAttribute('data-calc-id'),
+              chosen.getAttribute('data-target-url'),
+              chosen.getAttribute('data-cat')
+            );
+          } else {
+            window.applySearchToCatalog(inputEl.value);
           }
         }
+      });
+
+      document.addEventListener('click', (e) => {
+        const container = wrapEl || inputEl.parentElement;
+        if (container && !container.contains(e.target)) {
+          dropdownEl.style.display = 'none';
+        }
+      });
+
+      if (!isHubInline) {
+        window.clearNavSearch = function () {
+          inputEl.value = '';
+          renderDropdown('', true);
+          inputEl.focus();
+        };
+      } else {
+        window.clearPaworaSearch = function () {
+          inputEl.value = '';
+          if (typeof window.searchPaworaCatalog === 'function') {
+            window.searchPaworaCatalog('');
+          }
+          renderDropdown('', false);
+          inputEl.focus();
+        };
+      }
+    }
+
+    function setupAllGlassSearches() {
+      attachGlassSearchPopup({
+        inputId: 'nav-search-input',
+        wrapId: 'nav-search-wrapper',
+        clearId: 'nav-search-clear',
+        dropdownId: 'nav-search-dropdown',
+        isHubInline: false
+      });
+      attachGlassSearchPopup({
+        inputId: 'paw-hub-search',
+        wrapId: 'paw-inline-search-wrap',
+        clearId: 'paw-hub-search-clear',
+        dropdownId: 'paw-hub-search-dropdown',
+        isHubInline: true
       });
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', setup);
+      document.addEventListener('DOMContentLoaded', setupAllGlassSearches);
     } else {
-      setup();
+      setupAllGlassSearches();
     }
   })();
 
@@ -2192,7 +2564,7 @@
 
         const searchMatch = !q || text.includes(q);
         const show = catMatch && searchMatch;
-        card.style.display = show ? 'flex' : 'none';
+        card.style.setProperty('display', show ? 'flex' : 'none', 'important');
         if (show) visible++;
       });
 
@@ -2208,7 +2580,7 @@
         else if (currentFilter !== 'all') catMatch = (cat === currentFilter);
 
         const searchMatch = !q || text.includes(q);
-        link.style.display = (catMatch && searchMatch) ? 'flex' : 'none';
+        link.style.setProperty('display', (catMatch && searchMatch) ? 'flex' : 'none', 'important');
       });
 
       const noRes = document.getElementById('paw-hub-no-results');

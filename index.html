@@ -26,9 +26,9 @@
   <meta http-equiv="Expires" content="0">
 
   <!-- CSS Stylesheets -->
-  <link rel="stylesheet" href="/css/style.css?v=20261117_v73">
-  <link rel="stylesheet" href="/css/calculators.css?v=20261117_v73">
-  <link rel="stylesheet" href="/css/pawora-theme.css?v=20261201_v1">
+  <link rel="stylesheet" href="/css/style.css?v=20261205_v13">
+  <link rel="stylesheet" href="/css/calculators.css?v=20261205_v13">
+  <link rel="stylesheet" href="/css/pawora-theme.css?v=20261205_v13">
   <script>
     (function() {
       try {
@@ -45,9 +45,9 @@
         if (!key) return 'all';
         key = String(key).toLowerCase().trim();
         if (key === 'finance' || key === 'financial' || key === 'fin') return 'financial';
-        if (key === 'health' || key === 'fitness' || key === 'fit') return 'fitness';
-        if (key === 'math' || key === 'mathematics') return 'math';
-        if (key === 'utility' || key === 'utilities' || key === 'other' || key === 'everyday' || key === 'internet' || key === 'weather' || key === 'transportation' || key === 'entertainment') return 'other';
+        if (key === 'health' || key === 'fitness' || key === 'fit' || key === 'health-fitness') return 'fitness';
+        if (key === 'math' || key === 'mathematics' || key === 'math-solvers') return 'math';
+        if (key === 'utility' || key === 'utilities' || key === 'other' || key === 'everyday' || key === 'daily-utilities' || key === 'internet' || key === 'weather' || key === 'transportation' || key === 'entertainment') return 'other';
         if (key === 'standard' || key === 'scientific') return 'standard';
         if (key === 'zenith-hub' || key === 'hub' || key === 'all') return 'all';
         return key;
@@ -211,6 +211,23 @@
         }
       };
 
+      window.toggleSettings = function(e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        if (window.__appSettingsReady && typeof window.__appToggleSettings === 'function') {
+          window.__appToggleSettings(e === true);
+          return;
+        }
+        var pop = document.getElementById('settings-popover');
+        var btn = document.getElementById('settings-toggle-btn');
+        if (!pop) return;
+        var willOpen = (e === true) ? false : !pop.classList.contains('open');
+        pop.classList.toggle('open', willOpen);
+        if (btn) {
+          btn.classList.toggle('active', willOpen);
+          btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        }
+      };
+
       // Fulfill any pending suite navigation as soon as DOM content finishes parsing
       document.addEventListener('DOMContentLoaded', function() {
         if (window._pendingSuite) {
@@ -220,19 +237,20 @@
       });
     })();
   </script>
-  <!-- Structured Data: SoftwareApplication & FAQPage for Bike EMI Calculator -->
+  <!-- Structured Data: WebApplication & Homepage FAQPage -->
   <script type="application/ld+json" id="calc-software-schema-ld">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Bike EMI Calculator",
+    "@type": "WebApplication",
+    "name": "CALC• Modern Calculator",
+    "url": "https://calcmoderncalcultor.vercel.app/",
     "operatingSystem": "Any",
-    "applicationCategory": "FinanceApplication",
-    "description": "Calculate your monthly installments instantly with our free Bike EMI Calculator. Check exact interest and repayment schedules for two-wheeler, car, and personal loans.",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "45 free, audited, 100% client-side calculators for finance, health, mathematics, and daily decisions with local history and PDF export.",
     "offers": {
       "@type": "Offer",
       "price": "0",
-      "priceCurrency": "INR"
+      "priceCurrency": "USD"
     }
   }
   </script>
@@ -243,34 +261,42 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How is bike EMI calculated?",
+        "name": "Are my financial, health, and personal calculations really 100% private?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Bike EMI is calculated using the reducing-balance formula: EMI = P × r × (1 + r)^n / ((1 + r)^n - 1), where P is the principal loan amount, r is the monthly interest rate (annual rate divided by 12 and 100), and n is the tenure in months."
+          "text": "Yes. Every calculator on CALC• executes 100% locally inside your browser JavaScript runtime. Your salaries, loan balances, tax figures, and body measurements never leave your device or touch a remote server."
         }
       },
       {
         "@type": "Question",
-        "name": "Can I use this tool as a car loan EMI calculator?",
+        "name": "How accurate are the formulas used across CALC• calculators?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, absolutely. By clicking the Car Loan preset or adjusting the sliders to your vehicle's loan amount (e.g. ₹8,00,000) and tenure (e.g. 5 years), this universal EMI engine computes the exact monthly installment, interest liability, and amortization schedule for auto loans."
+          "text": "All engines follow established mathematical and clinical formulas—including reducing-balance amortization, Fisher inflation equations against MoSPI CPI benchmarks, U.S. Navy body composition equations, IOM pregnancy guidelines, and IEEE 754 double-precision floating-point arithmetic."
         }
       },
       {
         "@type": "Question",
-        "name": "Does a longer loan tenure reduce my monthly EMI?",
+        "name": "Is CALC• completely free without creating an account?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Choosing a longer tenure spreads the principal repayment across more months, resulting in a lower monthly EMI. However, interest accrues over a longer period, which increases the total cumulative interest paid over the life of the loan."
+          "text": "Yes. All 45 calculators, interactive charts, amortization schedules, favorites, and PDF exports are 100% free with zero registration, sign-up walls, or paywalls."
         }
       },
       {
         "@type": "Question",
-        "name": "What is the typical interest rate for a two-wheeler loan in India?",
+        "name": "How do Calculation History, Favorites, and PDF exports work without an account?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Two-wheeler and bike loan interest rates in India typically range from 9.5% to 18% per annum, depending on the lender, loan amount, your credit score (CIBIL), and whether the vehicle is new or pre-owned."
+          "text": "Your saved favorites, calculation history tape, theme mode, and preferred currency are stored strictly in your browser localStorage, while PDF summaries are generated locally on your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does CALC• work reliably on mobile devices and slow connections?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every calculator workspace, chart, and keypad adapts cleanly to mobile, tablet, and desktop screens and continues calculating instantaneously in your browser once loaded."
         }
       }
     ]
@@ -320,33 +346,33 @@
           <svg class="nav-tab-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"></path><line x1="8" y1="2" x2="16" y2="2"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg>
           Scientific
         </button>
-
-        <!-- Small Search Bar on Right Hand Side of Scientific Calculator -->
-        <div class="zenith-nav-search-wrap" id="nav-search-wrapper" role="search">
-          <span class="zenith-nav-search-icon" aria-hidden="true">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </span>
-          <input 
-            type="search" 
-            id="nav-search-input" 
-            class="zenith-nav-search-input" 
-            placeholder="Search tools..." 
-            autocomplete="off" 
-            autocapitalize="none" 
-            autocorrect="off" 
-            spellcheck="false"
-            aria-label="Search all calculators"
-          >
-          <span class="zenith-nav-search-shortcut" id="nav-search-shortcut">⌘K</span>
-          <button type="button" class="zenith-nav-search-clear" id="nav-search-clear" onclick="window.clearNavSearch()" style="display:none;" aria-label="Clear search">✕</button>
-
-          <!-- Floating Instant Dropdown for Live Results -->
-          <div class="zenith-nav-search-dropdown" id="nav-search-dropdown" style="display:none;" role="listbox"></div>
-        </div>
       </nav>
+
+      <!-- Global Search Bar (Desktop inline + Mobile full-width row) -->
+      <div class="zenith-nav-search-wrap" id="nav-search-wrapper" role="search">
+        <span class="zenith-nav-search-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input 
+          type="search" 
+          id="nav-search-input" 
+          class="zenith-nav-search-input" 
+          placeholder="Search 45+ calculators..." 
+          autocomplete="off" 
+          autocapitalize="none" 
+          autocorrect="off" 
+          spellcheck="false"
+          aria-label="Search all calculators"
+        >
+        <span class="zenith-nav-search-shortcut" id="nav-search-shortcut">⌘K</span>
+        <button type="button" class="zenith-nav-search-clear" id="nav-search-clear" onclick="window.clearNavSearch()" style="display:none;" aria-label="Clear search">✕</button>
+
+        <!-- Floating Instant Dropdown for Live Results -->
+        <div class="zenith-nav-search-dropdown" id="nav-search-dropdown" style="display:none;" role="listbox"></div>
+      </div>
 
       <!-- Header Actions (Bold pill buttons, centered vertically) -->
       <div class="header-actions">
@@ -369,7 +395,7 @@
 
       <!-- Settings Dropdown Container -->
       <div class="settings-anchor-wrap">
-        <button class="header-settings-btn" id="settings-toggle-btn" title="Preferences & Settings" aria-label="Settings" aria-expanded="false" aria-haspopup="true">
+        <button class="header-settings-btn" id="settings-toggle-btn" type="button" onclick="window.toggleSettings && window.toggleSettings(event)" title="Preferences & Settings" aria-label="Settings" aria-expanded="false" aria-haspopup="true">
           <svg class="settings-gear-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -447,7 +473,7 @@
                 <div class="settings-row-desc">Default currency across financial calculators</div>
               </div>
               <div class="settings-select-wrap">
-                <select id="global-currency-select" class="settings-currency-select" title="Select Global Currency" onchange="window.FinancialCalcs?.setCurrency(this.value)">
+                <select id="global-currency-select" class="settings-currency-select" title="Select Global Currency">
                   <option value="$">$ USD (US Dollar)</option>
                   <option value="₹" selected>₹ INR (Indian Rupee)</option>
                   <option value="€">€ EUR (Euro)</option>
@@ -643,10 +669,11 @@
           </div>
 
           <div class="paw-catalog-controls-right">
-            <div class="paw-inline-search">
+            <div class="paw-inline-search" id="paw-inline-search-wrap" role="search">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="search" id="paw-hub-search" placeholder="Filter all 45 tools..." oninput="window.searchPaworaCatalog(this.value)" autocomplete="off" aria-label="Filter all 45 calculators">
-              <button type="button" id="paw-hub-search-clear" onclick="window.clearPaworaSearch()" style="display:none;position:absolute;right:10px;color:#71717A;font-size:0.8rem;" aria-label="Clear filter">✕</button>
+              <input type="search" id="paw-hub-search" placeholder="Search or filter 45 tools..." autocomplete="off" spellcheck="false" aria-label="Search all 45 calculators">
+              <button type="button" id="paw-hub-search-clear" onclick="window.clearPaworaSearch()" style="display:none;position:absolute;right:10px;color:#71717A;font-size:0.8rem;z-index:2;" aria-label="Clear filter">✕</button>
+              <div class="zenith-nav-search-dropdown paw-search-dropdown" id="paw-hub-search-dropdown" style="display:none;" role="listbox"></div>
             </div>
             <div class="view-mode-pill-group">
               <button type="button" class="view-mode-btn paw-view-btn active" data-mode="grid" onclick="window.setPawHubViewMode('grid', this)" title="Studio Card Grid">Grid</button>
@@ -1860,58 +1887,205 @@
         </div>
       </section>
 
-      <!-- 4. USER LOVE / COMMUNITY TESTIMONIALS -->
-      <section class="paw-section" id="paw-hub-reviews">
+      <!-- 4B. TRENDING & POPULAR CALCULATORS GRID -->
+      <section class="paw-section" id="paw-trending-section">
         <div class="paw-section-header">
-          <span class="paw-eyebrow">USER LOVE</span>
-          <h2 class="paw-section-title">From our user community</h2>
-          <p class="paw-section-subtitle">The tools that make everyday financial, academic, and health calculations effortless.</p>
+          <span class="paw-eyebrow">TRENDING &amp; POPULAR</span>
+          <h2 class="paw-section-title">Most-used calculators this week</h2>
+          <p class="paw-section-subtitle">Jump straight into our high-demand financial, salary, home equity, and body composition tools.</p>
         </div>
 
-        <div class="paw-reviews-grid">
-          <div class="paw-review-card">
+        <div class="paw-trending-grid">
+          <a class="paw-trending-card" href="/financial/bike-emi-calculator" onclick="openZenithCalc('financial', 'sec-loan-calc'); return false;">
             <div>
-              <div class="paw-stars">★★★★★</div>
-              <p class="paw-review-quote">“Beautifully clean and ridiculously fast. The HELOC payment shock chart and 8th Pay Commission salary breakdown saved me hours of spreadsheet work.”</p>
-            </div>
-            <div class="paw-review-author">
-              <span class="paw-review-avatar">ER</span>
-              <div>
-                <div class="paw-review-name">Elena R.</div>
-                <div class="paw-review-role">Verified user · Financial Analyst</div>
+              <div class="paw-trending-top">
+                <span class="paw-trending-badge">Finance</span>
+                <span class="paw-trending-arrow" aria-hidden="true">&rarr;</span>
               </div>
+              <h3 class="paw-trending-title">Loan &amp; Bike EMI Calculator</h3>
+              <p class="paw-trending-desc">Reducing-balance monthly installments, interest breakdown &amp; annual schedule.</p>
             </div>
+          </a>
+
+          <a class="paw-trending-card" href="/financial/salary-calculator" onclick="openZenithCalc('financial', 'sec-salary-calc'); return false;">
+            <div>
+              <div class="paw-trending-top">
+                <span class="paw-trending-badge">Finance</span>
+                <span class="paw-trending-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+              <h3 class="paw-trending-title">In-Hand Salary Calculator</h3>
+              <p class="paw-trending-desc">CTC-to-net take-home pay, ADP paycheck deductions &amp; 8th Pay Commission projections.</p>
+            </div>
+          </a>
+
+          <a class="paw-trending-card" href="/financial/inflation-calculator" onclick="openZenithCalc('financial', 'sec-inflation-calc'); return false;">
+            <div>
+              <div class="paw-trending-top">
+                <span class="paw-trending-badge">Finance</span>
+                <span class="paw-trending-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+              <h3 class="paw-trending-title">Inflation Calculator</h3>
+              <p class="paw-trending-desc">Measure future purchasing power erosion &amp; real CPI-adjusted investment returns.</p>
+            </div>
+          </a>
+
+          <a class="paw-trending-card" href="/financial/heloc-calculator" onclick="openZenithCalc('financial', 'sec-heloc-calc'); return false;">
+            <div>
+              <div class="paw-trending-top">
+                <span class="paw-trending-badge">Finance</span>
+                <span class="paw-trending-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+              <h3 class="paw-trending-title">HELOC Calculator</h3>
+              <p class="paw-trending-desc">Compare interest-only draw payments against amortized repayment payment shock.</p>
+            </div>
+          </a>
+
+          <a class="paw-trending-card" href="/fitness/body-fat-calculator" onclick="openZenithCalc('fitness', 'sec-bf-calc'); return false;">
+            <div>
+              <div class="paw-trending-top">
+                <span class="paw-trending-badge">Health</span>
+                <span class="paw-trending-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+              <h3 class="paw-trending-title">Body Fat Calculator</h3>
+              <p class="paw-trending-desc">U.S. Navy tape circumference &amp; BMI body composition fat vs. lean mass estimator.</p>
+            </div>
+          </a>
+
+          <a class="paw-trending-card" href="/financial/sip-calculator" onclick="openZenithCalc('financial', 'sec-sip-calc'); return false;">
+            <div>
+              <div class="paw-trending-top">
+                <span class="paw-trending-badge">Finance</span>
+                <span class="paw-trending-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+              <h3 class="paw-trending-title">SIP Investment Calculator</h3>
+              <p class="paw-trending-desc">Project long-term mutual fund compounding wealth with step-up precision.</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="paw-trending-cta-wrap">
+          <button type="button" class="paw-btn-obsidian" onclick="window.filterPaworaCatalog && window.filterPaworaCatalog('all'); window.scrollToHubSection && window.scrollToHubSection('paw-hub-catalog-section');">
+            <span>Explore All 45 Calculators</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4C. HOW CALC WORKS (3-STEP WORKFLOW STRIP) -->
+      <section class="paw-steps-section">
+        <div class="paw-section" id="paw-how-it-works">
+          <div class="paw-section-header">
+            <span class="paw-eyebrow">HOW CALC WORKS</span>
+            <h2 class="paw-section-title">Three steps to verified clarity</h2>
           </div>
 
-          <div class="paw-review-card">
-            <div>
-              <div class="paw-stars">★★★★★</div>
-              <p class="paw-review-quote">“Having all 45 tools in one distraction-free place without popups or tracking is refreshing. I use the GPA, statistics, and 3D volume solvers every week.”</p>
-            </div>
-            <div class="paw-review-author">
-              <span class="paw-review-avatar" style="background:#3F3F46;">MT</span>
-              <div>
-                <div class="paw-review-name">Marcus T.</div>
-                <div class="paw-review-role">Verified user · Engineering Student</div>
+          <div class="paw-steps-strip">
+            <div class="paw-step-box">
+              <div class="paw-step-num-pill">
+                <span class="paw-step-num-badge">01</span>
+                <span>Step One</span>
               </div>
+              <h3 class="paw-step-heading">Choose a Verified Tool</h3>
+              <p class="paw-step-copy">Browse 45 audited finance, health, math, and utility calculators—or press ⌘K to jump straight to any formula.</p>
             </div>
-          </div>
 
-          <div class="paw-review-card">
-            <div>
-              <div class="paw-stars">★★★★★</div>
-              <p class="paw-review-quote">“Everything updates live as you type and feels effortless on mobile. The Body Fat, Protein, and Fuel Cost calculators are my daily go-tos.”</p>
-            </div>
-            <div class="paw-review-author">
-              <span class="paw-review-avatar" style="background:#57534E;">SL</span>
-              <div>
-                <div class="paw-review-name">Sophia L.</div>
-                <div class="paw-review-role">Verified user · Fitness Coach</div>
+            <div class="paw-step-box">
+              <div class="paw-step-num-pill">
+                <span class="paw-step-num-badge">02</span>
+                <span>Step Two</span>
               </div>
+              <h3 class="paw-step-heading">Calculate 100% Locally in Browser</h3>
+              <p class="paw-step-copy">Adjust sliders and inputs in real time. Every calculation runs strictly inside your browser runtime with zero server uploads.</p>
+            </div>
+
+            <div class="paw-step-box">
+              <div class="paw-step-num-pill">
+                <span class="paw-step-num-badge">03</span>
+                <span>Step Three</span>
+              </div>
+              <h3 class="paw-step-heading">Save History or Export PDF</h3>
+              <p class="paw-step-copy">Bookmark go-to calculators in Favorites, revisit local calculation history, or export a clean formatted PDF report.</p>
             </div>
           </div>
         </div>
       </section>
+
+      <!-- 4D. HOMEPAGE SEO FAQ ACCORDION -->
+      <section class="paw-section" id="paw-home-faq">
+        <div class="paw-section-header">
+          <span class="paw-eyebrow">QUESTIONS &amp; ANSWERS</span>
+          <h2 class="paw-section-title">Frequently asked questions</h2>
+          <p class="paw-section-subtitle">Everything you need to know about browser privacy, mathematical standards, and offline reliability.</p>
+        </div>
+
+        <div class="paw-home-faq-wrap">
+          <div class="seo-faqs-container">
+            <details class="seo-faq-item" open>
+              <summary class="seo-faq-question">
+                <span>1. Are my financial, health, and personal calculations really 100% private?</span>
+                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="seo-faq-answer">
+                <p>Yes. Every calculator on CALC&bull; executes 100% locally inside your browser JavaScript runtime. Your salaries, loan balances, tax figures, and body measurements never leave your device or touch a remote server.</p>
+              </div>
+            </details>
+
+            <details class="seo-faq-item">
+              <summary class="seo-faq-question">
+                <span>2. How accurate are the formulas used across CALC&bull; calculators?</span>
+                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="seo-faq-answer">
+                <p>All engines follow established mathematical and clinical formulas—including reducing-balance amortization, Fisher inflation equations against MoSPI CPI benchmarks, U.S. Navy body composition equations, IOM pregnancy guidelines, and IEEE 754 double-precision arithmetic. See our <a href="/methodology" onclick="if(window.navigateToPage){navigateToPage('methodology');return false;}" style="text-decoration:underline;color:inherit;font-weight:600;">Formula &amp; Accuracy Standards</a> for full documentation.</p>
+              </div>
+            </details>
+
+            <details class="seo-faq-item">
+              <summary class="seo-faq-question">
+                <span>3. Is CALC&bull; completely free without creating an account?</span>
+                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="seo-faq-answer">
+                <p>Yes. All 45 calculators, interactive charts, amortization schedules, favorites, and PDF exports are 100% free with zero registration, sign-up walls, or paywalls.</p>
+              </div>
+            </details>
+
+            <details class="seo-faq-item">
+              <summary class="seo-faq-question">
+                <span>4. How do Calculation History, Favorites, and PDF exports work without an account?</span>
+                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="seo-faq-answer">
+                <p>Your saved favorites, calculation history tape, Day/Night theme mode, and preferred currency are saved strictly in your browser&rsquo;s <code>localStorage</code>, while PDF summaries are generated locally on your device.</p>
+              </div>
+            </details>
+
+            <details class="seo-faq-item">
+              <summary class="seo-faq-question">
+                <span>5. Does CALC&bull; work cleanly on mobile devices and slow connections?</span>
+                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="seo-faq-answer">
+                <p>Yes. Every calculator workspace, chart, and keypad adapts seamlessly to mobile, tablet, and desktop screens and continues calculating instantaneously in your browser once loaded.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4E. REQUEST A CALCULATOR BANNER -->
+      <div class="paw-request-wrap" id="paw-request-banner">
+        <div class="paw-request-banner">
+          <div>
+            <h3 class="paw-request-title">Need a custom calculator?</h3>
+            <p class="paw-request-sub">Suggest a tool for our next release&mdash;our engineering team reviews every formula request.</p>
+          </div>
+          <a href="/contact" class="paw-request-cta" onclick="if(window.navigateToPage){navigateToPage('contact');return false;}">
+            <span>Request a Calculator</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
 
       <!-- 5. NEWSLETTER / PRODUCT UPDATES BOX -->
       <div class="paw-newsletter-wrap" id="paw-hub-newsletter">
@@ -2082,7 +2256,6 @@
           <div>
             <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.35rem;">
               <h2 class="section-heading" style="font-size:1.35rem; margin-bottom:0;">Financial Calculators Suite</h2>
-              <span class="zenith-count-capsule" style="background:#2563eb; color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 2px 6px rgba(37,99,235,0.3);">7 Calculators Active</span>
               <span class="zenith-count-capsule" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 0 0 2px rgba(37,99,235,0.25), 0 2px 6px rgba(37,99,235,0.3);">7 Precision Financial Tools</span>
             </div>
             <p class="section-subtext">Institutional financial suite: Loan & EMI, HELOC, Salary & Wage conversion, Inflation, ROI & Profit Margin, SIP Investment, and Sale Price Discount.</p>
@@ -2140,61 +2313,6 @@
         </div>
 
           <div class="calc-page-layout">
-
-        <!-- Left Column: Vertical Directory Sidebar -->
-        <aside class="calc-directory-sidebar">
-          <div class="sidebar-sticky-inner">
-            <div class="sidebar-header">
-              <div class="sidebar-title-row">
-                <span class="sidebar-title">Directory</span>
-                <span class="sidebar-count-badge">7</span>
-              </div>
-              <div class="sidebar-search-wrap">
-                <span class="sidebar-search-icon" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                </span>
-                <input 
-                  type="text" 
-                  class="sidebar-search-input" 
-                  placeholder="Quick filter..."
-                  oninput="filterSidebarList(this, 'financial')"
-                  id="sidebar-search-financial"
-                  autocomplete="off"
-                >
-              </div>
-            </div>
-            <nav class="sidebar-nav-list" id="sidebar-list-financial">
-          <a class="sidebar-calc-item" data-calc-id="sec-loan-calc" data-fin-group="loans other" href="/financial/bike-emi-calculator" title="Bike EMI Calculator" onclick="FinancialCalcs.openCalculator('sec-loan-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Bike EMI Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-inflation-calc" data-fin-group="currency other" href="/financial/inflation-calculator" data-keywords="inflation calculator, inflation calculator india, future value of money calculator, purchasing power calculator, CPI inflation calculator India, rupee value over time, inflation adjusted return calculator, historical inflation rate in India, CAGR inflation formula, consumer price index, rbi inflation target, cpi inflation, mospi cpi" title="Inflation Calculator India – Future Value &amp; Purchasing Power" onclick="FinancialCalcs.openCalculator('sec-inflation-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Inflation Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-heloc-calc" href="/financial/heloc-calculator" data-fin-group="new loans real-estate"  title="HELOC Calculator – Monthly Draw &amp; Repayment Payment Estimator" onclick="FinancialCalcs.openCalculator('sec-heloc-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">HELOC Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-salary-calc" data-fin-group="new tax-salary tax-sales loans"  title="Salary Calculator" onclick="FinancialCalcs.openCalculator('sec-salary-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Salary Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-roi-calc" data-fin-group="investments"  title="ROI Calculator" onclick="FinancialCalcs.openCalculator('sec-roi-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">ROI Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-sip-calc" data-fin-group="investments" href="/financial/sip-calculator" title="SIP Investment Calculator" onclick="FinancialCalcs.openCalculator('sec-sip-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">SIP Investment Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-disc-calc" data-fin-group="tax-sales" href="/financial/price-discount-calculator" title="Sale Price Discount Calculator" onclick="FinancialCalcs.openCalculator('sec-disc-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Sale Price Discount</span>
-          </a>
-            </nav>
-          </div>
-        </aside>
 
         <!-- Right Column: Main Content Area -->
         <div class="calc-directory-main">
@@ -4150,6 +4268,7 @@
         </div>           
     
 
+
   </main>
           </div> <!-- /.calc-detail-body-layout -->
         <!-- /#fin-detail-view -->
@@ -4214,57 +4333,6 @@
         </div>
 
           <div class="calc-page-layout">
-
-        <!-- Left Column: Vertical Directory Sidebar -->
-        <aside class="calc-directory-sidebar">
-          <div class="sidebar-sticky-inner">
-            <div class="sidebar-header">
-              <div class="sidebar-title-row">
-                <span class="sidebar-title">Directory</span>
-                <span class="sidebar-count-badge">6</span>
-              </div>
-              <div class="sidebar-search-wrap">
-                <span class="sidebar-search-icon" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                </span>
-                <input 
-                  type="text" 
-                  class="sidebar-search-input" 
-                  placeholder="Quick filter..."
-                  oninput="filterSidebarList(this, 'fitness')"
-                  id="sidebar-search-fitness"
-                  autocomplete="off"
-                >
-              </div>
-            </div>
-            <nav class="sidebar-nav-list" id="sidebar-list-fitness">
-          <a class="sidebar-calc-item" data-calc-id="sec-bf-calc" data-fit-group="fitness body" data-keywords="body fat navy method adipose lean mass circumference neck waist hip composition percentage" title="Body Fat % (US Navy Method)" onclick="FitnessCalcs.openCalculator('sec-bf-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Body Fat % (US Navy Method)</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-pregnancy-weight-calc" data-fit-group="pregnancy maternity" data-keywords="pregnancy weight gain calculator iom acog pre-pregnancy bmi singleton twins recommended weight targets" title="Pregnancy Weight Gain" onclick="FitnessCalcs.openCalculator('sec-pregnancy-weight-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Pregnancy Weight Gain</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-ovulation-calc" data-fit-group="pregnancy fertility" data-keywords="ovulation calculator fertile window peak fertility luteal phase get pregnant lh surge calendar" title="Ovulation Calculator" onclick="FitnessCalcs.openCalculator('sec-ovulation-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Ovulation Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-period-calc" data-fit-group="pregnancy fertility" data-keywords="period calculator menstrual cycle tracker period predictor pms follicular luteal ovulation days" title="Period Calculator" onclick="FitnessCalcs.openCalculator('sec-period-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Period Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-protein-calc" data-fit-group="fitness nutrition" data-keywords="protein calculator protein intake muscle building hypertrophy rda issn athlete" title="Protein Calculator" onclick="FitnessCalcs.openCalculator('sec-protein-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Protein Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-bsa-calc" data-fit-group="fitness body" data-keywords="body surface area calculator bsa mosteller dubois haycock boyd gehan oncology dosing" title="Body Surface Area (BSA)" onclick="FitnessCalcs.openCalculator('sec-bsa-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Body Surface Area (BSA)</span>
-          </a>
-            </nav>
-          </div>
-        </aside>
 
         <!-- Right Column: Main Content Area -->
         <div class="calc-directory-main">
@@ -5660,7 +5728,7 @@
           <div>
             <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.35rem;">
               <h2 class="section-heading" style="font-size:1.35rem; margin-bottom:0;">Math Tools & Solvers Suite</h2>
-              <span class="zenith-count-capsule" id="math-count-badge" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 0 0 2px rgba(37,99,235,0.25), 0 2px 6px rgba(37,99,235,0.3);">21 Advanced Math Solvers</span>
+              <span class="zenith-count-capsule" id="math-count-badge" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 0 0 2px rgba(37,99,235,0.25), 0 2px 6px rgba(37,99,235,0.3);">22 Math & Geometry Solvers</span>
             </div>
             <p class="section-subtext">Advanced solvers for Scientific formulas, Percentages, Binary & Hex arithmetic, Half-Life decay, Logarithms, Ratios, Roots, LCM, GCF, Factors, Scientific Notation, and Statistics.</p>
           </div>
@@ -5707,121 +5775,6 @@
         </div>
 
           <div class="calc-page-layout">
-
-        <!-- Left Column: Vertical Directory Sidebar -->
-        <aside class="calc-directory-sidebar">
-          <div class="sidebar-sticky-inner">
-            <div class="sidebar-header">
-              <div class="sidebar-title-row">
-                <span class="sidebar-title">Directory</span>
-                <span class="sidebar-count-badge">22</span>
-              </div>
-              <div class="sidebar-search-wrap">
-                <span class="sidebar-search-icon" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                </span>
-                <input 
-                  type="text" 
-                  class="sidebar-search-input" 
-                  placeholder="Quick filter..."
-                  oninput="filterSidebarList(this, 'math')"
-                  id="sidebar-search-math"
-                  autocomplete="off"
-                >
-              </div>
-            </div>
-            <nav class="sidebar-nav-list" id="sidebar-list-math">
-          <a class="sidebar-calc-item" data-calc-id="sec-pct-calc" data-math-group="math arithmetic" data-keywords="percentage percent ratio increase decrease difference discount what is x of y arithmetic formulas" title="Percentage Calculator (3-in-1 Suite)" onclick="MathCalcs.openCalculator('sec-pct-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Percentage Calculator (3-in-1 Suite)</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-gcd-calc" data-math-group="math theory" data-keywords="gcd lcm greatest common divisor least common multiple prime factorization euclidean algorithm numbers factors" title="GCD & LCM Solver" onclick="MathCalcs.openCalculator('sec-gcd-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">GCD & LCM Solver</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-stats-calc" data-math-group="math theory" data-keywords="statistics stats mean median mode range sum sample variance standard deviation population data analysis" title="Statistics & Data Analyzer" onclick="MathCalcs.openCalculator('sec-stats-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Statistics & Data Analyzer</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-sci-calc" data-math-group="math scientific" data-keywords="scientific calculator trig sin cos tan log ln sqrt radians degrees functions" title="Scientific Calculator" onclick="MathCalcs.openCalculator('sec-sci-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Scientific Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-binary-calc" data-math-group="math cs" data-keywords="binary calculator base 2 bitwise and or xor not shift two complement bit logic computer science" title="Binary Calculator" onclick="MathCalcs.openCalculator('sec-binary-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Binary Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-hex-calc" data-math-group="math cs" data-keywords="hex calculator hexadecimal base 16 hex math memory addresses color codes" title="Hex Calculator" onclick="MathCalcs.openCalculator('sec-hex-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Hex Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-half-life-calc" data-math-group="math scientific" data-keywords="half life calculator radioactive decay isotope carbon 14 kinetics pharmacology elimination" title="Half-Life Calculator" onclick="MathCalcs.openCalculator('sec-half-life-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Half-Life Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-log-calc" data-math-group="math algebra" data-keywords="log calculator logarithm natural log ln common log log10 binary log log2 base" title="Log Calculator" onclick="MathCalcs.openCalculator('sec-log-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Log Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-ratio-calc" data-math-group="math arithmetic" data-keywords="ratio calculator proportion aspect ratio 16:9 scale simplify lowest terms golden ratio" title="Ratio Calculator" onclick="MathCalcs.openCalculator('sec-ratio-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Ratio Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-root-calc" data-math-group="math algebra" data-keywords="root calculator square root cube root radical simplification nth root" title="Root Calculator" onclick="MathCalcs.openCalculator('sec-root-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Root Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-lcm-calc" data-math-group="math theory" data-keywords="lcm calculator least common multiple lowest common multiple prime factors numbers" title="Least Common Multiple (LCM)" onclick="MathCalcs.openCalculator('sec-lcm-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Least Common Multiple (LCM)</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-gcf-calc" data-math-group="math theory" data-keywords="gcf calculator hcf greatest common factor divisor euclidean algorithm prime" title="Greatest Common Factor (GCF / HCF)" onclick="MathCalcs.openCalculator('sec-gcf-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Greatest Common Factor (GCF / HCF)</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-factor-calc" data-math-group="math theory" data-keywords="factor calculator all factors divisors prime factorization perfect abundant composite" title="Factor Calculator" onclick="MathCalcs.openCalculator('sec-factor-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Factor Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-sci-notation-calc" data-math-group="math scientific" data-keywords="scientific notation calculator standard form engineering notation e-notation powers of ten" title="Scientific Notation Calculator" onclick="MathCalcs.openCalculator('sec-sci-notation-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Scientific Notation Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-volume-calc" data-math-group="math geometry" data-keywords="volume 3d sphere cylinder cone cube cuboid pyramid ellipsoid cubic capacity liters gallons" title="Volume Calculator" onclick="MathCalcs.openCalculator('sec-volume-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Volume Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-slope-calc" data-math-group="math geometry" data-keywords="slope gradient point slope intercept rise run delta x delta y inclination grade perpendicular" title="Slope Calculator" onclick="MathCalcs.openCalculator('sec-slope-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Slope Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-area-calc" data-math-group="math geometry" data-keywords="area 2d rectangle circle triangle trapezoid polygon regular ellipse sector square feet acres" title="Area Calculator" onclick="MathCalcs.openCalculator('sec-area-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Area Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-distance-calc" data-math-group="math geometry" data-keywords="distance 2d 3d coordinates euclidean manhattan midpoint cartesian vector length" title="Distance Calculator" onclick="MathCalcs.openCalculator('sec-distance-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Distance Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-circle-calc" data-math-group="math geometry" data-keywords="circle radius diameter circumference area sector arc length chord segment angle" title="Circle Calculator" onclick="MathCalcs.openCalculator('sec-circle-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Circle Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-surface-area-calc" data-math-group="math geometry" data-keywords="surface area total lateral base sphere cylinder cone cube cuboid pyramid capsule" title="Surface Area Calculator" onclick="MathCalcs.openCalculator('sec-surface-area-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Surface Area Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-pythagorean-calc" data-math-group="math geometry" data-keywords="pythagorean theorem pythagoras a2 b2 c2 hypotenuse legs right triangle triple primitive" title="Pythagorean Theorem Calculator" onclick="MathCalcs.openCalculator('sec-pythagorean-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Pythagorean Theorem Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-right-triangle-calc" data-math-group="math geometry" data-keywords="right triangle trigonometry hypotenuse sine cosine tangent alpha beta altitude area perimeter" title="Right Triangle Calculator" onclick="MathCalcs.openCalculator('sec-right-triangle-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Right Triangle Calculator</span>
-          </a>
-            </nav>
-          </div>
-        </aside>
 
         <!-- Right Column: Main Content Area -->
         <div class="calc-directory-main">
@@ -5960,7 +5913,7 @@
                 </div>
               </div>
               <h3 class="box-title">Log Calculator</h3>
-              <p class="box-description">Solve natural logarithms ($ln$), common logarithms ($log_{10}$), binary logarithms ($log_2$), and custom base logs with antilog verification.</p>
+              <p class="box-description">Solve natural logarithms (ln), common logarithms (log₁₀), binary logarithms (log₂), and custom base logs with antilog verification.</p>
               <div class="box-tags-row">
                 <span class="box-tag">Natural Log (ln)</span>
                 <span class="box-tag">Common Log (log10)</span>
@@ -5982,7 +5935,7 @@
                 </div>
               </div>
               <h3 class="box-title">Ratio Calculator</h3>
-              <p class="box-description">Solve proportions $A : B = C : D$, simplify ratios to lowest terms, scale ratios up/down, and compute display aspect ratios (16:9, 4:3).</p>
+              <p class="box-description">Solve proportions A : B = C : D, simplify ratios to lowest terms, scale ratios up/down, and compute display aspect ratios (16:9, 4:3).</p>
               <div class="box-tags-row">
                 <span class="box-tag">Proportions Solver</span>
                 <span class="box-tag">Lowest Terms</span>
@@ -6004,7 +5957,7 @@
                 </div>
               </div>
               <h3 class="box-title">Root Calculator</h3>
-              <p class="box-description">Compute square roots, cube roots, and general $n$-th roots with automatic simplified radical form extraction ($sqrt{72} = 6sqrt{2}$).</p>
+              <p class="box-description">Compute square roots, cube roots, and general n-th roots with automatic simplified radical form extraction (√72 = 6√2).</p>
               <div class="box-tags-row">
                 <span class="box-tag">Square & Cube Root</span>
                 <span class="box-tag">N-th Root Degree</span>
@@ -6092,7 +6045,7 @@
                 </div>
               </div>
               <h3 class="box-title">Scientific Notation Calculator</h3>
-              <p class="box-description">Convert decimals to standard scientific notation ($a 	imes 10^b$), engineering notation, E-notation, and metric SI prefixes.</p>
+              <p class="box-description">Convert decimals to standard scientific notation (a × 10ᵇ), engineering notation, E-notation, and metric SI prefixes.</p>
               <div class="box-tags-row">
                 <span class="box-tag">Standard Form</span>
                 <span class="box-tag">Engineering Notation</span>
@@ -7278,7 +7231,7 @@
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Scientific Notation Calculator</h2>
-              <span class="panel-subtitle">Convert decimal numbers to standard scientific notation ($a \times 10^b$), engineering notation, E-notation, and metric SI prefixes</span>
+              <span class="panel-subtitle">Convert decimal numbers to standard scientific notation (<em>a</em> &times; 10<sup>b</sup>), engineering notation, E-notation, and metric SI prefixes</span>
             </div>
           </div>
           <div class="calc-split-layout">
@@ -8105,65 +8058,6 @@
         </div>
 
           <div class="calc-page-layout">
-
-        <!-- Left Column: Vertical Directory Sidebar -->
-        <aside class="calc-directory-sidebar">
-          <div class="sidebar-sticky-inner">
-            <div class="sidebar-header">
-              <div class="sidebar-title-row">
-                <span class="sidebar-title">Directory</span>
-                <span class="sidebar-count-badge">8</span>
-              </div>
-              <div class="sidebar-search-wrap">
-                <span class="sidebar-search-icon" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                </span>
-                <input 
-                  type="text" 
-                  class="sidebar-search-input" 
-                  placeholder="Quick filter..."
-                  oninput="filterSidebarList(this, 'other')"
-                  id="sidebar-search-other"
-                  autocomplete="off"
-                >
-              </div>
-            </div>
-            <nav class="sidebar-nav-list" id="sidebar-list-other">
-          <a class="sidebar-calc-item" data-calc-id="sec-gpa-calc" data-other-group="other everyday general" data-keywords="gpa grade point average college university school weighted 4.0 scale semester credits letter grades academic" title="College & School GPA Calculator" onclick="OtherCalcs.openCalculator('sec-gpa-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">College & School GPA Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-stair-calc" data-other-group="other housing" data-keywords="stair calculator staircase calculator riser height tread depth stringer length stair angle rise and run building code 7-11 rule" title="Stair Calculator" onclick="OtherCalcs.openCalculator('sec-stair-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Stair Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-gravel-calc" data-other-group="other housing" data-keywords="gravel calculator crushed stone calculator tons of gravel driveway gravel aggregate calculator cubic yards base rock" title="Gravel Calculator" onclick="OtherCalcs.openCalculator('sec-gravel-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Gravel Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-density-calc" data-other-group="other measurements" data-keywords="density calculator rho m v mass volume material density specific gravity g/cm3 kg/m3 lb/ft3" title="Density Calculator" onclick="OtherCalcs.openCalculator('sec-density-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Density Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-grade-calc" data-other-group="other everyday general" data-keywords="grade calculator final grade calculator required exam score weighted grade course grade college high school letter grade" title="Grade Calculator" onclick="OtherCalcs.openCalculator('sec-grade-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Grade Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-bra-size-calc" data-other-group="other everyday general" data-keywords="bra size calculator cup size band size abtf bra fitting sister sizes international bra size us uk eu au measurement" title="Bra Size Calculator" onclick="OtherCalcs.openCalculator('sec-bra-size-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Bra Size Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-fuel-cost-calc" data-other-group="other transportation" data-keywords="fuel cost calculator road trip gas price trip expense carpool split gallons liters cost per mile" title="Fuel Cost Calculator" onclick="OtherCalcs.openCalculator('sec-fuel-cost-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Fuel Cost Calculator</span>
-          </a>
-          <a class="sidebar-calc-item" data-calc-id="sec-mileage-calc" data-other-group="other transportation" data-keywords="mileage calculator irs mileage business mileage deduction commute travel tax savings standard mileage rate" title="Mileage Calculator" onclick="OtherCalcs.openCalculator('sec-mileage-calc')">
-            <span class="sidebar-calc-dot"></span>
-            <span class="sidebar-calc-name">Mileage Calculator</span>
-          </a>
-            </nav>
-          </div>
-        </aside>
 
         <!-- Right Column: Main Content Area -->
         <div class="calc-directory-main">
@@ -9229,221 +9123,246 @@
 
   
 
-<!-- ======================================================================
-         STANDALONE PAGE VIEW 1: ABOUT US (/about-us)
+    <!-- ======================================================================
+         STANDALONE PAGE VIEW 1: ABOUT US (/about)
          ====================================================================== -->
     <section class="view-section page-view-section" id="view-page-about">
-      <div class="page-header-banner">
-        <button class="page-back-btn" onclick="window.backToPreviousView()" type="button">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Back to Calculators</span>
-        </button>
-        <div class="page-header-center">
-          <h2>About CALC&bull;</h2>
-        </div>
-        <button class="page-close-btn" onclick="window.backToPreviousView()" type="button" title="Close and return">
-          &times;
-        </button>
-      </div>
-
-      <div class="page-content-card">
-        <h1 class="page-title">Precision Math. Universal Access. Absolute Privacy.</h1>
-        <div class="page-meta-badge">Founded 2026 &bull; Nashik, Maharashtra &bull; 100% Client-Side Engine</div>
-        <p class="page-intro-text">
-          Founded in <strong>2026</strong> in <strong>Nashik, Maharashtra</strong>, <strong>CALC&bull;</strong> was established by a collaborative collective of software engineers, financial quantitative analysts, and health sciences researchers. Our vision was straightforward yet uncompromising: build a modern, lightning-fast suite of high-precision calculations that respects user privacy without compromise.
-        </p>
-
-        <div class="legal-highlights-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-bottom:1.75rem;">
-          <div class="legal-highlight-card" style="padding:1.25rem; border-radius:12px; background:rgba(37,99,235,0.05); border:1px solid rgba(37,99,235,0.12);">
-            <div class="highlight-num" style="font-size:1.8rem; font-weight:800; color:#2563eb;">44+</div>
-            <div class="highlight-label" style="font-weight:700; color:#1e293b; margin:0.3rem 0;">Engineered Calculators</div>
-            <p style="font-size:0.88rem; color:#64748b; line-height:1.5; margin:0;">Covering consumer loans, clinical fitness metrics, college tuition, STEM algebra, and everyday conversions.</p>
-          </div>
-          <div class="legal-highlight-card" style="padding:1.25rem; border-radius:12px; background:rgba(16,185,129,0.05); border:1px solid rgba(16,185,129,0.12);">
-            <div class="highlight-num" style="font-size:1.8rem; font-weight:800; color:#10b981;">100%</div>
-            <div class="highlight-label" style="font-weight:700; color:#1e293b; margin:0.3rem 0;">Client-Side Privacy</div>
-            <p style="font-size:0.88rem; color:#64748b; line-height:1.5; margin:0;">Every single equation executes within your browser's local sandbox. No loan amounts, salaries, or health metrics are ever transmitted to remote servers.</p>
-          </div>
-          <div class="legal-highlight-card" style="padding:1.25rem; border-radius:12px; background:rgba(99,102,241,0.05); border:1px solid rgba(99,102,241,0.12);">
-            <div class="highlight-num" style="font-size:1.8rem; font-weight:800; color:#6366f1;">IEEE 754</div>
-            <div class="highlight-label" style="font-weight:700; color:#1e293b; margin:0.3rem 0;">Precision Standards</div>
-            <p style="font-size:0.88rem; color:#64748b; line-height:1.5; margin:0;">Guaranteed compliance with standard floating-point arithmetic, verified against official federal and clinical benchmarks.</p>
-          </div>
-        </div>
-
-        <div class="page-section-box">
-          <h3>Engineering Philosophy &amp; Architecture</h3>
-          <p>
-            Traditional calculator websites rely on heavy server-side redirects, invasive ad-tracking networks, and bloated tracking telemetry. CALC&bull; rejects that model completely. Our platform is built on an ultra-optimized client-side Single Page Application architecture. Equations execute in sub-millisecond speeds, operate offline, and require zero user accounts or subscriptions.
+            <div class="page-content-card">
+        <!-- Hero Section -->
+        <div class="about-hero-block">
+          <span class="about-eyebrow">ABOUT CALC STUDIO</span>
+          <h1 class="about-hero-h1">Built for Instant Clarity and Complete Privacy.</h1>
+          <p class="about-hero-sub">
+            CALC is a modern online calculator studio bringing together 45+ audited financial, health, math, daily utility, and scientific calculators inside one fast, free, and distraction-free client-side workspace.
           </p>
         </div>
 
-        <div class="page-section-box">
-          <h3>Headquarters &amp; Engineering Center</h3>
-          <p>
-            <strong>Location:</strong> City Centre, Nashik, Maharashtra 422002, India.<br>
-            <strong>Global Reach:</strong> Serving users across 140+ countries with localized formatting for currencies (USD $, EUR &euro;, GBP &pound;, INR &#8377;, JPY &yen;) and dynamic metric/imperial unit conversions.
-          </p>
-        </div>
-
-        <div class="page-section-box">
-          <h3>Frequently Asked Questions (FAQ) - About CALC&bull;</h3>
-          <div class="seo-faqs-container">
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>1. What is CALC&bull; Modern Calculator Suite?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                CALC&bull; is a comprehensive, client-side computational platform featuring 44+ precision calculators across financial underwriting, clinical health, STEM mathematics, engineering, and everyday utilities.
-              </div>
-            </details>
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>2. Are all calculations and reports 100% free?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                Yes. 100% of the tools, interactive graphs, and downloadable PDF reports across the entire 113+ calculator suite are free and require no account registration, subscriptions, or paywalls.
-              </div>
-            </details>
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>3. How does CALC&bull; protect user privacy and financial figures?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                We operate under a strict Zero Data Retention and zero-tracking architecture. All mathematical operations execute exclusively within your browser's local sandbox memory; zero figures, salaries, loans, or medical metrics are ever transmitted to remote servers.
-              </div>
-            </details>
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>4. How are mathematical models and formulas verified?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                Every tool is engineered according to established industry standards, including CFPB and Fannie Mae mortgage standards, US Navy and WHO body composition standards, and ISO 80000 mathematical guidelines. Algorithms undergo dual-pass peer review and automated precision benchmarking.
-              </div>
-            </details>
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>5. Can I export and print my calculation results?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                Yes, every calculator provides one-click print-ready reporting and vector PDF export capabilities with full visual amortization schedules, health charts, and step-by-step mathematical proofs.
-              </div>
-            </details>
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>6. Does CALC&bull; work on smartphones and mobile browsers?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                Yes, CALC&bull; is fully responsive and optimized for smartphones, tablets, laptops, and ultra-wide desktop monitors. Thanks to its client-side JavaScript architecture and local service caching, it runs at instantaneous speed on mobile connections.
-              </div>
-            </details>
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>7. How frequently are financial and tax rates updated?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                Tax brackets, IRS standard deductions, Social Security inflation adjustments, and loan amortization formulas are audited annually and updated immediately whenever regulatory legislation takes effect.
-              </div>
-            </details>
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>8. How can I request a new calculator or report an issue?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                Users and financial professionals can submit feature requests or feedback directly through our dedicated <a href="contact.html" onclick="if(window.navigateToPage){navigateToPage('contact');return false;}">Contact &amp; Support</a> page, where our engineering team reviews inquiries within 24 hours.
-              </div>
-            </details>
+        <!-- Key Metrics Strip (4-Column Responsive) -->
+        <div class="about-metrics-grid" aria-label="CALC Platform Metrics">
+          <div class="about-metric-card">
+            <span class="about-metric-num">45+</span>
+            <span class="about-metric-label">Verified Calculators</span>
+          </div>
+          <div class="about-metric-card">
+            <span class="about-metric-num">100%</span>
+            <span class="about-metric-label">Client-Side Execution</span>
+          </div>
+          <div class="about-metric-card">
+            <span class="about-metric-num">0 Bytes</span>
+            <span class="about-metric-label">Personal Data Stored on Servers</span>
+          </div>
+          <div class="about-metric-card">
+            <span class="about-metric-num">1-Click</span>
+            <span class="about-metric-label">Clean PDF Summary Exports</span>
           </div>
         </div>
 
+        <!-- Core Principles (2x2 Feature Card Grid) -->
+        <div class="about-principles-grid">
+          <article class="about-principle-card">
+            <span class="about-principle-num">01</span>
+            <h3 class="about-principle-title">01. Zero-Server Privacy</h3>
+            <p class="about-principle-desc">
+              Every salary, loan amount, interest schedule, and body composition metric stays strictly inside your own browser&rsquo;s JavaScript runtime&mdash;with zero server telemetry, zero user tracking, and zero registration walls.
+            </p>
+          </article>
 
-        <div class="page-bottom-actions">
-          <button class="page-back-btn" onclick="window.backToPreviousView()" type="button" style="padding:0.65rem 1.4rem; font-size:0.95rem;">
-            &larr; Back to All Calculators
-          </button>
+          <article class="about-principle-card">
+            <span class="about-principle-num">02</span>
+            <h3 class="about-principle-title">02. Audited Mathematical Precision</h3>
+            <p class="about-principle-desc">
+              Calculations implement verified institutional standards including reducing-balance EMI amortization, the U.S. Navy body fat formula, IOM pregnancy targets, MoSPI CPI inflation benchmarks, and IEEE 754 floating-point math.
+            </p>
+          </article>
+
+          <article class="about-principle-card">
+            <span class="about-principle-num">03</span>
+            <h3 class="about-principle-title">03. Comprehensive 5-Category Suite</h3>
+            <p class="about-principle-desc">
+              Navigate seamlessly across Finance, Health &amp; Fitness, Math Solvers, Daily Utilities, and Scientific keypads&mdash;each unified with crisp visualizations, breakdown tables, and step-by-step explanations.
+            </p>
+          </article>
+
+          <article class="about-principle-card">
+            <span class="about-principle-num">04</span>
+            <h3 class="about-principle-title">04. Designed for Speed &amp; Export</h3>
+            <p class="about-principle-desc">
+              Jump to any calculator instantly with <code>&#8984;K</code> glassmorphic command search, bookmark favorites, review saved calculation history, and export print-ready PDF summaries locally on your device.
+            </p>
+          </article>
+        </div>
+
+        <!-- Editorial & Formula Verification Note -->
+        <div class="about-verification-callout">
+          <h3>Editorial &amp; Formula Verification Standards</h3>
+          <p>
+            Before any tool goes live in our privacy-first calculator suite, its underlying equations, edge cases, and rounding behavior are verified against primary financial, clinical, and mathematical references. Explore our technical standards and disclosures anytime:
+          </p>
+          <div class="about-verification-links">
+            <a href="/methodology" class="about-inline-pill-link" onclick="if(window.navigateToPage){navigateToPage('methodology');return false;}">Formula &amp; Accuracy Standards &rarr;</a>
+            <a href="/disclaimer" class="about-inline-pill-link" onclick="if(window.navigateToPage){navigateToPage('disclaimer');return false;}">Financial &amp; Medical Disclaimer &rarr;</a>
+            <a href="/contact" class="about-inline-pill-link" onclick="if(window.navigateToPage){navigateToPage('contact');return false;}">Contact Studio &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Bottom CTA Banner -->
+        <div class="about-cta-banner">
+          <div>
+            <h3>Ready to calculate without clutter?</h3>
+            <p>Start using any of our 45+ free client-side tools or suggest a new calculator for our next release.</p>
+          </div>
+          <div class="about-cta-actions">
+            <a href="/" class="about-cta-btn-primary" onclick="if(window.backToZenithHub){backToZenithHub();return false;}">Explore All Calculators &rarr;</a>
+            <a href="/contact" class="about-cta-btn-ghost" onclick="if(window.navigateToPage){navigateToPage('contact');return false;}">Request a Tool</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
+<!-- ======================================================================
          STANDALONE PAGE VIEW 2: CONTACT & SUPPORT (/contact)
          ====================================================================== -->
     <section class="view-section page-view-section" id="view-page-contact">
-      <div class="page-header-banner">
-        <button class="page-back-btn" onclick="window.backToPreviousView()" type="button">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Back to Calculators</span>
-        </button>
-        <div class="page-header-center">
-          <h2>Contact &amp; Support</h2>
+      <div class="page-content-card meth-shell-card">
+        <!-- Top Bar: Breadcrumb + Back to Home -->
+        <div class="meth-top-bar">
+          <nav class="meth-breadcrumb" aria-label="Breadcrumb">
+            <a href="/" onclick="if(window.backToZenithHub){backToZenithHub();return false;}">Home</a>
+            <span class="meth-bc-sep" aria-hidden="true">/</span>
+            <span>Company &amp; Standards</span>
+            <span class="meth-bc-sep" aria-hidden="true">/</span>
+            <span class="meth-bc-current">Contact &amp; Tool Requests</span>
+          </nav>
+          <a href="/" class="meth-back-home-btn" onclick="if(window.backToZenithHub){backToZenithHub();return false;}">
+            &larr; Back to Home
+          </a>
         </div>
-        <button class="page-close-btn" onclick="window.backToPreviousView()" type="button" title="Close and return">
-          &times;
-        </button>
-      </div>
 
-      <div class="page-content-card">
-        <h1 class="page-title">Contact &amp; Engineering Support</h1>
-        <div class="page-meta-badge">Average Response: &lt; 24 Hours &bull; Nashik Engineering Office</div>
-        <p class="page-intro-text">
-          Have feedback on a calculator, noticed an edge-case calculation, or want to suggest a new financial or engineering formula? Our Nashik, Maharashtra engineering team is at your disposal.
-        </p>
+        <!-- Hero Header -->
+        <header class="meth-hero">
+          <div class="meth-hero-badges">
+            <span class="meth-eyebrow-pill">SUPPORT &amp; FEEDBACK</span>
+            <span class="page-meta-badge">Typically Replies in 24&ndash;48 Hours</span>
+          </div>
+          <h1 class="page-title meth-hero-h1">Contact CALC &amp; Request a Calculator</h1>
+          <p class="meth-hero-sub">
+            Have an idea for a new calculator tool, noticed an edge-case bug in a formula, or want to discuss a partnership? Reach our studio directly below.
+          </p>
+        </header>
 
-        <div class="contact-split-layout" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; margin-top:1.5rem;">
-          <div class="contact-info-card" style="padding:1.5rem; border-radius:14px; background:rgba(0,0,0,0.02); border:1px solid rgba(0,0,0,0.06);">
-            <h3 style="margin-top:0; font-size:1.15rem; color:#0f172a;">Direct Communication Channels</h3>
-            <p style="font-size:0.92rem; line-height:1.7; color:#475569;">
-              <strong>General Support:</strong> support@calc-platform.local<br>
-              <strong>Engineering &amp; Algorithms:</strong> math-team@calc-platform.local<br>
-              <strong>Security Inquiries:</strong> security@calc-platform.local<br>
-              <strong>Corporate Office:</strong> City Centre, Nashik, Maharashtra 422002, India
-            </p>
-            <div style="margin-top:1.25rem; padding:0.9rem; border-radius:8px; background:rgba(37,99,235,0.06); border:1px solid rgba(37,99,235,0.15); font-size:0.86rem; color:#1e40af;">
-              <strong>Operating Hours:</strong> Monday &ndash; Friday, 9:00 AM &ndash; 6:30 PM IST.
+        <!-- 2-Column Interactive Grid -->
+        <div class="contact-page-grid">
+          <!-- Left Column: Interactive Request Form -->
+          <div class="contact-form-panel">
+            <h2 class="contact-panel-title">Submit a Request or Feedback</h2>
+            <p class="contact-panel-sub">Validated locally in your browser with optional one-click email app handoff.</p>
+
+            <form id="contact-request-form" onsubmit="return window.handleContactPageSubmit(event)" novalidate>
+              <div class="contact-field-group">
+                <label for="contact-req-type">Request Type</label>
+                <select id="contact-req-type" name="requestType" class="contact-input">
+                  <option value="Suggest a New Calculator">Suggest a New Calculator</option>
+                  <option value="Report a Formula Bug">Report a Formula Bug</option>
+                  <option value="General Feedback">General Feedback</option>
+                  <option value="Advertising / Business Inquiry">Advertising / Business Inquiry</option>
+                </select>
+              </div>
+
+              <div class="contact-two-fields">
+                <div class="contact-field-group">
+                  <label for="contact-name">Your Name <span aria-hidden="true">*</span></label>
+                  <input type="text" id="contact-name" name="name" class="contact-input" placeholder="e.g., Alex Morgan" required autocomplete="name">
+                </div>
+                <div class="contact-field-group">
+                  <label for="contact-email">Email Address <span aria-hidden="true">*</span></label>
+                  <input type="email" id="contact-email" name="email" class="contact-input" placeholder="alex@example.com" required autocomplete="email">
+                </div>
+              </div>
+
+              <div class="contact-field-group">
+                <label for="contact-calc-name">Calculator Name / Category <span class="contact-opt-label">(optional)</span></label>
+                <input type="text" id="contact-calc-name" name="calcName" class="contact-input" placeholder="e.g., Capital Gains Tax / Finance">
+              </div>
+
+              <div class="contact-field-group">
+                <label for="contact-message">Message / Formula Details <span aria-hidden="true">*</span></label>
+                <textarea id="contact-message" name="message" rows="4" class="contact-input contact-textarea" placeholder="Share formula references, sample inputs/outputs, or feature details..." required></textarea>
+              </div>
+
+              <div id="contact-form-error" class="contact-error-banner" role="alert" style="display:none;"></div>
+
+              <button type="submit" class="contact-submit-btn">
+                Send Request &rarr;
+              </button>
+
+              <div class="contact-mailto-row">
+                Prefer your own email client?
+                <a href="mailto:support@calcstudio.app?subject=CALC%20Support%20%2F%20Tool%20Request">Open directly via mailto:support@calcstudio.app &rarr;</a>
+              </div>
+            </form>
+
+            <!-- Instant Confirmation State -->
+            <div id="contact-confirmation-box" class="contact-confirm-card" style="display:none;" role="status" aria-live="polite">
+              <div class="contact-confirm-badge">&#10003; REQUEST LOGGED</div>
+              <h3>Thank you! Your request has been logged.</h3>
+              <p id="contact-confirm-summary">We review every new calculator request and formula note carefully.</p>
+              <div class="contact-confirm-actions">
+                <a id="contact-mailto-fallback" href="mailto:support@calcstudio.app" class="contact-submit-btn" style="text-decoration:none;justify-content:center;">
+                  Send via Your Email App &rarr;
+                </a>
+                <button type="button" class="contact-reset-btn" onclick="window.resetContactPageForm()">
+                  Submit Another Request
+                </button>
+              </div>
             </div>
           </div>
 
-          <form class="contact-form-card" onsubmit="handleContactSubmit(event)" style="padding:1.5rem; border-radius:14px; background:rgba(0,0,0,0.02); border:1px solid rgba(0,0,0,0.06);">
-            <h3 style="margin-top:0; font-size:1.15rem; color:#0f172a;">Send Us a Message</h3>
-            <div class="form-group" style="margin-bottom:0.75rem;">
-              <label style="font-size:0.84rem; font-weight:600; display:block; margin-bottom:0.3rem;">Your Name</label>
-              <input type="text" required class="form-input" placeholder="e.g., Alex Morgan" style="width:100%; padding:0.55rem 0.75rem; font-size:0.88rem; border-radius:8px; border:1px solid rgba(0,0,0,0.15); box-sizing:border-box;">
+          <!-- Right Column: Quick Info Cards -->
+          <aside class="contact-info-stack" aria-label="Support Information">
+            <!-- 1. Direct Support Email Card -->
+            <div class="contact-info-box">
+              <div class="contact-info-eyebrow">DIRECT SUPPORT</div>
+              <h3>Direct Support Email</h3>
+              <p>Copy our studio support address or launch your default mail client directly.</p>
+              <div class="contact-copy-row">
+                <code id="contact-support-email-text">support@calcstudio.app</code>
+                <button type="button" id="contact-copy-email-btn" class="contact-copy-btn" onclick="window.copySupportEmail()">
+                  Copy Email
+                </button>
+              </div>
             </div>
-            <div class="form-group" style="margin-bottom:0.75rem;">
-              <label style="font-size:0.84rem; font-weight:600; display:block; margin-bottom:0.3rem;">Email Address</label>
-              <input type="email" required class="form-input" placeholder="alex@example.com" style="width:100%; padding:0.55rem 0.75rem; font-size:0.88rem; border-radius:8px; border:1px solid rgba(0,0,0,0.15); box-sizing:border-box;">
+
+            <!-- 2. Response Time & Roadmap Card -->
+            <div class="contact-info-box">
+              <div class="contact-info-eyebrow">REVIEW TIMELINE</div>
+              <h3>Response Time &amp; Roadmap</h3>
+              <ul class="contact-roadmap-list">
+                <li><strong>Formula Bug Reports:</strong> Prioritized triage within 24&ndash;48 business hours.</li>
+                <li><strong>New Calculator Requests:</strong> Evaluated every 2 weeks based on demand &amp; verifiable formula standards.</li>
+                <li><strong>Business &amp; Partnerships:</strong> Handled Monday&ndash;Friday by our studio team.</li>
+              </ul>
             </div>
-            <div class="form-group" style="margin-bottom:0.75rem;">
-              <label style="font-size:0.84rem; font-weight:600; display:block; margin-bottom:0.3rem;">Inquiry Topic</label>
-              <select class="form-input" style="width:100%; padding:0.55rem 0.75rem; font-size:0.88rem; border-radius:8px; border:1px solid rgba(0,0,0,0.15); box-sizing:border-box;">
-                <option>Formula Feedback / Correction</option>
-                <option>New Calculator Request</option>
-                <option>PDF Export Question</option>
-                <option>General Support</option>
-              </select>
+
+            <!-- 3. Quick Links Card -->
+            <div class="contact-info-box">
+              <div class="contact-info-eyebrow">HELPFUL RESOURCES</div>
+              <h3>Quick Links</h3>
+              <div class="contact-quick-links">
+                <a href="/methodology" onclick="if(window.navigateToPage){navigateToPage('methodology');return false;}">
+                  <span>Formula &amp; Accuracy Standards</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="/disclaimer" onclick="if(window.navigateToPage){navigateToPage('disclaimer');return false;}">
+                  <span>Financial &amp; Medical Disclaimer</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="/" onclick="if(window.backToZenithHub){backToZenithHub();return false;}">
+                  <span>All 45 Calculators</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
             </div>
-            <div class="form-group" style="margin-bottom:1rem;">
-              <label style="font-size:0.84rem; font-weight:600; display:block; margin-bottom:0.3rem;">Message</label>
-              <textarea rows="3" required class="form-input" placeholder="How can we assist you?" style="width:100%; padding:0.55rem 0.75rem; font-size:0.88rem; border-radius:8px; border:1px solid rgba(0,0,0,0.15); resize:vertical; box-sizing:border-box;"></textarea>
-            </div>
-            <button type="submit" class="btn-primary" style="width:100%; padding:0.65rem; font-weight:700; font-size:0.92rem; border-radius:8px; background:#2563eb; color:#ffffff; border:none; cursor:pointer;">
-              Send Inquiry &rarr;
-            </button>
-          </form>
+          </aside>
         </div>
 
         <div class="page-bottom-actions">
@@ -9458,142 +9377,88 @@
          STANDALONE PAGE VIEW 3: PRIVACY POLICY (/privacy-policy)
          ====================================================================== -->
     <section class="view-section page-view-section" id="view-page-privacy">
-      <div class="page-header-banner">
-        <button class="page-back-btn" onclick="window.backToPreviousView()" type="button">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Back to Calculators</span>
-        </button>
-        <div class="page-header-center">
-          <h2>Privacy Policy</h2>
+            <div class="page-content-card">
+        <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+          <span class="page-meta-badge">Last Updated: December 2026</span>
+          <span class="page-meta-badge">100% Client-Side Processing &bull; AdSense Compliant</span>
         </div>
-        <button class="page-close-btn" onclick="window.backToPreviousView()" type="button" title="Close and return">
-          &times;
-        </button>
-      </div>
-
-      <div class="page-content-card">
-        <h1 class="page-title">Privacy Policy: 100% Client-Side Guarantee</h1>
-        <div class="page-meta-badge">Zero Server Telemetry &bull; GDPR &amp; CCPA/CPRA Compliant</div>
+        <h1 class="page-title">Privacy Policy</h1>
         <p class="page-intro-text">
-          Your privacy is not an afterthought&mdash;it is the foundational architecture of CALC&bull;. When you use CALC&bull; to plan your mortgage, evaluate debt payoff, track BMI, or calculate ovulation, your personal financial and medical numbers remain strictly in your browser.
+          CALC Modern Calculator is engineered around a strict privacy-first principle: your financial, health, academic, and mathematical numbers belong solely to you and are processed locally inside your browser.
         </p>
 
-        <div class="page-section-box">
-          <h3>1. Zero Personal Data Transmission</h3>
+        <!-- Top Table of Contents -->
+        <nav class="privacy-toc-card" aria-label="Privacy Policy Table of Contents">
+          <div class="privacy-toc-title">Table of Contents</div>
+          <div class="privacy-toc-links">
+            <a href="#pp-overview" class="privacy-toc-link" onclick="document.getElementById('pp-overview')?.scrollIntoView({behavior:'smooth'});return false;">1. Overview &amp; 100% Client-Side Architecture</a>
+            <a href="#pp-localstorage" class="privacy-toc-link" onclick="document.getElementById('pp-localstorage')?.scrollIntoView({behavior:'smooth'});return false;">2. Browser Local Storage (localStorage)</a>
+            <a href="#pp-adsense" class="privacy-toc-link" onclick="document.getElementById('pp-adsense')?.scrollIntoView({behavior:'smooth'});return false;">3. Cookies &amp; Google AdSense Advertising</a>
+            <a href="#pp-analytics" class="privacy-toc-link" onclick="document.getElementById('pp-analytics')?.scrollIntoView({behavior:'smooth'});return false;">4. Analytics &amp; Non-Personal Log Data</a>
+            <a href="#pp-links" class="privacy-toc-link" onclick="document.getElementById('pp-links')?.scrollIntoView({behavior:'smooth'});return false;">5. Third-Party Links</a>
+            <a href="#pp-rights" class="privacy-toc-link" onclick="document.getElementById('pp-rights')?.scrollIntoView({behavior:'smooth'});return false;">6. User Privacy Rights (GDPR / CCPA) &amp; Children</a>
+            <a href="#pp-contact" class="privacy-toc-link" onclick="document.getElementById('pp-contact')?.scrollIntoView({behavior:'smooth'});return false;">7. Policy Updates &amp; Contact Information</a>
+          </div>
+        </nav>
+
+        <div class="page-section-box" id="pp-overview">
+          <h3>1. Overview &amp; 100% Client-Side Architecture</h3>
           <p>
-            Unlike traditional calculation websites, CALC&bull; does not transmit your numerical inputs, salaries, debts, medical statistics, or body measurements to any cloud server or third-party database. All calculation algorithms execute 100% locally inside your client web browser's JavaScript runtime.
+            CALC runs all 45+ calculators locally inside your web browser&rsquo;s JavaScript runtime. Whether you compute a loan EMI, in-hand salary, HELOC payment shock, inflation projection, or body fat percentage, <strong>no financial, health, or mathematical inputs are ever sent to, logged by, or stored on our servers</strong>.
           </p>
         </div>
 
-        <div class="page-section-box">
-          <h3>2. Local Storage Usage (localStorage)</h3>
+        <div class="page-section-box" id="pp-localstorage">
+          <h3>2. Browser Local Storage (<code>localStorage</code>)</h3>
           <p>
-            We use your browser's local storage exclusively for essential user preferences: Day/Night theme mode and temporary calculation history. This data remains on your physical machine and can be cleared at any moment using the "Clear History" button in the history drawer.
+            To deliver a fast experience without user accounts, CALC stores lightweight personal preferences strictly on your own device using browser <code>localStorage</code>: Day/Night theme mode (<code>filezenith_theme</code>), keypad sound preference (<code>omnicalc_sound</code>), default currency (<code>omnicalc_currency</code>), saved favorite calculators (<code>calc_favorites_v1</code>), and your local calculation history tape (<code>omnicalc_history</code>). You can delete this data at any moment by clearing your browser site data or clicking the in-app Clear History button inside Settings or the History drawer.
           </p>
         </div>
 
-        <div class="page-section-box">
-          <h3>3. No Third-Party Trackers or Data Brokers</h3>
+        <div class="page-section-box" id="pp-adsense">
+          <h3>3. Cookies &amp; Google AdSense Advertising</h3>
           <p>
-            We do not sell user lead data. When you calculate a $500,000 mortgage or debt consolidation schedule, that information remains strictly on your device and is never bundled as a "lead" to financial sales brokers or lenders.
+            To keep CALC 100% free and accessible without paywalls, we may display third-party advertisements served by <strong>Google AdSense</strong> and Google-certified advertising partners. Third-party vendors, including Google, use cookies (such as Google&rsquo;s advertising/DART cookies) to serve ads based on a user&rsquo;s prior visits to this website or other websites on the internet.
+          </p>
+          <p style="margin-top:0.65rem;">
+            Google&rsquo;s use of advertising cookies enables it and its partners to serve ads to users based on their visit to CALC and/or other sites on the Internet. Third-party ad networks cannot read the numbers you enter into calculator input fields. You may opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;color:inherit;">https://adssettings.google.com</a> or opt out of a third-party vendor&rsquo;s use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;color:inherit;">https://www.aboutads.info</a>. Review our <a href="/cookie-policy" onclick="if(window.navigateToPage){navigateToPage('cookie');return false;}" style="text-decoration:underline;font-weight:600;color:inherit;">Cookie Policy</a> for a complete breakdown.
           </p>
         </div>
 
-        <div class="page-section-box">
-          <h3>4. Cryptographic Document Authentication</h3>
+        <div class="page-section-box" id="pp-analytics">
+          <h3>4. Analytics &amp; Non-Personal Log Data</h3>
           <p>
-            When a verified PDF calculation report is generated, a unique document reference ID is generated locally using browser cryptographic APIs (<code>crypto.getRandomValues</code>), ensuring authentic client-side verification timestamps without server-side tracking.
+            Our hosting infrastructure may collect standard, non-personally-identifying operational metrics&mdash;such as browser type, device category (desktop/mobile), aggregate page views, and edge latency diagnostics&mdash;strictly to preserve page speed, security, and uptime. We never correlate traffic logs with calculator inputs or sell visitor profiles to data brokers.
           </p>
         </div>
 
-        <div class="page-section-box">
-          <h3>5. GDPR, CCPA/CPRA &amp; Global Compliance</h3>
+        <div class="page-section-box" id="pp-links">
+          <h3>5. Third-Party Links</h3>
           <p>
-            Because CALC&bull; does not collect, log, track, or sell personally identifiable information (PII), we are inherently compliant with global privacy frameworks including EU GDPR and California CCPA/CPRA.
+            CALC pages and methodology references may include links to external websites (such as official financial, regulatory, or ad-preference control portals). We are not responsible for the privacy practices or content of external websites and encourage reviewing their respective privacy policies.
           </p>
         </div>
 
-        <div class="page-section-box">
-          <h3>Frequently Asked Questions (FAQ) - Privacy &amp; Data Security</h3>
-          <div class="seo-faqs-container">
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>1. Does CALC&bull; store any personal or financial figures on remote servers?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                No. All computational calculations run 100% locally in your web browser. Neither your income, mortgage balance, loan figures, nor health vitals are ever uploaded or saved to remote databases.
-              </div>
-            </details>
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>2. Does CALC&bull; track user browsing activity or sell data?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                No. We maintain an uncompromising Zero Tracking policy. We do not use third-party user fingerprinting, behavioural tracking scripts, or data brokers.
-              </div>
-            </details>
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>3. How does client-side execution protect my privacy?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                By processing formulas directly within the JavaScript engine of your device (client-side sandbox), your sensitive financial or physiological inputs remain strictly within your device's volatile memory.
-              </div>
-            </details>
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>4. What happens to my data when I export a PDF report?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                PDF generation is executed entirely within your browser via HTML5 Canvas and vector generation libraries. No documents are compiled or stored on external cloud infrastructure.
-              </div>
-            </details>
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>5. Does CALC&bull; comply with GDPR and California CCPA/CPRA?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                Yes. Because CALC&bull; does not harvest, store, or process Personally Identifiable Information (PII), we inherently satisfy and exceed the data minimization mandates of GDPR and CCPA.
-              </div>
-            </details>
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>6. Can network intermediaries or ISPs see my calculation inputs?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                No. In addition to high-grade TLS 1.3 encryption across all network transfers, computational values never travel over the HTTP connection because calculations occur locally after page load.
-              </div>
-            </details>
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>7. What local data is saved in my browser?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                Only your personal UI preferences (such as Light/Dark theme selection) and temporary calculation history tape items, stored exclusively in your browser's private localStorage.
-              </div>
-            </details>
-            <details class="seo-faq-item">
-              <summary class="seo-faq-question">
-                <span>8. How can I clear my calculation history and stored preferences?</span>
-                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="seo-faq-answer">
-                You can click the "Clear History" button within the History panel at any time, or clear site data in your browser settings to instantly purge all stored records.
-              </div>
-            </details>
+        <div class="page-section-box" id="pp-rights">
+          <h3>6. User Privacy Rights (GDPR / CCPA) &amp; Children&rsquo;s Privacy</h3>
+          <p>
+            Under frameworks including the EU General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA/CPRA), you have full control over browser cookies and local device storage: you can disable cookies in browser settings, opt out of personalized ads via Google Ads Settings, or clear <code>localStorage</code> anytime. Because CALC does not require accounts or collect personally identifiable information, we do not maintain user profiles or sell personal data. Additionally, CALC is a general-audience utility and is <strong>not directed to children under the age of 13</strong>; we do not knowingly collect personal information from children.
+          </p>
+        </div>
+
+        <div class="page-section-box" id="pp-contact">
+          <h3>7. Policy Updates &amp; Contact Information</h3>
+          <p>
+            We may update this Privacy Policy periodically to reflect new calculator tools, browser standards, or advertising compliance requirements. Any changes take effect immediately when posted with an updated &ldquo;Last Updated&rdquo; date above.
+          </p>
+          <div class="privacy-contact-box">
+            <div>
+              <div style="font-weight:600;font-size:0.92rem;color:inherit;">Questions about your privacy or cookies?</div>
+              <div style="font-size:0.82rem;opacity:0.8;margin-top:2px;">Reach our studio team directly for privacy inquiries or data-control questions.</div>
+            </div>
+            <a href="/contact" class="about-inline-pill-link" onclick="if(window.navigateToPage){navigateToPage('contact');return false;}">Contact Privacy Support &rarr;</a>
           </div>
         </div>
-
 
         <div class="page-bottom-actions">
           <button class="page-back-btn" onclick="window.backToPreviousView()" type="button" style="padding:0.65rem 1.4rem; font-size:0.95rem;">
@@ -9603,65 +9468,171 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         STANDALONE PAGE VIEW 4: TERMS OF SERVICE (/terms-of-service)
+<!-- ======================================================================
+         STANDALONE PAGE VIEW 4: TERMS OF SERVICE (/terms)
          ====================================================================== -->
     <section class="view-section page-view-section" id="view-page-terms">
-      <div class="page-header-banner">
-        <button class="page-back-btn" onclick="window.backToPreviousView()" type="button">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Back to Calculators</span>
-        </button>
-        <div class="page-header-center">
-          <h2>Terms of Service</h2>
+      <div class="page-content-card meth-shell-card">
+        <!-- Top Bar: Breadcrumb + Back to Home -->
+        <div class="meth-top-bar">
+          <nav class="meth-breadcrumb" aria-label="Breadcrumb">
+            <a href="/" onclick="if(window.backToZenithHub){backToZenithHub();return false;}">Home</a>
+            <span class="meth-bc-sep" aria-hidden="true">/</span>
+            <span>Legal &amp; Compliance</span>
+            <span class="meth-bc-sep" aria-hidden="true">/</span>
+            <span class="meth-bc-current">Terms of Service</span>
+          </nav>
+          <a href="/" class="meth-back-home-btn" onclick="if(window.backToZenithHub){backToZenithHub();return false;}">
+            &larr; Back to Home
+          </a>
         </div>
-        <button class="page-close-btn" onclick="window.backToPreviousView()" type="button" title="Close and return">
-          &times;
-        </button>
-      </div>
 
-      <div class="page-content-card">
-        <h1 class="page-title">Terms of Service</h1>
-        <div class="page-meta-badge">Effective 2026 &bull; Universal User Agreement</div>
-        <p class="page-intro-text">
-          By accessing or using the CALC&bull; platform and PDF report generation engine, you agree to these Terms of Service. Please review them carefully.
-        </p>
-
-        <div class="page-section-box">
-          <h3>1. Authorized Use &amp; Educational Purpose</h3>
-          <p>
-            The tools, calculators, and verified PDF reports provided by CALC&bull; are intended for personal estimation, professional planning, and educational exploration. Commercial estimation is permitted provided reports retain the original CALC&bull; attribution and reference IDs.
+        <!-- Hero Header -->
+        <header class="meth-hero">
+          <div class="meth-hero-badges">
+            <span class="meth-eyebrow-pill">LEGAL &amp; COMPLIANCE</span>
+            <span class="page-meta-badge">Effective Date: December 2026</span>
+          </div>
+          <h1 class="page-title meth-hero-h1">Terms of Service</h1>
+          <p class="meth-hero-sub">
+            Clear usage terms governing fair, free access to CALC&rsquo;s 45+ client-side financial, health, math, daily utility, and scientific browser calculators.
           </p>
-        </div>
+        </header>
 
-        <div class="page-section-box">
-          <h3>2. Professional Advice Disclaimer</h3>
-          <p>
-            The outputs generated by CALC&bull; do not constitute official certified financial, legal, tax, or medical advice. Users should consult licensed Certified Public Accountants (CPAs), registered financial advisors, attorneys, or healthcare physicians before finalizing binding financial contracts or medical regimens.
-          </p>
-        </div>
+        <!-- 2-Column Layout (Sticky Left TOC + Right Structured Legal Sections) -->
+        <div class="meth-layout-grid">
+          <!-- Left Sticky Table of Contents -->
+          <aside class="meth-sticky-sidebar" aria-label="Terms of Service Navigation">
+            <nav class="meth-toc-card" aria-label="Table of Contents">
+              <div class="meth-toc-heading">Table of Contents</div>
+              <a href="#tos-acceptance" class="meth-toc-link" onclick="document.getElementById('tos-acceptance')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>01</span> Acceptance of Terms
+              </a>
+              <a href="#tos-license" class="meth-toc-link" onclick="document.getElementById('tos-license')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>02</span> Permitted Free Use &amp; License
+              </a>
+              <a href="#tos-no-advice" class="meth-toc-link" onclick="document.getElementById('tos-no-advice')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>03</span> No Professional Advice
+              </a>
+              <a href="#tos-liability" class="meth-toc-link" onclick="document.getElementById('tos-liability')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>04</span> Accuracy &amp; Limitation of Liability
+              </a>
+              <a href="#tos-ip" class="meth-toc-link" onclick="document.getElementById('tos-ip')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>05</span> Intellectual Property
+              </a>
+              <a href="#tos-ads" class="meth-toc-link" onclick="document.getElementById('tos-ads')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>06</span> Third-Party Links &amp; Advertising
+              </a>
+              <a href="#tos-changes" class="meth-toc-link" onclick="document.getElementById('tos-changes')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>07</span> Modifications &amp; Governing Law
+              </a>
+            </nav>
 
-        <div class="page-section-box">
-          <h3>3. Intellectual Property</h3>
-          <p>
-            The unique interface designs, calculation workflows, design tokens, and software architecture of CALC&bull; are protected under intellectual property laws. Unauthorized mass scraping or commercial reverse-engineering of the platform is prohibited.
-          </p>
-        </div>
+            <div class="meth-trust-card">
+              <div class="meth-trust-pill">100% Free Browser Access</div>
+              <p class="meth-trust-copy">
+                Zero registration required. Personal calculation inputs remain strictly on your device.
+              </p>
+            </div>
+          </aside>
 
-        <div class="page-section-box">
-          <h3>4. Limitation of Liability</h3>
-          <p>
-            While every equation is mathematically verified against authoritative benchmarks, CALC&bull; provides calculation estimates on an "as is" and "as available" basis without warranties of financial outcomes or real estate values.
-          </p>
-        </div>
+          <!-- Right Structured Legal Sections -->
+          <div class="meth-main-col">
+            <article class="meth-section-card legal-clause-card" id="tos-acceptance">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">01</span>
+                <div>
+                  <h2>Acceptance of Terms</h2>
+                </div>
+              </div>
+              <p class="legal-clause-body">
+                By accessing, browsing, or running calculations on <strong>CALC Modern Calculator</strong> (hosted at <code>calcmoderncalcultor.vercel.app</code> and associated static routes), you agree to be bound by these Terms of Service and our <a href="/privacy-policy" onclick="if(window.navigateToPage){navigateToPage('privacy');return false;}">Privacy Policy</a>. If you do not agree with any part of these terms, please discontinue use of the site.
+              </p>
+            </article>
 
-        <div class="page-bottom-actions">
-          <button class="page-back-btn" onclick="window.backToPreviousView()" type="button" style="padding:0.65rem 1.4rem; font-size:0.95rem;">
-            &larr; Back to All Calculators
-          </button>
+            <article class="meth-section-card legal-clause-card" id="tos-license">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">02</span>
+                <div>
+                  <h2>Permitted Free Use &amp; License</h2>
+                </div>
+              </div>
+              <p class="legal-clause-body">
+                CALC grants you a limited, non-exclusive, revocable license for personal, educational, and non-commercial use of all 45+ client-side calculators and locally exported PDF summary reports. You agree not to deploy automated scrapers, bots, headless harvesters, or unauthorized cloning/mirroring scripts against the platform, attempt to disrupt static delivery infrastructure, or repackage our calculation suite as a competing commercial product without prior written consent.
+              </p>
+            </article>
+
+            <article class="meth-section-card legal-clause-card" id="tos-no-advice">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">03</span>
+                <div>
+                  <h2>No Professional Advice</h2>
+                </div>
+              </div>
+              <p class="legal-clause-body">
+                All calculations, schedules, projections, and educational summaries are provided strictly as informational estimates only and do <strong>not</strong> constitute certified financial, investment, tax, legal, or medical advice. Please review our full <a href="/disclaimer" onclick="if(window.navigateToPage){navigateToPage('disclaimer');return false;}">Financial &amp; Medical Disclaimer</a> and consult a qualified professional before acting on critical decisions.
+              </p>
+            </article>
+
+            <article class="meth-section-card legal-clause-card" id="tos-liability">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">04</span>
+                <div>
+                  <h2>Accuracy &amp; Limitation of Liability</h2>
+                </div>
+              </div>
+              <p class="legal-clause-body">
+                While every formula is audited against recognized benchmarks, all tools on CALC are provided on an <strong>&ldquo;as-is&rdquo; and &ldquo;as-available&rdquo;</strong> basis without express or implied warranties of completeness, fitness for a particular purpose, or uninterrupted availability. To the maximum extent permitted by applicable law, CALC Studio shall not be liable for any direct, indirect, incidental, or consequential damages resulting from financial, tax, loan, or health decisions made solely from calculator outputs.
+              </p>
+            </article>
+
+            <article class="meth-section-card legal-clause-card" id="tos-ip">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">05</span>
+                <div>
+                  <h2>Intellectual Property</h2>
+                </div>
+              </div>
+              <p class="legal-clause-body">
+                The CALC visual design system, custom JavaScript calculation engines, brand identity, structured layouts, PDF summary templates, and curated educational guides are the intellectual property of CALC Studio and protected under applicable copyright and software laws.
+              </p>
+            </article>
+
+            <article class="meth-section-card legal-clause-card" id="tos-ads">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">06</span>
+                <div>
+                  <h2>Third-Party Links &amp; Advertising</h2>
+                </div>
+              </div>
+              <p class="legal-clause-body">
+                CALC may display third-party advertisements served by <strong>Google AdSense</strong> and reference links to external regulatory or educational websites to keep the platform free without registration walls. Third-party ad partners may use cookies as disclosed in our <a href="/privacy-policy" onclick="if(window.navigateToPage){navigateToPage('privacy');return false;}">Privacy Policy</a> and <a href="/cookie-policy" onclick="if(window.navigateToPage){navigateToPage('cookie');return false;}">Cookie Policy</a>; however, third-party networks never gain access to values entered into calculator inputs.
+              </p>
+            </article>
+
+            <article class="meth-section-card legal-clause-card" id="tos-changes">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">07</span>
+                <div>
+                  <h2>Modifications &amp; Governing Law</h2>
+                </div>
+              </div>
+              <p class="legal-clause-body">
+                CALC Studio reserves the right to add, update, or retire calculators, formulas, and provisions of these Terms of Service at any time, with updates reflected by the &ldquo;Effective Date&rdquo; above. Continued use after changes take effect constitutes acceptance of the revised terms. These terms are governed by applicable general principles of law without regard to conflict-of-law rules. Questions? Visit our <a href="/contact" onclick="if(window.navigateToPage){navigateToPage('contact');return false;}">Contact &amp; Tool Requests</a> page.
+              </p>
+            </article>
+
+            <!-- Bottom Bar -->
+            <div class="meth-bottom-bar legal-bottom-bar">
+              <button class="page-back-btn meth-primary-back" onclick="window.backToPreviousView()" type="button">
+                &larr; Back to All Calculators
+              </button>
+              <div class="legal-bottom-links">
+                <a href="/privacy-policy" class="legal-pill-link" onclick="if(window.navigateToPage){navigateToPage('privacy');return false;}">Privacy Policy &rarr;</a>
+                <a href="/disclaimer" class="legal-pill-link" onclick="if(window.navigateToPage){navigateToPage('disclaimer');return false;}">Disclaimer &rarr;</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -9670,23 +9641,7 @@
          STANDALONE PAGE VIEW 5: EDITORIAL POLICY (/editorial-policy)
          ====================================================================== -->
     <section class="view-section page-view-section" id="view-page-editorial">
-      <div class="page-header-banner">
-        <button class="page-back-btn" onclick="window.backToPreviousView()" type="button">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Back to Calculators</span>
-        </button>
-        <div class="page-header-center">
-          <h2>Editorial Policy</h2>
-        </div>
-        <button class="page-close-btn" onclick="window.backToPreviousView()" type="button" title="Close and return">
-          &times;
-        </button>
-      </div>
-
-      <div class="page-content-card">
+            <div class="page-content-card">
         <h1 class="page-title">Editorial Policy &amp; Mathematical Standards</h1>
         <div class="page-meta-badge">Peer-Reviewed Standard &bull; Official Regulatory Alignment</div>
         <p class="page-intro-text">
@@ -9726,23 +9681,7 @@
          STANDALONE PAGE VIEW 6: AFFILIATE DISCLOSURE (/affiliate-disclosure)
          ====================================================================== -->
     <section class="view-section page-view-section" id="view-page-affiliate">
-      <div class="page-header-banner">
-        <button class="page-back-btn" onclick="window.backToPreviousView()" type="button">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Back to Calculators</span>
-        </button>
-        <div class="page-header-center">
-          <h2>Affiliate Disclosure</h2>
-        </div>
-        <button class="page-close-btn" onclick="window.backToPreviousView()" type="button" title="Close and return">
-          &times;
-        </button>
-      </div>
-
-      <div class="page-content-card">
+            <div class="page-content-card">
         <h1 class="page-title">Affiliate &amp; Advertising Disclosure</h1>
         <div class="page-meta-badge">FTC Compliance Certified &bull; 100% Commercial Independence</div>
         <p class="page-intro-text">
@@ -9782,54 +9721,678 @@
          STANDALONE PAGE VIEW 7: SECURITY ARCHITECTURE (/security)
          ====================================================================== -->
     <section class="view-section page-view-section" id="view-page-security">
-      <div class="page-header-banner">
-        <button class="page-back-btn" onclick="window.backToPreviousView()" type="button">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Back to Calculators</span>
-        </button>
-        <div class="page-header-center">
-          <h2>Security Architecture</h2>
+      <div class="page-content-card meth-shell-card">
+        <!-- Top Bar: Breadcrumb + Back to Home -->
+        <div class="meth-top-bar">
+          <nav class="meth-breadcrumb" aria-label="Breadcrumb">
+            <a href="/" onclick="if(window.backToZenithHub){backToZenithHub();return false;}">Home</a>
+            <span class="meth-bc-sep" aria-hidden="true">/</span>
+            <span>Company &amp; Standards</span>
+            <span class="meth-bc-sep" aria-hidden="true">/</span>
+            <span class="meth-bc-current">Security Architecture</span>
+          </nav>
+          <a href="/" class="meth-back-home-btn" onclick="if(window.backToZenithHub){backToZenithHub();return false;}">
+            &larr; Back to Home
+          </a>
         </div>
-        <button class="page-close-btn" onclick="window.backToPreviousView()" type="button" title="Close and return">
-          &times;
-        </button>
-      </div>
 
-      <div class="page-content-card">
-        <h1 class="page-title">Security &amp; Sandboxing Architecture</h1>
-        <div class="page-meta-badge">Client-Side Isolation &bull; Cryptographic Precision</div>
-        <p class="page-intro-text">
-          CALC&bull; is designed from the ground up to prevent data leaks, cross-site tracking, and unauthorized data harvesting.
-        </p>
-
-        <div class="page-section-box">
-          <h3>1. Browser Sandbox Isolation</h3>
-          <p>
-            All calculations run inside a sandboxed JavaScript context without external runtime dependencies or unverified third-party ad network scripts that could read DOM input states.
+        <!-- Hero Header -->
+        <header class="meth-hero sec-hero-block">
+          <div class="meth-hero-badges">
+            <span class="meth-eyebrow-pill">ZERO-SERVER ARCHITECTURE</span>
+            <span class="sec-status-pill">
+              <span class="sec-status-dot" aria-hidden="true"></span>
+              100% Client-Side Verified
+            </span>
+          </div>
+          <h1 class="page-title meth-hero-h1">Private by Design. Zero Server Telemetry.</h1>
+          <p class="meth-hero-sub">
+            CALC is engineered as a true client-side browser calculator: your sensitive salary figures, loan balances, tax projections, and personal health metrics execute strictly inside your device&rsquo;s memory and never leave your browser.
           </p>
-        </div>
+        </header>
 
-        <div class="page-section-box">
-          <h3>2. Cryptographic Reference Authentication</h3>
-          <p>
-            When a verified PDF calculation report is generated, a unique document reference ID is generated locally using browser cryptographic APIs (<code>crypto.getRandomValues</code>), ensuring authentic client-side verification timestamps without server-side tracking.
-          </p>
-        </div>
+        <!-- Visual Data-Flow Diagram Card -->
+        <section class="sec-flow-card" aria-label="Client-Side Execution Architecture">
+          <div class="sec-flow-header">
+            <div>
+              <h2 class="sec-flow-title">Client-Side Data Isolation Flow</h2>
+              <p class="sec-flow-subtitle">Every keystroke, formula calculation, and export completes locally inside your browser tab.</p>
+            </div>
+            <span class="sec-zero-bytes-badge">0 Bytes Sent to Cloud</span>
+          </div>
 
-        <div class="page-section-box">
-          <h3>3. Content Security Policy (CSP) &amp; XSS Defense</h3>
-          <p>
-            All inputs are strictly validated, sanitized, and typed to prevent injection attacks and ensure high reliability across all calculation engines.
-          </p>
-        </div>
+          <div class="sec-flow-diagram">
+            <div class="sec-flow-node">
+              <div class="sec-node-badge">STEP 01</div>
+              <div class="sec-node-title">User Browser Input</div>
+              <p class="sec-node-desc">Loan amounts, salaries, body measurements &amp; equations stay in local DOM state.</p>
+            </div>
 
-        <div class="page-bottom-actions">
-          <button class="page-back-btn" onclick="window.backToPreviousView()" type="button" style="padding:0.65rem 1.4rem; font-size:0.95rem;">
+            <div class="sec-flow-arrow" aria-hidden="true">&rarr;</div>
+
+            <div class="sec-flow-node sec-node-core">
+              <div class="sec-node-badge">STEP 02</div>
+              <div class="sec-node-title">Local JavaScript / WebAssembly Engine</div>
+              <p class="sec-node-desc">Deterministic math executes inside isolated browser memory&mdash;zero API or server calls.</p>
+            </div>
+
+            <div class="sec-flow-arrow" aria-hidden="true">&rarr;</div>
+
+            <div class="sec-flow-node">
+              <div class="sec-node-badge">STEP 03</div>
+              <div class="sec-node-title">Local Storage &amp; Instant PDF Export</div>
+              <p class="sec-node-desc">Optional history saves to your device; PDF reports render purely in browser RAM.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 Core Security Cards (2x2 Grid) -->
+        <section class="sec-cards-grid" aria-label="Core Security Pillars">
+          <article class="sec-pillar-card">
+            <span class="sec-pillar-num">01</span>
+            <h3>Zero Backend Data Transmission</h3>
+            <p>
+              No <code>POST</code> requests, webhooks, or analytics payloads containing your calculation numbers are ever transmitted to external servers. Disconnecting from the internet after loading CALC keeps every calculator running normally.
+            </p>
+          </article>
+
+          <article class="sec-pillar-card">
+            <span class="sec-pillar-num">02</span>
+            <h3>Browser-Isolated Storage (<code>localStorage</code>)</h3>
+            <p>
+              Saved favorites (<code>calc_favorites_v1</code>), preferences, and local calculation history (<code>omnicalc_history</code>) reside solely inside your browser&rsquo;s origin sandbox&mdash;never in shared server databases&mdash;and can be wiped in one click.
+            </p>
+          </article>
+
+          <article class="sec-pillar-card">
+            <span class="sec-pillar-num">03</span>
+            <h3>Client-Side PDF Generation</h3>
+            <p>
+              Downloadable amortization schedules and summary PDF reports are compiled directly inside local browser memory using our bundled client-side PDF engine, eliminating cloud document rendering and upload exposure.
+            </p>
+          </article>
+
+          <article class="sec-pillar-card">
+            <span class="sec-pillar-num">04</span>
+            <h3>HTTPS &amp; Content Security</h3>
+            <p>
+              Served exclusively over encrypted HTTPS with static edge delivery, strict typed input parsing to prevent XSS injection, and a minimal runtime footprint without heavy external calculation dependencies.
+            </p>
+          </article>
+        </section>
+
+        <!-- Bottom Action Bar -->
+        <div class="meth-bottom-bar">
+          <button class="page-back-btn meth-primary-back" onclick="window.backToPreviousView()" type="button">
             &larr; Back to All Calculators
           </button>
+          <a href="/privacy-policy" class="meth-report-link" onclick="if(window.navigateToPage){navigateToPage('privacy');return false;}">
+            Read Privacy Policy &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STANDALONE PAGE VIEW 8: FORMULA & ACCURACY STANDARDS (/methodology)
+         ====================================================================== -->
+    <section class="view-section page-view-section" id="view-page-methodology">
+      <div class="page-content-card meth-shell-card">
+        <!-- Top Bar: Breadcrumb + Back to Home -->
+        <div class="meth-top-bar">
+          <nav class="meth-breadcrumb" aria-label="Breadcrumb">
+            <a href="/" onclick="if(window.backToZenithHub){backToZenithHub();return false;}">Home</a>
+            <span class="meth-bc-sep" aria-hidden="true">/</span>
+            <span>Company &amp; Standards</span>
+            <span class="meth-bc-sep" aria-hidden="true">/</span>
+            <span class="meth-bc-current">Formula &amp; Accuracy Standards</span>
+          </nav>
+          <a href="/" class="meth-back-home-btn" onclick="if(window.backToZenithHub){backToZenithHub();return false;}">
+            &larr; Back to Home
+          </a>
+        </div>
+
+        <!-- Hero Header -->
+        <header class="meth-hero">
+          <div class="meth-hero-badges">
+            <span class="meth-eyebrow-pill">AUDITED MATHEMATICS</span>
+            <span class="page-meta-badge meth-verified-pill">Last Verified: December 2026</span>
+          </div>
+          <h1 class="page-title meth-hero-h1">Formula &amp; Accuracy Standards</h1>
+          <p class="meth-hero-sub">
+            Every CALC engine runs verified financial calculator math, clinical equations, and deterministic IEEE 754 arithmetic&mdash;audited against institutional textbooks and regulatory benchmarks before release.
+          </p>
+        </header>
+
+        <!-- 2-Column Editorial Layout -->
+        <div class="meth-layout-grid">
+          <!-- Left Sticky Sidebar -->
+          <aside class="meth-sticky-sidebar" aria-label="Methodology Navigation">
+            <nav class="meth-toc-card" aria-label="Table of Contents">
+              <div class="meth-toc-heading">Table of Contents</div>
+              <a href="#meth-financial" class="meth-toc-link" onclick="document.getElementById('meth-financial')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>01</span> Financial Calculation Standards
+              </a>
+              <a href="#meth-clinical" class="meth-toc-link" onclick="document.getElementById('meth-clinical')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>02</span> Health &amp; Clinical Standards
+              </a>
+              <a href="#meth-precision" class="meth-toc-link" onclick="document.getElementById('meth-precision')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>03</span> Scientific &amp; IEEE 754 Precision
+              </a>
+              <a href="#meth-qa" class="meth-toc-link" onclick="document.getElementById('meth-qa')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>04</span> QA &amp; Testing Workflow
+              </a>
+            </nav>
+
+            <div class="meth-trust-card">
+              <div class="meth-trust-pill">45+ Audited Engines &bull; IEEE 754 Precision</div>
+              <p class="meth-trust-copy">
+                Zero server calls, deterministic rounding, and transparent formulas across Finance, Health, Math, Daily Utilities, and Scientific tools.
+              </p>
+            </div>
+          </aside>
+
+          <!-- Right Main Content -->
+          <div class="meth-main-col">
+            <!-- 1. Financial Calculation Standards -->
+            <section class="meth-section-card" id="meth-financial">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">01</span>
+                <div>
+                  <h2>Financial Calculation Standards</h2>
+                  <p class="meth-sec-lead">Audited banking, wealth compounding, CPI purchasing power, and home-equity line models.</p>
+                </div>
+              </div>
+
+              <div class="meth-formula-grid">
+                <article class="meth-formula-card">
+                  <h3>Reducing-Balance Loan Amortization (EMI)</h3>
+                  <p>Used across Loan EMI, Bike, Auto, and Mortgage calculators to guarantee zero principal drift through month <em>n</em>.</p>
+                  <div class="meth-math-display" aria-label="EMI formula">
+                    <span>EMI = P &times; r &times; </span>
+                    <span class="meth-frac">
+                      <span class="meth-frac-num">(1 + r)<sup>n</sup></span>
+                      <span class="meth-frac-den">(1 + r)<sup>n</sup> &minus; 1</span>
+                    </span>
+                  </div>
+                  <div class="meth-var-note">Where <code>P</code> = principal, <code>r = APR / 1200</code> (monthly rate), <code>n</code> = tenure in months. Edge case <code>r = 0</code> returns exact <code>P / n</code>.</div>
+                </article>
+
+                <article class="meth-formula-card">
+                  <h3>Compound Interest &amp; Frequencies</h3>
+                  <p>Supports annual (<code>n = 1</code>), semi-annual (<code>n = 2</code>), quarterly (<code>n = 4</code>), monthly (<code>n = 12</code>), and daily (<code>n = 365</code>) compounding alongside SIP annuity series.</p>
+                  <div class="meth-math-display">
+                    <span>A = P &times; (1 + r / n)<sup>n &times; t</sup></span>
+                  </div>
+                  <div class="meth-var-note">Effective Annual Yield (APY): <code>(1 + r / n)<sup>n</sup> &minus; 1</code>.</div>
+                </article>
+
+                <article class="meth-formula-card">
+                  <h3>Inflation Adjustment (CPI Purchasing Power)</h3>
+                  <p>Projects future cost of living and erodes real purchasing power using geometric CPI inflation and Fisher real-return math.</p>
+                  <div class="meth-math-display">
+                    <span>FV = PV &times; (1 + i)<sup>t</sup> &nbsp;|&nbsp; Real Return = </span>
+                    <span class="meth-frac">
+                      <span class="meth-frac-num">1 + R<sub>nom</sub></span>
+                      <span class="meth-frac-den">1 + i</span>
+                    </span>
+                    <span> &minus; 1</span>
+                  </div>
+                  <div class="meth-var-note">Calibrated for RBI tolerance bands, US CPI-U historical averages, and MoSPI CPI series.</div>
+                </article>
+
+                <article class="meth-formula-card">
+                  <h3>HELOC Draw &amp; Repayment Payment Shock</h3>
+                  <p>Explicitly separates the interest-only draw period from the fully amortized principal-and-interest repayment phase.</p>
+                  <div class="meth-math-display">
+                    <span>Draw: Balance &times; (APR / 12) &nbsp;&rarr;&nbsp; Repay: Standard EMI(Balance, r, n<sub>repay</sub>)</span>
+                  </div>
+                  <div class="meth-var-note">Prevents underestimating post-draw monthly obligations when principal amortization triggers.</div>
+                </article>
+              </div>
+            </section>
+
+            <!-- 2. Health & Clinical Standards -->
+            <section class="meth-section-card" id="meth-clinical">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">02</span>
+                <div>
+                  <h2>Health &amp; Clinical Standards</h2>
+                  <p class="meth-sec-lead">Validated anthropometric, metabolic, BMI, and obstetric equations referenced to public health authorities.</p>
+                </div>
+              </div>
+
+              <div class="meth-formula-grid">
+                <article class="meth-formula-card">
+                  <h3>U.S. Navy Circumference Body Fat Equation</h3>
+                  <p>Implements Hodgdon &amp; Beckett&rsquo;s logarithmic circumference equations (~&plusmn;3&ndash;4% DEXA correlation).</p>
+                  <div class="meth-math-display">
+                    <span>Men: 495 / (1.0324 &minus; 0.19077&middot;log<sub>10</sub>(waist &minus; neck) + 0.15456&middot;log<sub>10</sub>(height)) &minus; 450</span>
+                  </div>
+                  <div class="meth-var-note">Women add hip circumference: <code>waist + hip &minus; neck</code> with calibrated logarithmic coefficients (cm/in auto-normalized).</div>
+                </article>
+
+                <article class="meth-formula-card">
+                  <h3>Mifflin-St Jeor &amp; Harris-Benedict Metabolic Equations</h3>
+                  <p>Computes resting Basal Metabolic Rate (BMR) before applying PAL activity multipliers for daily energy and protein targets.</p>
+                  <div class="meth-math-display">
+                    <span>BMR<sub>MSJ</sub> = (10 &times; kg) + (6.25 &times; cm) &minus; (5 &times; age) + s</span>
+                  </div>
+                  <div class="meth-var-note">Where <code>s = +5</code> (male) or <code>s = &minus;161</code> (female), with Harris-Benedict cross-validation available.</div>
+                </article>
+
+                <article class="meth-formula-card">
+                  <h3>BMI Classifications (WHO / CDC Cutoffs)</h3>
+                  <p>Categorizes adult Body Mass Index (<code>kg / m<sup>2</sup></code>) strictly into clinical risk brackets to power BSA and pregnancy models.</p>
+                  <div class="meth-math-display">
+                    <span>Underweight &lt; 18.5 &bull; Normal 18.5&ndash;24.9 &bull; Overweight 25.0&ndash;29.9 &bull; Obese &ge; 30.0</span>
+                  </div>
+                </article>
+
+                <article class="meth-formula-card">
+                  <h3>Institute of Medicine (IOM) Maternal Targets</h3>
+                  <p>Maps pre-pregnancy BMI category directly to IOM recommended total gestational weight gain and second/third-trimester weekly velocity.</p>
+                  <div class="meth-math-display">
+                    <span>Normal BMI: 25&ndash;35 lbs (11.5&ndash;16 kg) &nbsp;|&nbsp; ~1.0 lb/week Trimester 2&ndash;3</span>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- 3. Scientific & IEEE 754 Floating-Point Precision -->
+            <section class="meth-section-card" id="meth-precision">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">03</span>
+                <div>
+                  <h2>Scientific &amp; IEEE 754 Floating-Point Precision</h2>
+                  <p class="meth-sec-lead">Eliminating binary floating-point rounding drift in browser JavaScript arithmetic.</p>
+                </div>
+              </div>
+
+              <p class="meth-body-copy">
+                Standard IEEE 754 binary64 floating-point numbers cannot represent certain base-10 fractions identically&mdash;meaning raw JavaScript evaluates <code>0.1 + 0.2</code> as <code>0.30000000000000004</code>. Every CALC engine mitigates this drift before values ever reach the display:
+              </p>
+
+              <div class="meth-precision-grid">
+                <div class="meth-precision-box">
+                  <div class="meth-prec-tag">DRIFT GUARD</div>
+                  <h3>Deterministic Precision Rounding</h3>
+                  <p>Binary artifacts such as <code>0.1 + 0.2</code> or <code>sin(180&deg;) = 1.22e-16</code> are normalized via scaled <code>Number(val.toPrecision(12))</code> and epsilon snap thresholds so <code>sin(180&deg;) = 0</code> and <code>0.1 + 0.2 = 0.3</code> cleanly.</p>
+                </div>
+                <div class="meth-precision-box">
+                  <div class="meth-prec-tag">DOMAIN SAFETY</div>
+                  <h3>Deterministic Math &amp; Guardrails</h3>
+                  <p>Explicit radian/degree conversion constants (<code>Math.PI / 180</code>), domain checks for negative logarithms, undefined tangents (<code>tan(90&deg;)</code>), zero-divisor traps, and currency-level half-even/bankers display formatting.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 4. Quality Assurance & Testing Workflow -->
+            <section class="meth-section-card" id="meth-qa">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">04</span>
+                <div>
+                  <h2>Quality Assurance &amp; Testing Workflow</h2>
+                  <p class="meth-sec-lead">How every formula passes textbook benchmarks and edge-case checks before deployment.</p>
+                </div>
+              </div>
+
+              <div class="meth-qa-grid">
+                <article class="meth-qa-step">
+                  <span class="meth-qa-num">01</span>
+                  <h3>Primary Source Specification</h3>
+                  <p>Equations are transcribed directly from institutional whitepapers (RBI/CFPB amortization, IOM clinical tables, Hodgdon-Beckett papers, and engineering handbooks).</p>
+                </article>
+                <article class="meth-qa-step">
+                  <span class="meth-qa-num">02</span>
+                  <h3>Boundary &amp; Edge-Case Suite</h3>
+                  <p>Every engine is tested at extreme inputs&mdash;zero interest rates, single-month tenures, metric/imperial toggles, negative deltas, and IEEE 754 drift pairs like <code>0.1 + 0.2</code>.</p>
+                </article>
+                <article class="meth-qa-step">
+                  <span class="meth-qa-num">03</span>
+                  <h3>Benchmark Cross-Verification</h3>
+                  <p>Live outputs are cross-checked against independent reference spreadsheets, financial amortization tables, and scientific software before publishing.</p>
+                </article>
+              </div>
+            </section>
+
+            <!-- Bottom Navigation Bar -->
+            <div class="meth-bottom-bar">
+              <button class="page-back-btn meth-primary-back" onclick="window.backToPreviousView()" type="button">
+                &larr; Back to All Calculators
+              </button>
+              <a href="/contact" class="meth-report-link" onclick="if(window.navigateToPage){navigateToPage('contact');return false;}">
+                Report a Formula Issue &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STANDALONE PAGE VIEW 9: FINANCIAL & MEDICAL DISCLAIMER (/disclaimer)
+         ====================================================================== -->
+    <section class="view-section page-view-section" id="view-page-disclaimer">
+      <div class="page-content-card meth-shell-card">
+        <!-- Top Bar: Breadcrumb + Back to Home -->
+        <div class="meth-top-bar">
+          <nav class="meth-breadcrumb" aria-label="Breadcrumb">
+            <a href="/" onclick="if(window.backToZenithHub){backToZenithHub();return false;}">Home</a>
+            <span class="meth-bc-sep" aria-hidden="true">/</span>
+            <span>Legal &amp; Compliance</span>
+            <span class="meth-bc-sep" aria-hidden="true">/</span>
+            <span class="meth-bc-current">Financial &amp; Medical Disclaimer</span>
+          </nav>
+          <a href="/" class="meth-back-home-btn" onclick="if(window.backToZenithHub){backToZenithHub();return false;}">
+            &larr; Back to Home
+          </a>
+        </div>
+
+        <!-- Hero Header -->
+        <header class="meth-hero">
+          <div class="meth-hero-badges">
+            <span class="disc-important-pill">IMPORTANT NOTICE</span>
+            <span class="page-meta-badge">Last Updated: December 2026</span>
+          </div>
+          <h1 class="page-title meth-hero-h1">Financial &amp; Medical Disclaimer</h1>
+          <p class="meth-hero-sub">
+            All calculators, amortization schedules, calorie equations, and reference guides on CALC are provided strictly for informational and educational estimation purposes only.
+          </p>
+        </header>
+
+        <!-- Highlight Summary Callout Box -->
+        <div class="disc-summary-callout" role="note" aria-label="Plain English Disclaimer Summary">
+          <div class="disc-summary-tag">PLAIN ENGLISH SUMMARY</div>
+          <p>
+            <strong>CALC provides automated mathematical estimates. We are not a bank, licensed financial advisor, tax consultant, or medical provider.</strong>
+          </p>
+        </div>
+
+        <!-- 2-Column Layout (Sticky Left TOC + Right Structured Disclaimer Cards) -->
+        <div class="meth-layout-grid">
+          <aside class="meth-sticky-sidebar" aria-label="Disclaimer Navigation">
+            <nav class="meth-toc-card" aria-label="Table of Contents">
+              <div class="meth-toc-heading">Table of Contents</div>
+              <a href="#disc-financial" class="meth-toc-link" onclick="document.getElementById('disc-financial')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>01</span> Financial, Loan &amp; Tax Disclaimer
+              </a>
+              <a href="#disc-medical" class="meth-toc-link" onclick="document.getElementById('disc-medical')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>02</span> Health, Fitness &amp; Maternal Disclaimer
+              </a>
+              <a href="#disc-rounding" class="meth-toc-link" onclick="document.getElementById('disc-rounding')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>03</span> Mathematical &amp; Rounding Variance
+              </a>
+              <a href="#disc-ads" class="meth-toc-link" onclick="document.getElementById('disc-ads')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>04</span> External Links &amp; Ad Disclosure
+              </a>
+            </nav>
+
+            <div class="meth-trust-card">
+              <div class="meth-trust-pill">Educational &amp; Estimation Only</div>
+              <p class="meth-trust-copy">
+                Always verify critical financial contracts or clinical health decisions with a licensed professional.
+              </p>
+            </div>
+          </aside>
+
+          <div class="meth-main-col">
+            <!-- 1. Financial, Loan & Tax Calculator Disclaimer -->
+            <article class="meth-section-card legal-clause-card" id="disc-financial">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">01</span>
+                <div>
+                  <h2>Financial, Loan &amp; Tax Calculator Disclaimer</h2>
+                </div>
+              </div>
+              <p class="legal-clause-body">
+                Outputs generated by our <strong>Loan EMI</strong> (Bike, Auto, General), <strong>In-Hand Salary / 8th Pay Commission</strong>, <strong>Inflation (CPI)</strong>, <strong>HELOC</strong>, <strong>SIP</strong>, and <strong>ROI</strong> calculators rely strictly on mathematical assumptions and user-provided figures. Actual bank interest rates, APR spreads, loan processing or origination fees, statutory income tax slabs, surcharge rules, EPF deductions, and lender terms vary significantly by financial institution, jurisdiction, and timing.
+              </p>
+              <p class="legal-clause-body" style="margin-top:0.75rem;">
+                Always confirm binding repayment figures, tax liabilities, or investment allocations directly with a certified financial planner (CFP), Chartered Accountant (CA), Certified Public Accountant (CPA), or licensed lender prior to signing any agreement.
+              </p>
+            </article>
+
+            <!-- 2. Health, Fitness & Maternal Calculator Disclaimer -->
+            <article class="meth-section-card legal-clause-card" id="disc-medical">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">02</span>
+                <div>
+                  <h2>Health, Fitness &amp; Maternal Calculator Disclaimer</h2>
+                </div>
+              </div>
+              <p class="legal-clause-body">
+                Results from our <strong>Body Fat %</strong>, <strong>BMI</strong>, <strong>Calorie &amp; Protein Targets</strong>, <strong>Body Surface Area (BSA)</strong>, <strong>Ovulation / Period Cycle</strong>, and <strong>Maternal Pregnancy Weight Gain</strong> calculators represent general statistical population estimates derived from formulas such as the U.S. Navy tape equation, Mifflin-St Jeor equation, and Institute of Medicine (IOM) guidelines.
+              </p>
+              <p class="legal-clause-body" style="margin-top:0.75rem;">
+                These tools do <strong>not</strong> constitute clinical medical diagnosis, prescription, or obstetric guidance, and cannot replace laboratory DEXA scans or personalized care from a qualified physician, OB-GYN, or registered clinical dietitian.
+              </p>
+            </article>
+
+            <!-- 3. Mathematical & Rounding Variance Notice -->
+            <article class="meth-section-card legal-clause-card" id="disc-rounding">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">03</span>
+                <div>
+                  <h2>Mathematical &amp; Rounding Variance Notice</h2>
+                </div>
+              </div>
+              <p class="legal-clause-body">
+                While CALC enforces deterministic IEEE 754 precision across every engine, minor penny or decimal rounding differences may occur compared to specific lender, payroll, or clinical software systems due to differing institution conventions (such as half-up vs. bankers&rsquo; rounding, 30/360 vs. Actual/365 day-count methods, or periodic EMI truncation). Final payable statements from your institution always supersede software estimates.
+              </p>
+            </article>
+
+            <!-- 4. External Links & Affiliate/Ad Disclosure -->
+            <article class="meth-section-card legal-clause-card" id="disc-ads">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">04</span>
+                <div>
+                  <h2>External Links &amp; Affiliate / Ad Disclosure</h2>
+                </div>
+              </div>
+              <p class="legal-clause-body">
+                To keep CALC 100% free and registration-free, pages may contain third-party advertisements served by <strong>Google AdSense</strong> and external reference links to primary public-interest resources. Sponsored placements or advertising partners never influence our mathematical formulas or calculation results, and third-party ad networks cannot read numbers entered into your calculator inputs. See our <a href="/privacy-policy" onclick="if(window.navigateToPage){navigateToPage('privacy');return false;}">Privacy Policy</a> and <a href="/terms" onclick="if(window.navigateToPage){navigateToPage('terms');return false;}">Terms of Service</a> for full details.
+              </p>
+            </article>
+
+            <!-- Bottom Action Bar -->
+            <div class="meth-bottom-bar legal-bottom-bar">
+              <button class="page-back-btn meth-primary-back" onclick="window.backToPreviousView()" type="button">
+                &larr; Back to All Calculators
+              </button>
+              <a href="/methodology" class="meth-report-link" onclick="if(window.navigateToPage){navigateToPage('methodology');return false;}">
+                View Our Formula Standards &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STANDALONE PAGE VIEW 10: COOKIE POLICY (/cookie-policy)
+         ====================================================================== -->
+    <section class="view-section page-view-section" id="view-page-cookie">
+      <div class="page-content-card meth-shell-card">
+        <!-- Top Bar: Breadcrumb + Back to Home -->
+        <div class="meth-top-bar">
+          <nav class="meth-breadcrumb" aria-label="Breadcrumb">
+            <a href="/" onclick="if(window.backToZenithHub){backToZenithHub();return false;}">Home</a>
+            <span class="meth-bc-sep" aria-hidden="true">/</span>
+            <span>Legal &amp; Compliance</span>
+            <span class="meth-bc-sep" aria-hidden="true">/</span>
+            <span class="meth-bc-current">Cookie Policy</span>
+          </nav>
+          <a href="/" class="meth-back-home-btn" onclick="if(window.backToZenithHub){backToZenithHub();return false;}">
+            &larr; Back to Home
+          </a>
+        </div>
+
+        <!-- Hero Header -->
+        <header class="meth-hero">
+          <div class="meth-hero-badges">
+            <span class="meth-eyebrow-pill">TRANSPARENCY &amp; PRIVACY</span>
+            <span class="page-meta-badge">Last Updated: December 2026</span>
+          </div>
+          <h1 class="page-title meth-hero-h1">Cookie &amp; Local Storage Policy</h1>
+          <p class="meth-hero-sub">
+            A clear explanation of how CALC separates device-only browser <code>localStorage</code> (for saved favorites and calculation history) from optional third-party analytics and Google AdSense advertising cookies.
+          </p>
+        </header>
+
+        <!-- Comparison Table Card: "What Runs in Your Browser" -->
+        <section class="cookie-table-card" aria-label="What Runs in Your Browser Comparison Table">
+          <div class="cookie-table-head">
+            <h2>What Runs in Your Browser</h2>
+            <p>At-a-glance comparison of local device storage vs. third-party site cookies.</p>
+          </div>
+          <div class="page-table-wrap cookie-table-wrap">
+            <table class="page-table cookie-comp-table">
+              <thead>
+                <tr>
+                  <th>Storage / Cookie Type</th>
+                  <th>Purpose &amp; Stored Data</th>
+                  <th>Where It Lives &amp; Server Access</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="cookie-cat-title">Essential Browser <code>localStorage</code></span>
+                    <span class="cookie-cat-badge cookie-badge-local">Zero Server Transfer</span>
+                  </td>
+                  <td>
+                    Stores Saved Favorites (<code>calc_favorites_v1</code>), Calculation History (<code>omnicalc_history</code>), Day/Night theme (<code>filezenith_theme</code>), Sound setting (<code>omnicalc_sound</code>), and Currency preference (<code>omnicalc_currency</code>).
+                  </td>
+                  <td><strong>Strictly on your device.</strong> Never transmitted to CALC or ad servers.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="cookie-cat-title">Performance &amp; Analytics Cookies</span>
+                    <span class="cookie-cat-badge">Operational</span>
+                  </td>
+                  <td>
+                    Collects anonymized traffic patterns, device viewport category, and edge speed diagnostics to keep calculator load times fast.
+                  </td>
+                  <td><strong>Aggregated diagnostics.</strong> Never reads or logs numbers inside calculator fields.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="cookie-cat-title">Advertising Cookies (Google AdSense)</span>
+                    <span class="cookie-cat-badge">Third-Party Vendor</span>
+                  </td>
+                  <td>
+                    Used by Google and certified ad partners to serve relevant or non-personalized ads, cap ad frequency, and measure aggregate ad performance.
+                  </td>
+                  <td><strong>Managed by Google/ad partners.</strong> Fully opt-out capable via Ads Settings.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Detailed Sections (Sticky Left TOC + Right Content Cards) -->
+        <div class="meth-layout-grid">
+          <aside class="meth-sticky-sidebar" aria-label="Cookie Policy Navigation">
+            <nav class="meth-toc-card" aria-label="Table of Contents">
+              <div class="meth-toc-heading">Table of Contents</div>
+              <a href="#ck-what" class="meth-toc-link" onclick="document.getElementById('ck-what')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>01</span> What Are Cookies &amp; Local Storage?
+              </a>
+              <a href="#ck-local" class="meth-toc-link" onclick="document.getElementById('ck-local')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>02</span> How CALC Uses Local Storage
+              </a>
+              <a href="#ck-adsense" class="meth-toc-link" onclick="document.getElementById('ck-adsense')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>03</span> Google AdSense &amp; DART Cookies
+              </a>
+              <a href="#ck-manage" class="meth-toc-link" onclick="document.getElementById('ck-manage')?.scrollIntoView({behavior:'smooth',block:'start'});return false;">
+                <span>04</span> Manage or Clear Browser Data
+              </a>
+            </nav>
+
+            <div class="meth-trust-card">
+              <div class="meth-trust-pill">Browser-Isolated &bull; Opt-Out Ready</div>
+              <p class="meth-trust-copy">
+                Clear saved CALC history inside the header History drawer or disable cookies anytime in your browser settings.
+              </p>
+            </div>
+          </aside>
+
+          <div class="meth-main-col">
+            <!-- 1. What Are Cookies & Local Storage? -->
+            <article class="meth-section-card legal-clause-card" id="ck-what">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">01</span>
+                <div>
+                  <h2>What Are Cookies &amp; Local Storage?</h2>
+                </div>
+              </div>
+              <p class="legal-clause-body">
+                <strong>Cookies</strong> are small text files placed on your device by websites or third-party services (like ad networks) to remember session state or measure site traffic across page requests. <strong>Browser <code>localStorage</code></strong>, by contrast, is private client-side storage built into modern web browsers: entries stay strictly inside your browser sandbox on your own device and are never automatically sent over the network to a backend server.
+              </p>
+            </article>
+
+            <!-- 2. How CALC Uses Local Storage (Zero Tracking) -->
+            <article class="meth-section-card legal-clause-card" id="ck-local">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">02</span>
+                <div>
+                  <h2>How CALC Uses Local Storage (Zero Tracking)</h2>
+                </div>
+              </div>
+              <p class="legal-clause-body">
+                Because CALC works without user accounts or login walls, we rely on <code>localStorage</code> exclusively for your convenience&mdash;remembering your preferred Day/Night theme, selected currency, sound effects toggle, pinned Favorite tools, and recent calculation tape history. <strong>Sensitive financial, tax, loan, and body metrics entered into calculators never leave your browser</strong> and are never stored in tracking cookies.
+              </p>
+            </article>
+
+            <!-- 3. Google AdSense & DoubleClick DART Cookies -->
+            <article class="meth-section-card legal-clause-card" id="ck-adsense">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">03</span>
+                <div>
+                  <h2>Google AdSense &amp; DoubleClick DART Cookies</h2>
+                </div>
+              </div>
+              <p class="legal-clause-body">
+                To keep all 45+ calculators 100% free, CALC may display advertisements served by <strong>Google AdSense</strong> and certified third-party ad vendors. Third-party vendors, including Google, use cookies (such as Google&rsquo;s advertising/DoubleClick DART cookies) to serve ads based on a user&rsquo;s prior visits to CALC or other websites on the internet.
+              </p>
+              <p class="legal-clause-body" style="margin-top:0.75rem;">
+                Google&rsquo;s use of advertising cookies enables it and its partners to serve personalized ads based on browsing history. Third-party ad networks cannot inspect calculator inputs on CALC. You may opt out of personalized advertising anytime by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">https://adssettings.google.com</a>, or opt out of third-party vendor advertising cookies across the industry at <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">https://www.aboutads.info</a>.
+              </p>
+            </article>
+
+            <!-- 4. How to Manage or Clear Browser Data -->
+            <article class="meth-section-card legal-clause-card" id="ck-manage">
+              <div class="meth-sec-head">
+                <span class="meth-sec-index">04</span>
+                <div>
+                  <h2>How to Manage or Clear Browser Data</h2>
+                </div>
+              </div>
+              <p class="legal-clause-body">
+                You can inspect, block, or delete cookies and <code>localStorage</code> at any time using your browser&rsquo;s privacy settings:
+              </p>
+              <ul class="cookie-browser-list">
+                <li><strong>Google Chrome:</strong> Open <em>Settings &rarr; Privacy and security &rarr; Third-party cookies / Site settings &rarr; View permissions and data stored across sites</em>.</li>
+                <li><strong>Apple Safari:</strong> Open <em>Settings / Preferences &rarr; Privacy &rarr; Manage Website Data</em> (or <em>Prevent cross-site tracking</em>).</li>
+                <li><strong>Microsoft Edge:</strong> Open <em>Settings &rarr; Cookies and site permissions &rarr; Manage and delete cookies and site data</em>.</li>
+                <li><strong>Mozilla Firefox:</strong> Open <em>Settings &rarr; Privacy &amp; Security &rarr; Cookies and Site Data &rarr; Clear Data / Manage Data</em>.</li>
+              </ul>
+              <div class="cookie-history-tip">
+                <strong>Quick Tip:</strong> Want to wipe only your saved calculation tape? Click the <strong>History</strong> icon in the CALC top navigation bar anytime and select <em>Clear History</em>&mdash;your calculation log clears instantly on your device.
+              </div>
+            </article>
+
+            <!-- Bottom Action Bar -->
+            <div class="meth-bottom-bar legal-bottom-bar">
+              <button class="page-back-btn meth-primary-back" onclick="window.backToPreviousView()" type="button">
+                &larr; Back to All Calculators
+              </button>
+              <a href="/privacy-policy" class="meth-report-link" onclick="if(window.navigateToPage){navigateToPage('privacy');return false;}">
+                Read Privacy Policy &rarr;
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -9880,8 +10443,12 @@
             <span style="font-size:1.08rem;font-weight:700;letter-spacing:-0.02em;color:var(--text-primary);">CALC•</span>
           </div>
           <p class="paw-footer-brand-desc">
-            Thoughtfully designed precision calculators for finance, health, math, and everyday life. 100% client-side privacy with zero server tracking.
+            Audited precision calculators for finance, health, math, and everyday decisions. Built for deterministic browser speed with zero server telemetry.
           </p>
+          <div class="paw-trust-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+            <span>100% Client-Side &bull; Zero Data Stored</span>
+          </div>
           <div style="display:flex;gap:0.5rem;">
             <button type="button" class="paw-card-icon-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top" aria-label="Back to top">↑</button>
             <button type="button" class="paw-card-icon-btn" onclick="CalcPdfReport && CalcPdfReport.openReportModal()" title="PDF Report" aria-label="PDF Report">PDF</button>
@@ -9890,44 +10457,46 @@
         </div>
 
         <div>
-          <h4 class="paw-footer-col-title">Suites</h4>
+          <h4 class="paw-footer-col-title">Categories &amp; Top Tools</h4>
           <ul class="paw-footer-links">
-            <li><a href="javascript:void(0)" onclick="navigateToTab('all')">All 45 Calculators</a></li>
-            <li><a href="javascript:void(0)" onclick="navigateToTab('financial')">Finance &amp; Wealth</a></li>
-            <li><a href="javascript:void(0)" onclick="navigateToTab('fitness')">Health &amp; Fitness</a></li>
-            <li><a href="javascript:void(0)" onclick="navigateToTab('math')">Math &amp; Geometry</a></li>
-            <li><a href="javascript:void(0)" onclick="navigateToTab('other')">Daily Utilities</a></li>
-            <li><a href="javascript:void(0)" onclick="navigateToTab('standard')">Scientific Keypad</a></li>
+            <li><a href="/finance" onclick="navigateToTab('financial'); return false;">Finance Calculators</a></li>
+            <li><a href="/health-fitness" onclick="navigateToTab('fitness'); return false;">Health &amp; Fitness</a></li>
+            <li><a href="/math-solvers" onclick="navigateToTab('math'); return false;">Math Solvers</a></li>
+            <li><a href="/daily-utilities" onclick="navigateToTab('other'); return false;">Daily Utilities</a></li>
+            <li><a href="/scientific" onclick="navigateToTab('standard'); return false;">Scientific Keypad</a></li>
+            <li><a href="/financial/bike-emi-calculator" onclick="openZenithCalc('financial', 'sec-loan-calc'); return false;">Loan EMI Calculator</a></li>
+            <li><a href="/financial/salary-calculator" onclick="openZenithCalc('financial', 'sec-salary-calc'); return false;">Salary Calculator</a></li>
+            <li><a href="/financial/heloc-calculator" onclick="openZenithCalc('financial', 'sec-heloc-calc'); return false;">HELOC Calculator</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="paw-footer-col-title">Support</h4>
+          <h4 class="paw-footer-col-title">Company &amp; Standards</h4>
           <ul class="paw-footer-links">
-            <li><a href="contact.html" onclick="if(window.navigateToPage){navigateToPage('contact');return false;}">Contact Us</a></li>
-            <li><a href="editorial-policy.html" onclick="if(window.navigateToPage){navigateToPage('editorial');return false;}">Formula Standards</a></li>
-            <li><a href="security.html" onclick="if(window.navigateToPage){navigateToPage('security');return false;}">Security Architecture</a></li>
-            <li><a href="javascript:void(0)" onclick="openLegalModal('about')">Trust Center</a></li>
+            <li><a href="/about" onclick="if(window.navigateToPage){navigateToPage('about');return false;}">About Us</a></li>
+            <li><a href="/methodology" onclick="if(window.navigateToPage){navigateToPage('methodology');return false;}">Formula &amp; Accuracy Standards</a></li>
+            <li><a href="/contact" onclick="if(window.navigateToPage){navigateToPage('contact');return false;}">Contact &amp; Tool Requests</a></li>
+            <li><a href="/security" onclick="if(window.navigateToPage){navigateToPage('security');return false;}">Security Architecture</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="paw-footer-col-title">Company</h4>
+          <h4 class="paw-footer-col-title">Legal &amp; Compliance</h4>
           <ul class="paw-footer-links">
-            <li><a href="about-us.html" onclick="if(window.navigateToPage){navigateToPage('about');return false;}">About CALC•</a></li>
-            <li><a href="affiliate-disclosure.html" onclick="if(window.navigateToPage){navigateToPage('affiliate');return false;}">Transparency</a></li>
-            <li><a href="privacy-policy.html" onclick="if(window.navigateToPage){navigateToPage('privacy');return false;}">Privacy Policy</a></li>
-            <li><a href="terms-of-service.html" onclick="if(window.navigateToPage){navigateToPage('terms');return false;}">Terms of Service</a></li>
+            <li><a href="/privacy-policy" onclick="if(window.navigateToPage){navigateToPage('privacy');return false;}">Privacy Policy</a></li>
+            <li><a href="/terms" onclick="if(window.navigateToPage){navigateToPage('terms');return false;}">Terms of Service</a></li>
+            <li><a href="/disclaimer" onclick="if(window.navigateToPage){navigateToPage('disclaimer');return false;}">Financial &amp; Medical Disclaimer</a></li>
+            <li><a href="/cookie-policy" onclick="if(window.navigateToPage){navigateToPage('cookie');return false;}">Cookie Policy</a></li>
           </ul>
         </div>
       </div>
 
       <div class="paw-footer-bottom">
-        <span>&copy; 2026 CALC&bull; Modern Calculator. All rights reserved.</span>
+        <span>&copy; 2026 CALC Studio. All rights reserved.</span>
         <div class="paw-footer-legal-links">
-          <a href="terms-of-service.html" onclick="if(window.navigateToPage){navigateToPage('terms');return false;}">Terms of Service</a>
-          <a href="privacy-policy.html" onclick="if(window.navigateToPage){navigateToPage('privacy');return false;}">Privacy Policy</a>
-          <a href="security.html" onclick="if(window.navigateToPage){navigateToPage('security');return false;}">Security</a>
+          <a href="/privacy-policy" onclick="if(window.navigateToPage){navigateToPage('privacy');return false;}">Privacy</a>
+          <a href="/terms" onclick="if(window.navigateToPage){navigateToPage('terms');return false;}">Terms</a>
+          <a href="/disclaimer" onclick="if(window.navigateToPage){navigateToPage('disclaimer');return false;}">Disclaimer</a>
         </div>
       </div>
     </div>
@@ -10209,15 +10778,15 @@
   </div>
 
   <!-- Scripts -->
-  <script src="/js/router.js?v=20261117_v73"></script>
-  <script src="/js/standard-calc.js?v=20261117_v73"></script>
-  <script src="/js/financial-calcs.js?v=20261117_v73"></script>
-  <script src="/js/fitness-calcs.js?v=20261117_v73"></script>
-  <script src="/js/math-calcs.js?v=20261117_v73"></script>
-  <script src="/js/other-calcs.js?v=20261117_v73"></script>
-  <script src="/js/seo-guide.js?v=20261117_v73"></script>
+  <script src="/js/router.js?v=20261205_v13"></script>
+  <script src="/js/standard-calc.js?v=20261205_v13"></script>
+  <script src="/js/financial-calcs.js?v=20261205_v13"></script>
+  <script src="/js/fitness-calcs.js?v=20261205_v13"></script>
+  <script src="/js/math-calcs.js?v=20261205_v13"></script>
+  <script src="/js/other-calcs.js?v=20261205_v13"></script>
+  <script src="/js/seo-guide.js?v=20261205_v13"></script>
   <script src="/js/html2pdf.bundle.min.js"></script>
   <script src="/js/pdf-report.js"></script>
-  <script src="/js/app.js?v=20261117_v73"></script>
+  <script src="/js/app.js?v=20261205_v13"></script>
 </body>
 </html>

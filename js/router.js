@@ -113,25 +113,30 @@
 
   const BASE_APP_TITLE = 'CALC• Modern Calculator';
 
-  // Master definition of standalone pages (Privacy Policy, About Us, Contact, Terms, etc.)
+  // Master definition of standalone pages (Privacy Policy, About Us, Methodology, Contact, Terms, Disclaimer, Cookie Policy)
   const STANDALONE_PAGES = {
-    'privacy-policy': { key: 'privacy', slug: 'privacy-policy', title: 'Privacy Policy' },
-    'privacy': { key: 'privacy', slug: 'privacy-policy', title: 'Privacy Policy' },
-    'about-us': { key: 'about', slug: 'about-us', title: 'About Us & Mission' },
-    'about': { key: 'about', slug: 'about-us', title: 'About Us & Mission' },
-    'contact': { key: 'contact', slug: 'contact', title: 'Contact & Support' },
-    'contact-us': { key: 'contact', slug: 'contact', title: 'Contact & Support' },
-    'support': { key: 'contact', slug: 'contact', title: 'Contact & Support' },
-    'terms-of-service': { key: 'terms', slug: 'terms-of-service', title: 'Terms of Service' },
-    'terms': { key: 'terms', slug: 'terms-of-service', title: 'Terms of Service' },
-    'tos': { key: 'terms', slug: 'terms-of-service', title: 'Terms of Service' },
+    'privacy-policy': { key: 'privacy', slug: 'privacy-policy', title: 'Privacy Policy • CALC Modern Calculator' },
+    'privacy': { key: 'privacy', slug: 'privacy-policy', title: 'Privacy Policy • CALC Modern Calculator' },
+    'about': { key: 'about', slug: 'about', title: 'About CALC • Free Modern Online Calculator Suite (45+ Tools)' },
+    'about-us': { key: 'about', slug: 'about-us', title: 'About CALC • Free Modern Online Calculator Suite (45+ Tools)' },
+    'methodology': { key: 'methodology', slug: 'methodology', title: 'Formula & Accuracy Standards • Verified Calculator Math | CALC' },
+    'formula-standards': { key: 'methodology', slug: 'methodology', title: 'Formula & Accuracy Standards • Verified Calculator Math | CALC' },
+    'contact': { key: 'contact', slug: 'contact', title: 'Contact & Tool Requests • CALC Support | CALC' },
+    'contact-us': { key: 'contact', slug: 'contact', title: 'Contact & Tool Requests • CALC Support | CALC' },
+    'support': { key: 'contact', slug: 'contact', title: 'Contact & Tool Requests • CALC Support | CALC' },
+    'terms': { key: 'terms', slug: 'terms', title: 'Terms of Service • CALC Modern Calculator' },
+    'terms-of-service': { key: 'terms', slug: 'terms-of-service', title: 'Terms of Service • CALC Modern Calculator' },
+    'tos': { key: 'terms', slug: 'terms-of-service', title: 'Terms of Service • CALC Modern Calculator' },
+    'disclaimer': { key: 'disclaimer', slug: 'disclaimer', title: 'Financial & Medical Disclaimer • CALC Modern Calculator' },
+    'cookie-policy': { key: 'cookie', slug: 'cookie-policy', title: 'Cookie Policy • CALC Modern Calculator' },
+    'cookies': { key: 'cookie', slug: 'cookie-policy', title: 'Cookie Policy • CALC Modern Calculator' },
     'editorial-policy': { key: 'editorial', slug: 'editorial-policy', title: 'Editorial Policy & Standards' },
     'editorial': { key: 'editorial', slug: 'editorial-policy', title: 'Editorial Policy & Standards' },
     'affiliate-disclosure': { key: 'affiliate', slug: 'affiliate-disclosure', title: 'Affiliate Disclosure' },
     'affiliate': { key: 'affiliate', slug: 'affiliate-disclosure', title: 'Affiliate Disclosure' },
-    'security': { key: 'security', slug: 'security', title: 'Security Architecture' },
-    'security-architecture': { key: 'security', slug: 'security', title: 'Security Architecture' },
-    'sandbox': { key: 'security', slug: 'security', title: 'Security & Sandboxing Architecture' }
+    'security': { key: 'security', slug: 'security', title: 'Security Architecture • Client-Side Browser Calculator | CALC' },
+    'security-architecture': { key: 'security', slug: 'security', title: 'Security Architecture • Client-Side Browser Calculator | CALC' },
+    'sandbox': { key: 'security', slug: 'security', title: 'Security Architecture • Client-Side Browser Calculator | CALC' }
   };
 
   // HTML5 History API Browser Router Engine
@@ -259,23 +264,23 @@
         // Category catalogs
         const categories = [
           'financial', 'finance',
-          'fitness', 'health',
-          'math', 'mathematics',
-          'other', 'utility', 'utilities', 'everyday', 'internet', 'weather', 'transportation', 'entertainment'
+          'fitness', 'health', 'health-fitness',
+          'math', 'mathematics', 'math-solvers',
+          'other', 'utility', 'utilities', 'everyday', 'daily-utilities', 'internet', 'weather', 'transportation', 'entertainment'
         ];
         if (categories.includes(single)) {
           let catTarget = single;
           let filter = queryParams.filter || null;
           if (single === 'finance' || single === 'financial') {
             catTarget = 'financial';
-          } else if (single === 'health' || single === 'fitness') {
+          } else if (single === 'health' || single === 'fitness' || single === 'health-fitness') {
             catTarget = 'fitness';
-          } else if (single === 'math' || single === 'mathematics') {
+          } else if (single === 'math' || single === 'mathematics' || single === 'math-solvers') {
             catTarget = 'math';
           } else if (single === 'internet') {
             catTarget = 'other';
             filter = 'internet';
-          } else if (single === 'utility' || single === 'utilities' || single === 'everyday') {
+          } else if (single === 'utility' || single === 'utilities' || single === 'everyday' || single === 'daily-utilities') {
             catTarget = 'other';
             filter = 'everyday';
           } else if (single === 'weather') {
@@ -392,12 +397,30 @@
       }
 
       if (newTitle) {
-        document.title = `${newTitle} | ${BASE_APP_TITLE}`;
+        const isFullBrandTitle = newTitle.includes('CALC Modern Calculator') || newTitle.includes('Free Modern Online Calculator Suite') || newTitle.includes('Verified Calculator Math | CALC') || newTitle.includes('Client-Side Browser Calculator | CALC') || newTitle.includes('CALC Support | CALC');
+        const resolvedTitle = isFullBrandTitle ? newTitle : `${newTitle} | ${BASE_APP_TITLE}`;
+        document.title = resolvedTitle;
         try {
           if (typeof document !== 'undefined') {
             const metaDesc = document.querySelector('meta[name="description"]');
             if (metaDesc) {
-              if (newTitle && newTitle.includes('Interest Calculator From Date to Date')) {
+              if (cleanPath === '/about' || cleanPath === '/about-us') {
+                metaDesc.setAttribute('content', 'Discover CALC, a privacy-first modern online calculator and free online calculator suite with 45+ audited finance, health, math, daily, and scientific tools.');
+              } else if (cleanPath === '/privacy-policy' || cleanPath === '/privacy') {
+                metaDesc.setAttribute('content', 'CALC Modern Calculator Privacy Policy: 100% client-side in-browser computation, localStorage controls, analytics transparency, and Google AdSense cookie disclosures.');
+              } else if (cleanPath === '/methodology' || cleanPath === '/formula-standards') {
+                metaDesc.setAttribute('content', 'Explore accurate online calculator formulas and verified financial calculator math on CALC, including US Navy body fat & EMI formula standards, IOM clinical targets, and IEEE 754 precision.');
+              } else if (cleanPath === '/security' || cleanPath === '/security-architecture' || cleanPath === '/sandbox') {
+                metaDesc.setAttribute('content', 'Zero-server, zero telemetry online calculator architecture. CALC is a client-side browser calculator and private financial calculator with no data stored on remote servers.');
+              } else if (cleanPath === '/contact' || cleanPath === '/contact-us' || cleanPath === '/support') {
+                metaDesc.setAttribute('content', 'Contact CALC support to request a custom calculator, report formula bugs, or share free online calculator feedback with our engineering studio.');
+              } else if (cleanPath === '/terms' || cleanPath === '/terms-of-service' || cleanPath === '/tos') {
+                metaDesc.setAttribute('content', 'Review CALC terms of service and free online calculator usage terms governing client-side tools, PDF exports, disclaimers, intellectual property, and AdSense compliance.');
+              } else if (cleanPath === '/disclaimer') {
+                metaDesc.setAttribute('content', 'Important financial calculator disclaimer, loan EMI estimate disclaimer, and BMI and body fat medical disclaimer. CALC provides automated educational mathematical estimates only.');
+              } else if (cleanPath === '/cookie-policy' || cleanPath === '/cookies') {
+                metaDesc.setAttribute('content', 'CALC cookie policy explaining localStorage calculation history and favorites on your device versus Google AdSense advertising cookies and how to opt out.');
+              } else if (newTitle && newTitle.includes('Interest Calculator From Date to Date')) {
                 metaDesc.setAttribute('content', 'Calculate exact simple and compound returns with our interest calculator from date to date. Use this free simple interest calculator from date to date, bank interest calculator, and compound interest calculator India to compute exact interest, APY, and maturity value for loans, fixed deposits, and investments.');
               } else {
                 metaDesc.setAttribute('content', `Use the free, interactive ${newTitle} on CALC• Modern Calculator - 100% client-side precision calculations, instantaneous results, and comprehensive benchmarks.`);
@@ -405,7 +428,7 @@
             }
             const ogTitle = document.querySelector('meta[property="og:title"]');
             if (ogTitle) {
-              ogTitle.setAttribute('content', `${newTitle} | CALC• Modern Calculator`);
+              ogTitle.setAttribute('content', resolvedTitle);
             }
           }
         } catch (e) {}
@@ -475,7 +498,42 @@
               el.classList.remove('active');
             });
           }
-          document.title = `${route.title} | ${BASE_APP_TITLE}`;
+          document.title = (route.pageKey === 'about' || route.pageKey === 'privacy' || route.pageKey === 'methodology' || route.pageKey === 'security' || route.pageKey === 'contact' || route.pageKey === 'terms' || route.pageKey === 'disclaimer' || route.pageKey === 'cookie')
+            ? route.title
+            : `${route.title} | ${BASE_APP_TITLE}`;
+          if (route.pageKey === 'about') {
+            let aboutLd = document.getElementById('calc-about-schema-ld');
+            if (!aboutLd) {
+              aboutLd = document.createElement('script');
+              aboutLd.id = 'calc-about-schema-ld';
+              aboutLd.type = 'application/ld+json';
+              document.head.appendChild(aboutLd);
+            }
+            aboutLd.textContent = JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "AboutPage",
+              "name": "About CALC • Free Modern Online Calculator Suite (45+ Tools)",
+              "url": "https://calcmoderncalcultor.vercel.app/about",
+              "description": "CALC is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools."
+            });
+          } else if (route.pageKey === 'methodology') {
+            let methLd = document.getElementById('calc-methodology-schema-ld');
+            if (!methLd) {
+              methLd = document.createElement('script');
+              methLd.id = 'calc-methodology-schema-ld';
+              methLd.type = 'application/ld+json';
+              document.head.appendChild(methLd);
+            }
+            methLd.textContent = JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "TechArticle",
+              "headline": "Formula & Accuracy Standards — Verified Financial, Clinical & IEEE 754 Calculator Math",
+              "name": "Formula & Accuracy Standards • Verified Calculator Math | CALC",
+              "url": "https://calcmoderncalcultor.vercel.app/methodology",
+              "description": "Technical verification standards for accurate online calculator formulas, verified financial calculator math, and US Navy body fat & EMI formula standards.",
+              "dateModified": "2026-12-01"
+            });
+          }
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
@@ -596,6 +654,14 @@
     /**
      * Copy direct clean URL of currently opened calculator or view
      */
+    navigate(targetPath, replace = false) {
+      const route = this.resolve(targetPath);
+      if (route) {
+        this.setAddressUrl(route.path, route.title, replace);
+        this.applyRoute(route);
+      }
+    },
+
     copyCurrentUrl() {
       const fullUrl = window.location.href;
       navigator.clipboard.writeText(fullUrl).then(() => {

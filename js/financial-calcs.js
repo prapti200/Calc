@@ -10,33 +10,44 @@ const FinancialCalcs = {
     return `${currency}${val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   },
 
-  setCurrency(curr) {
+  setCurrency(curr, shouldSave = true) {
+    if (!curr) return;
     this.currency = curr;
+    if (shouldSave && typeof localStorage !== 'undefined') {
+      try { localStorage.setItem('omnicalc_currency', curr); } catch (_) {}
+    }
     document.querySelectorAll('.curr-symbol').forEach(el => {
       el.textContent = curr;
     });
+    const selGlobal = document.getElementById('global-currency-select');
+    if (selGlobal && selGlobal.value !== curr) selGlobal.value = curr;
+    const selFin = document.getElementById('fin-currency-select');
+    if (selFin && selFin.value !== curr) selFin.value = curr;
+    document.querySelectorAll('.detail-currency-select').forEach(sel => {
+      if (sel.value !== curr) sel.value = curr;
+    });
     // Re-run all financial calculations
-    this.calcMortgage();
-    this.calcLoanEMI();
-    this.calcInterest();
-    this.calcPayment();
-    this.calcRetirement();
-    this.calcAmortization();
-    this.calcInvestment();
-    this.calcCurrency();
-    this.calcInflation();
-    this.calcFinanceTVM('fv');
-    this.calcSIP();
-    this.calcDiscountTax();
-    this.calcTipSplit();
-    this.calcROI();
-    this.calcHELOC();
-    this.calcSalary();
+    this.calcMortgage?.();
+    this.calcLoanEMI?.();
+    this.calcInterest?.();
+    this.calcPayment?.();
+    this.calcRetirement?.();
+    this.calcAmortization?.();
+    this.calcInvestment?.();
+    this.calcCurrency?.();
+    this.calcInflation?.();
+    this.calcFinanceTVM?.('fv');
+    this.calcSIP?.();
+    this.calcDiscountTax?.();
+    this.calcTipSplit?.();
+    this.calcROI?.();
+    this.calcHELOC?.();
+    this.calcSalary?.();
     if (typeof document !== 'undefined' && document.getElementById('sal-view-adp')) {
-      this.calcAdpSalary();
-      this.calcCpcSalary();
+      this.calcAdpSalary?.();
+      this.calcCpcSalary?.();
     }
-    this.calcSimpleInterest();
+    this.calcSimpleInterest?.();
   },
 
   // ------------------------------------------------------------------------
@@ -2587,11 +2598,19 @@ const FinancialCalcs = {
 
   // Setup input listeners for dynamic instant calculation
   init() {
-    // 0. Currency Selector
+    // 0. Currency Selector (restore persisted currency & sync all selects)
+    let savedCurr = '₹';
+    try {
+      savedCurr = localStorage.getItem('omnicalc_currency') || '₹';
+    } catch (_) {}
+    this.setCurrency(savedCurr, false);
+
     const currSelect = document.getElementById('global-currency-select');
-    if (currSelect) {
+    if (currSelect && !currSelect.dataset.currBound) {
+      currSelect.dataset.currBound = '1';
+      currSelect.value = this.currency;
       currSelect.addEventListener('change', (e) => {
-        this.setCurrency(e.target.value);
+        this.setCurrency(e.target.value, true);
         window.showToast?.(`Currency set to ${e.target.value}`);
       });
     }

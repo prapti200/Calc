@@ -10,7 +10,9 @@ class StandardCalculator {
     this.isScientific = true;
     this.angleMode = 'DEG'; // 'DEG' or 'RAD'
     this.history = JSON.parse(localStorage.getItem('omnicalc_history') || '[]');
-    this.audioEnabled = true;
+    this.audioEnabled = (typeof localStorage !== 'undefined')
+      ? localStorage.getItem('omnicalc_sound') !== 'false'
+      : true;
 
     this.initAudio();
     this.initElements();
@@ -190,12 +192,16 @@ class StandardCalculator {
     const clearHistBtn = document.getElementById('clear-history-btn');
     if (clearHistBtn) {
       clearHistBtn.addEventListener('click', () => {
-        this.history = [];
-        localStorage.removeItem('omnicalc_history');
-        this.renderHistory();
-        window.showToast?.('History cleared');
+        this.clearHistory();
       });
     }
+  }
+
+  clearHistory() {
+    this.history = [];
+    try { localStorage.removeItem('omnicalc_history'); } catch (_) {}
+    this.renderHistory();
+    window.showToast?.('Calculation history cleared');
   }
 
   setScientificMode(isSci) {

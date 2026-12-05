@@ -686,8 +686,50 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
     ]
   };
 
+  const hasCustomSchema = isInflationCalc || isBfCalc || isSalaryCalc || isHelocCalc || isBikeCalc;
+  const genericCalcTitle = calc?.title || slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  const genericAppCat =
+    (calc?.cat === 'financial' || category === 'finance' || category === 'financial') ? 'FinanceApplication'
+    : (calc?.cat === 'fitness' || category === 'health' || category === 'fitness') ? 'HealthApplication'
+    : (calc?.cat === 'math' || category === 'math') ? 'EducationalApplication'
+    : 'UtilitiesApplication';
+  const genericSoftwareSchema = !hasCustomSchema ? {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": genericCalcTitle,
+    "operatingSystem": "Any",
+    "applicationCategory": genericAppCat,
+    "description": `Free 100% client-side ${genericCalcTitle} with mathematical formula reference, worked example, and local PDF export.`,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  } : null;
+  const genericBreadcrumbSchema = !hasCustomSchema ? {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcmoderncalcultor.vercel.app/" },
+      { "@type": "ListItem", "position": 2, "name": category.charAt(0).toUpperCase() + category.slice(1), "item": `https://calcmoderncalcultor.vercel.app/${category}` },
+      { "@type": "ListItem", "position": 3, "name": genericCalcTitle, "item": `https://calcmoderncalcultor.vercel.app/${category}/${slug}` }
+    ]
+  } : null;
+
   return (
     <>
+      {genericSoftwareSchema && (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(genericSoftwareSchema) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(genericBreadcrumbSchema) }}
+          />
+        </>
+      )}
       {isInflationCalc && (
         <>
           <script

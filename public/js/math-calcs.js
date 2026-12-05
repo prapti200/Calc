@@ -229,8 +229,8 @@ const MathCalcs = {
         .replace(/π/g, 'pi')
         .replace(/×/g, '*')
         .replace(/÷/g, '/')
-        .replace(/(d+)!/g, 'fact($1)')
-        .replace(/^/g, '**');
+        .replace(/(\d+)!/g, 'fact($1)')
+        .replace(/\^/g, '**');
 
       // Evaluator function using Function constructor safely with scoped Math
       const evaluator = new Function(
@@ -1885,7 +1885,7 @@ const MathCalcs = {
       } else if (filterKey === 'geometry') {
         badge.textContent = `${visibleCount} Geometry & Trigonometry Tools`;
       } else if (filterKey === 'all') {
-        badge.textContent = '29 Advanced Math Solvers';
+        badge.textContent = `${visibleCount} Math & Geometry Solvers`;
       } else {
         badge.textContent = `${visibleCount} Math Solvers`;
       }
