@@ -189,90 +189,67 @@ const MathCalcs = {
 
     if (!expr) {
       if (resVal) resVal.textContent = '0';
+      if (resSteps) resSteps.textContent = 'Enter a mathematical expression (e.g. sin(30) + log(100) * 2^4)';
+      if (resAlt) resAlt.textContent = `Scientific: 0.000000e+0 | Mode: ${this.sciAngleUnit.toUpperCase()}`;
       return;
     }
 
     try {
-      // Safe math evaluation with trigonometric unit support
-      const isDeg = this.sciAngleUnit === 'deg';
-      const toRad = x => isDeg ? (x * Math.PI / 180) : x;
-      const fromRad = x => isDeg ? (x * 180 / Math.PI) : x;
+      const mode = this.sciAngleUnit === 'rad' ? 'RAD' : 'DEG';
+      let result;
+      if (window.OmniSciEval && typeof window.OmniSciEval.evaluate === 'function') {
+        result = window.OmniSciEval.evaluate(expr, mode);
+      } else {
+        throw new Error('Scientific engine unavailable');
+      }
 
-      // Scope helpers
-      const sin = x => Math.sin(toRad(x));
-      const cos = x => Math.cos(toRad(x));
-      const tan = x => Math.tan(toRad(x));
-      const asin = x => fromRad(Math.asin(x));
-      const acos = x => fromRad(Math.acos(x));
-      const atan = x => fromRad(Math.atan(x));
-      const sinh = Math.sinh;
-      const cosh = Math.cosh;
-      const tanh = Math.tanh;
-      const ln = Math.log;
-      const log = Math.log10;
-      const log2 = Math.log2;
-      const sqrt = Math.sqrt;
-      const cbrt = Math.cbrt;
-      const abs = Math.abs;
-      const pi = Math.PI;
-      const e = Math.E;
-      const phi = (1 + Math.sqrt(5)) / 2;
-      const fact = n => {
-        if (n < 0 || n > 170) return NaN;
-        let r = 1;
-        for (let i = 2; i <= Math.floor(n); i++) r *= i;
-        return r;
-      };
-
-      // Sanitize expression
-      let cleanExpr = expr
-        .replace(/π/g, 'pi')
-        .replace(/×/g, '*')
-        .replace(/÷/g, '/')
-        .replace(/(\d+)!/g, 'fact($1)')
-        .replace(/\^/g, '**');
-
-      // Evaluator function using Function constructor safely with scoped Math
-      const evaluator = new Function(
-        'sin', 'cos', 'tan', 'asin', 'acos', 'atan',
-        'sinh', 'cosh', 'tanh', 'ln', 'log', 'log2',
-        'sqrt', 'cbrt', 'abs', 'pi', 'e', 'phi', 'fact',
-        `return (${cleanExpr});`
-      );
-
-      const result = evaluator(
-        sin, cos, tan, asin, acos, atan,
-        sinh, cosh, tanh, ln, log, log2,
-        sqrt, cbrt, abs, pi, e, phi, fact
-      );
-
-      if (typeof result === 'number' && !isNaN(result)) {
-        const rounded = Math.round(result * 1e10) / 1e10;
-        if (resVal) resVal.textContent = rounded.toLocaleString('en-US', { maximumFractionDigits: 10 });
-        if (resSteps) resSteps.textContent = `Evaluated: ${expr} = ${rounded}`;
+      if (typeof result === 'number' && Number.isFinite(result)) {
+        const cleaned = Object.is(Number(result.toPrecision(12)), -0) ? 0 : Number(result.toPrecision(12));
+        const abs = Math.abs(cleaned);
+        let displayStr;
+        if (cleaned !== 0 && (abs >= 1e12 || abs < 1e-7)) {
+          displayStr = cleaned.toExponential(6).replace(/\.?0+e/, 'e');
+        } else {
+          displayStr = cleaned.toLocaleString('en-US', { maximumFractionDigits: 10 });
+        }
+        if (resVal) resVal.textContent = displayStr;
+        if (resSteps) resSteps.textContent = `Evaluated: ${expr} = ${cleaned}`;
         if (resAlt) {
-          resAlt.textContent = `Scientific: ${result.toExponential(6)} | Mode: ${this.sciAngleUnit.toUpperCase()}`;
+          resAlt.textContent = `Scientific: ${cleaned.toExponential(6)} | Mode: ${mode}`;
         }
       } else {
-        if (resVal) resVal.textContent = 'Invalid Result';
+        if (resVal) resVal.textContent = 'Undefined / Error';
       }
     } catch (err) {
-      if (resVal) resVal.textContent = 'Syntax Error';
-      if (resSteps) resSteps.textContent = 'Check mathematical syntax (e.g. sin(45), 2^8, sqrt(144))';
+      const msg = (err && err.message) ? err.message : 'Syntax Error';
+      if (resVal) resVal.textContent = msg === 'Undefined' || msg === 'Division by zero' ? 'Undefined' : 'Error';
+      if (resSteps) resSteps.textContent = `${msg} — Check expression (e.g. sin(45), (2+3)!, 2^8, sqrt(144))`;
+      if (resAlt) resAlt.textContent = `Mode: ${this.sciAngleUnit.toUpperCase()} | Unable to evaluate "${expr}"`;
     }
   },
 
   appendSciExpr(str) {
     const input = document.getElementById('sci-expression');
     if (!input) return;
-    input.value = (input.value || '') + str;
+    const start = typeof input.selectionStart === 'number' ? input.selectionStart : input.value.length;
+    const end = typeof input.selectionEnd === 'number' ? input.selectionEnd : input.value.length;
+    const before = input.value.slice(0, start);
+    const after = input.value.slice(end);
+    input.value = before + str + after;
+    const caret = start + str.length;
     input.focus();
+    if (typeof input.setSelectionRange === 'function') {
+      input.setSelectionRange(caret, caret);
+    }
     this.calcSci();
   },
 
   clearSciExpr() {
     const input = document.getElementById('sci-expression');
-    if (input) input.value = '';
+    if (input) {
+      input.value = '';
+      input.focus();
+    }
     this.calcSci();
   },
 
@@ -1678,7 +1655,16 @@ const MathCalcs = {
         this.calcSci();
       });
     });
-    document.getElementById('sci-expression')?.addEventListener('input', () => this.calcSci());
+    const sciInput = document.getElementById('sci-expression');
+    if (sciInput) {
+      sciInput.addEventListener('input', () => this.calcSci());
+      sciInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          this.calcSci();
+        }
+      });
+    }
 
     // 10. Binary
     ['bin-val1', 'bin-val2'].forEach(id => {

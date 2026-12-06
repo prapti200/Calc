@@ -3314,7 +3314,7 @@ aside.calc-detail-sidebar,
 
 #view-standard .key-btn {
   border-radius: 12px !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   box-shadow: 0 2px 5px rgba(24, 24, 27, 0.04) !important;
 }
 
@@ -3322,6 +3322,8 @@ aside.calc-detail-sidebar,
   background: #FFFFFF !important;
   border: 1px solid #E6E2D6 !important;
   color: #18181B !important;
+  font-size: 1.45rem !important;
+  font-weight: 750 !important;
 }
 
 #view-standard .key-btn.num-key:hover {
@@ -3333,6 +3335,8 @@ aside.calc-detail-sidebar,
   background: #EFECE3 !important;
   border: 1px solid #E2DDD0 !important;
   color: #27272A !important;
+  font-size: 1.02rem !important;
+  font-weight: 700 !important;
 }
 
 #view-standard .key-btn.sci:hover {
@@ -3344,6 +3348,8 @@ aside.calc-detail-sidebar,
   background: #FAF3E3 !important;
   border: 1px solid #EADCBF !important;
   color: #18181B !important;
+  font-size: 1.5rem !important;
+  font-weight: 750 !important;
 }
 
 #view-standard .key-btn.operator:hover {
@@ -6020,16 +6026,38 @@ html:not([data-theme="dark"]) .app-footer.paw-footer {
     min-height: 44px !important;
   }
 
-  /* Ergonomic Thumb-Sized Keypad Keys on Standard & Scientific */
+  /* Ergonomic Zoomed Thumb-Sized Keypad Keys on Standard & Scientific */
   #view-standard .calc-keypad {
     padding: 0.65rem !important;
-    gap: 0.42rem !important;
+    gap: 0.45rem !important;
   }
 
   #view-standard .key-btn {
-    min-height: 48px !important;
-    font-size: 0.95rem !important;
+    min-height: 52px !important;
+    height: 52px !important;
+    font-size: 1.35rem !important;
+    font-weight: 750 !important;
     border-radius: 10px !important;
+  }
+
+  #view-standard .key-btn.num-key {
+    font-size: 1.44rem !important;
+    font-weight: 750 !important;
+  }
+
+  #view-standard .key-btn.operator {
+    font-size: 1.44rem !important;
+  }
+
+  #view-standard .key-btn.equals {
+    font-size: 1.55rem !important;
+  }
+
+  #view-standard .key-btn.sci {
+    min-height: 44px !important;
+    height: 44px !important;
+    font-size: 0.92rem !important;
+    font-weight: 700 !important;
   }
 }
 
@@ -6440,5 +6468,57 @@ html:not([data-theme="dark"]) .app-footer.paw-footer {
   html .seo-card li {
     font-size: 0.88rem !important;
     line-height: 1.6 !important;
+  }
+}
+
+/* Zoomed & Readable Math Scientific Calculator (#sec-sci-calc) */
+#sec-sci-calc .panel-title-group {
+  display: block !important;
+  width: 100% !important;
+}
+
+#sec-sci-calc .panel-title-group h2 {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+#sec-sci-calc #sci-expression {
+  font-family: var(--font-mono) !important;
+  font-size: 1.15rem !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.01em !important;
+  min-height: 48px !important;
+  padding-right: 4.5rem !important;
+}
+
+#sec-sci-calc #res-sci-val {
+  font-size: clamp(1.95rem, 5.5vw, 2.75rem) !important;
+  font-variant-numeric: tabular-nums !important;
+  word-break: break-word !important;
+}
+
+#sec-sci-calc .radio-pill-btn {
+  min-height: 42px !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  padding: 0.35rem 0.35rem !important;
+}
+
+@media (max-width: 768px) {
+  #sec-sci-calc .panel-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.85rem !important;
+  }
+
+  #sec-sci-calc #sci-expression {
+    font-size: 1.02rem !important;
+  }
+
+  #sec-sci-calc .radio-pill-btn {
+    font-size: 0.82rem !important;
+    padding: 0.3rem 0.2rem !important;
   }
 }
