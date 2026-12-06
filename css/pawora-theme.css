@@ -4,7 +4,7 @@
    logo-first 45-calculator cards, and matching inner calculator workspaces.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 :root {
   --paw-cream: #FAF8F2;
@@ -23,7 +23,21 @@
   --paw-gold: #F59E0B;
   --paw-coral: #E11D48;
   --paw-emerald: #059669;
-  --paw-font: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --paw-font: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Global Uniform Inter Typography (Desktop & Mobile) */
+html,
+body,
+body *:not(.calc-screen):not(.calc-screen *):not(code):not(pre):not(kbd) {
+  font-family: var(--paw-font);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--paw-font);
 }
 
 /* Override Light Theme Canvas to Pure White & Charcoal Editorial */
@@ -6305,7 +6319,7 @@ html:not([data-theme="dark"]) .app-footer.paw-footer {
   html .calc-panel,
   html .calc-panel *:not(.calc-screen):not(.calc-screen *):not(code):not(pre),
   html .calc-seo-guide-container *:not(code):not(pre) {
-    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-family: var(--paw-font) !important;
   }
 
   html .calc-active-main-title,
