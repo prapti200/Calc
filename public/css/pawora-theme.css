@@ -6018,3 +6018,413 @@ html:not([data-theme="dark"]) .app-footer.paw-footer {
     border-radius: 10px !important;
   }
 }
+
+/* ==========================================================================
+   25. MOBILE CALCULATOR PRECISION OVERHAUL (Full-Width, Zero Overflow, Unified Font)
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* 1. Eliminate Wasted Stacked Outer Margins & Gutters */
+  html #view-financial,
+  html #view-fitness,
+  html #view-math,
+  html #view-other,
+  html #view-standard,
+  html[data-theme="light"] #view-financial,
+  html[data-theme="light"] #view-fitness,
+  html[data-theme="light"] #view-math,
+  html[data-theme="light"] #view-other,
+  html[data-theme="light"] #view-standard,
+  html[data-theme="dark"] #view-financial,
+  html[data-theme="dark"] #view-fitness,
+  html[data-theme="dark"] #view-math,
+  html[data-theme="dark"] #view-other,
+  html[data-theme="dark"] #view-standard {
+    padding: 0.55rem 0.45rem 2.5rem !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+
+  html #fin-detail-view,
+  html #fit-detail-view,
+  html #math-detail-view,
+  html #other-detail-view,
+  html .calc-workspace-container,
+  html .calc-detail-body-layout,
+  html .calc-detail-main-content {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  html .calc-detail-header-card,
+  html #standard-active-header,
+  html[data-theme="light"] .calc-detail-header-card,
+  html[data-theme="light"] #standard-active-header,
+  html[data-theme="dark"] .calc-detail-header-card,
+  html[data-theme="dark"] #standard-active-header {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0.78rem 0.85rem !important;
+    margin: 0 0 0.75rem 0 !important;
+    border-radius: 14px !important;
+    gap: 0.65rem !important;
+    box-sizing: border-box !important;
+  }
+
+  html .calc-panel,
+  html[data-theme="light"] #fin-detail-view .calc-panel,
+  html[data-theme="light"] #fit-detail-view .calc-panel,
+  html[data-theme="light"] #math-detail-view .calc-panel,
+  html[data-theme="light"] #other-detail-view .calc-panel,
+  html[data-theme="light"] #view-standard .calc-panel,
+  html[data-theme="dark"] #fin-detail-view .calc-panel,
+  html[data-theme="dark"] #fit-detail-view .calc-panel,
+  html[data-theme="dark"] #math-detail-view .calc-panel,
+  html[data-theme="dark"] #other-detail-view .calc-panel,
+  html[data-theme="dark"] #view-standard .calc-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    border-radius: 14px !important;
+    margin: 0 0 1rem 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  html[data-theme="light"] .calc-panel .panel-header,
+  html[data-theme="dark"] .calc-panel .panel-header,
+  html .calc-panel .panel-header {
+    padding: 0.85rem 0.85rem !important;
+    gap: 0.55rem !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 2. Force Single-Column Min-Width-Zero Grid So Children Never Stretch Cards */
+  html[data-theme="light"] .calc-panel .calc-split-layout,
+  html[data-theme="dark"] .calc-panel .calc-split-layout,
+  html .calc-panel .calc-split-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  html[data-theme="light"] .calc-panel .calc-inputs-side,
+  html[data-theme="dark"] .calc-panel .calc-inputs-side,
+  html .calc-panel .calc-inputs-side,
+  html[data-theme="light"] .calc-panel .calc-results-side,
+  html[data-theme="dark"] .calc-panel .calc-results-side,
+  html .calc-panel .calc-results-side {
+    padding: 0.85rem 0.85rem !important;
+    gap: 0.75rem !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border-right: none !important;
+    box-sizing: border-box !important;
+  }
+
+  html .calc-panel .calc-split-layout > *,
+  html .calc-panel .calc-inputs-side > *,
+  html .calc-panel .calc-results-side > *,
+  html .calc-panel .panel-title-group,
+  html .calc-panel .form-group,
+  html .calc-panel .input-card,
+  html .calc-panel .stat-box,
+  html .calc-panel .result-card-primary {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  html .calc-panel .input-card {
+    padding: 0.75rem !important;
+    width: 100% !important;
+  }
+
+  /* 3. Standard/Scientific Header Switcher & Mode Pills Wrap Cleanly Inside Card */
+  #standard-active-header .calc-detail-header-right,
+  #standard-active-header .calc-quick-switcher {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 0.35rem !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+
+  #standard-active-header .switcher-pill {
+    flex: 1 1 auto !important;
+    min-height: 36px !important;
+    height: auto !important;
+    padding: 0.38rem 0.65rem !important;
+    justify-content: center !important;
+  }
+
+  /* 4. Mode Tabs, Preset Pills & Radio Pill Groups Wrap Without Clipping */
+  html .sal-mode-tabs-bar,
+  html .sal-keyword-tags-bar,
+  html .heloc-mode-tabs-container,
+  html .heloc-mode-group,
+  html .bf-mode-tabs,
+  html #bf-mode-tabs,
+  html .inf-preset-pills,
+  html .calc-panel .radio-pill-group {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 0.4rem !important;
+    box-sizing: border-box !important;
+  }
+
+  html .sal-mode-tab,
+  html .heloc-tab-btn,
+  html .bf-mode-tabs button,
+  html .inf-preset-pill,
+  html .calc-panel .radio-pill-btn {
+    flex: 1 1 calc(50% - 0.4rem) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 38px !important;
+    padding: 0.45rem 0.6rem !important;
+    white-space: normal !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    justify-content: center !important;
+    word-break: break-word !important;
+  }
+
+  html .seo-keyword-pill {
+    white-space: normal !important;
+    max-width: 100% !important;
+    line-height: 1.3 !important;
+    padding: 0.28rem 0.6rem !important;
+  }
+
+  /* 5. Fix GPA + Add Course Button & Course Rows on Mobile */
+  html .calc-panel .panel-header .btn-primary,
+  html #add-course-btn {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 40px !important;
+    padding: 0.5rem 1rem !important;
+    align-self: flex-start !important;
+  }
+
+  html .calc-panel .action-btn-row .btn-primary,
+  html .calc-panel .action-btn-row .calc-btn-primary {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+
+  html #sec-gpa-calc .calc-inputs-side > div:first-child {
+    display: none !important;
+  }
+
+  html #sec-gpa-calc .course-list {
+    max-height: none !important;
+    padding-right: 0 !important;
+    gap: 0.6rem !important;
+  }
+
+  html #sec-gpa-calc .course-row {
+    grid-template-columns: 1fr 1.35fr 40px !important;
+    gap: 0.45rem !important;
+    padding: 0.6rem !important;
+  }
+
+  html #sec-gpa-calc .course-row .course-name {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+  }
+
+  html #sec-gpa-calc .course-row .remove-course-btn {
+    width: 40px !important;
+    height: 44px !important;
+  }
+
+  /* 6. Responsive Tables, Range Scales & Canvases (Zero Overflow) */
+  html .calc-panel table,
+  html .calc-panel .breakdown-table,
+  html .calc-panel .bf-ace-table,
+  html .seo-card table,
+  html .calc-seo-guide-container table {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    box-sizing: border-box !important;
+  }
+
+  html .calc-panel .bf-range-scale-wrap,
+  html .calc-panel .bf-range-ticks,
+  html .calc-panel .chart-container,
+  html .calc-panel canvas {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  html .unit-converter-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.5rem !important;
+  }
+
+  html #view-standard .calc-machine {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 7. Unified Mobile Typography & Font Family Across All Calculators */
+  html .calc-workspace-container,
+  html .calc-detail-header-card,
+  html .calc-panel,
+  html .calc-panel *:not(.calc-screen):not(.calc-screen *):not(code):not(pre),
+  html .calc-seo-guide-container *:not(code):not(pre) {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+
+  html .calc-active-main-title,
+  html #std-active-calc-title,
+  html #fin-active-calc-title,
+  html #fit-active-calc-title,
+  html #math-active-calc-title,
+  html #other-active-calc-title {
+    font-size: 1.25rem !important;
+    font-weight: 800 !important;
+    line-height: 1.28 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  html .calc-panel .panel-header h1,
+  html .calc-panel .panel-header h2,
+  html .calc-panel .panel-header .section-heading,
+  html .calc-panel h1.section-heading,
+  html .calc-panel h2.section-heading {
+    font-size: 1.12rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.015em !important;
+    word-break: break-word !important;
+  }
+
+  html .calc-panel .panel-subtitle {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    overflow: visible !important;
+    font-size: 0.85rem !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    max-width: 100% !important;
+  }
+
+  html .calc-panel label,
+  html .calc-panel .form-label-row label,
+  html .calc-panel .form-group > label,
+  html .calc-panel .input-label {
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+  }
+
+  html .calc-panel .form-input,
+  html .calc-panel .form-select,
+  html .calc-panel input[type="number"],
+  html .calc-panel input[type="text"],
+  html .calc-panel input[type="date"],
+  html .calc-panel select,
+  html .calc-panel textarea {
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    min-height: 44px !important;
+    height: auto !important;
+    padding: 0.5rem 0.7rem !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  html .calc-panel .input-with-affix {
+    min-height: 44px !important;
+    height: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  html .calc-panel .affix {
+    min-height: 44px !important;
+    height: auto !important;
+    font-size: 0.84rem !important;
+  }
+
+  html .calc-panel button:not(.key-btn):not(.mem-btn):not(.remove-course-btn) {
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+  }
+
+  html .calc-panel .result-value-huge {
+    font-size: 1.65rem !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    word-break: break-word !important;
+  }
+
+  html .calc-panel .stat-box-val {
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+  }
+
+  html .calc-seo-guide-container,
+  html .seo-card {
+    padding: 1rem 0.85rem !important;
+    border-radius: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  html .calc-seo-guide-container h2,
+  html .seo-card h2 {
+    font-size: 1.15rem !important;
+    line-height: 1.3 !important;
+  }
+
+  html .calc-seo-guide-container h3,
+  html .seo-card h3 {
+    font-size: 0.98rem !important;
+    line-height: 1.35 !important;
+  }
+
+  html .calc-seo-guide-container p,
+  html .calc-seo-guide-container li,
+  html .seo-card p,
+  html .seo-card li {
+    font-size: 0.88rem !important;
+    line-height: 1.6 !important;
+  }
+}
