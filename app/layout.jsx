@@ -1,4 +1,7 @@
 import './globals.css';
+import '../public/css/style.css';
+import '../public/css/calculators.css';
+import '../public/css/pawora-theme.css';
 
 export const metadata = {
   metadataBase: new URL('https://calcmoderncalcultor.vercel.app'),
@@ -25,14 +28,36 @@ export const viewport = {
 
 const earlyBootstrapScript = `
   (function() {
-    try {
-      var t = localStorage.getItem('filezenith_theme') || 'light';
+    function syncThemeAttrs(theme) {
+      var t = (theme === 'dark') ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', t);
       if (document.body) document.body.setAttribute('data-theme', t);
+      var bL = document.getElementById('theme-btn-light');
+      var bD = document.getElementById('theme-btn-dark');
+      if (bL) bL.classList.toggle('active', t === 'light');
+      if (bD) bD.classList.toggle('active', t === 'dark');
+      return t;
+    }
+    try {
+      var t = localStorage.getItem('filezenith_theme') || 'light';
+      syncThemeAttrs(t);
       var m = localStorage.getItem('calcCatalogViewMode') || 'grid';
       document.documentElement.setAttribute('data-catalog-mode', m);
       if (document.body) document.body.setAttribute('data-catalog-mode', m);
+      document.addEventListener('DOMContentLoaded', function() {
+        try {
+          syncThemeAttrs(localStorage.getItem('filezenith_theme') || 'light');
+        } catch (_) {}
+      });
     } catch (e) {}
+
+    window.setAppTheme = function(theme, silent) {
+      var t = syncThemeAttrs(theme);
+      try { localStorage.setItem('filezenith_theme', t); } catch (_) {}
+      if (!silent && typeof window.showToast === 'function') {
+        window.showToast(t === 'dark' ? 'Switched to Night (Dark) Mode' : 'Switched to Day (Light) Mode');
+      }
+    };
 
     window.normalizeSuiteKey = function(key) {
       if (!key) return 'all';
@@ -204,30 +229,10 @@ const earlyBootstrapScript = `
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="light">
-      <head>
-        <meta httpEquiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-        <meta httpEquiv="Pragma" content="no-cache" />
-        <meta httpEquiv="Expires" content="0" />
-        <link rel="stylesheet" href="/css/style.css?v=20261205_v13" />
-        <link rel="stylesheet" href="/css/calculators.css?v=20261205_v13" />
-        <link rel="stylesheet" href="/css/pawora-theme.css?v=20261205_v13" />
+    <html lang="en" data-theme="light" suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: earlyBootstrapScript }} />
-      </head>
-      <body>
         {children}
-
-        {/* Calculation Engines & App Logic */}
-        <script src="/js/router.js?v=20261205_v13" />
-        <script src="/js/standard-calc.js?v=20261205_v13" />
-        <script src="/js/financial-calcs.js?v=20261205_v13" />
-        <script src="/js/fitness-calcs.js?v=20261205_v13" />
-        <script src="/js/math-calcs.js?v=20261205_v13" />
-        <script src="/js/other-calcs.js?v=20261205_v13" />
-        <script src="/js/seo-guide.js?v=20261205_v13" />
-        <script src="/js/html2pdf.bundle.min.js" />
-        <script src="/js/pdf-report.js" />
-        <script src="/js/app.js?v=20261205_v13" />
       </body>
     </html>
   );

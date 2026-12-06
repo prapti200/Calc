@@ -2730,17 +2730,17 @@ if (data.id === 'sec-heloc-calc') {
     ensureEightFaqs
   };
 
-  // Auto-init on DOMContentLoaded for the initial default calculators
-  document.addEventListener('DOMContentLoaded', () => {
-    // Check initial financial calculator
+  // Auto-init on DOMContentLoaded (or immediately if loaded after hydration) for the initial default calculators
+  function initSeoGuides() {
     updateGuide('sec-loan-calc', 'financial');
-    // Check initial fitness calculator
     updateGuide('sec-bf-calc', 'fitness');
-    // Check initial math calculator
     updateGuide('sec-sci-calc', 'math');
-    // Check initial other calculator
     updateGuide('sec-gpa-calc', 'other');
-    // Check scientific calculator
     updateGuide('sec-sci-calc', 'standard');
-  });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSeoGuides);
+  } else {
+    initSeoGuides();
+  }
 })();

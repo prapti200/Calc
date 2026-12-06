@@ -26,19 +26,41 @@
   <meta http-equiv="Expires" content="0">
 
   <!-- CSS Stylesheets -->
-  <link rel="stylesheet" href="/css/style.css?v=20261205_v13">
-  <link rel="stylesheet" href="/css/calculators.css?v=20261205_v13">
-  <link rel="stylesheet" href="/css/pawora-theme.css?v=20261205_v13">
+  <link rel="stylesheet" href="/css/style.css?v=20261205_v14">
+  <link rel="stylesheet" href="/css/calculators.css?v=20261205_v14">
+  <link rel="stylesheet" href="/css/pawora-theme.css?v=20261205_v14">
   <script>
     (function() {
-      try {
-        var t = localStorage.getItem('filezenith_theme') || 'light';
+      function syncThemeAttrs(theme) {
+        var t = (theme === 'dark') ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', t);
         if (document.body) document.body.setAttribute('data-theme', t);
+        var bL = document.getElementById('theme-btn-light');
+        var bD = document.getElementById('theme-btn-dark');
+        if (bL) bL.classList.toggle('active', t === 'light');
+        if (bD) bD.classList.toggle('active', t === 'dark');
+        return t;
+      }
+      try {
+        var t = localStorage.getItem('filezenith_theme') || 'light';
+        syncThemeAttrs(t);
         var m = localStorage.getItem('calcCatalogViewMode') || 'grid';
         document.documentElement.setAttribute('data-catalog-mode', m);
         if (document.body) document.body.setAttribute('data-catalog-mode', m);
+        document.addEventListener('DOMContentLoaded', function() {
+          try {
+            syncThemeAttrs(localStorage.getItem('filezenith_theme') || 'light');
+          } catch (_) {}
+        });
       } catch (e) {}
+
+      window.setAppTheme = function(theme, silent) {
+        var t = syncThemeAttrs(theme);
+        try { localStorage.setItem('filezenith_theme', t); } catch (_) {}
+        if (!silent && typeof window.showToast === 'function') {
+          window.showToast(t === 'dark' ? 'Switched to Night (Dark) Mode' : 'Switched to Day (Light) Mode');
+        }
+      };
 
       // Robust suite key normalizer (supports all aliases: finance, health, math, utility, etc.)
       window.normalizeSuiteKey = function(key) {
@@ -429,7 +451,7 @@
                 <div class="settings-row-desc">Switch between Day (Light) and Night (Dark) mode</div>
               </div>
               <div class="settings-theme-segmented">
-                <button type="button" class="settings-seg-btn active" id="theme-btn-light" data-theme-val="light" title="Switch to Day Mode">
+                <button type="button" class="settings-seg-btn active" id="theme-btn-light" data-theme-val="light" onclick="return window.setAppTheme ? (window.setAppTheme('light'), false) : false" title="Switch to Day Mode">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="5"></circle>
                     <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -443,7 +465,7 @@
                   </svg>
                   <span>Day Mode</span>
                 </button>
-                <button type="button" class="settings-seg-btn" id="theme-btn-dark" data-theme-val="dark" title="Switch to Night Mode">
+                <button type="button" class="settings-seg-btn" id="theme-btn-dark" data-theme-val="dark" onclick="return window.setAppTheme ? (window.setAppTheme('dark'), false) : false" title="Switch to Night Mode">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                   </svg>
@@ -10778,15 +10800,15 @@
   </div>
 
   <!-- Scripts -->
-  <script src="/js/router.js?v=20261205_v13"></script>
-  <script src="/js/standard-calc.js?v=20261205_v13"></script>
-  <script src="/js/financial-calcs.js?v=20261205_v13"></script>
-  <script src="/js/fitness-calcs.js?v=20261205_v13"></script>
-  <script src="/js/math-calcs.js?v=20261205_v13"></script>
-  <script src="/js/other-calcs.js?v=20261205_v13"></script>
-  <script src="/js/seo-guide.js?v=20261205_v13"></script>
+  <script src="/js/router.js?v=20261205_v14"></script>
+  <script src="/js/standard-calc.js?v=20261205_v14"></script>
+  <script src="/js/financial-calcs.js?v=20261205_v14"></script>
+  <script src="/js/fitness-calcs.js?v=20261205_v14"></script>
+  <script src="/js/math-calcs.js?v=20261205_v14"></script>
+  <script src="/js/other-calcs.js?v=20261205_v14"></script>
+  <script src="/js/seo-guide.js?v=20261205_v14"></script>
   <script src="/js/html2pdf.bundle.min.js"></script>
   <script src="/js/pdf-report.js"></script>
-  <script src="/js/app.js?v=20261205_v13"></script>
+  <script src="/js/app.js?v=20261205_v14"></script>
 </body>
 </html>

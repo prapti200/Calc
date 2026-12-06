@@ -45,6 +45,17 @@
     if (themeBtnDark) themeBtnDark.classList.toggle('active', t === 'dark');
   }
 
+  function setAppTheme(theme, silent = false) {
+    const t = (theme === 'dark') ? 'dark' : 'light';
+    applyTheme(t);
+    if (!silent) {
+      showToast(t === 'dark' ? 'Switched to Night (Dark) Mode' : 'Switched to Day (Light) Mode');
+    }
+  }
+
+  window.applyTheme = applyTheme;
+  window.setAppTheme = setAppTheme;
+
   // --- 3. SOUND TOGGLE (Settings & FX) ---
   function getStoredSound() {
     try { return localStorage.getItem('omnicalc_sound') !== 'false'; } catch (_) { return true; }
@@ -119,20 +130,18 @@
     syncSettingsUI();
 
     const themeBtnLight = document.getElementById('theme-btn-light');
-    if (themeBtnLight && !themeBtnLight.dataset.bound) {
+    if (themeBtnLight && !themeBtnLight.getAttribute('onclick') && !themeBtnLight.dataset.bound) {
       themeBtnLight.dataset.bound = '1';
       themeBtnLight.addEventListener('click', () => {
-        applyTheme('light');
-        showToast('Switched to Day (Light) Mode');
+        setAppTheme('light');
       });
     }
 
     const themeBtnDark = document.getElementById('theme-btn-dark');
-    if (themeBtnDark && !themeBtnDark.dataset.bound) {
+    if (themeBtnDark && !themeBtnDark.getAttribute('onclick') && !themeBtnDark.dataset.bound) {
       themeBtnDark.dataset.bound = '1';
       themeBtnDark.addEventListener('click', () => {
-        applyTheme('dark');
-        showToast('Switched to Night (Dark) Mode');
+        setAppTheme('dark');
       });
     }
 
@@ -210,8 +219,11 @@
     }
   }
 
+  window.bindSettingsControls = bindSettingsControls;
   bindSettingsControls();
-  document.addEventListener('DOMContentLoaded', bindSettingsControls);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindSettingsControls);
+  }
 
   // Close Settings on clicking outside
   document.addEventListener('click', (e) => {
@@ -1948,7 +1960,7 @@
   };
 
   // --- 10. INITIALIZE SUB-ENGINES ---
-  window.addEventListener('DOMContentLoaded', () => {
+  function initSubEngines() {
     if (window.FinancialCalcs) window.FinancialCalcs.init();
     if (window.FitnessCalcs) window.FitnessCalcs.init();
     if (window.MathCalcs) window.MathCalcs.init();
@@ -1963,7 +1975,12 @@
     // Initialize View Mode (Grid vs Compact List)
     const savedMode = localStorage.getItem('calcCatalogViewMode') || 'grid';
     window.setCatalogViewMode(savedMode);
-  });
+  }
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', initSubEngines);
+  } else {
+    initSubEngines();
+  }
 
   // --- 11. COMPANY & LEGAL MODAL CONTROLLER ---
   window.openLegalModal = function (tabKey = 'about') {
@@ -2110,16 +2127,22 @@
     }
   });
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function initLegalModalBackdrop() {
     const modal = document.getElementById('legal-modal');
-    if (modal) {
+    if (modal && !modal.dataset.backdropBound) {
+      modal.dataset.backdropBound = '1';
       modal.addEventListener('click', (e) => {
         if (e.target === modal) {
           window.closeLegalModal();
         }
       });
     }
-  });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLegalModalBackdrop);
+  } else {
+    initLegalModalBackdrop();
+  }
 
 
   // ==========================================================================
@@ -2494,6 +2517,8 @@
       });
     }
 
+    window.setupAllGlassSearches = setupAllGlassSearches;
+
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', setupAllGlassSearches);
     } else {
@@ -2543,6 +2568,8 @@
         if (svg) svg.setAttribute('fill', active ? 'currentColor' : 'none');
       });
     }
+
+    window.syncFavoriteUI = syncFavoriteUI;
 
     function applyHubFilters() {
       const cards = document.querySelectorAll('#paw-hub-products-grid .pawora-calc-card');
@@ -2686,11 +2713,17 @@
       return false;
     };
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function initPaworaHubReady() {
       syncFavoriteUI();
       applyHubFilters();
-    });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPaworaHubReady);
+    } else {
+      initPaworaHubReady();
+    }
   })();
 
+  window.__omniAppReady = true;
 })();
 

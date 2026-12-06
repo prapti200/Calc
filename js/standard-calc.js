@@ -501,7 +501,14 @@ class StandardCalculator {
   }
 }
 
-// Instantiate and expose globally
-window.addEventListener('DOMContentLoaded', () => {
-  window.stdCalc = new StandardCalculator();
-});
+// Instantiate and expose globally (supports both pre-DOMContentLoaded and post-hydration script loading)
+function initStandardCalc() {
+  if (!window.stdCalc) {
+    window.stdCalc = new StandardCalculator();
+  }
+}
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', initStandardCalc);
+} else {
+  initStandardCalc();
+}
