@@ -4,15 +4,15 @@ import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
 const CORE_SCRIPTS = [
-  '/js/router.js?v=20261206_v15',
-  '/js/standard-calc.js?v=20261206_v15',
-  '/js/math-calcs.js?v=20261206_v15',
-  '/js/financial-calcs.js?v=20261206_v15',
-  '/js/fitness-calcs.js?v=20261206_v15',
-  '/js/other-calcs.js?v=20261206_v15',
-  '/js/seo-guide.js?v=20261206_v15',
-  '/js/pdf-report.js?v=20261206_v15',
-  '/js/app.js?v=20261206_v15'
+  '/js/router.js?v=20261207_v16',
+  '/js/standard-calc.js?v=20261207_v16',
+  '/js/math-calcs.js?v=20261207_v16',
+  '/js/financial-calcs.js?v=20261207_v16',
+  '/js/fitness-calcs.js?v=20261207_v16',
+  '/js/other-calcs.js?v=20261207_v16',
+  '/js/seo-guide.js?v=20261207_v16',
+  '/js/pdf-report.js?v=20261207_v16',
+  '/js/app.js?v=20261207_v16'
 ];
 
 // Heavy optional PDF dependency deferred so calculators & keypads initialize immediately
@@ -92,6 +92,9 @@ export default function OmniCalcClient({ initialHtml }) {
         window.AppRouter.dispatch();
       }
       try {
+        if (typeof window.initSubEngines === 'function') {
+          window.initSubEngines();
+        }
         if (window.stdCalc && typeof window.stdCalc.rebind === 'function') {
           window.stdCalc.rebind();
         }

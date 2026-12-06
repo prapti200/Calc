@@ -18,7 +18,7 @@ const MathCalcs = {
   // Helper: LCM of two numbers
   lcm(a, b) {
     if (a === 0 || b === 0) return 0;
-    return Math.abs((a * b) / this.gcd(a, b));
+    return Math.abs(a / this.gcd(a, b)) * Math.abs(b);
   },
 
   // 1. PERCENTAGE CALCULATORS (3 IN 1)
@@ -73,13 +73,23 @@ const MathCalcs = {
 
   // 4. GCD & LCM SOLVER
   calcGcdLcm() {
-    const rawInput = document.getElementById('gcd-input')?.value || '24, 36, 60';
+    const inp = document.getElementById('gcd-input');
+    const rawInput = inp ? inp.value : '24, 36, 60';
     const numbers = rawInput
       .split(/[\s,]+/)
-      .map(n => parseInt(n.trim()))
+      .map(n => parseInt(n.trim(), 10))
       .filter(n => !isNaN(n) && n > 0);
 
-    if (numbers.length < 2) return;
+    const resGcd = document.getElementById('res-gcd-val');
+    const resLcm = document.getElementById('res-lcm-val');
+    const resFactors = document.getElementById('res-gcd-factors');
+
+    if (numbers.length < 2) {
+      if (resGcd) resGcd.textContent = '—';
+      if (resLcm) resLcm.textContent = '—';
+      if (resFactors) resFactors.innerHTML = 'Enter at least 2 positive integers (e.g. 24, 36, 60)';
+      return;
+    }
 
     let overallGcd = numbers[0];
     let overallLcm = numbers[0];
@@ -91,10 +101,6 @@ const MathCalcs = {
 
     // Prime factorizations
     const factorizations = numbers.map(n => `${n} = ${this.primeFactorString(n)}`).join('<br>');
-
-    const resGcd = document.getElementById('res-gcd-val');
-    const resLcm = document.getElementById('res-lcm-val');
-    const resFactors = document.getElementById('res-gcd-factors');
 
     if (resGcd) resGcd.textContent = overallGcd;
     if (resLcm) resLcm.textContent = overallLcm.toLocaleString();
@@ -122,13 +128,25 @@ const MathCalcs = {
 
   // 5. STATISTICS CALCULATOR
   calcStats() {
-    const rawInput = document.getElementById('stats-input')?.value || '12, 15, 23, 23, 34, 45, 56';
+    const inp = document.getElementById('stats-input');
+    const rawInput = inp ? inp.value : '12, 15, 23, 23, 34, 45, 56';
     const numbers = rawInput
       .split(/[\s,]+/)
       .map(n => parseFloat(n.trim()))
       .filter(n => !isNaN(n));
 
-    if (numbers.length === 0) return;
+    const setStat = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    if (numbers.length === 0) {
+      setStat('res-stats-count', '0');
+      setStat('res-stats-sum', '—');
+      setStat('res-stats-mean', '—');
+      setStat('res-stats-median', '—');
+      setStat('res-stats-mode', '—');
+      setStat('res-stats-range', '—');
+      setStat('res-stats-minmax', '—');
+      setStat('res-stats-stddev', '—');
+      return;
+    }
 
     numbers.sort((a, b) => a - b);
     const n = numbers.length;
@@ -146,11 +164,13 @@ const MathCalcs = {
       freq[v] = (freq[v] || 0) + 1;
       if (freq[v] > maxFreq) maxFreq = freq[v];
     });
+    const distinctKeys = Object.keys(freq);
     let modes = [];
     if (maxFreq > 1) {
-      for (const k in freq) {
+      for (const k of distinctKeys) {
         if (freq[k] === maxFreq) modes.push(k);
       }
+      if (modes.length === distinctKeys.length) modes = [];
     }
     const modeStr = modes.length > 0 ? modes.join(', ') : 'No Mode';
 
@@ -163,17 +183,16 @@ const MathCalcs = {
     const sqDiffs = numbers.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0);
     const sampleVar = n > 1 ? sqDiffs / (n - 1) : 0;
     const sampleStdDev = Math.sqrt(sampleVar);
-    const popStdDev = Math.sqrt(sqDiffs / n);
 
     // Update UI
-    document.getElementById('res-stats-count').textContent = n;
-    document.getElementById('res-stats-sum').textContent = Math.round(sum * 1e4) / 1e4;
-    document.getElementById('res-stats-mean').textContent = (Math.round(mean * 1e4) / 1e4).toFixed(4);
-    document.getElementById('res-stats-median').textContent = median;
-    document.getElementById('res-stats-mode').textContent = modeStr;
-    document.getElementById('res-stats-range').textContent = range;
-    document.getElementById('res-stats-minmax').textContent = `${min} / ${max}`;
-    document.getElementById('res-stats-stddev').textContent = sampleStdDev.toFixed(4);
+    setStat('res-stats-count', n);
+    setStat('res-stats-sum', Math.round(sum * 1e4) / 1e4);
+    setStat('res-stats-mean', (Math.round(mean * 1e4) / 1e4).toFixed(4));
+    setStat('res-stats-median', Math.round(median * 1e6) / 1e6);
+    setStat('res-stats-mode', modeStr);
+    setStat('res-stats-range', Math.round(range * 1e6) / 1e6);
+    setStat('res-stats-minmax', `${min} / ${max}`);
+    setStat('res-stats-stddev', sampleStdDev.toFixed(4));
   },
 
 
@@ -282,113 +301,144 @@ const MathCalcs = {
   // 10. BINARY CALCULATOR (Base 2 Arithmetic & Bitwise Logic)
   // ========================================================================
   calcBinary() {
-    let b1 = (document.getElementById('bin-val1')?.value || '1101').trim();
-    let b2 = (document.getElementById('bin-val2')?.value || '1011').trim();
+    const b1El = document.getElementById('bin-val1');
+    const b2El = document.getElementById('bin-val2');
+    const b1 = (b1El ? b1El.value : '1101').trim();
+    const b2 = (b2El ? b2El.value : '1011').trim();
     const op = document.getElementById('bin-op')?.value || '+';
 
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
-    // Validate binary
     if (!/^[01]+$/.test(b1) || (!/^[01]+$/.test(b2) && op !== 'NOT')) {
       setTxt('res-bin-val', 'Invalid Binary (0 or 1 only)');
+      setTxt('res-bin-dec', 'Decimal: —');
+      setTxt('res-bin-hex', 'Hex: —');
+      setTxt('res-bin-oct', 'Octal: —');
       return;
     }
 
-    const n1 = parseInt(b1, 2);
-    const n2 = parseInt(b2, 2);
-    let res = 0;
+    try {
+      const n1 = BigInt('0b' + b1);
+      const n2 = op === 'NOT' ? 0n : BigInt('0b' + b2);
+      let res = 0n;
+      let isBitwise = false;
 
-    switch (op) {
-      case '+': res = n1 + n2; break;
-      case '-': res = n1 - n2; break;
-      case '*': res = n1 * n2; break;
-      case '/': res = n2 !== 0 ? Math.floor(n1 / n2) : NaN; break;
-      case 'AND': res = n1 & n2; break;
-      case 'OR': res = n1 | n2; break;
-      case 'XOR': res = n1 ^ n2; break;
-      case 'NOT': res = ~n1 & 0xFFFFFFFF; break;
-      case 'LSHIFT': res = n1 << n2; break;
-      case 'RSHIFT': res = n1 >> n2; break;
+      switch (op) {
+        case '+': res = n1 + n2; break;
+        case '-': res = n1 - n2; break;
+        case '*': res = n1 * n2; break;
+        case '/':
+          if (n2 === 0n) {
+            setTxt('res-bin-val', 'Division by 0');
+            return;
+          }
+          res = n1 / n2;
+          break;
+        case 'AND': isBitwise = true; res = n1 & n2; break;
+        case 'OR': isBitwise = true; res = n1 | n2; break;
+        case 'XOR': isBitwise = true; res = n1 ^ n2; break;
+        case 'NOT': isBitwise = true; res = (~n1) & ((1n << BigInt(Math.max(b1.length, 8))) - 1n); break;
+        case 'LSHIFT': res = n1 << (n2 > 64n ? 64n : n2); break;
+        case 'RSHIFT': res = n1 >> (n2 > 64n ? 64n : n2); break;
+      }
+
+      const absRes = res < 0n ? -res : res;
+      const sign = res < 0n ? '-' : '';
+      const binStr = (isBitwise && res < 0n) ? Number(BigInt.asUintN(32, res)).toString(2) : sign + absRes.toString(2);
+      const decStr = res.toString(10);
+      const hexStr = sign + '0x' + absRes.toString(16).toUpperCase();
+      const octStr = sign + '0o' + absRes.toString(8);
+
+      setTxt('res-bin-val', binStr);
+      setTxt('res-bin-dec', `Decimal: ${decStr}`);
+      setTxt('res-bin-hex', `Hex: ${hexStr}`);
+      setTxt('res-bin-oct', `Octal: ${octStr}`);
+    } catch (_) {
+      setTxt('res-bin-val', 'Overflow / Invalid Binary');
     }
-
-    if (isNaN(res)) {
-      setTxt('res-bin-val', 'Division by 0');
-      return;
-    }
-
-    const binStr = (res >>> 0).toString(2);
-    setTxt('res-bin-val', binStr);
-    setTxt('res-bin-dec', `Decimal: ${res.toLocaleString()}`);
-    setTxt('res-bin-hex', `Hex: 0x${(res >>> 0).toString(16).toUpperCase()}`);
-    setTxt('res-bin-oct', `Octal: 0o${(res >>> 0).toString(8)}`);
   },
 
   // ========================================================================
   // 11. HEX CALCULATOR (Base 16 Arithmetic & Converter)
   // ========================================================================
   calcHex() {
-    let h1 = (document.getElementById('hex-val1')?.value || '1A3F').trim();
-    let h2 = (document.getElementById('hex-val2')?.value || 'B4').trim();
+    const h1El = document.getElementById('hex-val1');
+    const h2El = document.getElementById('hex-val2');
+    const h1 = (h1El ? h1El.value : '1A3F').trim();
+    const h2 = (h2El ? h2El.value : 'B4').trim();
     const op = document.getElementById('hex-op')?.value || '+';
 
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
     if (!/^[0-9a-fA-F]+$/.test(h1) || !/^[0-9a-fA-F]+$/.test(h2)) {
       setTxt('res-hex-val', 'Invalid Hex (0–9, A–F)');
+      setTxt('res-hex-dec', 'Decimal: —');
+      setTxt('res-hex-bin', 'Binary: —');
+      setTxt('res-hex-oct', 'Octal: —');
       return;
     }
 
-    const n1 = parseInt(h1, 16);
-    const n2 = parseInt(h2, 16);
-    let res = 0;
+    try {
+      const n1 = BigInt('0x' + h1);
+      const n2 = BigInt('0x' + h2);
+      let res = 0n;
 
-    switch (op) {
-      case '+': res = n1 + n2; break;
-      case '-': res = n1 - n2; break;
-      case '*': res = n1 * n2; break;
-      case '/': res = n2 !== 0 ? Math.floor(n1 / n2) : NaN; break;
-      case '%': res = n2 !== 0 ? n1 % n2 : NaN; break;
-      case 'AND': res = n1 & n2; break;
-      case 'OR': res = n1 | n2; break;
-      case 'XOR': res = n1 ^ n2; break;
+      switch (op) {
+        case '+': res = n1 + n2; break;
+        case '-': res = n1 - n2; break;
+        case '*': res = n1 * n2; break;
+        case '/':
+          if (n2 === 0n) { setTxt('res-hex-val', 'Division by 0'); return; }
+          res = n1 / n2;
+          break;
+        case '%':
+          if (n2 === 0n) { setTxt('res-hex-val', 'Division by 0'); return; }
+          res = n1 % n2;
+          break;
+        case 'AND': res = n1 & n2; break;
+        case 'OR': res = n1 | n2; break;
+        case 'XOR': res = n1 ^ n2; break;
+      }
+
+      const absRes = res < 0n ? -res : res;
+      const sign = res < 0n ? '-' : '';
+      setTxt('res-hex-val', `${sign}0x${absRes.toString(16).toUpperCase()}`);
+      setTxt('res-hex-dec', `Decimal: ${res.toString(10)}`);
+      setTxt('res-hex-bin', `Binary: ${sign}${absRes.toString(2)}b`);
+      setTxt('res-hex-oct', `Octal: ${sign}0o${absRes.toString(8)}`);
+    } catch (_) {
+      setTxt('res-hex-val', 'Overflow / Invalid Hex');
     }
-
-    if (isNaN(res)) {
-      setTxt('res-hex-val', 'Division by 0');
-      return;
-    }
-
-    const hexStr = (res >>> 0).toString(16).toUpperCase();
-    setTxt('res-hex-val', `0x${hexStr}`);
-    setTxt('res-hex-dec', `Decimal: ${res.toLocaleString()}`);
-    setTxt('res-hex-bin', `Binary: ${(res >>> 0).toString(2)}b`);
-    setTxt('res-hex-oct', `Octal: 0o${(res >>> 0).toString(8)}`);
   },
 
   // ========================================================================
   // 12. HALF-LIFE CALCULATOR (Radioactive & Pharmacokinetic Decay)
   // ========================================================================
   calcHalfLife() {
-    const N0 = parseFloat(document.getElementById('hl-initial')?.value) || 100;
-    const tHalf = parseFloat(document.getElementById('hl-halflife')?.value) || 5730;
-    const t = parseFloat(document.getElementById('hl-time')?.value) || 11460;
+    const N0 = parseFloat(document.getElementById('hl-initial')?.value);
+    const tHalf = parseFloat(document.getElementById('hl-halflife')?.value);
+    const t = parseFloat(document.getElementById('hl-time')?.value);
 
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
-    if (tHalf <= 0 || t < 0) {
-      setTxt('res-hl-remaining', 'Invalid Half-Life (must be > 0)');
+    if (isNaN(N0) || N0 < 0 || isNaN(tHalf) || tHalf <= 0 || isNaN(t) || t < 0) {
+      setTxt('res-hl-remaining', 'Invalid Input');
+      setTxt('res-hl-pct', 'N₀ ≥ 0, T½ > 0, t ≥ 0');
+      setTxt('res-hl-decayed', '—');
+      setTxt('res-hl-cycles', '—');
+      setTxt('res-hl-lambda', '—');
       return;
     }
 
     const elapsedHalfLives = t / tHalf;
     const remaining = N0 * Math.pow(0.5, elapsedHalfLives);
-    const pctRemaining = (remaining / N0) * 100;
+    const pctRemaining = N0 > 0 ? (remaining / N0) * 100 : 0;
     const decayed = N0 - remaining;
     const decayConstant = Math.LN2 / tHalf;
 
     setTxt('res-hl-remaining', remaining.toFixed(4));
     setTxt('res-hl-pct', `${pctRemaining.toFixed(2)}% remaining`);
-    setTxt('res-hl-decayed', `Decayed: ${decayed.toFixed(4)} (${(100 - pctRemaining).toFixed(2)}%)`);
+    setTxt('res-hl-decayed', `Decayed: ${decayed.toFixed(4)} (${(N0 > 0 ? (100 - pctRemaining) : 0).toFixed(2)}%)`);
     setTxt('res-hl-cycles', `Elapsed Half-Lives: ${elapsedHalfLives.toFixed(2)}`);
     setTxt('res-hl-lambda', `Decay Constant (λ): ${decayConstant.toExponential(4)} time⁻¹`);
   },
@@ -407,25 +457,30 @@ const MathCalcs = {
   // 13. LOG CALCULATOR (Natural ln, Common log10, Binary log2, Arbitrary Base)
   // ========================================================================
   calcLog() {
-    const x = parseFloat(document.getElementById('log-x')?.value) || 100;
+    const rawX = parseFloat(document.getElementById('log-x')?.value);
+    const x = isNaN(rawX) ? NaN : rawX;
     const baseType = document.getElementById('log-base-type')?.value || '10';
     let base = 10;
 
     if (baseType === 'e') base = Math.E;
     else if (baseType === '2') base = 2;
     else if (baseType === 'custom') {
-      base = parseFloat(document.getElementById('log-custom-base')?.value) || 10;
+      base = parseFloat(document.getElementById('log-custom-base')?.value);
     } else {
       base = 10;
     }
 
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
-    if (x <= 0) {
+    if (isNaN(x) || x <= 0) {
       setTxt('res-log-val', 'Undefined (x must be > 0)');
+      setTxt('res-log-ln', '—');
+      setTxt('res-log-10', '—');
+      setTxt('res-log-2', '—');
+      setTxt('res-log-verify', '—');
       return;
     }
-    if (base <= 0 || base === 1) {
+    if (isNaN(base) || base <= 0 || base === 1) {
       setTxt('res-log-val', 'Undefined (base must be > 0 and ≠ 1)');
       return;
     }
@@ -444,25 +499,34 @@ const MathCalcs = {
   // 14. RATIO CALCULATOR (Proportions, Simplification & Scaling)
   // ========================================================================
   calcRatio() {
-    const a = parseFloat(document.getElementById('ratio-a')?.value) || 16;
-    const b = parseFloat(document.getElementById('ratio-b')?.value) || 9;
-    const c = parseFloat(document.getElementById('ratio-c')?.value) || 1920;
+    const a = parseFloat(document.getElementById('ratio-a')?.value);
+    const b = parseFloat(document.getElementById('ratio-b')?.value);
+    const c = parseFloat(document.getElementById('ratio-c')?.value);
 
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
-    // Solve A : B = C : D -> D = (B * C) / A
-    let d = 0;
-    if (a !== 0) {
-      d = (b * c) / a;
+    if (isNaN(a) || isNaN(b) || a === 0) {
+      setTxt('res-ratio-d', '—');
+      setTxt('res-ratio-proportion', 'Enter valid non-zero A and B');
+      setTxt('res-ratio-simple', '—');
+      setTxt('res-ratio-unit', '—');
+      setTxt('res-ratio-decimal', '—');
+      return;
     }
 
-    // Simplification
-    const gcdVal = this.gcd(Math.round(a), Math.round(b));
-    const simA = Math.round(a) / gcdVal;
-    const simB = Math.round(b) / gcdVal;
+    const cVal = isNaN(c) ? 0 : c;
+    const d = (b * cVal) / a;
 
-    setTxt('res-ratio-d', d.toFixed(2));
-    setTxt('res-ratio-proportion', `${a} : ${b} = ${c} : ${d.toFixed(2)}`);
+    // Exact decimal-safe ratio simplification
+    const scale = 10000;
+    const ia = Math.round(a * scale);
+    const ib = Math.round(b * scale);
+    const gcdVal = this.gcd(ia, ib) || 1;
+    const simA = ia / gcdVal;
+    const simB = ib / gcdVal;
+
+    setTxt('res-ratio-d', Number(d.toFixed(4)).toString());
+    setTxt('res-ratio-proportion', `${a} : ${b} = ${cVal} : ${Number(d.toFixed(4))}`);
     setTxt('res-ratio-simple', `${simA} : ${simB}`);
     setTxt('res-ratio-unit', `1 : ${(b / a).toFixed(4)}`);
     setTxt('res-ratio-decimal', (a / b).toFixed(4));
@@ -482,44 +546,54 @@ const MathCalcs = {
   // 15. ROOT CALCULATOR (Square, Cube, N-th Roots & Radical Simplification)
   // ========================================================================
   calcRoot() {
-    const x = parseFloat(document.getElementById('root-x')?.value) || 72;
-    const n = parseInt(document.getElementById('root-n')?.value, 10) || 2;
+    const x = parseFloat(document.getElementById('root-x')?.value);
+    const n = parseInt(document.getElementById('root-n')?.value, 10);
 
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
-    if (n <= 0) {
+    if (isNaN(x) || isNaN(n) || n <= 0) {
       setTxt('res-root-val', 'Root degree must be ≥ 1');
+      setTxt('res-root-simple', '—');
+      setTxt('res-root-square', '—');
+      setTxt('res-root-cube', '—');
       return;
     }
     if (x < 0 && n % 2 === 0) {
       setTxt('res-root-val', 'Complex Root (even root of negative number)');
+      setTxt('res-root-simple', 'Complex');
+      setTxt('res-root-square', 'Complex');
+      setTxt('res-root-cube', Math.cbrt(x).toFixed(4));
       return;
     }
 
-    const val = x < 0 ? -Math.pow(-x, 1 / n) : Math.pow(x, 1 / n);
+    const val = x < 0 ? -Math.pow(-x, 1 / n) : (x === 0 ? 0 : Math.pow(x, 1 / n));
 
     // Simplified radical if n == 2 and integer x
     let simStr = '—';
-    if (n === 2 && Number.isInteger(x) && x > 0) {
-      let outside = 1;
-      let inside = x;
-      let d = 2;
-      while (d * d <= inside) {
-        if (inside % (d * d) === 0) {
-          outside *= d;
-          inside /= (d * d);
-        } else {
-          d++;
+    if (n === 2 && Number.isInteger(x) && x >= 0) {
+      if (x === 0) {
+        simStr = '0';
+      } else {
+        let outside = 1;
+        let inside = x;
+        let d = 2;
+        while (d * d <= inside) {
+          if (inside % (d * d) === 0) {
+            outside *= d;
+            inside /= (d * d);
+          } else {
+            d++;
+          }
         }
+        if (inside === 1) simStr = `${outside} (Perfect Square)`;
+        else if (outside === 1) simStr = `√${inside} (Irreducible)`;
+        else simStr = `${outside}√${inside}`;
       }
-      if (inside === 1) simStr = `${outside} (Perfect Square)`;
-      else if (outside === 1) simStr = `√${inside} (Irreducible)`;
-      else simStr = `${outside}√${inside}`;
     }
 
     setTxt('res-root-val', val.toFixed(6));
     setTxt('res-root-simple', simStr);
-    setTxt('res-root-square', Math.sqrt(Math.max(0, x)).toFixed(4));
+    setTxt('res-root-square', x >= 0 ? Math.sqrt(x).toFixed(4) : 'Complex');
     setTxt('res-root-cube', Math.cbrt(x).toFixed(4));
   },
 
@@ -527,12 +601,15 @@ const MathCalcs = {
   // 16. LEAST COMMON MULTIPLE (LCM) CALCULATOR
   // ========================================================================
   calcLCM() {
-    const raw = document.getElementById('lcm-input')?.value || '12, 18, 30';
+    const inp = document.getElementById('lcm-input');
+    const raw = inp ? inp.value : '12, 18, 30';
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
-    const nums = raw.split(/[s,]+/).map(n => parseInt(n.trim(), 10)).filter(n => !isNaN(n) && n > 0);
+    const nums = raw.split(/[\s,]+/).map(n => parseInt(n.trim(), 10)).filter(n => !isNaN(n) && n > 0);
     if (nums.length < 2) {
-      setTxt('res-lcm-main', 'Enter at least 2 positive integers');
+      setTxt('res-lcm-main', 'Enter ≥ 2 positive integers');
+      setTxt('res-lcm-multiples', '—');
+      setTxt('res-lcm-factors', '—');
       return;
     }
 
@@ -553,12 +630,15 @@ const MathCalcs = {
   // 17. GREATEST COMMON FACTOR (GCF / HCF / GCD) CALCULATOR
   // ========================================================================
   calcGCF() {
-    const raw = document.getElementById('gcf-input')?.value || '48, 72, 120';
+    const inp = document.getElementById('gcf-input');
+    const raw = inp ? inp.value : '48, 72, 120';
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
-    const nums = raw.split(/[s,]+/).map(n => parseInt(n.trim(), 10)).filter(n => !isNaN(n) && n > 0);
+    const nums = raw.split(/[\s,]+/).map(n => parseInt(n.trim(), 10)).filter(n => !isNaN(n) && n > 0);
     if (nums.length < 2) {
-      setTxt('res-gcf-main', 'Enter at least 2 positive integers');
+      setTxt('res-gcf-main', 'Enter ≥ 2 positive integers');
+      setTxt('res-gcf-divisors', '—');
+      setTxt('res-gcf-factors', '—');
       return;
     }
 
@@ -582,11 +662,32 @@ const MathCalcs = {
   // 18. FACTOR CALCULATOR (Divisors, Prime Factors & Number Properties)
   // ========================================================================
   calcFactor() {
-    const n = Math.abs(parseInt(document.getElementById('factor-n')?.value, 10) || 72);
+    const parsed = parseInt(document.getElementById('factor-n')?.value, 10);
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
+    if (isNaN(parsed)) {
+      setTxt('res-factor-main', 'Enter an integer');
+      setTxt('res-factor-count', '—');
+      setTxt('res-factor-pairs', '—');
+      setTxt('res-factor-prime', '—');
+      setTxt('res-factor-type', '—');
+      setTxt('res-factor-sum', '—');
+      return;
+    }
+
+    const n = Math.abs(parsed);
     if (n === 0) {
       setTxt('res-factor-main', '0 has infinite divisors');
+      setTxt('res-factor-count', '∞ divisors');
+      setTxt('res-factor-pairs', '—');
+      setTxt('res-factor-prime', '—');
+      setTxt('res-factor-type', 'Zero');
+      setTxt('res-factor-sum', '—');
+      return;
+    }
+
+    if (n > 1e10) {
+      setTxt('res-factor-main', 'Number too large (max 10,000,000,000)');
       return;
     }
 
@@ -599,7 +700,7 @@ const MathCalcs = {
     }
     factors.sort((a, b) => a - b);
 
-    const isPrime = factors.length === 2;
+    const isPrime = n > 1 && factors.length === 2;
     const factorPairs = [];
     for (let i = 0; i < Math.ceil(factors.length / 2); i++) {
       const companion = n / factors[i];
@@ -616,7 +717,7 @@ const MathCalcs = {
     setTxt('res-factor-count', `${factors.length} total divisors`);
     setTxt('res-factor-pairs', factorPairs.join(', '));
     setTxt('res-factor-prime', this.primeFactorString(n));
-    setTxt('res-factor-type', isPrime ? 'Prime Number (Only divisible by 1 and itself)' : `Composite Number (${classification})`);
+    setTxt('res-factor-type', n === 1 ? 'Unit (Neither prime nor composite)' : (isPrime ? 'Prime Number (Only divisible by 1 and itself)' : `Composite Number (${classification})`));
     setTxt('res-factor-sum', `Sum of divisors: ${sumFactors.toLocaleString()}`);
   },
 
@@ -628,12 +729,16 @@ const MathCalcs = {
   // 20. SCIENTIFIC NOTATION CALCULATOR
   // ========================================================================
   calcSciNotation() {
-    const raw = (document.getElementById('scin-val')?.value || '1234500').trim();
-    const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    const el = document.getElementById('scin-val');
+    const raw = (el ? el.value : '1234500').trim();
+    const setTxt = (id, txt) => { const el2 = document.getElementById(id); if (el2) el2.textContent = txt; };
 
-    const num = parseFloat(raw);
-    if (isNaN(num)) {
+    const num = Number(raw);
+    if (!raw || isNaN(num) || !isFinite(num)) {
       setTxt('res-scin-main', 'Invalid Number');
+      setTxt('res-scin-e', '—');
+      setTxt('res-scin-eng', '—');
+      setTxt('res-scin-standard', '—');
       return;
     }
 
@@ -643,8 +748,8 @@ const MathCalcs = {
     const exp = parseInt(parts[1], 10);
 
     // Engineering notation (exponent multiple of 3)
-    let engExp = Math.floor(exp / 3) * 3;
-    let engCoeff = num / Math.pow(10, engExp);
+    const engExp = num === 0 ? 0 : Math.floor(exp / 3) * 3;
+    const engCoeff = num === 0 ? 0 : num / Math.pow(10, engExp);
 
     setTxt('res-scin-main', `${coeff} × 10^${exp}`);
     setTxt('res-scin-e', `${coeff}e${exp >= 0 ? '+' : ''}${exp}`);
@@ -1219,8 +1324,9 @@ const MathCalcs = {
     setVal('circ-c', c);
     setVal('circ-a', a);
 
-    const thetaDeg = parseFloat(document.getElementById('circ-theta')?.value) || 60;
-    const thetaClamped = Math.max(0.01, Math.min(360, thetaDeg));
+    const rawTheta = parseFloat(document.getElementById('circ-theta')?.value);
+    const thetaDeg = isNaN(rawTheta) ? 60 : rawTheta;
+    const thetaClamped = Math.max(0, Math.min(360, thetaDeg));
     const thetaRad = (thetaClamped * Math.PI) / 180;
     const arcLen = (thetaClamped / 360) * c;
     const sectorArea = (thetaClamped / 360) * a;
@@ -1641,9 +1747,11 @@ const MathCalcs = {
 
     // 4. GCD & LCM
     document.getElementById('gcd-input')?.addEventListener('input', () => this.calcGcdLcm());
+    document.getElementById('gcd-input')?.addEventListener('change', () => this.calcGcdLcm());
 
     // 5. Statistics
     document.getElementById('stats-input')?.addEventListener('input', () => this.calcStats());
+    document.getElementById('stats-input')?.addEventListener('change', () => this.calcStats());
 
 
     // 6. Scientific

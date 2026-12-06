@@ -120,33 +120,46 @@ const OtherCalcs = {
   // 16. STAIR CALCULATOR
   // ------------------------------------------------------------------------
   calcStairs() {
-    const totalRiseIn = parseFloat(document.getElementById('stair-rise')?.value) || 105;
-    const targetRiserIn = parseFloat(document.getElementById('stair-target-riser')?.value) || 7.5;
-    const treadDepthIn = parseFloat(document.getElementById('stair-tread')?.value) || 10.5;
+    const rawRise = parseFloat(document.getElementById('stair-rise')?.value);
+    const rawTargetRiser = parseFloat(document.getElementById('stair-target-riser')?.value);
+    const rawTread = parseFloat(document.getElementById('stair-tread')?.value);
 
-    if (totalRiseIn <= 0) return;
+    const totalRiseIn = isNaN(rawRise) ? 0 : rawRise;
+    const targetRiserIn = isNaN(rawTargetRiser) ? 0 : rawTargetRiser;
+    const treadDepthIn = isNaN(rawTread) ? 0 : rawTread;
+
+    const elRisers = document.getElementById('res-stair-risers');
+    const elTreads = document.getElementById('res-stair-treads');
+    const elRun = document.getElementById('res-stair-run');
+    const elStringer = document.getElementById('res-stair-stringer');
+    const elAngle = document.getElementById('res-stair-angle');
+    const banner = document.getElementById('stair-banner');
+
+    if (totalRiseIn <= 0 || targetRiserIn <= 0 || treadDepthIn <= 0) {
+      if (elRisers) elRisers.textContent = 'Enter dimensions > 0';
+      if (elTreads) elTreads.textContent = '—';
+      if (elRun) elRun.textContent = '—';
+      if (elStringer) elStringer.textContent = '—';
+      if (elAngle) elAngle.textContent = '—';
+      if (banner) banner.textContent = 'Please enter positive total rise, target riser height, and tread depth.';
+      return;
+    }
 
     const numRisers = Math.max(1, Math.round(totalRiseIn / targetRiserIn));
     const actualRiserIn = totalRiseIn / numRisers;
-    const numTreads = numRisers - 1;
+    const numTreads = Math.max(0, numRisers - 1);
     const totalRunIn = numTreads * treadDepthIn;
     const stringerLengthIn = Math.sqrt(Math.pow(totalRiseIn, 2) + Math.pow(totalRunIn, 2));
-    const angleDeg = Math.atan(totalRiseIn / totalRunIn) * (180 / Math.PI);
+    const angleDeg = totalRunIn > 0 ? Math.atan(totalRiseIn / totalRunIn) * (180 / Math.PI) : 90;
     const rule7_11 = 2 * actualRiserIn + treadDepthIn;
     const isCode = actualRiserIn <= 7.75 && treadDepthIn >= 10 && rule7_11 >= 24 && rule7_11 <= 25.5;
 
-    const elRisers = document.getElementById('res-stair-risers');
     if (elRisers) elRisers.textContent = `${numRisers} Risers @ ${actualRiserIn.toFixed(2)}" each`;
-    const elTreads = document.getElementById('res-stair-treads');
     if (elTreads) elTreads.textContent = `${numTreads} Treads @ ${treadDepthIn.toFixed(2)}" each`;
-    const elRun = document.getElementById('res-stair-run');
     if (elRun) elRun.textContent = `${(totalRunIn / 12).toFixed(2)} ft (${totalRunIn.toFixed(1)}")`;
-    const elStringer = document.getElementById('res-stair-stringer');
     if (elStringer) elStringer.textContent = `${(stringerLengthIn / 12).toFixed(2)} ft (${stringerLengthIn.toFixed(1)}")`;
-    const elAngle = document.getElementById('res-stair-angle');
     if (elAngle) elAngle.textContent = `${angleDeg.toFixed(1)}° (${isCode ? '✅ Code Compliant' : '⚠️ Non-Standard Pitch'})`;
 
-    const banner = document.getElementById('stair-banner');
     if (banner) {
       banner.innerHTML = `<strong>Stair Design:</strong> ${numRisers} risers (${actualRiserIn.toFixed(2)}"), ${numTreads} treads, Total Run: ${(totalRunIn/12).toFixed(2)} ft, Angle: ${angleDeg.toFixed(1)}°.`;
     }
@@ -156,10 +169,15 @@ const OtherCalcs = {
   // 20. GRAVEL CALCULATOR
   // ------------------------------------------------------------------------
   calcGravel() {
-    const l = parseFloat(document.getElementById('gravel-l')?.value) || 50;
-    const w = parseFloat(document.getElementById('gravel-w')?.value) || 10;
-    const depthIn = parseFloat(document.getElementById('gravel-depth')?.value) || 4;
-    const density = parseFloat(document.getElementById('gravel-density')?.value) || 1.4;
+    const rl = parseFloat(document.getElementById('gravel-l')?.value);
+    const rw = parseFloat(document.getElementById('gravel-w')?.value);
+    const rd = parseFloat(document.getElementById('gravel-depth')?.value);
+    const rdens = parseFloat(document.getElementById('gravel-density')?.value);
+
+    const l = isNaN(rl) ? 0 : Math.max(0, rl);
+    const w = isNaN(rw) ? 0 : Math.max(0, rw);
+    const depthIn = isNaN(rd) ? 0 : Math.max(0, rd);
+    const density = isNaN(rdens) ? 1.4 : Math.max(0, rdens);
 
     const sqFt = l * w;
     const cuFt = sqFt * (depthIn / 12);
@@ -223,14 +241,32 @@ const OtherCalcs = {
     let resM = 0;
     let resV = 0;
 
+    const elMain = document.getElementById('res-density-main');
+    const elKg = document.getElementById('res-density-kgm3');
+    const elLb = document.getElementById('res-density-lbft3');
+    const elSg = document.getElementById('res-density-sg');
+    const banner = document.getElementById('density-banner');
+
     if (solve === 'density') {
-      if (volCm3 <= 0) return;
+      if (volCm3 <= 0) {
+        if (elMain) elMain.textContent = 'Volume must be > 0';
+        if (elKg) elKg.textContent = '—';
+        if (elLb) elLb.textContent = '—';
+        if (elSg) elSg.textContent = '—';
+        return;
+      }
       resRho = massG / volCm3;
     } else if (solve === 'mass') {
       resM = densityVal * volCm3;
       resRho = densityVal;
     } else if (solve === 'volume') {
-      if (densityVal <= 0) return;
+      if (densityVal <= 0) {
+        if (elMain) elMain.textContent = 'Density must be > 0';
+        if (elKg) elKg.textContent = '—';
+        if (elLb) elLb.textContent = '—';
+        if (elSg) elSg.textContent = '—';
+        return;
+      }
       resV = massG / densityVal;
       resRho = densityVal;
     }
@@ -239,21 +275,16 @@ const OtherCalcs = {
     const lbFt3 = resRho * 62.42796;
     const sg = resRho; // vs water (1 g/cm3)
 
-    const elMain = document.getElementById('res-density-main');
     if (elMain) {
       if (solve === 'density') elMain.textContent = `${resRho.toFixed(4)} g/cm³`;
       else if (solve === 'mass') elMain.textContent = `${resM.toFixed(2)} grams (${(resM/1000).toFixed(4)} kg)`;
       else elMain.textContent = `${resV.toFixed(2)} cm³ (${(resV/1000).toFixed(4)} L)`;
     }
 
-    const elKg = document.getElementById('res-density-kgm3');
     if (elKg) elKg.textContent = `${kgM3.toLocaleString(undefined, {maximumFractionDigits:1})} kg/m³`;
-    const elLb = document.getElementById('res-density-lbft3');
     if (elLb) elLb.textContent = `${lbFt3.toFixed(2)} lb/ft³`;
-    const elSg = document.getElementById('res-density-sg');
     if (elSg) elSg.textContent = `${sg.toFixed(3)} (${sg < 1 ? 'Floats in water' : 'Sinks in water'})`;
 
-    const banner = document.getElementById('density-banner');
     if (banner) {
       banner.innerHTML = `<strong>Formula:</strong> ρ = m / V &nbsp;|&nbsp; Density = <strong>${resRho.toFixed(4)} g/cm³</strong> (${kgM3.toLocaleString()} kg/m³). Specific Gravity: ${sg.toFixed(3)}.`;
     }
@@ -446,12 +477,21 @@ const OtherCalcs = {
   },
 
   calcBraSize() {
-    const snugRaw = parseFloat(document.getElementById('bra-snug')?.value || '31.5');
-    const looseRaw = parseFloat(document.getElementById('bra-loose')?.value || '32.5');
-    const standRaw = parseFloat(document.getElementById('bra-standing')?.value || '36.5');
-    const leanRaw = parseFloat(document.getElementById('bra-leaning')?.value || '37.5');
+    const snugRaw = parseFloat(document.getElementById('bra-snug')?.value);
+    const looseRaw = parseFloat(document.getElementById('bra-loose')?.value);
+    const standRaw = parseFloat(document.getElementById('bra-standing')?.value);
+    const leanRaw = parseFloat(document.getElementById('bra-leaning')?.value);
 
-    if ([snugRaw, looseRaw, standRaw, leanRaw].some(v => isNaN(v) || v <= 0)) return;
+    const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    if ([snugRaw, looseRaw, standRaw, leanRaw].some(v => isNaN(v) || v <= 0)) {
+      setT('res-bra-primary', 'Enter positive sizes');
+      setT('res-bra-eu-text', 'All 4 measurements must be > 0');
+      setT('res-bra-us', '—');
+      setT('res-bra-uk', '—');
+      setT('res-bra-eu', '—');
+      setT('res-bra-au', '—');
+      return;
+    }
 
     const toIn = (v) => this.braUnit === 'cm' ? (v / 2.54) : v;
     const snug = toIn(snugRaw);
@@ -479,7 +519,6 @@ const OtherCalcs = {
     const sisterUp = (band + 2) + usCups[Math.max(0, idx - 1)];
     const sisterDown = Math.max(24, band - 2) + usCups[Math.min(usCups.length - 1, idx + 1)];
 
-    const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
     setT('res-bra-primary', `${ukSize} (US / UK)`);
     setT('res-bra-eu-text', `European Equivalent: ${euSize}`);
     setT('res-bra-us', usSize);
@@ -511,15 +550,29 @@ const OtherCalcs = {
   },
 
   calcFuelCost() {
-    const distanceIn = parseFloat(document.getElementById('fc-distance')?.value || '350');
+    const rDist = parseFloat(document.getElementById('fc-distance')?.value);
     const unitDist = document.getElementById('fc-unit-dist')?.value || 'miles';
-    const effIn = parseFloat(document.getElementById('fc-efficiency')?.value || '28');
+    const rEff = parseFloat(document.getElementById('fc-efficiency')?.value);
     const unitEff = document.getElementById('fc-unit-eff')?.value || 'mpg-us';
-    const priceIn = parseFloat(document.getElementById('fc-price')?.value || '3.65');
-    const passengers = Math.max(1, parseInt(document.getElementById('fc-passengers')?.value || '2', 10));
+    const rPrice = parseFloat(document.getElementById('fc-price')?.value);
+    const rPass = parseInt(document.getElementById('fc-passengers')?.value || '', 10);
     const roundTrip = document.getElementById('fc-roundtrip')?.checked || false;
 
-    if (isNaN(distanceIn) || isNaN(effIn) || isNaN(priceIn) || distanceIn <= 0 || effIn <= 0) return;
+    const distanceIn = isNaN(rDist) ? 0 : Math.max(0, rDist);
+    const effIn = isNaN(rEff) ? 0 : rEff;
+    const priceIn = isNaN(rPrice) ? 0 : Math.max(0, rPrice);
+    const passengers = isNaN(rPass) ? 1 : Math.max(1, rPass);
+
+    const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    if (effIn <= 0) {
+      setT('fc-res-total', 'Efficiency > 0');
+      setT('fc-res-split', '—');
+      setT('fc-res-fuel-vol', '—');
+      setT('fc-res-per-unit-dist', '—');
+      setT('fc-res-oneway-dist', '—');
+      setT('fc-res-savings', '—');
+      return;
+    }
 
     const totalDist = roundTrip ? distanceIn * 2 : distanceIn;
 
@@ -539,13 +592,12 @@ const OtherCalcs = {
     const isPerLiter = document.getElementById('fc-price-unit')?.value === 'liter';
     const totalCost = isPerLiter ? (litersNeeded * priceIn) : (gallonsNeeded * priceIn);
     const costPerPerson = totalCost / passengers;
-    const costPerUnitDist = totalCost / totalDist;
+    const costPerUnitDist = totalDist > 0 ? (totalCost / totalDist) : 0;
 
     // Savings at +5 MPG
     const efficientGallons = distMiles / (mpgUS + 5);
     const savings = Math.max(0, (gallonsNeeded - efficientGallons) * (isPerLiter ? (priceIn * 3.78541) : priceIn));
 
-    const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
     setT('fc-res-total', '$' + totalCost.toFixed(2));
     setT('fc-res-split', passengers > 1 ? '$' + costPerPerson.toFixed(2) + ' per person (' + passengers + ' passengers)' : 'Single driver (no carpool split)');
     setT('fc-res-fuel-vol', gallonsNeeded.toFixed(2) + ' gal / ' + litersNeeded.toFixed(1) + ' L');
@@ -564,25 +616,28 @@ const OtherCalcs = {
   },
 
   calcMileage() {
-    const miles = parseFloat(document.getElementById('mc-miles')?.value || '1250');
-    const rate = parseFloat(document.getElementById('mc-rate')?.value || '0.67');
-    const tolls = parseFloat(document.getElementById('mc-tolls')?.value || '45');
-    const taxBracket = parseFloat(document.getElementById('mc-tax-bracket')?.value || '0.22');
+    const rMiles = parseFloat(document.getElementById('mc-miles')?.value);
+    const rRate = parseFloat(document.getElementById('mc-rate')?.value);
+    const rTolls = parseFloat(document.getElementById('mc-tolls')?.value);
+    const rBracket = parseFloat(document.getElementById('mc-tax-bracket')?.value);
     const unitDist = document.getElementById('mc-unit-dist')?.value || 'miles';
 
-    if (isNaN(miles) || isNaN(rate) || miles < 0 || rate < 0) return;
+    const miles = isNaN(rMiles) ? 0 : Math.max(0, rMiles);
+    const rate = isNaN(rRate) ? 0 : Math.max(0, rRate);
+    const tolls = isNaN(rTolls) ? 0 : Math.max(0, rTolls);
+    const taxBracket = isNaN(rBracket) ? 0 : Math.max(0, rBracket);
 
     const mileageAmount = miles * rate;
-    const totalDeduction = mileageAmount + (isNaN(tolls) ? 0 : tolls);
+    const totalDeduction = mileageAmount + tolls;
     const taxSavings = totalDeduction * taxBracket;
-    const effectiveRate = totalDeduction / (miles || 1);
+    const effectiveRate = miles > 0 ? (totalDeduction / miles) : 0;
     const annualCommute = totalDeduction * 12;
 
     const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
     setT('mc-res-total', '$' + totalDeduction.toFixed(2));
     setT('mc-res-tax-savings', 'Est. Tax Savings: $' + taxSavings.toFixed(2) + ' at ' + (taxBracket * 100).toFixed(0) + '% bracket');
     setT('mc-res-mileage-amt', '$' + mileageAmount.toFixed(2));
-    setT('mc-res-tolls-amt', '$' + (isNaN(tolls) ? 0 : tolls).toFixed(2));
+    setT('mc-res-tolls-amt', '$' + tolls.toFixed(2));
     setT('mc-res-effective-rate', '$' + effectiveRate.toFixed(3) + ' / ' + (unitDist === 'km' ? 'km' : 'mi'));
     setT('mc-res-annual-proj', '$' + annualCommute.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' / year');
     setT('mc-res-operating-cost', '~$' + (miles * 0.28).toFixed(2) + ' (Gas + Wear & Tear)');

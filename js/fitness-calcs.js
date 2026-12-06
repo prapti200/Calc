@@ -264,19 +264,26 @@ const FitnessCalcs = {
   },
 
   calcBodyFat() {
-    const age = parseFloat(document.getElementById('bf-age')?.value) || 30;
-    const rawWeight = parseFloat(document.getElementById('bf-weight')?.value) || 75;
-    const rawHeight = parseFloat(document.getElementById('bf-height')?.value) || 175;
-    const rawNeck = parseFloat(document.getElementById('bf-neck')?.value) || 38;
-    const rawWaist = parseFloat(document.getElementById('bf-waist')?.value) || 85;
-    const rawHip = parseFloat(document.getElementById('bf-hip')?.value) || 95;
+    const rawAge = parseFloat(document.getElementById('bf-age')?.value);
+    const rawWeight = parseFloat(document.getElementById('bf-weight')?.value);
+    const rawHeight = parseFloat(document.getElementById('bf-height')?.value);
+    const rawNeck = parseFloat(document.getElementById('bf-neck')?.value);
+    const rawWaist = parseFloat(document.getElementById('bf-waist')?.value);
+    const rawHip = parseFloat(document.getElementById('bf-hip')?.value);
+
+    const age = isNaN(rawAge) ? 30 : Math.max(1, rawAge);
+    const weightVal = isNaN(rawWeight) ? 0 : rawWeight;
+    const heightVal = isNaN(rawHeight) ? 0 : rawHeight;
+    const neckVal = isNaN(rawNeck) ? 0 : rawNeck;
+    const waistVal = isNaN(rawWaist) ? 0 : rawWaist;
+    const hipVal = isNaN(rawHip) ? 0 : rawHip;
 
     const isUS = this.bfUnit === 'us';
-    const heightCm = isUS ? rawHeight * 2.54 : rawHeight;
-    const weightKg = isUS ? rawWeight / 2.20462 : rawWeight;
-    const neckCm = isUS ? rawNeck * 2.54 : rawNeck;
-    const waistCm = isUS ? rawWaist * 2.54 : rawWaist;
-    const hipCm = isUS ? rawHip * 2.54 : rawHip;
+    const heightCm = isUS ? heightVal * 2.54 : heightVal;
+    const weightKg = isUS ? weightVal / 2.20462 : weightVal;
+    const neckCm = isUS ? neckVal * 2.54 : neckVal;
+    const waistCm = isUS ? waistVal * 2.54 : waistVal;
+    const hipCm = isUS ? hipVal * 2.54 : hipVal;
 
     const alertEl = document.getElementById('bf-validation-alert');
     const msgEl = document.getElementById('bf-validation-msg');
@@ -460,24 +467,41 @@ const FitnessCalcs = {
     let curWtKg = 0;
 
     if (this.pwUnit === 'metric') {
-      preWtKg = parseFloat(document.getElementById('pw-pre-weight')?.value) || 0;
-      preHtCm = parseFloat(document.getElementById('pw-pre-height')?.value) || 0;
-      curWtKg = parseFloat(document.getElementById('pw-cur-weight')?.value) || 0;
+      const rPreW = parseFloat(document.getElementById('pw-pre-weight')?.value);
+      const rPreH = parseFloat(document.getElementById('pw-pre-height')?.value);
+      const rCurW = parseFloat(document.getElementById('pw-cur-weight')?.value);
+      preWtKg = isNaN(rPreW) ? 0 : rPreW;
+      preHtCm = isNaN(rPreH) ? 0 : rPreH;
+      curWtKg = isNaN(rCurW) ? 0 : rCurW;
     } else {
-      const preWtLbs = parseFloat(document.getElementById('pw-pre-weight-lbs')?.value) || 0;
-      const ft = parseFloat(document.getElementById('pw-pre-height-ft')?.value) || 0;
-      const inch = parseFloat(document.getElementById('pw-pre-height-in')?.value) || 0;
-      const curWtLbs = parseFloat(document.getElementById('pw-cur-weight-lbs')?.value) || 0;
+      const rPreLbs = parseFloat(document.getElementById('pw-pre-weight-lbs')?.value);
+      const rFt = parseFloat(document.getElementById('pw-pre-height-ft')?.value);
+      const rIn = parseFloat(document.getElementById('pw-pre-height-in')?.value);
+      const rCurLbs = parseFloat(document.getElementById('pw-cur-weight-lbs')?.value);
+      const preWtLbs = isNaN(rPreLbs) ? 0 : rPreLbs;
+      const ft = isNaN(rFt) ? 0 : rFt;
+      const inch = isNaN(rIn) ? 0 : rIn;
+      const curWtLbs = isNaN(rCurLbs) ? 0 : rCurLbs;
 
       preWtKg = preWtLbs * 0.45359237;
       preHtCm = (ft * 12 + inch) * 2.54;
       curWtKg = curWtLbs * 0.45359237;
     }
 
-    const week = parseInt(document.getElementById('pw-week')?.value) || 20;
+    const rWeek = parseInt(document.getElementById('pw-week')?.value || '', 10);
+    const week = isNaN(rWeek) ? 20 : Math.max(1, Math.min(42, rWeek));
     const isTwins = this.pwType === 'twins';
 
-    if (preWtKg <= 0 || preHtCm <= 0 || curWtKg <= 0) return;
+    if (preWtKg <= 0 || preHtCm <= 0 || curWtKg <= 0) {
+      const setVal = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setVal('res-pw-actual-gain', '—');
+      setVal('res-pw-expected-range', '—');
+      setVal('res-pw-total-target', '—');
+      setVal('res-pw-weekly-rate', '—');
+      setVal('res-pw-pre-bmi', '—');
+      setVal('res-pw-bmi-cat', 'Enter positive height and weights');
+      return;
+    }
 
     const heightM = preHtCm / 100;
     const bmi = preWtKg / (heightM * heightM);
@@ -730,13 +754,15 @@ const FitnessCalcs = {
   // ========================================================================
   calcProtein() {
     const isMetric = this.protUnit === 'metric';
-    let weightKg = parseFloat(document.getElementById('prot-weight')?.value) || 75;
+    const rawKg = parseFloat(document.getElementById('prot-weight')?.value);
+    const rawLbs = parseFloat(document.getElementById('prot-weight-lbs')?.value);
+    let weightKg = isNaN(rawKg) ? 0 : Math.max(0, rawKg);
     if (!isMetric) {
-      const lbs = parseFloat(document.getElementById('prot-weight-lbs')?.value) || 165;
-      weightKg = lbs * 0.453592;
+      const lbs = isNaN(rawLbs) ? 0 : Math.max(0, rawLbs);
+      weightKg = lbs * 0.45359237;
     }
     const goal = document.getElementById('prot-goal')?.value || 'strength';
-    const meals = parseInt(document.getElementById('prot-meals')?.value, 10) || 4;
+    const meals = Math.max(1, parseInt(document.getElementById('prot-meals')?.value, 10) || 4);
 
     let gPerKg = 2.0;
     if (goal === 'sedentary') gPerKg = 0.8;
@@ -781,15 +807,32 @@ const FitnessCalcs = {
   // ========================================================================
   calcBSA() {
     const isMetric = this.bsaUnit === 'metric';
-    let heightCm = parseFloat(document.getElementById('bsa-height')?.value) || 175;
-    let weightKg = parseFloat(document.getElementById('bsa-weight')?.value) || 70;
+    const rawH = parseFloat(document.getElementById('bsa-height')?.value);
+    const rawW = parseFloat(document.getElementById('bsa-weight')?.value);
+    let heightCm = isNaN(rawH) ? 0 : rawH;
+    let weightKg = isNaN(rawW) ? 0 : rawW;
 
     if (!isMetric) {
-      const ft = parseFloat(document.getElementById('bsa-height-ft')?.value) || 5;
-      const inch = parseFloat(document.getElementById('bsa-height-in')?.value) || 9;
+      const rawFt = parseFloat(document.getElementById('bsa-height-ft')?.value);
+      const rawIn = parseFloat(document.getElementById('bsa-height-in')?.value);
+      const rawLbs = parseFloat(document.getElementById('bsa-weight-lbs')?.value);
+      const ft = isNaN(rawFt) ? 0 : rawFt;
+      const inch = isNaN(rawIn) ? 0 : rawIn;
+      const lbs = isNaN(rawLbs) ? 0 : rawLbs;
       heightCm = (ft * 12 + inch) * 2.54;
-      const lbs = parseFloat(document.getElementById('bsa-weight-lbs')?.value) || 154;
-      weightKg = lbs * 0.453592;
+      weightKg = lbs * 0.45359237;
+    }
+
+    const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    if (heightCm <= 0 || weightKg <= 0) {
+      setTxt('res-bsa-mosteller', '—');
+      setTxt('res-bsa-dubois', '—');
+      setTxt('res-bsa-haycock', '—');
+      setTxt('res-bsa-gehan', '—');
+      setTxt('res-bsa-boyd', '—');
+      setTxt('res-bsa-variance', 'Enter positive height and weight');
+      setTxt('res-bsa-norm-diff', '—');
+      return;
     }
 
     // 1. Mosteller Formula
@@ -807,8 +850,6 @@ const FitnessCalcs = {
     // 5. Boyd Formula
     const weightG = weightKg * 1000;
     const bsaBoyd = 0.0003207 * Math.pow(heightCm, 0.3) * Math.pow(weightG, (0.7285 - (0.0188 * Math.log10(weightG))));
-
-    const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
     setTxt('res-bsa-mosteller', `${bsaMosteller.toFixed(2)} m²`);
     setTxt('res-bsa-dubois', `${bsaDuBois.toFixed(2)} m²`);
@@ -869,8 +910,9 @@ const FitnessCalcs = {
       });
     });
 
-    ['bf-height', 'bf-neck', 'bf-waist', 'bf-hip', 'bf-weight'].forEach(id => {
+    ['bf-age', 'bf-height', 'bf-neck', 'bf-waist', 'bf-hip', 'bf-weight'].forEach(id => {
       document.getElementById(id)?.addEventListener('input', () => this.calcBodyFat());
+      document.getElementById(id)?.addEventListener('change', () => this.calcBodyFat());
     });
 
     // 2. Pregnancy Weight Gain Controls
@@ -878,27 +920,28 @@ const FitnessCalcs = {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.pw-unit-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        this.pwUnit = btn.dataset.unit;
-        const met = document.getElementById('pw-inputs-metric');
-        const imp = document.getElementById('pw-inputs-imperial');
+        this.pwUnit = btn.dataset.unit || 'metric';
+        const met = document.getElementById('pw-metric-inputs') || document.getElementById('pw-inputs-metric');
+        const imp = document.getElementById('pw-imperial-inputs') || document.getElementById('pw-inputs-imperial');
         if (met && imp) {
-          met.style.display = this.pwUnit === 'metric' ? 'block' : 'none';
-          imp.style.display = this.pwUnit === 'imperial' ? 'block' : 'none';
+          met.style.display = this.pwUnit === 'metric' ? 'flex' : 'none';
+          imp.style.display = this.pwUnit === 'imperial' ? 'flex' : 'none';
         }
         this.calcPregnancyWeight();
       });
     });
 
-    document.querySelectorAll('.pw-preg-btn').forEach(btn => {
+    document.querySelectorAll('.pw-type-btn, .pw-preg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.pw-preg-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.pw-type-btn, .pw-preg-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        this.pwPregnancyType = btn.dataset.type;
+        this.pwType = btn.dataset.type || 'singleton';
+        this.pwPregnancyType = this.pwType;
         this.calcPregnancyWeight();
       });
     });
 
-    ['pw-pre-weight', 'pw-height', 'pw-cur-weight', 'pw-week', 'pw-pre-weight-lbs', 'pw-height-ft', 'pw-height-in', 'pw-cur-weight-lbs'].forEach(id => {
+    ['pw-pre-weight', 'pw-pre-height', 'pw-cur-weight', 'pw-week', 'pw-pre-weight-lbs', 'pw-pre-height-ft', 'pw-pre-height-in', 'pw-cur-weight-lbs'].forEach(id => {
       document.getElementById(id)?.addEventListener('input', () => this.calcPregnancyWeight());
       document.getElementById(id)?.addEventListener('change', () => this.calcPregnancyWeight());
     });
@@ -938,8 +981,9 @@ const FitnessCalcs = {
     syncSlider('prot-weight-range', 'prot-weight', 'prot-weight-val', 'kg', () => this.calcProtein());
     syncSlider('prot-weight-lbs-range', 'prot-weight-lbs', 'prot-weight-lbs-val', 'lbs', () => this.calcProtein());
 
-    ['prot-activity', 'prot-goal'].forEach(id => {
+    ['prot-activity', 'prot-goal', 'prot-meals'].forEach(id => {
       document.getElementById(id)?.addEventListener('change', () => this.calcProtein());
+      document.getElementById(id)?.addEventListener('input', () => this.calcProtein());
     });
 
     // 6. Body Surface Area (BSA) Event Listeners

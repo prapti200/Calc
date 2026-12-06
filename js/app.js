@@ -1961,10 +1961,17 @@
 
   // --- 10. INITIALIZE SUB-ENGINES ---
   function initSubEngines() {
-    if (window.FinancialCalcs) window.FinancialCalcs.init();
-    if (window.FitnessCalcs) window.FitnessCalcs.init();
-    if (window.MathCalcs) window.MathCalcs.init();
-    if (window.OtherCalcs) window.OtherCalcs.init();
+    const root = document.getElementById('omnicalc-app-root');
+    if (root && root.dataset.omniEnginesBound === '1') {
+      return;
+    }
+    if (root) {
+      root.dataset.omniEnginesBound = '1';
+    }
+    try { if (window.FinancialCalcs) window.FinancialCalcs.init(); } catch (e) { console.error('FinancialCalcs init error:', e); }
+    try { if (window.FitnessCalcs) window.FitnessCalcs.init(); } catch (e) { console.error('FitnessCalcs init error:', e); }
+    try { if (window.MathCalcs) window.MathCalcs.init(); } catch (e) { console.error('MathCalcs init error:', e); }
+    try { if (window.OtherCalcs) window.OtherCalcs.init(); } catch (e) { console.error('OtherCalcs init error:', e); }
     // Initialize AppRouter for direct deep-linking on load
     if (window.AppRouter) {
       window.AppRouter.init();
@@ -1976,6 +1983,7 @@
     const savedMode = localStorage.getItem('calcCatalogViewMode') || 'grid';
     window.setCatalogViewMode(savedMode);
   }
+  window.initSubEngines = initSubEngines;
   if (document.readyState === 'loading') {
     window.addEventListener('DOMContentLoaded', initSubEngines);
   } else {

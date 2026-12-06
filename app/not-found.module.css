@@ -1,0 +1,352 @@
+.nfShell {
+  min-height: 100vh;
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.nfHeader {
+  background-color: #ffffff;
+  border-bottom: 1px solid #dbeafe;
+  padding: 0 1.25rem;
+}
+
+.nfHeaderInner {
+  max-width: 1120px;
+  margin: 0 auto;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nfBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  border-radius: 0;
+}
+
+.nfBrandBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 0.9rem;
+  font-weight: 800;
+  border-radius: 0;
+}
+
+.nfBrandDot {
+  color: #2563eb;
+}
+
+.nfHeaderLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.9rem;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transform: none !important;
+}
+
+.nfHeaderLink:hover {
+  background-color: #dbeafe;
+  border-color: #93c5fd;
+  transform: none !important;
+}
+
+.nfMain {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3.5rem;
+  box-sizing: border-box;
+}
+
+.nfHeroCard {
+  background-color: #ffffff;
+  border: 1px solid #bfdbfe;
+  border-top: 4px solid #2563eb;
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+.nfStatusTag {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  border-radius: 0;
+}
+
+.nfTitle {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+}
+
+.nfMessage {
+  margin: 0 0 1.75rem;
+  max-width: 640px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #475569;
+}
+
+.nfActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.nfPrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.5rem;
+  background-color: #2563eb;
+  border: 1px solid #1d4ed8;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: 0.96rem;
+  font-weight: 700;
+  border-radius: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transform: none !important;
+}
+
+.nfPrimaryBtn:hover {
+  background-color: #1d4ed8;
+  border-color: #1e40af;
+  transform: none !important;
+}
+
+.nfSecondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.4rem;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8 !important;
+  text-decoration: none;
+  font-size: 0.96rem;
+  font-weight: 600;
+  border-radius: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transform: none !important;
+}
+
+.nfSecondaryBtn:hover {
+  background-color: #dbeafe;
+  border-color: #93c5fd;
+  transform: none !important;
+}
+
+.nfSection {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+.nfSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.nfSectionTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.nfSectionBadge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  background-color: #eff6ff;
+  border: 1px solid #dbeafe;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0;
+}
+
+.nfGridCategories {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.nfGridPopular {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.nfCardLink {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 1rem 1.05rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+  color: #0f172a;
+  border-radius: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transform: none !important;
+  box-sizing: border-box;
+}
+
+.nfCardLink:hover {
+  background-color: #eff6ff;
+  border-color: #93c5fd;
+  transform: none !important;
+}
+
+.nfCardKicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #2563eb;
+}
+
+.nfCardTitle {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.nfCardDesc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.nfFooter {
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: 1.25rem;
+}
+
+.nfFooterInner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+.nfFooterLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.nfFooterLink {
+  color: #1d4ed8;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 0;
+}
+
+.nfFooterLink:hover {
+  text-decoration: underline;
+  transform: none !important;
+}
+
+@media (max-width: 960px) {
+  .nfGridCategories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nfGridPopular {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .nfHeaderInner {
+    height: 58px;
+  }
+
+  .nfMain {
+    padding: 1.25rem 0.75rem 2.25rem;
+  }
+
+  .nfHeroCard {
+    padding: 1.5rem 1.15rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .nfSection {
+    padding: 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  .nfActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nfPrimaryBtn,
+  .nfSecondaryBtn {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .nfGridCategories,
+  .nfGridPopular {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+}

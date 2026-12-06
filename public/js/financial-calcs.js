@@ -161,9 +161,13 @@ const FinancialCalcs = {
   // 2. LOAN & EMI CALCULATOR (Auto, Personal, Student Loans)
   // ------------------------------------------------------------------------
   calcLoanEMI() {
-    const principal = parseFloat(document.getElementById('loan-amount')?.value) || 0;
-    const annualRate = parseFloat(document.getElementById('loan-rate')?.value) || 0;
-    const tenureYears = parseFloat(document.getElementById('loan-years')?.value) || 0;
+    const rawP = parseFloat(document.getElementById('loan-amount')?.value);
+    const rawR = parseFloat(document.getElementById('loan-rate')?.value);
+    const rawY = parseFloat(document.getElementById('loan-years')?.value);
+
+    const principal = isNaN(rawP) ? 0 : Math.max(0, rawP);
+    const annualRate = isNaN(rawR) ? 0 : Math.max(0, rawR);
+    const tenureYears = isNaN(rawY) ? 0 : Math.max(0, rawY);
 
     if (principal <= 0 || tenureYears <= 0) {
       this.updateLoanOutputs(0, 0, 0, 100, 0);
@@ -189,7 +193,7 @@ const FinancialCalcs = {
     const totalPayment = emi * totalMonths;
     const totalInterest = totalPayment - principal;
 
-    const principalPct = Math.round((principal / totalPayment) * 100);
+    const principalPct = totalPayment > 0 ? Math.round((principal / totalPayment) * 100) : 100;
     const interestPct = 100 - principalPct;
 
     this.updateLoanOutputs(emi, totalInterest, totalPayment, principalPct, interestPct);
@@ -706,27 +710,42 @@ const FinancialCalcs = {
   // 5. SIP (SYSTEMATIC INVESTMENT PLAN)
   // ------------------------------------------------------------------------
   calcSIP() {
-    const monthlyAmt = parseFloat(document.getElementById('sip-amount')?.value) || 0;
-    const annualRate = parseFloat(document.getElementById('sip-rate')?.value) || 0;
-    const years = parseFloat(document.getElementById('sip-years')?.value) || 0;
+    const rawAmt = parseFloat(document.getElementById('sip-amount')?.value);
+    const rawRate = parseFloat(document.getElementById('sip-rate')?.value);
+    const rawYears = parseFloat(document.getElementById('sip-years')?.value);
 
-    if (monthlyAmt <= 0 || annualRate <= 0 || years <= 0) return;
-
-    const i = (annualRate / 12) / 100;
-    const n = years * 12;
-
-    const maturityValue = monthlyAmt * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
-    const investedAmount = monthlyAmt * n;
-    const estReturns = maturityValue - investedAmount;
-
-    const investedPct = Math.round((investedAmount / maturityValue) * 100);
-    const returnPct = 100 - investedPct;
+    const monthlyAmt = isNaN(rawAmt) ? 0 : Math.max(0, rawAmt);
+    const annualRate = isNaN(rawRate) ? 0 : Math.max(0, rawRate);
+    const years = isNaN(rawYears) ? 0 : Math.max(0, rawYears);
 
     const resMaturity = document.getElementById('res-sip-maturity');
     const resInvested = document.getElementById('res-sip-invested');
     const resReturns = document.getElementById('res-sip-returns');
     const barInvested = document.getElementById('sip-bar-invested');
     const barReturns = document.getElementById('sip-bar-returns');
+
+    if (monthlyAmt <= 0 || years <= 0) {
+      if (resMaturity) resMaturity.textContent = this.formatCurrency(0);
+      if (resInvested) resInvested.textContent = this.formatCurrency(0);
+      if (resReturns) resReturns.textContent = this.formatCurrency(0);
+      if (barInvested) barInvested.style.width = '100%';
+      if (barReturns) barReturns.style.width = '0%';
+      return;
+    }
+
+    const n = years * 12;
+    const investedAmount = monthlyAmt * n;
+    let maturityValue;
+    if (annualRate <= 0) {
+      maturityValue = investedAmount;
+    } else {
+      const i = (annualRate / 12) / 100;
+      maturityValue = monthlyAmt * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+    }
+    const estReturns = Math.max(0, maturityValue - investedAmount);
+
+    const investedPct = maturityValue > 0 ? Math.round((investedAmount / maturityValue) * 100) : 100;
+    const returnPct = 100 - investedPct;
 
     if (resMaturity) resMaturity.textContent = this.formatCurrency(maturityValue);
     if (resInvested) resInvested.textContent = this.formatCurrency(investedAmount);
@@ -740,18 +759,21 @@ const FinancialCalcs = {
   // 6. DISCOUNT & SALES TAX (With US State Tax Presets)
   // ------------------------------------------------------------------------
   calcDiscountTax() {
-    const origPrice = parseFloat(document.getElementById('disc-price')?.value) || 0;
-    const discountPct = parseFloat(document.getElementById('disc-percent')?.value) || 0;
-    const couponPct = parseFloat(document.getElementById('disc-coupon')?.value) || 0;
-    const taxPct = parseFloat(document.getElementById('disc-tax')?.value) || 0;
+    const rawPrice = parseFloat(document.getElementById('disc-price')?.value);
+    const rawDisc = parseFloat(document.getElementById('disc-percent')?.value);
+    const rawCoupon = parseFloat(document.getElementById('disc-coupon')?.value);
+    const rawTax = parseFloat(document.getElementById('disc-tax')?.value);
 
-    if (origPrice <= 0) return;
+    const origPrice = isNaN(rawPrice) ? 0 : Math.max(0, rawPrice);
+    const discountPct = isNaN(rawDisc) ? 0 : Math.max(0, Math.min(100, rawDisc));
+    const couponPct = isNaN(rawCoupon) ? 0 : Math.max(0, Math.min(100, rawCoupon));
+    const taxPct = isNaN(rawTax) ? 0 : Math.max(0, rawTax);
 
     const priceAfterDisc = origPrice * (1 - discountPct / 100);
     const priceAfterCoupon = priceAfterDisc * (1 - couponPct / 100);
     const taxAmount = priceAfterCoupon * (taxPct / 100);
     const finalPrice = priceAfterCoupon + taxAmount;
-    const totalSavings = origPrice - priceAfterCoupon;
+    const totalSavings = Math.max(0, origPrice - priceAfterCoupon);
 
     const resFinal = document.getElementById('res-disc-final');
     const resSavings = document.getElementById('res-disc-savings');
@@ -798,18 +820,25 @@ const FinancialCalcs = {
   // 8. ROI (RETURN ON INVESTMENT) & PROFIT MARGIN
   // ------------------------------------------------------------------------
   calcROI() {
-    const invested = parseFloat(document.getElementById('roi-invested')?.value) || 0;
-    const returned = parseFloat(document.getElementById('roi-returned')?.value) || 0;
-
-    if (invested <= 0) return;
-
-    const netProfit = returned - invested;
-    const roiPct = (netProfit / invested) * 100;
-    const marginPct = returned > 0 ? (netProfit / returned) * 100 : 0;
+    const rawInv = parseFloat(document.getElementById('roi-invested')?.value);
+    const rawRet = parseFloat(document.getElementById('roi-returned')?.value);
+    const invested = isNaN(rawInv) ? 0 : rawInv;
+    const returned = isNaN(rawRet) ? 0 : rawRet;
 
     const resProfit = document.getElementById('res-roi-net-profit');
     const resRoi = document.getElementById('res-roi-pct');
     const resMargin = document.getElementById('res-roi-margin');
+
+    if (invested <= 0) {
+      if (resProfit) { resProfit.textContent = this.formatCurrency(0); resProfit.style.color = 'var(--text-primary)'; }
+      if (resRoi) { resRoi.textContent = '0.00%'; resRoi.style.color = 'var(--text-primary)'; }
+      if (resMargin) resMargin.textContent = '0.00%';
+      return;
+    }
+
+    const netProfit = returned - invested;
+    const roiPct = (netProfit / invested) * 100;
+    const marginPct = returned > 0 ? (netProfit / returned) * 100 : 0;
 
     if (resProfit) {
       resProfit.textContent = this.formatCurrency(netProfit);
@@ -1616,14 +1645,14 @@ const FinancialCalcs = {
   },
 
   onSalBasicRange(val) {
-    const num = parseFloat(val) || 50;
-    this.salState.basicPct = num;
+    const num = parseFloat(val);
+    this.salState.basicPct = isNaN(num) ? 50 : num;
     this.calcSalary();
   },
 
   onSalVariableChange(val) {
-    const num = parseFloat(val) || 0;
-    this.salState.variablePct = num;
+    const num = parseFloat(val);
+    this.salState.variablePct = isNaN(num) ? 0 : num;
     this.calcSalary();
   },
 
@@ -1748,6 +1777,7 @@ const FinancialCalcs = {
 
     let annualTax = 0;
     if (this.salState.regime === 'new') {
+      // Indian Union Budget 2025 / FY 2025-26 & 2026-27 New Tax Regime Slabs + Sec 87A Rebate (<= 12L) + Marginal Relief
       const standardDed = 75000;
       const taxableIncome = Math.max(0, annualGross - standardDed);
 
@@ -1755,27 +1785,31 @@ const FinancialCalcs = {
         annualTax = 0;
       } else {
         let t = 0;
-        if (taxableIncome > 1500000) {
-          t += (taxableIncome - 1500000) * 0.30;
-          t += 300000 * 0.20;
-          t += 200000 * 0.15;
-          t += 300000 * 0.10;
+        if (taxableIncome > 2400000) {
+          t += (taxableIncome - 2400000) * 0.30;
+          t += 400000 * 0.25;
+          t += 400000 * 0.20;
+          t += 400000 * 0.15;
+          t += 400000 * 0.10;
+          t += 400000 * 0.05;
+        } else if (taxableIncome > 2000000) {
+          t += (taxableIncome - 2000000) * 0.25;
+          t += 400000 * 0.20;
+          t += 400000 * 0.15;
+          t += 400000 * 0.10;
+          t += 400000 * 0.05;
+        } else if (taxableIncome > 1600000) {
+          t += (taxableIncome - 1600000) * 0.20;
+          t += 400000 * 0.15;
+          t += 400000 * 0.10;
           t += 400000 * 0.05;
         } else if (taxableIncome > 1200000) {
-          t += (taxableIncome - 1200000) * 0.20;
-          t += 200000 * 0.15;
-          t += 300000 * 0.10;
+          t += (taxableIncome - 1200000) * 0.15;
+          t += 400000 * 0.10;
           t += 400000 * 0.05;
-        } else if (taxableIncome > 1000000) {
-          t += (taxableIncome - 1000000) * 0.15;
-          t += 300000 * 0.10;
-          t += 400000 * 0.05;
-        } else if (taxableIncome > 700000) {
-          t += (taxableIncome - 700000) * 0.10;
-          t += 400000 * 0.05;
-        } else if (taxableIncome > 300000) {
-          t += (taxableIncome - 300000) * 0.05;
         }
+        // Section 87A marginal relief: tax before cess cannot exceed income above ₹12,00,000
+        t = Math.min(t, taxableIncome - 1200000);
         annualTax = t * 1.04;
       }
     } else {
@@ -2668,6 +2702,13 @@ const FinancialCalcs = {
         if (rateRange) rateRange.value = rate;
         if (yearsInp) yearsInp.value = years;
         if (yearsRange) yearsRange.value = years;
+
+        const amtValBadge = document.getElementById('loan-amount-val');
+        const rateValBadge = document.getElementById('loan-rate-val');
+        const yrsValBadge = document.getElementById('loan-years-val');
+        if (amtValBadge) amtValBadge.textContent = this.formatCurrency(amt);
+        if (rateValBadge) rateValBadge.textContent = `${rate}%`;
+        if (yrsValBadge) yrsValBadge.textContent = `${years} Years`;
 
         document.querySelectorAll('.loan-preset-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
