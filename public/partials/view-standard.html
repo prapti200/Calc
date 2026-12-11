@@ -1,0 +1,138 @@
+<section class="view-section" id="view-standard">
+      <div class="calc-workspace-container" style="max-width: 820px; margin: 0 auto; padding: 0.25rem 0.75rem 1.75rem;">
+        
+        <!-- Active Calculator Header Card (Standard & Scientific) -->
+        <div class="calc-detail-header-card" id="standard-active-header" style="margin-bottom: 0.75rem;">
+          <div class="calc-detail-header-left">
+            <!-- Circular Icon-Only Back Button in the Left Corner -->
+            <button class="calc-circle-back-btn" onclick="backToZenithHub()" type="button" title="Back to All Calculators" aria-label="Back to All Calculators">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <div class="calc-title-badge-column">
+              <div class="calc-badge-row">
+                <span class="calc-category-badge">Scientific Engine</span>
+                <span class="calc-status-dot" aria-hidden="true"></span>
+                <span class="calc-instant-badge">Precision Math</span>
+              </div>
+              <h1 class="calc-active-main-title" id="std-active-calc-title">Scientific Calculator</h1>
+            </div>
+          </div>
+          <div class="calc-detail-header-right">
+            <!-- Mode Switcher Pills (Standard, Scientific, History, DEG) -->
+            <div class="calc-quick-switcher" style="margin-bottom: 0; padding: 0.25rem 0.4rem;">
+              <button type="button" class="switcher-pill" id="box-std-mode" onclick="window.stdCalc && window.stdCalc.setScientificMode(false)" title="Standard 4-Function Numpad">Standard</button>
+              <button type="button" class="switcher-pill active" id="box-sci-mode" onclick="window.stdCalc && window.stdCalc.setScientificMode(true)" title="Scientific Trigonometry, Powers, Logs">Scientific</button>
+              <button type="button" class="switcher-pill" id="box-mem-mode" onclick="document.getElementById('history-toggle-btn')?.click()" title="View History Tape">History</button>
+              <button type="button" class="switcher-pill" id="calc-angle-btn" title="Toggle Degrees / Radians">DEG</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-panel" style="max-width: 760px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.03); border: 1px solid var(--card-border);">
+          <div class="calc-machine scientific-mode" id="calc-machine">
+            <!-- Screen -->
+            <div class="calc-screen" id="calc-screen">
+              <div class="calc-screen-top">
+                <span class="calc-mode-indicator" id="calc-mode-indicator">SCI • DEG</span>
+                <span class="calc-memory-indicator" id="calc-memory-indicator">M</span>
+              </div>
+              <div class="calc-expression" id="calc-expression"></div>
+              <div class="calc-current-input" id="calc-current-input" data-copyable="true" title="Click to Copy">0</div>
+            </div>
+
+            <!-- Controls & Memory Row -->
+            <div class="calc-controls-bar">
+              <div class="memory-btn-row">
+                <button class="mem-btn" data-mem="MC" type="button" title="Memory Clear">MC</button>
+                <button class="mem-btn" data-mem="MR" type="button" title="Memory Recall">MR</button>
+                <button class="mem-btn" data-mem="M+" type="button" title="Memory Add">M+</button>
+                <button class="mem-btn" data-mem="M-" type="button" title="Memory Subtract">M-</button>
+                <button class="mem-btn" data-mem="MS" type="button" title="Memory Store">MS</button>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                <button type="button" class="download-pdf-btn" onclick="CalcPdfReport.downloadCurrentPdf()" title="Download calculation and history as PDF report" style="padding:0.25rem 0.6rem; font-size:0.75rem;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
+                  <span>PDF</span>
+                </button>
+                <button type="button" class="mode-btn" id="toggle-sci-mode-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem; border-radius:6px; font-weight:600;">Sci Keys</button>
+              </div>
+            </div>
+
+            <!-- Interactive Keypad (Split Grid: Left 3 Scientific Columns | Right 4 Standard Numpad Columns) -->
+            <div class="calc-keypad scientific-active" id="calc-keypad">
+              
+              <!-- Left Side: Scientific Function Keypad (3 cols x 5 rows = 15 keys) -->
+              <div class="keypad-scientific-block" id="keypad-sci-block">
+                <!-- Row 1: Trigonometry -->
+                <button class="key-btn sci sci-key" data-action="sci" data-val="sin" type="button" title="Sine">sin</button>
+                <button class="key-btn sci sci-key" data-action="sci" data-val="cos" type="button" title="Cosine">cos</button>
+                <button class="key-btn sci sci-key" data-action="sci" data-val="tan" type="button" title="Tangent">tan</button>
+
+                <!-- Row 2: Logarithms & Square Root -->
+                <button class="key-btn sci sci-key" data-action="sci" data-val="log" type="button" title="Logarithm (base 10)">log</button>
+                <button class="key-btn sci sci-key" data-action="sci" data-val="ln" type="button" title="Natural Log (ln)">ln</button>
+                <button class="key-btn sci sci-key" data-action="sci" data-val="sqrt" type="button" title="Square Root">√x</button>
+
+                <!-- Row 3: Powers & Reciprocal -->
+                <button class="key-btn sci sci-key" data-action="sci" data-val="sqr" type="button" title="Square (x²)">x²</button>
+                <button class="key-btn sci sci-key" data-action="sci" data-val="power" type="button" title="Power (xʸ)">xʸ</button>
+                <button class="key-btn sci sci-key" data-action="sci" data-val="reciprocal" type="button" title="Reciprocal (1/x)">1/x</button>
+
+                <!-- Row 4: Constants & Absolute -->
+                <button class="key-btn sci sci-key" data-action="sci" data-val="pi" type="button" title="Pi (3.14159...)">π</button>
+                <button class="key-btn sci sci-key" data-action="sci" data-val="e" type="button" title="Euler's Number (2.71828...)">e</button>
+                <button class="key-btn sci sci-key" data-action="sci" data-val="abs" type="button" title="Absolute Value (|x|)">|x|</button>
+
+                <!-- Row 5: Factorial & Parentheses -->
+                <button class="key-btn sci sci-key" data-action="sci" data-val="fact" type="button" title="Factorial (n!)">n!</button>
+                <button class="key-btn sci sci-key" data-action="number" data-val="(" type="button" title="Open Parenthesis">(</button>
+                <button class="key-btn sci sci-key" data-action="number" data-val=")" type="button" title="Close Parenthesis">)</button>
+              </div>
+
+              <!-- Right Side: Standard Arithmetic Numpad (4 cols x 5 rows = 20 keys) -->
+              <div class="keypad-standard-block" id="keypad-std-block">
+                <!-- Row 1: Actions & Division (Prominent, High-Contrast AC and ⌫) -->
+                <button class="key-btn action action-clear" data-action="clear" type="button" title="All Clear (AC)">AC</button>
+                <button class="key-btn action action-back" data-action="delete" type="button" title="Backspace (Delete)">⌫</button>
+                <button class="key-btn operator operator-subtle" data-action="sci" data-val="%" type="button" title="Percentage">%</button>
+                <button class="key-btn operator" data-action="operator" data-val="÷" type="button" title="Divide">÷</button>
+
+                <!-- Row 2: 7, 8, 9, Multiplication -->
+                <button class="key-btn num-key" data-action="number" data-val="7" type="button">7</button>
+                <button class="key-btn num-key" data-action="number" data-val="8" type="button">8</button>
+                <button class="key-btn num-key" data-action="number" data-val="9" type="button">9</button>
+                <button class="key-btn operator" data-action="operator" data-val="×" type="button" title="Multiply">×</button>
+
+                <!-- Row 3: 4, 5, 6, Subtraction -->
+                <button class="key-btn num-key" data-action="number" data-val="4" type="button">4</button>
+                <button class="key-btn num-key" data-action="number" data-val="5" type="button">5</button>
+                <button class="key-btn num-key" data-action="number" data-val="6" type="button">6</button>
+                <button class="key-btn operator" data-action="operator" data-val="-" type="button" title="Subtract">−</button>
+
+                <!-- Row 4: 1, 2, 3, Addition -->
+                <button class="key-btn num-key" data-action="number" data-val="1" type="button">1</button>
+                <button class="key-btn num-key" data-action="number" data-val="2" type="button">2</button>
+                <button class="key-btn num-key" data-action="number" data-val="3" type="button">3</button>
+                <button class="key-btn operator" data-action="operator" data-val="+" type="button" title="Add">+</button>
+
+                <!-- Row 5: Plus/Minus, 0, Decimal, Equals -->
+                <button class="key-btn num-key" data-action="plus-minus" type="button" title="Plus/Minus Sign">±</button>
+                <button class="key-btn num-key" data-action="number" data-val="0" type="button">0</button>
+                <button class="key-btn num-key" data-action="dot" type="button" title="Decimal Point">.</button>
+                <button class="key-btn equals" data-action="equals" type="button" title="Calculate Equals">=</button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- SEO & Informational Guide Container (Downward side of Scientific Calculator) -->
+        <div class="calc-seo-guide-container" id="std-seo-guide-container"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: FINANCIAL CALCULATORS
+         ====================================================================== -->

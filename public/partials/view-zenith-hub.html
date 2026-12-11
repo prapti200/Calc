@@ -1,0 +1,1502 @@
+<section class="view-section" id="view-zenith-hub">
+
+      <!-- Hidden Global Search Hooks (Preserved for AppRouter & Nav Search) -->
+      <div class="zenith-hero-search-container" style="display:none;">
+        <input type="search" id="global-search-input" class="zenith-hero-search-input" aria-hidden="true">
+      </div>
+      <div id="hub-search-results-section" style="display:none;">
+        <div id="hub-search-results-grid"></div>
+        <div id="hub-search-results-compact"></div>
+        <div id="hub-search-no-results" style="display:none;"></div>
+      </div>
+
+      <!-- 1. WARM CREAM HERO BANNER (Centered Scientific Showcase Only) -->
+      <div class="paw-hero">
+        <div class="paw-hero-inner">
+          <span class="paw-eyebrow">BUILT FOR CLARITY, SPEED &amp; PRIVACY</span>
+          <h1 class="paw-hero-title">Smart calculation,<br>for every moment.</h1>
+          <p class="paw-hero-subtitle">
+            CALC• crafts thoughtfully designed calculators that bring speed, precision, and effortless clarity to everyday finance, health, math, and utility decisions.
+          </p>
+          <div class="paw-hero-cta-row">
+            <button type="button" class="paw-btn-obsidian" onclick="window.scrollToHubSection('paw-hub-catalog-section')">
+              <span>Explore all 45 calculators</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="paw-btn-ghost" onclick="navigateToTab('standard')">
+              <span>Open Scientific Keypad</span>
+            </button>
+          </div>
+
+          <!-- Single Centered Scientific Calculator Preview -->
+          <div class="paw-hero-showcase">
+            <div class="paw-hero-stage-single">
+              <div class="paw-peek-card paw-peek-card-dark" onclick="openZenithCalc('standard', 'box-sci-mode')" title="Open Scientific Keypad">
+                <span class="paw-peek-pill">● Scientific • DEG</span>
+                <div class="paw-peek-metric">sin(45°) = 0.7071</div>
+                <div class="paw-peek-label">Trig, logs, powers &amp; history tape</div>
+                <div class="paw-peek-keys">
+                  <span class="paw-peek-key">sin</span>
+                  <span class="paw-peek-key">cos</span>
+                  <span class="paw-peek-key">ln</span>
+                  <span class="paw-peek-key accent">=</span>
+                </div>
+              </div>
+            </div>
+            <div class="paw-hero-ledge"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. ALL 45 CALCULATORS STUDIO CATALOG (Highlighted Logo + Name Only) -->
+      <section class="paw-section" id="paw-hub-catalog-section">
+        <div class="paw-catalog-toolbar">
+          <div class="paw-filter-pills" role="tablist" aria-label="Filter calculators by suite">
+            <button type="button" class="paw-filter-pill active" data-filter="all" onclick="window.filterPaworaCatalog('all', this)">All (45)</button>
+            <button type="button" class="paw-filter-pill" data-filter="financial" onclick="window.filterPaworaCatalog('financial', this)">Finance (7)</button>
+            <button type="button" class="paw-filter-pill" data-filter="fitness" onclick="window.filterPaworaCatalog('fitness', this)">Health (6)</button>
+            <button type="button" class="paw-filter-pill" data-filter="math" onclick="window.filterPaworaCatalog('math', this)">Math (22)</button>
+            <button type="button" class="paw-filter-pill" data-filter="other" onclick="window.filterPaworaCatalog('other', this)">Utilities (8)</button>
+            <button type="button" class="paw-filter-pill" data-filter="standard" onclick="window.filterPaworaCatalog('standard', this)">Keypads (2)</button>
+            <button type="button" class="paw-filter-pill" data-filter="saved" onclick="window.filterPaworaCatalog('saved', this)">Saved (<span id="paw-saved-count">0</span>)</button>
+          </div>
+
+          <div class="paw-catalog-controls-right">
+            <div class="paw-inline-search" id="paw-inline-search-wrap" role="search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="paw-hub-search" placeholder="Search or filter 45 tools..." autocomplete="off" spellcheck="false" aria-label="Search all 45 calculators">
+              <button type="button" id="paw-hub-search-clear" onclick="window.clearPaworaSearch()" style="display:none;position:absolute;right:10px;color:#71717A;font-size:0.8rem;z-index:2;" aria-label="Clear filter">✕</button>
+              <div class="zenith-nav-search-dropdown paw-search-dropdown" id="paw-hub-search-dropdown" style="display:none;" role="listbox"></div>
+            </div>
+            <div class="view-mode-pill-group">
+              <button type="button" class="view-mode-btn paw-view-btn active" data-mode="grid" onclick="window.setPawHubViewMode('grid', this)" title="Studio Card Grid">Grid</button>
+              <button type="button" class="view-mode-btn paw-view-btn" data-mode="list" onclick="window.setPawHubViewMode('list', this)" title="Compact List">List</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.15rem;font-size:0.78rem;color:#71717A;">
+          <span id="paw-active-count-label">Showing 45 of 45 tools</span>
+          <span>Click any calculator to open</span>
+        </div>
+
+        <!-- Clean Highlighted Logo + Name Studio Grid of ALL 45 Calculators -->
+        <div class="paw-products-grid" id="paw-hub-products-grid">
+          
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-loan-calc" data-category="financial" data-sub="loans" data-popular="true" data-keywords="bike emi loan car personal gold loan amortization bike emi & loan calculator" onclick="openZenithCalc('financial', 'sec-loan-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-financial" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 3.5"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Bike EMI & Loan Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-loan-calc" onclick="window.toggleFavoriteCalc('sec-loan-calc', this, event)" title="Save calculator" aria-label="Save Bike EMI & Loan Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-inflation-calc" data-category="financial" data-sub="wealth" data-popular="true" data-keywords="inflation cpi purchasing power india future value inflation calculator" onclick="openZenithCalc('financial', 'sec-inflation-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-financial" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Inflation Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-inflation-calc" onclick="window.toggleFavoriteCalc('sec-inflation-calc', this, event)" title="Save calculator" aria-label="Save Inflation Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-heloc-calc" data-category="financial" data-sub="loans" data-popular="true" data-keywords="heloc home equity line of credit cltv draw repayment heloc calculator" onclick="openZenithCalc('financial', 'sec-heloc-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-financial" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+        </div>
+        <div class="paw-logo-card-name">HELOC Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-heloc-calc" onclick="window.toggleFavoriteCalc('sec-heloc-calc', this, event)" title="Save calculator" aria-label="Save HELOC Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-salary-calc" data-category="financial" data-sub="tax" data-popular="true" data-keywords="salary ctc in hand adp paycheck 8th pay commission salary calculator" onclick="openZenithCalc('financial', 'sec-salary-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-financial" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 12h4"/><path d="M6 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Salary Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-salary-calc" onclick="window.toggleFavoriteCalc('sec-salary-calc', this, event)" title="Save calculator" aria-label="Save Salary Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-roi-calc" data-category="financial" data-sub="investments" data-popular="false" data-keywords="roi return on investment profit margin gain roi & profit margin calculator" onclick="openZenithCalc('financial', 'sec-roi-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-financial" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div class="paw-logo-card-name">ROI & Profit Margin Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-roi-calc" onclick="window.toggleFavoriteCalc('sec-roi-calc', this, event)" title="Save calculator" aria-label="Save ROI & Profit Margin Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-sip-calc" data-category="financial" data-sub="investments" data-popular="true" data-keywords="sip systematic investment mutual fund compounding sip investment calculator" onclick="openZenithCalc('financial', 'sec-sip-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-financial" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-4 4 2 6-8"/><circle cx="19" cy="6" r="1.5"/></svg>
+        </div>
+        <div class="paw-logo-card-name">SIP Investment Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-sip-calc" onclick="window.toggleFavoriteCalc('sec-sip-calc', this, event)" title="Save calculator" aria-label="Save SIP Investment Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-disc-calc" data-category="financial" data-sub="tax" data-popular="false" data-keywords="discount sale price coupon tax percent off sale price discount calculator" onclick="openZenithCalc('financial', 'sec-disc-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-financial" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Sale Price Discount Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-disc-calc" onclick="window.toggleFavoriteCalc('sec-disc-calc', this, event)" title="Save calculator" aria-label="Save Sale Price Discount Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-bf-calc" data-category="fitness" data-sub="body" data-popular="true" data-keywords="body fat us navy bmi lean mass adipose body fat % calculator" onclick="openZenithCalc('fitness', 'sec-bf-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-fitness" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Body Fat % Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-bf-calc" onclick="window.toggleFavoriteCalc('sec-bf-calc', this, event)" title="Save calculator" aria-label="Save Body Fat % Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-pregnancy-weight-calc" data-category="fitness" data-sub="pregnancy" data-popular="false" data-keywords="pregnancy weight gain iom maternal bmi pregnancy weight gain calculator" onclick="openZenithCalc('fitness', 'sec-pregnancy-weight-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-fitness" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Pregnancy Weight Gain Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-pregnancy-weight-calc" onclick="window.toggleFavoriteCalc('sec-pregnancy-weight-calc', this, event)" title="Save calculator" aria-label="Save Pregnancy Weight Gain Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-ovulation-calc" data-category="fitness" data-sub="pregnancy" data-popular="false" data-keywords="ovulation fertile window conception cycle ovulation calculator" onclick="openZenithCalc('fitness', 'sec-ovulation-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-fitness" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Ovulation Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-ovulation-calc" onclick="window.toggleFavoriteCalc('sec-ovulation-calc', this, event)" title="Save calculator" aria-label="Save Ovulation Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-period-calc" data-category="fitness" data-sub="pregnancy" data-popular="false" data-keywords="period menstrual cycle tracker pms period calculator" onclick="openZenithCalc('fitness', 'sec-period-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-fitness" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Period Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-period-calc" onclick="window.toggleFavoriteCalc('sec-period-calc', this, event)" title="Save calculator" aria-label="Save Period Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-protein-calc" data-category="fitness" data-sub="nutrition" data-popular="false" data-keywords="protein intake nutrition hypertrophy muscle rda protein intake calculator" onclick="openZenithCalc('fitness', 'sec-protein-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-fitness" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Protein Intake Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-protein-calc" onclick="window.toggleFavoriteCalc('sec-protein-calc', this, event)" title="Save calculator" aria-label="Save Protein Intake Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-bsa-calc" data-category="fitness" data-sub="body" data-popular="false" data-keywords="bsa body surface area mosteller dubois clinical body surface area (bsa) calculator" onclick="openZenithCalc('fitness', 'sec-bsa-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-fitness" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Body Surface Area (BSA) Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-bsa-calc" onclick="window.toggleFavoriteCalc('sec-bsa-calc', this, event)" title="Save calculator" aria-label="Save Body Surface Area (BSA) Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-pct-calc" data-category="math" data-sub="algebra" data-popular="true" data-keywords="percentage percent increase decrease share percentage calculator" onclick="openZenithCalc('math', 'sec-pct-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Percentage Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-pct-calc" onclick="window.toggleFavoriteCalc('sec-pct-calc', this, event)" title="Save calculator" aria-label="Save Percentage Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-gcd-calc" data-category="math" data-sub="theory" data-popular="false" data-keywords="gcd lcm greatest common divisor least common multiple gcd & lcm solver" onclick="openZenithCalc('math', 'sec-gcd-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M7 4v6M14 17h6M4 17l6-6M10 17l-6-6M14 7h6"/></svg>
+        </div>
+        <div class="paw-logo-card-name">GCD & LCM Solver</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-gcd-calc" onclick="window.toggleFavoriteCalc('sec-gcd-calc', this, event)" title="Save calculator" aria-label="Save GCD & LCM Solver">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-stats-calc" data-category="math" data-sub="stats" data-popular="false" data-keywords="statistics mean median mode standard deviation variance statistics analyzer" onclick="openZenithCalc('math', 'sec-stats-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="17" y="9" width="4" height="11" rx="1"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Statistics Analyzer</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-stats-calc" onclick="window.toggleFavoriteCalc('sec-stats-calc', this, event)" title="Save calculator" aria-label="Save Statistics Analyzer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-sci-calc" data-category="math" data-sub="scientific" data-popular="false" data-keywords="scientific equation trig sin cos tan log scientific equation solver" onclick="openZenithCalc('math', 'sec-sci-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l7 8-7 8h12"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Scientific Equation Solver</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-sci-calc" onclick="window.toggleFavoriteCalc('sec-sci-calc', this, event)" title="Save calculator" aria-label="Save Scientific Equation Solver">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-binary-calc" data-category="math" data-sub="cs" data-popular="false" data-keywords="binary base2 bitwise and or xor binary calculator" onclick="openZenithCalc('math', 'sec-binary-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="7" rx="1.5"/><path d="M16 4v7"/><rect x="14" y="13" width="6" height="7" rx="1.5"/><path d="M6 13v7"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Binary Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-binary-calc" onclick="window.toggleFavoriteCalc('sec-binary-calc', this, event)" title="Save calculator" aria-label="Save Binary Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-hex-calc" data-category="math" data-sub="cs" data-popular="false" data-keywords="hex hexadecimal base16 converter hexadecimal calculator" onclick="openZenithCalc('math', 'sec-hex-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Hexadecimal Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-hex-calc" onclick="window.toggleFavoriteCalc('sec-hex-calc', this, event)" title="Save calculator" aria-label="Save Hexadecimal Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-half-life-calc" data-category="math" data-sub="scientific" data-popular="false" data-keywords="half life radioactive decay kinetics half-life calculator" onclick="openZenithCalc('math', 'sec-half-life-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4c2 10 6 14 18 16"/><path d="M3 20h18"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Half-Life Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-half-life-calc" onclick="window.toggleFavoriteCalc('sec-half-life-calc', this, event)" title="Save calculator" aria-label="Save Half-Life Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-log-calc" data-category="math" data-sub="algebra" data-popular="false" data-keywords="log logarithm natural ln log10 log2 logarithm calculator" onclick="openZenithCalc('math', 'sec-log-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20C8 20 8 8 20 4"/><path d="M3 20h18"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Logarithm Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-log-calc" onclick="window.toggleFavoriteCalc('sec-log-calc', this, event)" title="Save calculator" aria-label="Save Logarithm Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-ratio-calc" data-category="math" data-sub="arithmetic" data-popular="false" data-keywords="ratio proportion aspect scale simplify ratio & proportion calculator" onclick="openZenithCalc('math', 'sec-ratio-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="10" r="1"/><circle cx="12" cy="14" r="1"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Ratio & Proportion Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-ratio-calc" onclick="window.toggleFavoriteCalc('sec-ratio-calc', this, event)" title="Save calculator" aria-label="Save Ratio & Proportion Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-root-calc" data-category="math" data-sub="algebra" data-popular="false" data-keywords="root square cube radical nth root root & radical solver" onclick="openZenithCalc('math', 'sec-root-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l4 6 5-14h9"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Root & Radical Solver</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-root-calc" onclick="window.toggleFavoriteCalc('sec-root-calc', this, event)" title="Save calculator" aria-label="Save Root & Radical Solver">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-lcm-calc" data-category="math" data-sub="theory" data-popular="false" data-keywords="lcm least common multiple integers least common multiple (lcm)" onclick="openZenithCalc('math', 'sec-lcm-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M7 4v6M14 17h6M4 17l6-6M10 17l-6-6M14 7h6"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Least Common Multiple (LCM)</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-lcm-calc" onclick="window.toggleFavoriteCalc('sec-lcm-calc', this, event)" title="Save calculator" aria-label="Save Least Common Multiple (LCM)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-gcf-calc" data-category="math" data-sub="theory" data-popular="false" data-keywords="gcf hcf greatest common factor divisor greatest common factor (gcf)" onclick="openZenithCalc('math', 'sec-gcf-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M7 4v6M14 17h6M4 17l6-6M10 17l-6-6M14 7h6"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Greatest Common Factor (GCF)</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-gcf-calc" onclick="window.toggleFavoriteCalc('sec-gcf-calc', this, event)" title="Save calculator" aria-label="Save Greatest Common Factor (GCF)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-factor-calc" data-category="math" data-sub="theory" data-popular="false" data-keywords="factor divisors prime factorization factor & prime solver" onclick="openZenithCalc('math', 'sec-factor-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M7 4v6M14 17h6M4 17l6-6M10 17l-6-6M14 7h6"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Factor & Prime Solver</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-factor-calc" onclick="window.toggleFavoriteCalc('sec-factor-calc', this, event)" title="Save calculator" aria-label="Save Factor & Prime Solver">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-sci-notation-calc" data-category="math" data-sub="scientific" data-popular="false" data-keywords="scientific notation standard engineering e-notation scientific notation calculator" onclick="openZenithCalc('math', 'sec-sci-notation-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l7 8-7 8h12"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Scientific Notation Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-sci-notation-calc" onclick="window.toggleFavoriteCalc('sec-sci-notation-calc', this, event)" title="Save calculator" aria-label="Save Scientific Notation Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-volume-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="volume 3d sphere cylinder cone cube pyramid 3d volume calculator" onclick="openZenithCalc('math', 'sec-volume-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/></svg>
+        </div>
+        <div class="paw-logo-card-name">3D Volume Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-volume-calc" onclick="window.toggleFavoriteCalc('sec-volume-calc', this, event)" title="Save calculator" aria-label="Save 3D Volume Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-slope-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="slope gradient intercept rise run line slope & line calculator" onclick="openZenithCalc('math', 'sec-slope-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 6"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="9" r="1.5"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Slope & Line Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-slope-calc" onclick="window.toggleFavoriteCalc('sec-slope-calc', this, event)" title="Save calculator" aria-label="Save Slope & Line Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-area-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="area 2d rectangle circle triangle trapezoid area calculator" onclick="openZenithCalc('math', 'sec-area-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2" stroke-dasharray="3 2"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Area Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-area-calc" onclick="window.toggleFavoriteCalc('sec-area-calc', this, event)" title="Save calculator" aria-label="Save Area Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-distance-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="distance 2d 3d coordinates midpoint euclidean distance calculator" onclick="openZenithCalc('math', 'sec-distance-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M4 3v18"/><circle cx="9" cy="14" r="2"/><circle cx="17" cy="7" r="2"/><line x1="10.5" y1="12.5" x2="15.5" y2="8.5"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Distance Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-distance-calc" onclick="window.toggleFavoriteCalc('sec-distance-calc', this, event)" title="Save calculator" aria-label="Save Distance Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-circle-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="circle radius diameter circumference area arc circle calculator" onclick="openZenithCalc('math', 'sec-circle-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="1.5"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Circle Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-circle-calc" onclick="window.toggleFavoriteCalc('sec-circle-calc', this, event)" title="Save calculator" aria-label="Save Circle Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-surface-area-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="surface area 3d lateral cylinder cone sphere surface area calculator" onclick="openZenithCalc('math', 'sec-surface-area-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Surface Area Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-surface-area-calc" onclick="window.toggleFavoriteCalc('sec-surface-area-calc', this, event)" title="Save calculator" aria-label="Save Surface Area Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-pythagorean-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="pythagorean pythagoras hypotenuse right triangle pythagorean theorem calculator" onclick="openZenithCalc('math', 'sec-pythagorean-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 20 4 5 20 20"/><path d="M4 16h4v4"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Pythagorean Theorem Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-pythagorean-calc" onclick="window.toggleFavoriteCalc('sec-pythagorean-calc', this, event)" title="Save calculator" aria-label="Save Pythagorean Theorem Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-right-triangle-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="right triangle trigonometry sin cos angles right triangle solver" onclick="openZenithCalc('math', 'sec-right-triangle-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-math" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 20 4 5 20 20"/><path d="M4 16h4v4"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Right Triangle Solver</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-right-triangle-calc" onclick="window.toggleFavoriteCalc('sec-right-triangle-calc', this, event)" title="Save calculator" aria-label="Save Right Triangle Solver">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-gpa-calc" data-category="other" data-sub="education" data-popular="false" data-keywords="gpa college school grade point average credits college gpa calculator" onclick="openZenithCalc('other', 'sec-gpa-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-other" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 2 9 12 15 22 9 12 3"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+        </div>
+        <div class="paw-logo-card-name">College GPA Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-gpa-calc" onclick="window.toggleFavoriteCalc('sec-gpa-calc', this, event)" title="Save calculator" aria-label="Save College GPA Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-stair-calc" data-category="other" data-sub="housing" data-popular="false" data-keywords="stair staircase riser tread stringer building staircase calculator" onclick="openZenithCalc('other', 'sec-stair-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-other" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Staircase Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-stair-calc" onclick="window.toggleFavoriteCalc('sec-stair-calc', this, event)" title="Save calculator" aria-label="Save Staircase Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-gravel-calc" data-category="other" data-sub="housing" data-popular="false" data-keywords="gravel stone aggregate driveway cubic yards tons gravel & stone calculator" onclick="openZenithCalc('other', 'sec-gravel-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-other" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Gravel & Stone Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-gravel-calc" onclick="window.toggleFavoriteCalc('sec-gravel-calc', this, event)" title="Save calculator" aria-label="Save Gravel & Stone Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-density-calc" data-category="other" data-sub="measurements" data-popular="false" data-keywords="density mass volume specific gravity density calculator" onclick="openZenithCalc('other', 'sec-density-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-other" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31L4.72 19.5A1.5 1.5 0 0 0 6.04 21.7h11.92a1.5 1.5 0 0 0 1.32-2.2L14 9.31V2"/><line x1="8" y1="2" x2="16" y2="2"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Density Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-density-calc" onclick="window.toggleFavoriteCalc('sec-density-calc', this, event)" title="Save calculator" aria-label="Save Density Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-grade-calc" data-category="other" data-sub="education" data-popular="false" data-keywords="grade final exam weighted syllabus course course grade calculator" onclick="openZenithCalc('other', 'sec-grade-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-other" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Course Grade Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-grade-calc" onclick="window.toggleFavoriteCalc('sec-grade-calc', this, event)" title="Save calculator" aria-label="Save Course Grade Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-bra-size-calc" data-category="other" data-sub="everyday" data-popular="false" data-keywords="bra size cup band fitting sister sizes bra size calculator" onclick="openZenithCalc('other', 'sec-bra-size-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-other" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8H3v8h18V8z"/><path d="M7 8v3M11 8v2M15 8v3M19 8v2"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Bra Size Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-bra-size-calc" onclick="window.toggleFavoriteCalc('sec-bra-size-calc', this, event)" title="Save calculator" aria-label="Save Bra Size Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-fuel-cost-calc" data-category="other" data-sub="transportation" data-popular="false" data-keywords="fuel gas cost road trip mpg split fuel cost calculator" onclick="openZenithCalc('other', 'sec-fuel-cost-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-other" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="11" height="16" rx="2"/><path d="M14 10h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0 2-2V9l-3-3"/><rect x="6" y="7" width="5" height="4"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Fuel Cost Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-fuel-cost-calc" onclick="window.toggleFavoriteCalc('sec-fuel-cost-calc', this, event)" title="Save calculator" aria-label="Save Fuel Cost Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="sec-mileage-calc" data-category="other" data-sub="transportation" data-popular="false" data-keywords="mileage irs business commute reimbursement tax mileage reimbursement calculator" onclick="openZenithCalc('other', 'sec-mileage-calc')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-other" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Mileage Reimbursement Calculator</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-mileage-calc" onclick="window.toggleFavoriteCalc('sec-mileage-calc', this, event)" title="Save calculator" aria-label="Save Mileage Reimbursement Calculator">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="box-sci-mode" data-category="standard" data-sub="scientific" data-popular="true" data-keywords="scientific calculator keypad trig sin cos tan log deg rad scientific keypad" onclick="openZenithCalc('standard', 'box-sci-mode')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-standard" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Scientific Keypad</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="box-sci-mode" onclick="window.toggleFavoriteCalc('box-sci-mode', this, event)" title="Save calculator" aria-label="Save Scientific Keypad">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+
+    <div class="zenith-card pawora-calc-card paw-logo-card" data-calc-id="box-std-mode" data-category="standard" data-sub="standard" data-popular="false" data-keywords="standard basic arithmetic calculator keypad memory standard keypad" onclick="openZenithCalc('standard', 'box-std-mode')">
+      <div class="paw-logo-card-left">
+        <div class="paw-logo-emblem tone-standard" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
+        </div>
+        <div class="paw-logo-card-name">Standard Keypad</div>
+      </div>
+      <div class="paw-logo-card-right">
+        <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="box-std-mode" onclick="window.toggleFavoriteCalc('box-std-mode', this, event)" title="Save calculator" aria-label="Save Standard Keypad">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="paw-logo-arrow" aria-hidden="true">→</span>
+      </div>
+    </div>
+  
+        </div>
+
+        <!-- Compact List View of ALL 45 Calculators -->
+        <div class="compact-calc-grid topic-compact-list" id="paw-hub-compact-list" style="display:none;">
+          
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-loan-calc" data-category="financial" data-sub="loans" data-popular="true" data-keywords="bike emi loan car personal gold loan amortization bike emi & loan calculator" onclick="openZenithCalc('financial', 'sec-loan-calc')" title="Bike EMI & Loan Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Bike EMI & Loan Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-inflation-calc" data-category="financial" data-sub="wealth" data-popular="true" data-keywords="inflation cpi purchasing power india future value inflation calculator" onclick="openZenithCalc('financial', 'sec-inflation-calc')" title="Inflation Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Inflation Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-heloc-calc" data-category="financial" data-sub="loans" data-popular="true" data-keywords="heloc home equity line of credit cltv draw repayment heloc calculator" onclick="openZenithCalc('financial', 'sec-heloc-calc')" title="HELOC Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">HELOC Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-salary-calc" data-category="financial" data-sub="tax" data-popular="true" data-keywords="salary ctc in hand adp paycheck 8th pay commission salary calculator" onclick="openZenithCalc('financial', 'sec-salary-calc')" title="Salary Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Salary Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-roi-calc" data-category="financial" data-sub="investments" data-popular="false" data-keywords="roi return on investment profit margin gain roi & profit margin calculator" onclick="openZenithCalc('financial', 'sec-roi-calc')" title="ROI & Profit Margin Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">ROI & Profit Margin Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-sip-calc" data-category="financial" data-sub="investments" data-popular="true" data-keywords="sip systematic investment mutual fund compounding sip investment calculator" onclick="openZenithCalc('financial', 'sec-sip-calc')" title="SIP Investment Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">SIP Investment Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-disc-calc" data-category="financial" data-sub="tax" data-popular="false" data-keywords="discount sale price coupon tax percent off sale price discount calculator" onclick="openZenithCalc('financial', 'sec-disc-calc')" title="Sale Price Discount Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Sale Price Discount Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-bf-calc" data-category="fitness" data-sub="body" data-popular="true" data-keywords="body fat us navy bmi lean mass adipose body fat % calculator" onclick="openZenithCalc('fitness', 'sec-bf-calc')" title="Body Fat % Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Body Fat % Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-pregnancy-weight-calc" data-category="fitness" data-sub="pregnancy" data-popular="false" data-keywords="pregnancy weight gain iom maternal bmi pregnancy weight gain calculator" onclick="openZenithCalc('fitness', 'sec-pregnancy-weight-calc')" title="Pregnancy Weight Gain Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Pregnancy Weight Gain Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-ovulation-calc" data-category="fitness" data-sub="pregnancy" data-popular="false" data-keywords="ovulation fertile window conception cycle ovulation calculator" onclick="openZenithCalc('fitness', 'sec-ovulation-calc')" title="Ovulation Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Ovulation Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-period-calc" data-category="fitness" data-sub="pregnancy" data-popular="false" data-keywords="period menstrual cycle tracker pms period calculator" onclick="openZenithCalc('fitness', 'sec-period-calc')" title="Period Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Period Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-protein-calc" data-category="fitness" data-sub="nutrition" data-popular="false" data-keywords="protein intake nutrition hypertrophy muscle rda protein intake calculator" onclick="openZenithCalc('fitness', 'sec-protein-calc')" title="Protein Intake Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Protein Intake Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-bsa-calc" data-category="fitness" data-sub="body" data-popular="false" data-keywords="bsa body surface area mosteller dubois clinical body surface area (bsa) calculator" onclick="openZenithCalc('fitness', 'sec-bsa-calc')" title="Body Surface Area (BSA) Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Body Surface Area (BSA) Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-pct-calc" data-category="math" data-sub="algebra" data-popular="true" data-keywords="percentage percent increase decrease share percentage calculator" onclick="openZenithCalc('math', 'sec-pct-calc')" title="Percentage Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Percentage Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-gcd-calc" data-category="math" data-sub="theory" data-popular="false" data-keywords="gcd lcm greatest common divisor least common multiple gcd & lcm solver" onclick="openZenithCalc('math', 'sec-gcd-calc')" title="GCD & LCM Solver">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">GCD & LCM Solver</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-stats-calc" data-category="math" data-sub="stats" data-popular="false" data-keywords="statistics mean median mode standard deviation variance statistics analyzer" onclick="openZenithCalc('math', 'sec-stats-calc')" title="Statistics Analyzer">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Statistics Analyzer</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-sci-calc" data-category="math" data-sub="scientific" data-popular="false" data-keywords="scientific equation trig sin cos tan log scientific equation solver" onclick="openZenithCalc('math', 'sec-sci-calc')" title="Scientific Equation Solver">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Scientific Equation Solver</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-binary-calc" data-category="math" data-sub="cs" data-popular="false" data-keywords="binary base2 bitwise and or xor binary calculator" onclick="openZenithCalc('math', 'sec-binary-calc')" title="Binary Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Binary Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-hex-calc" data-category="math" data-sub="cs" data-popular="false" data-keywords="hex hexadecimal base16 converter hexadecimal calculator" onclick="openZenithCalc('math', 'sec-hex-calc')" title="Hexadecimal Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Hexadecimal Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-half-life-calc" data-category="math" data-sub="scientific" data-popular="false" data-keywords="half life radioactive decay kinetics half-life calculator" onclick="openZenithCalc('math', 'sec-half-life-calc')" title="Half-Life Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Half-Life Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-log-calc" data-category="math" data-sub="algebra" data-popular="false" data-keywords="log logarithm natural ln log10 log2 logarithm calculator" onclick="openZenithCalc('math', 'sec-log-calc')" title="Logarithm Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Logarithm Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-ratio-calc" data-category="math" data-sub="arithmetic" data-popular="false" data-keywords="ratio proportion aspect scale simplify ratio & proportion calculator" onclick="openZenithCalc('math', 'sec-ratio-calc')" title="Ratio & Proportion Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Ratio & Proportion Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-root-calc" data-category="math" data-sub="algebra" data-popular="false" data-keywords="root square cube radical nth root root & radical solver" onclick="openZenithCalc('math', 'sec-root-calc')" title="Root & Radical Solver">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Root & Radical Solver</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-lcm-calc" data-category="math" data-sub="theory" data-popular="false" data-keywords="lcm least common multiple integers least common multiple (lcm)" onclick="openZenithCalc('math', 'sec-lcm-calc')" title="Least Common Multiple (LCM)">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Least Common Multiple (LCM)</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-gcf-calc" data-category="math" data-sub="theory" data-popular="false" data-keywords="gcf hcf greatest common factor divisor greatest common factor (gcf)" onclick="openZenithCalc('math', 'sec-gcf-calc')" title="Greatest Common Factor (GCF)">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Greatest Common Factor (GCF)</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-factor-calc" data-category="math" data-sub="theory" data-popular="false" data-keywords="factor divisors prime factorization factor & prime solver" onclick="openZenithCalc('math', 'sec-factor-calc')" title="Factor & Prime Solver">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Factor & Prime Solver</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-sci-notation-calc" data-category="math" data-sub="scientific" data-popular="false" data-keywords="scientific notation standard engineering e-notation scientific notation calculator" onclick="openZenithCalc('math', 'sec-sci-notation-calc')" title="Scientific Notation Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Scientific Notation Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-volume-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="volume 3d sphere cylinder cone cube pyramid 3d volume calculator" onclick="openZenithCalc('math', 'sec-volume-calc')" title="3D Volume Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">3D Volume Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-slope-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="slope gradient intercept rise run line slope & line calculator" onclick="openZenithCalc('math', 'sec-slope-calc')" title="Slope & Line Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Slope & Line Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-area-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="area 2d rectangle circle triangle trapezoid area calculator" onclick="openZenithCalc('math', 'sec-area-calc')" title="Area Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Area Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-distance-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="distance 2d 3d coordinates midpoint euclidean distance calculator" onclick="openZenithCalc('math', 'sec-distance-calc')" title="Distance Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Distance Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-circle-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="circle radius diameter circumference area arc circle calculator" onclick="openZenithCalc('math', 'sec-circle-calc')" title="Circle Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Circle Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-surface-area-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="surface area 3d lateral cylinder cone sphere surface area calculator" onclick="openZenithCalc('math', 'sec-surface-area-calc')" title="Surface Area Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Surface Area Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-pythagorean-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="pythagorean pythagoras hypotenuse right triangle pythagorean theorem calculator" onclick="openZenithCalc('math', 'sec-pythagorean-calc')" title="Pythagorean Theorem Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Pythagorean Theorem Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-right-triangle-calc" data-category="math" data-sub="geometry" data-popular="false" data-keywords="right triangle trigonometry sin cos angles right triangle solver" onclick="openZenithCalc('math', 'sec-right-triangle-calc')" title="Right Triangle Solver">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Right Triangle Solver</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-gpa-calc" data-category="other" data-sub="education" data-popular="false" data-keywords="gpa college school grade point average credits college gpa calculator" onclick="openZenithCalc('other', 'sec-gpa-calc')" title="College GPA Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">College GPA Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-stair-calc" data-category="other" data-sub="housing" data-popular="false" data-keywords="stair staircase riser tread stringer building staircase calculator" onclick="openZenithCalc('other', 'sec-stair-calc')" title="Staircase Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Staircase Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-gravel-calc" data-category="other" data-sub="housing" data-popular="false" data-keywords="gravel stone aggregate driveway cubic yards tons gravel & stone calculator" onclick="openZenithCalc('other', 'sec-gravel-calc')" title="Gravel & Stone Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Gravel & Stone Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-density-calc" data-category="other" data-sub="measurements" data-popular="false" data-keywords="density mass volume specific gravity density calculator" onclick="openZenithCalc('other', 'sec-density-calc')" title="Density Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Density Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-grade-calc" data-category="other" data-sub="education" data-popular="false" data-keywords="grade final exam weighted syllabus course course grade calculator" onclick="openZenithCalc('other', 'sec-grade-calc')" title="Course Grade Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Course Grade Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-bra-size-calc" data-category="other" data-sub="everyday" data-popular="false" data-keywords="bra size cup band fitting sister sizes bra size calculator" onclick="openZenithCalc('other', 'sec-bra-size-calc')" title="Bra Size Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Bra Size Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-fuel-cost-calc" data-category="other" data-sub="transportation" data-popular="false" data-keywords="fuel gas cost road trip mpg split fuel cost calculator" onclick="openZenithCalc('other', 'sec-fuel-cost-calc')" title="Fuel Cost Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Fuel Cost Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="sec-mileage-calc" data-category="other" data-sub="transportation" data-popular="false" data-keywords="mileage irs business commute reimbursement tax mileage reimbursement calculator" onclick="openZenithCalc('other', 'sec-mileage-calc')" title="Mileage Reimbursement Calculator">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Mileage Reimbursement Calculator</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="box-sci-mode" data-category="standard" data-sub="scientific" data-popular="true" data-keywords="scientific calculator keypad trig sin cos tan log deg rad scientific keypad" onclick="openZenithCalc('standard', 'box-sci-mode')" title="Scientific Keypad">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Scientific Keypad</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+
+    <a class="compact-calc-link" href="javascript:void(0)" data-calc-id="box-std-mode" data-category="standard" data-sub="standard" data-popular="false" data-keywords="standard basic arithmetic calculator keypad memory standard keypad" onclick="openZenithCalc('standard', 'box-std-mode')" title="Standard Keypad">
+      <div class="compact-calc-left">
+        <span class="compact-calc-bullet"></span>
+        <span class="compact-calc-title">Standard Keypad</span>
+      </div>
+      <span class="compact-calc-arrow">→</span>
+    </a>
+  
+        </div>
+
+        <!-- Empty Filter / Search State -->
+        <div id="paw-hub-no-results" style="display:none;text-align:center;padding:3rem 1rem;color:#71717A;">
+          <p id="paw-hub-no-results-msg" style="font-size:0.95rem;margin-bottom:1rem;"></p>
+          <button type="button" class="paw-btn-ghost" onclick="window.clearPaworaSearch(); window.filterPaworaCatalog('all', document.querySelector('.paw-filter-pill[data-filter=all]'))">Show All 45 Calculators</button>
+        </div>
+
+        <div class="paw-catalog-bottom-cta">
+          <button type="button" class="paw-btn-obsidian" onclick="openZenithCalc('standard', 'box-sci-mode')">
+            <span>Open Scientific Keypad</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. WHY CALC• NUMBERED EDITORIAL LIST -->
+      <section class="paw-why-section" id="paw-hub-why">
+        <div class="paw-why-header">
+          <div>
+            <span class="paw-eyebrow">WHY CALC•</span>
+            <h2 class="paw-why-title">Thoughtful by design.<span>Reliable every day.</span></h2>
+          </div>
+          <p class="paw-why-intro">From everyday budgets to complex equations, every calculator is engineered for instant clarity and complete privacy.</p>
+        </div>
+
+        <div class="paw-why-list">
+          <div class="paw-why-row">
+            <span class="paw-why-num">01</span>
+            <span class="paw-why-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <span class="paw-why-row-title">Verified Precision</span>
+            <span class="paw-why-row-desc">Built on audited formulas including reducing-balance EMI, US Navy body fat, IOM maternal targets, and IEEE 754 math.</span>
+            <span class="paw-why-pill">FORMULA AUDITED →</span>
+          </div>
+
+          <div class="paw-why-row">
+            <span class="paw-why-num">02</span>
+            <span class="paw-why-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <span class="paw-why-row-title">Private by Default</span>
+            <span class="paw-why-row-desc">100% client-side execution inside your browser. Your salaries, loans, and health metrics never touch a server.</span>
+            <span class="paw-why-pill">ZERO TELEMETRY →</span>
+          </div>
+
+          <div class="paw-why-row">
+            <span class="paw-why-num">03</span>
+            <span class="paw-why-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </span>
+            <span class="paw-why-row-title">All 45 Tools, One Studio</span>
+            <span class="paw-why-row-desc">Switch seamlessly between financial charts, clinical health gauges, 3D geometry solvers, and a full scientific keypad.</span>
+            <span class="paw-why-pill">CURATED SUITE →</span>
+          </div>
+
+          <div class="paw-why-row">
+            <span class="paw-why-num">04</span>
+            <span class="paw-why-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </span>
+            <span class="paw-why-row-title">PDF Reports &amp; History</span>
+            <span class="paw-why-row-desc">Save your favorite calculators, revisit calculation history anytime, and export clean PDF summary reports in one click.</span>
+            <span class="paw-why-pill">INSTANT EXPORT →</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4B. TRENDING & POPULAR CALCULATORS GRID -->
+      <section class="paw-section" id="paw-trending-section">
+        <div class="paw-section-header">
+          <span class="paw-eyebrow">TRENDING &amp; POPULAR</span>
+          <h2 class="paw-section-title">Most-used calculators this week</h2>
+          <p class="paw-section-subtitle">Jump straight into our high-demand financial, salary, home equity, and body composition tools.</p>
+        </div>
+
+        <div class="paw-trending-grid">
+          <a class="paw-trending-card" href="/financial/bike-emi-calculator" onclick="openZenithCalc('financial', 'sec-loan-calc'); return false;">
+            <div>
+              <div class="paw-trending-top">
+                <span class="paw-trending-badge">Finance</span>
+                <span class="paw-trending-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+              <h3 class="paw-trending-title">Loan &amp; Bike EMI Calculator</h3>
+              <p class="paw-trending-desc">Reducing-balance monthly installments, interest breakdown &amp; annual schedule.</p>
+            </div>
+          </a>
+
+          <a class="paw-trending-card" href="/financial/salary-calculator" onclick="openZenithCalc('financial', 'sec-salary-calc'); return false;">
+            <div>
+              <div class="paw-trending-top">
+                <span class="paw-trending-badge">Finance</span>
+                <span class="paw-trending-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+              <h3 class="paw-trending-title">In-Hand Salary Calculator</h3>
+              <p class="paw-trending-desc">CTC-to-net take-home pay, ADP paycheck deductions &amp; 8th Pay Commission projections.</p>
+            </div>
+          </a>
+
+          <a class="paw-trending-card" href="/financial/inflation-calculator" onclick="openZenithCalc('financial', 'sec-inflation-calc'); return false;">
+            <div>
+              <div class="paw-trending-top">
+                <span class="paw-trending-badge">Finance</span>
+                <span class="paw-trending-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+              <h3 class="paw-trending-title">Inflation Calculator</h3>
+              <p class="paw-trending-desc">Measure future purchasing power erosion &amp; real CPI-adjusted investment returns.</p>
+            </div>
+          </a>
+
+          <a class="paw-trending-card" href="/financial/heloc-calculator" onclick="openZenithCalc('financial', 'sec-heloc-calc'); return false;">
+            <div>
+              <div class="paw-trending-top">
+                <span class="paw-trending-badge">Finance</span>
+                <span class="paw-trending-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+              <h3 class="paw-trending-title">HELOC Calculator</h3>
+              <p class="paw-trending-desc">Compare interest-only draw payments against amortized repayment payment shock.</p>
+            </div>
+          </a>
+
+          <a class="paw-trending-card" href="/fitness/body-fat-calculator" onclick="openZenithCalc('fitness', 'sec-bf-calc'); return false;">
+            <div>
+              <div class="paw-trending-top">
+                <span class="paw-trending-badge">Health</span>
+                <span class="paw-trending-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+              <h3 class="paw-trending-title">Body Fat Calculator</h3>
+              <p class="paw-trending-desc">U.S. Navy tape circumference &amp; BMI body composition fat vs. lean mass estimator.</p>
+            </div>
+          </a>
+
+          <a class="paw-trending-card" href="/financial/sip-calculator" onclick="openZenithCalc('financial', 'sec-sip-calc'); return false;">
+            <div>
+              <div class="paw-trending-top">
+                <span class="paw-trending-badge">Finance</span>
+                <span class="paw-trending-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+              <h3 class="paw-trending-title">SIP Investment Calculator</h3>
+              <p class="paw-trending-desc">Project long-term mutual fund compounding wealth with step-up precision.</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="paw-trending-cta-wrap">
+          <button type="button" class="paw-btn-obsidian" onclick="window.filterPaworaCatalog && window.filterPaworaCatalog('all'); window.scrollToHubSection && window.scrollToHubSection('paw-hub-catalog-section');">
+            <span>Explore All 45 Calculators</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4C. HOW CALC WORKS (3-STEP WORKFLOW STRIP) -->
+      <section class="paw-steps-section">
+        <div class="paw-section" id="paw-how-it-works">
+          <div class="paw-section-header">
+            <span class="paw-eyebrow">HOW CALC WORKS</span>
+            <h2 class="paw-section-title">Three steps to verified clarity</h2>
+          </div>
+
+          <div class="paw-steps-strip">
+            <div class="paw-step-box">
+              <div class="paw-step-num-pill">
+                <span class="paw-step-num-badge">01</span>
+                <span>Step One</span>
+              </div>
+              <h3 class="paw-step-heading">Choose a Verified Tool</h3>
+              <p class="paw-step-copy">Browse 45 audited finance, health, math, and utility calculators—or press ⌘K to jump straight to any formula.</p>
+            </div>
+
+            <div class="paw-step-box">
+              <div class="paw-step-num-pill">
+                <span class="paw-step-num-badge">02</span>
+                <span>Step Two</span>
+              </div>
+              <h3 class="paw-step-heading">Calculate 100% Locally in Browser</h3>
+              <p class="paw-step-copy">Adjust sliders and inputs in real time. Every calculation runs strictly inside your browser runtime with zero server uploads.</p>
+            </div>
+
+            <div class="paw-step-box">
+              <div class="paw-step-num-pill">
+                <span class="paw-step-num-badge">03</span>
+                <span>Step Three</span>
+              </div>
+              <h3 class="paw-step-heading">Save History or Export PDF</h3>
+              <p class="paw-step-copy">Bookmark go-to calculators in Favorites, revisit local calculation history, or export a clean formatted PDF report.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4D. HOMEPAGE SEO FAQ ACCORDION -->
+      <section class="paw-section" id="paw-home-faq">
+        <div class="paw-section-header">
+          <span class="paw-eyebrow">QUESTIONS &amp; ANSWERS</span>
+          <h2 class="paw-section-title">Frequently asked questions</h2>
+          <p class="paw-section-subtitle">Everything you need to know about browser privacy, mathematical standards, and offline reliability.</p>
+        </div>
+
+        <div class="paw-home-faq-wrap">
+          <div class="seo-faqs-container">
+            <details class="seo-faq-item" open>
+              <summary class="seo-faq-question">
+                <span>1. Are my financial, health, and personal calculations really 100% private?</span>
+                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="seo-faq-answer">
+                <p>Yes. Every calculator on CALC&bull; executes 100% locally inside your browser JavaScript runtime. Your salaries, loan balances, tax figures, and body measurements never leave your device or touch a remote server.</p>
+              </div>
+            </details>
+
+            <details class="seo-faq-item">
+              <summary class="seo-faq-question">
+                <span>2. How accurate are the formulas used across CALC&bull; calculators?</span>
+                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="seo-faq-answer">
+                <p>All engines follow established mathematical and clinical formulas—including reducing-balance amortization, Fisher inflation equations against MoSPI CPI benchmarks, U.S. Navy body composition equations, IOM pregnancy guidelines, and IEEE 754 double-precision arithmetic. See our <a href="/methodology" onclick="if(window.navigateToPage){navigateToPage('methodology');return false;}" style="text-decoration:underline;color:inherit;font-weight:600;">Formula &amp; Accuracy Standards</a> for full documentation.</p>
+              </div>
+            </details>
+
+            <details class="seo-faq-item">
+              <summary class="seo-faq-question">
+                <span>3. Is CALC&bull; completely free without creating an account?</span>
+                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="seo-faq-answer">
+                <p>Yes. All 45 calculators, interactive charts, amortization schedules, favorites, and PDF exports are 100% free with zero registration, sign-up walls, or paywalls.</p>
+              </div>
+            </details>
+
+            <details class="seo-faq-item">
+              <summary class="seo-faq-question">
+                <span>4. How do Calculation History, Favorites, and PDF exports work without an account?</span>
+                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="seo-faq-answer">
+                <p>Your saved favorites, calculation history tape, Day/Night theme mode, and preferred currency are saved strictly in your browser&rsquo;s <code>localStorage</code>, while PDF summaries are generated locally on your device.</p>
+              </div>
+            </details>
+
+            <details class="seo-faq-item">
+              <summary class="seo-faq-question">
+                <span>5. Does CALC&bull; work cleanly on mobile devices and slow connections?</span>
+                <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="seo-faq-answer">
+                <p>Yes. Every calculator workspace, chart, and keypad adapts seamlessly to mobile, tablet, and desktop screens and continues calculating instantaneously in your browser once loaded.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4E. REQUEST A CALCULATOR BANNER -->
+      <div class="paw-request-wrap" id="paw-request-banner">
+        <div class="paw-request-banner">
+          <div>
+            <h3 class="paw-request-title">Need a custom calculator?</h3>
+            <p class="paw-request-sub">Suggest a tool for our next release&mdash;our engineering team reviews every formula request.</p>
+          </div>
+          <a href="/contact" class="paw-request-cta" onclick="if(window.navigateToPage){navigateToPage('contact');return false;}">
+            <span>Request a Calculator</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 5. NEWSLETTER / PRODUCT UPDATES BOX -->
+      <div class="paw-newsletter-wrap" id="paw-hub-newsletter">
+        <div class="paw-newsletter-card">
+          <h3 class="paw-newsletter-title">Thoughtful tools, updates<br>delivered to your inbox</h3>
+          <form class="paw-newsletter-form" onsubmit="return window.handleNewsletterSubmit(event)">
+            <input type="email" required placeholder="Enter your email address" aria-label="Email address">
+            <button type="submit">
+              <span>Subscribe</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <p class="paw-newsletter-note">Subscribe to receive new calculator releases, formula updates, and productivity tips. Zero spam, unsubscribe anytime.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: STANDARD & SCIENTIFIC CALCULATOR
+         ====================================================================== -->

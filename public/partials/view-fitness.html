@@ -1,0 +1,1438 @@
+<section class="view-section" id="view-fitness">
+      <div class="calc-workspace-container">
+
+        <!-- 1. FITNESS FEATURE BIG BOX CATALOG GRID (Shown initially) -->
+        <div id="fit-catalog-view">
+
+          <!-- Top Header & Fitness Calculators Selector -->
+        <div class="financial-selector-header">
+          <div>
+            <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.35rem;">
+              <h2 class="section-heading" style="font-size:1.35rem; margin-bottom:0;">Fitness & Health Calculators Suite</h2>
+              <span class="zenith-count-capsule" id="fit-count-badge" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 0 0 2px rgba(37,99,235,0.25), 0 2px 6px rgba(37,99,235,0.3);">6 Clinical, Maternal & Fitness Tools</span>
+            </div>
+            <p class="section-subtext">Precision calculations for Body Fat % (US Navy Method), Pregnancy Weight Gain, Ovulation peak, Period cycle forecasting, Daily Protein targets, and Body Surface Area (BSA).</p>
+          </div>
+        </div>
+
+        <!-- Centered Hero Search Bar (Health & Fitness Suite - Matches All Calculators style) -->
+        <div class="zenith-hero-search-container suite-search-container" style="display:none;">
+          <div class="zenith-hero-search-wrapper">
+            <span class="zenith-search-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input 
+              type="search" 
+              id="fit-catalog-search" 
+              class="zenith-hero-search-input" 
+              placeholder="Search across 6 health, fitness & pregnancy tools (e.g. Body Fat, Protein, Ovulation)..." 
+              autocomplete="off"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              inputmode="search"
+              enterkeyhint="search"
+              oninput="FitnessCalcs.searchCatalog(this.value)"
+            >
+            <span class="search-shortcut">⌘K</span>
+            <button type="button" class="zenith-hero-search-clear" id="fit-catalog-search-clear" onclick="FitnessCalcs.resetSearch()" style="display:none;" aria-label="Clear search">✕</button>
+          </div>
+        </div>
+
+        <!-- Health & Fitness Filter Bar -->
+        <div class="fin-catalog-controls fit-catalog-controls">
+          <div class="fin-category-filter-bar fit-category-filter-bar">
+            <button class="fit-filter-pill active" data-filter="all" onclick="FitnessCalcs.filterCatalog('all', this)">All (6 Tools)</button>
+            <button class="fit-filter-pill" data-filter="body" onclick="FitnessCalcs.filterCatalog('body', this)">Body & Metrics (2)</button>
+            <button class="fit-filter-pill" data-filter="pregnancy" onclick="FitnessCalcs.filterCatalog('pregnancy', this)">Pregnancy (3)</button>
+            <button class="fit-filter-pill" data-filter="nutrition" onclick="FitnessCalcs.filterCatalog('nutrition', this)">Nutrition (1)</button>
+          </div>
+        </div>
+
+          <div class="calc-page-layout">
+
+        <!-- Right Column: Main Content Area -->
+        <div class="calc-directory-main">
+          
+          <!-- View Mode Toolbar -->
+          <div class="view-mode-toolbar">
+            <div class="view-mode-info">
+              <span class="view-mode-hint">Organized by topics &bull; 6 calculators</span>
+            </div>
+            <div class="view-mode-pill-group">
+              <button class="view-mode-btn active" data-mode="grid" onclick="setCatalogViewMode('grid', this)" title="Rich card boxes">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                Card Grid
+              </button>
+              <button class="view-mode-btn" data-mode="list" onclick="setCatalogViewMode('list', this)" title="Compact alphabetical / topic list">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                Compact List
+              </button>
+            </div>
+          </div>
+
+          <!-- Topics Container -->
+          <div class="calc-topics-container">
+          <!-- Dynamic Priority Search Results Section (Health & Fitness Suite) -->
+          <div class="calc-topic-section suite-search-results-section" id="fit-search-results-section" style="display:none;">
+            <div class="topic-header-row">
+              <div class="topic-title-wrap">
+                <div class="topic-logo-box topic-logo-search" aria-hidden="true" style="background: rgba(37, 99, 235, 0.12); color: #2563eb;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </div>
+                <h3 class="topic-heading" id="fit-search-results-title">Search Results</h3>
+              </div>
+              <span class="topic-count-pill" id="fit-search-results-count">0 Calculators</span>
+            </div>
+            <!-- Cards Grid View -->
+            <div class="feature-big-box-grid topic-cards-grid suite-search-results-grid" id="fit-search-results-grid"></div>
+            <!-- Compact List View -->
+            <div class="compact-calc-grid topic-compact-list suite-search-results-compact" id="fit-search-results-compact" style="display:none;"></div>
+            <!-- No Results State -->
+            <div id="fit-search-no-results" style="display:none; text-align:center; padding: 2.5rem 1rem; color: #64748b;">
+              <p style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; color: #1e293b;">No health & fitness calculators found</p>
+              <p style="font-size: 0.92rem; color: #64748b;">Try searching for <strong>bmi</strong>, <strong>calorie</strong>, <strong>pregnancy</strong>, <strong>due date</strong>, or <strong>body fat</strong>.</p>
+            </div>
+          </div>
+
+        <!-- Topic Section: Body Composition & Metrics -->
+        <div class="calc-topic-section" id="topic-fitness-body-composition">
+          <div class="topic-header-row">
+            <div class="topic-title-wrap">
+              <div class="topic-logo-box topic-logo-fitness" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+              </div>
+              <h3 class="topic-heading">Body Composition & Metrics</h3>
+            </div>
+            <span class="topic-count-pill">2 Calculators</span>
+          </div>
+
+          <!-- Card Grid View -->
+          <div class="feature-big-box-grid topic-cards-grid">
+<div class="feature-big-box" data-fit-group="fitness body" data-keywords="body fat navy method adipose lean mass circumference neck waist hip composition percentage" onclick="FitnessCalcs.openCalculator('sec-bf-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"></path></svg>
+                </div>
+                <span class="box-region-badge">Body Composition</span>
+              </div>
+              <h3 class="box-title">Body Fat % (US Navy Method)</h3>
+              <p class="box-description">Circumference-based anthropometric estimation of total adipose tissue percentage, fat mass, and lean body mass.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">US Navy Protocol</span>
+                <span class="box-tag">Fat Mass vs Lean Mass</span>
+                <span class="box-tag">Fitness Categories</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+<div class="feature-big-box" data-fit-group="fitness body" data-keywords="body surface area calculator bsa mosteller dubois haycock boyd gehan oncology dosing" onclick="FitnessCalcs.openCalculator('sec-bsa-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span class="box-new-badge">NEW</span>
+                  <span class="box-region-badge">Pharmacology & Oncology</span>
+                </div>
+              </div>
+              <h3 class="box-title">Body Surface Area (BSA)</h3>
+              <p class="box-description">Compute clinical Body Surface Area (BSA) across Mosteller, Du Bois, Haycock, Boyd, and Gehan-George formulas with normal variance benchmarking.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">5 Clinical Formulas</span>
+                <span class="box-tag">Mosteller Standard</span>
+                <span class="box-tag">Population Normal</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact List View -->
+          <div class="topic-compact-list" style="display:none;">
+            <a class="compact-calc-link" data-calc-id="sec-bf-calc" data-fit-group="fitness body" data-keywords="body fat navy method adipose lean mass circumference neck waist hip composition percentage" onclick="FitnessCalcs.openCalculator('sec-bf-calc')" title="Body Fat % (US Navy Method)">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Body Fat % (US Navy Method)</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-bsa-calc" data-fit-group="fitness body" data-keywords="body surface area calculator bsa mosteller dubois haycock boyd gehan oncology dosing" onclick="FitnessCalcs.openCalculator('sec-bsa-calc')" title="Body Surface Area (BSA)">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Body Surface Area (BSA)</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Topic Section: Caloric Expenditure & Metabolism -->
+                <!-- Topic Section: Diet, Nutrition & Hydration -->
+        <div class="calc-topic-section" id="topic-fitness-diet-nutrition">
+          <div class="topic-header-row">
+            <div class="topic-title-wrap">
+              <div class="topic-logo-box topic-logo-fitness" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+              </div>
+              <h3 class="topic-heading">Diet, Nutrition & Hydration</h3>
+            </div>
+            <span class="topic-count-pill">1 Calculator</span>
+          </div>
+
+          <!-- Card Grid View -->
+          <div class="feature-big-box-grid topic-cards-grid">
+                                                <div class="feature-big-box" data-fit-group="fitness nutrition" data-keywords="protein calculator protein intake muscle building hypertrophy rda issn athlete" onclick="FitnessCalcs.openCalculator('sec-protein-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span class="box-new-badge">NEW</span>
+                  <span class="box-region-badge">ISSN Standard</span>
+                </div>
+              </div>
+              <h3 class="box-title">Protein Calculator</h3>
+              <p class="box-description">Calculate scientific daily protein requirements for hypertrophy, athletic maintenance, and deficit retention with food equivalents.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Hypertrophy 2.0g/kg</span>
+                <span class="box-tag">Per-Meal MPS Threshold</span>
+                <span class="box-tag">Food Equivalents</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+                      </div>
+
+          <!-- Compact List View -->
+          <div class="topic-compact-list" style="display:none;">
+            <a class="compact-calc-link" data-calc-id="sec-protein-calc" data-fit-group="fitness nutrition" data-keywords="protein calculator protein intake muscle building hypertrophy rda issn athlete" onclick="FitnessCalcs.openCalculator('sec-protein-calc')" title="Protein Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Protein Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Topic Section: Cardio, Pace & Athletic Training -->
+                <!-- Topic Section: Pregnancy & Family Planning -->
+        <div class="calc-topic-section" id="topic-fitness-pregnancy-family">
+          <div class="topic-header-row">
+            <div class="topic-title-wrap">
+              <div class="topic-logo-box topic-logo-fitness" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                </svg>
+              </div>
+              <h3 class="topic-heading">Pregnancy & Family Planning</h3>
+            </div>
+            <span class="topic-count-pill">3 Calculators</span>
+          </div>
+
+          <!-- Card Grid View -->
+          <div class="feature-big-box-grid topic-cards-grid">
+                        <div class="feature-big-box" data-fit-group="pregnancy maternity" data-keywords="pregnancy weight gain calculator iom acog pre-pregnancy bmi singleton twins recommended weight targets" onclick="FitnessCalcs.openCalculator('sec-pregnancy-weight-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M16 12l-4-4-4 4M12 8v8"></path></svg>
+                </div>
+                <span class="box-region-badge">IOM 2009 Standards</span>
+              </div>
+              <h3 class="box-title">Pregnancy Weight Gain</h3>
+              <p class="box-description">Track maternal weight gain progression by week against Institute of Medicine target ranges for singleton and twins pregnancies.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">IOM Guidelines</span>
+                <span class="box-tag">Singleton & Twins</span>
+                <span class="box-tag">Weekly Rate Target</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+                                    <div class="feature-big-box" data-fit-group="pregnancy fertility" data-keywords="ovulation calculator fertile window peak fertility luteal phase get pregnant lh surge calendar" onclick="FitnessCalcs.openCalculator('sec-ovulation-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                </div>
+                <span class="box-region-badge">Fertility & Conception</span>
+              </div>
+              <h3 class="box-title">Ovulation Calculator</h3>
+              <p class="box-description">Pinpoint your upcoming ovulation day, 6-day fertile window, and peak conception days, plus 6-month cycle forecast table.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Peak Fertile Window</span>
+                <span class="box-tag">Luteal Adjustment</span>
+                <span class="box-tag">6-Month Calendar</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+                        <div class="feature-big-box" data-fit-group="pregnancy fertility" data-keywords="period calculator menstrual cycle tracker period predictor pms follicular luteal ovulation days" onclick="FitnessCalcs.openCalculator('sec-period-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
+                </div>
+                <span class="box-region-badge">Cycle Health</span>
+              </div>
+              <h3 class="box-title">Period Calculator</h3>
+              <p class="box-description">Menstrual cycle predictor tracking follicular, ovulatory, and luteal phases, PMS warning windows, and 6-month period calendar.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Next Period Countdown</span>
+                <span class="box-tag">4 Cycle Phases</span>
+                <span class="box-tag">PMS Symptom Window</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact List View -->
+          <div class="topic-compact-list" style="display:none;">
+            <a class="compact-calc-link" data-calc-id="sec-pregnancy-weight-calc" data-fit-group="pregnancy maternity" data-keywords="pregnancy weight gain calculator iom acog pre-pregnancy bmi singleton twins recommended weight targets" onclick="FitnessCalcs.openCalculator('sec-pregnancy-weight-calc')" title="Pregnancy Weight Gain">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Pregnancy Weight Gain</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-ovulation-calc" data-fit-group="pregnancy fertility" data-keywords="ovulation calculator fertile window peak fertility luteal phase get pregnant lh surge calendar" onclick="FitnessCalcs.openCalculator('sec-ovulation-calc')" title="Ovulation Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Ovulation Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-period-calc" data-fit-group="pregnancy fertility" data-keywords="period calculator menstrual cycle tracker period predictor pms follicular luteal ovulation days" onclick="FitnessCalcs.openCalculator('sec-period-calc')" title="Period Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Period Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Topic Section: Clinical & Health Diagnostics -->
+                  </div>
+
+        </div> <!-- /.calc-directory-main -->
+
+      </div> <!-- /.calc-page-layout -->
+    </div>
+
+        <!-- 2. DETAIL FITNESS VIEW (Shown when user clicks any Big Box) -->
+        <div id="fit-detail-view" style="display:none;">
+          <div class="calc-detail-header-card">
+            <div class="calc-detail-header-left">
+              <div class="calc-badge-row">
+                <span class="calc-category-badge">Health & Fitness</span>
+                <span class="calc-status-dot"></span>
+                <span class="calc-instant-badge">Live Calculator</span>
+              </div>
+              <h1 class="calc-active-main-title" id="fit-active-calc-title">Body Fat % (US Navy Method)</h1>
+            </div>
+            <div class="calc-detail-header-right">
+              <div class="calc-header-action-group">
+                <button class="calc-nav-action-btn back-btn" onclick="FitnessCalcs.closeCalculator()" type="button" title="Back to Health & Fitness Catalog">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  <span>Health Catalog</span>
+                </button>
+                <button class="calc-nav-action-btn directory-btn" onclick="backToZenithHub()" type="button" title="Back to All Calculators Directory">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                  <span>All Directory</span>
+                </button>
+                <button class="calc-nav-action-btn pdf-btn" onclick="CalcPdfReport.downloadCurrentPdf()" type="button" title="Download official calculation report as PDF">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <polyline points="9 15 12 18 15 15"></polyline>
+                  </svg>
+                  <span>PDF</span>
+                </button>
+                <button class="calc-nav-action-btn copy-btn" onclick="AppRouter.copyCurrentUrl()" type="button" title="Copy direct link for this calculator">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                  <span>Share</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Detail Body Layout: Left Sidebar (Desktop) / Top Switcher (Mobile) + Main Calculator Content -->
+          <div class="calc-detail-body-layout">
+            
+
+            <main class="calc-detail-main-content">
+
+
+          <!-- 2. BMR & TDEE -->
+                <!-- 3. Body Fat % -->
+        <div class="calc-panel fit-calc-unit" id="sec-bf-calc" style="display:none; width:100%; max-width:1100px; margin:0 auto; padding:0 0.5rem;">
+  <!-- Header Section -->
+  <div class="panel-header" style="margin-bottom:1.5rem; text-align:left;">
+    <div class="panel-title-group" style="display:flex; flex-direction:column; align-items:flex-start; gap:0.4rem; width:100%;">
+      <h1 class="section-heading" style="font-size:1.85rem; font-weight:800; color:#0f172a; margin:0; line-height:1.25; letter-spacing:-0.02em;">
+        Body Fat Calculator
+      </h1>
+      <p class="panel-subtitle" style="font-size:0.95rem; line-height:1.6; color:#475569; max-width:880px; margin:0.35rem 0 0 0;">
+        Calculate your exact body fat percentage, total fat mass, lean muscle mass, and ACE fitness category instantly using simple tape measurements or the BMI method. Get accurate body composition metrics calibrated for both men and women.
+      </p>
+
+      <!-- Prominently Visible Target Keywords & LSI Semantic Tags Bar -->
+      <div class="bf-keyword-tags-bar" style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:0.85rem; align-items:center;">
+        <span style="font-size:0.72rem; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.05em; margin-right:0.2rem;">Target Searches:</span>
+        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          body fat calculator
+        </span>
+        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;">
+          body fat percentage calculator
+        </span>
+        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;">
+          us navy body fat calculator
+        </span>
+        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;">
+          body fat calculator men
+        </span>
+        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;">
+          body fat calculator women
+        </span>
+        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;">
+          lean body mass calculator
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two-Column Calculator Card (Side-by-side on desktop, stacked on mobile) -->
+  <div class="bf-grid-layout" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1.5rem; align-items:start;">
+    
+    <!-- LEFT CARD: INPUTS (Light Theme: White card, subtle slate border) -->
+    <div class="bf-card-inputs" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:1.5rem; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+      
+      <!-- Toggle Controls (Unit System, Method, Gender) -->
+      <div style="display:flex; flex-direction:column; gap:1rem; margin-bottom:1.25rem;">
+        
+        <!-- Unit Toggle -->
+        <div>
+          <label style="display:block; font-size:0.8rem; font-weight:700; color:#475569; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.4rem;">
+            Unit System
+          </label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; background:#f1f5f9; padding:0.25rem; border-radius:8px; border:1px solid #e2e8f0;">
+            <button type="button" id="bf-unit-metric" class="bf-toggle-pill active" onclick="FitnessCalcs.setBfUnit('metric', this)" style="padding:0.5rem 0.75rem; font-size:0.85rem; font-weight:700; border-radius:6px; border:none; background:#ffffff; color:#2563eb; box-shadow:0 1px 2px rgba(0,0,0,0.06); cursor:pointer; transition:all 0.15s ease;">
+              Metric (cm, kg)
+            </button>
+            <button type="button" id="bf-unit-us" class="bf-toggle-pill" onclick="FitnessCalcs.setBfUnit('us', this)" style="padding:0.5rem 0.75rem; font-size:0.85rem; font-weight:600; border-radius:6px; border:none; background:transparent; color:#64748b; cursor:pointer; transition:all 0.15s ease;">
+              US Units (in, lbs)
+            </button>
+          </div>
+        </div>
+
+        <!-- Formula Method Toggle -->
+        <div>
+          <label style="display:block; font-size:0.8rem; font-weight:700; color:#475569; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.4rem;">
+            Calculation Method
+          </label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; background:#f1f5f9; padding:0.25rem; border-radius:8px; border:1px solid #e2e8f0;">
+            <button type="button" id="bf-method-navy" class="bf-toggle-pill active" onclick="FitnessCalcs.setBfMethod('navy', this)" style="padding:0.5rem 0.75rem; font-size:0.825rem; font-weight:700; border-radius:6px; border:none; background:#ffffff; color:#2563eb; box-shadow:0 1px 2px rgba(0,0,0,0.06); cursor:pointer; transition:all 0.15s ease;">
+              U.S. Navy Method (Default)
+            </button>
+            <button type="button" id="bf-method-bmi" class="bf-toggle-pill" onclick="FitnessCalcs.setBfMethod('bmi', this)" style="padding:0.5rem 0.75rem; font-size:0.825rem; font-weight:600; border-radius:6px; border:none; background:transparent; color:#64748b; cursor:pointer; transition:all 0.15s ease;">
+              BMI Estimate Method
+            </button>
+          </div>
+        </div>
+
+        <!-- Gender Toggle -->
+        <div>
+          <label style="display:block; font-size:0.8rem; font-weight:700; color:#475569; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.4rem;">
+            Biological Sex (Affects Adipose Distribution)
+          </label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; background:#f1f5f9; padding:0.25rem; border-radius:8px; border:1px solid #e2e8f0;">
+            <button type="button" id="bf-gender-male" class="bf-gender-pill active" onclick="FitnessCalcs.setBfGender('male', this)" style="padding:0.5rem 0.75rem; font-size:0.85rem; font-weight:700; border-radius:6px; border:none; background:#ffffff; color:#2563eb; box-shadow:0 1px 2px rgba(0,0,0,0.06); cursor:pointer; transition:all 0.15s ease;">
+              Male
+            </button>
+            <button type="button" id="bf-gender-female" class="bf-gender-pill" onclick="FitnessCalcs.setBfGender('female', this)" style="padding:0.5rem 0.75rem; font-size:0.85rem; font-weight:600; border-radius:6px; border:none; background:transparent; color:#64748b; cursor:pointer; transition:all 0.15s ease;">
+              Female (Adds Hip)
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Validation Error Box (friendly inline message) -->
+      <div id="bf-validation-alert" style="display:none; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:0.75rem 1rem; margin-bottom:1.25rem; font-size:0.825rem; color:#b91c1c;">
+        <span id="bf-validation-msg">Waist measurement must be greater than neck circumference.</span>
+      </div>
+
+      <!-- Numeric Input Fields -->
+      <div style="display:flex; flex-direction:column; gap:0.95rem;">
+        
+        <!-- 1. Age -->
+        <div class="bf-input-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem;">
+            <label for="bf-age" style="font-weight:700; font-size:0.875rem; color:#1e293b; margin:0;">Age</label>
+            <span style="font-size:0.75rem; color:#64748b;">Years (18 – 90)</span>
+          </div>
+          <div style="position:relative;">
+            <input type="number" id="bf-age" value="30" min="18" max="100" step="1" oninput="FitnessCalcs.onBfInput()" class="bf-field-input" style="width:100%; padding:0.6rem 0.85rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; font-weight:600; color:#0f172a; outline:none; transition:border-color 0.15s ease;" onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59,130,246,0.15)';" onblur="this.style.borderColor='#cbd5e1'; this.style.boxShadow='none';">
+          </div>
+        </div>
+
+        <!-- 2. Weight -->
+        <div class="bf-input-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem;">
+            <label for="bf-weight" style="font-weight:700; font-size:0.875rem; color:#1e293b; margin:0;">Weight</label>
+            <span id="bf-weight-unit-label" style="font-size:0.75rem; font-weight:700; color:#2563eb;">kg</span>
+          </div>
+          <div style="position:relative;">
+            <input type="number" id="bf-weight" value="75" min="30" max="350" step="0.5" oninput="FitnessCalcs.onBfInput()" class="bf-field-input" style="width:100%; padding:0.6rem 0.85rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; font-weight:600; color:#0f172a; outline:none; transition:border-color 0.15s ease;" onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59,130,246,0.15)';" onblur="this.style.borderColor='#cbd5e1'; this.style.boxShadow='none';">
+          </div>
+        </div>
+
+        <!-- 3. Height -->
+        <div class="bf-input-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem;">
+            <label for="bf-height" style="font-weight:700; font-size:0.875rem; color:#1e293b; margin:0;">Height</label>
+            <span id="bf-height-unit-label" style="font-size:0.75rem; font-weight:700; color:#2563eb;">cm</span>
+          </div>
+          <div style="position:relative;">
+            <input type="number" id="bf-height" value="175" min="100" max="250" step="0.5" oninput="FitnessCalcs.onBfInput()" class="bf-field-input" style="width:100%; padding:0.6rem 0.85rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; font-weight:600; color:#0f172a; outline:none; transition:border-color 0.15s ease;" onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59,130,246,0.15)';" onblur="this.style.borderColor='#cbd5e1'; this.style.boxShadow='none';">
+          </div>
+        </div>
+
+        <!-- 4. Neck Circumference -->
+        <div class="bf-input-group" id="bf-neck-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem;">
+            <label for="bf-neck" style="font-weight:700; font-size:0.875rem; color:#1e293b; margin:0;">Neck Circumference</label>
+            <span id="bf-neck-unit-label" style="font-size:0.75rem; font-weight:700; color:#2563eb;">cm</span>
+          </div>
+          <div style="position:relative;">
+            <input type="number" id="bf-neck" value="38" min="20" max="75" step="0.5" oninput="FitnessCalcs.onBfInput()" class="bf-field-input" style="width:100%; padding:0.6rem 0.85rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; font-weight:600; color:#0f172a; outline:none; transition:border-color 0.15s ease;" onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59,130,246,0.15)';" onblur="this.style.borderColor='#cbd5e1'; this.style.boxShadow='none';">
+          </div>
+          <span style="font-size:0.735rem; color:#64748b; margin-top:0.25rem; display:block;">Measure just below the larynx (Adam's apple)</span>
+        </div>
+
+        <!-- 5. Waist Circumference -->
+        <div class="bf-input-group" id="bf-waist-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem;">
+            <label for="bf-waist" style="font-weight:700; font-size:0.875rem; color:#1e293b; margin:0;">Waist Circumference</label>
+            <span id="bf-waist-unit-label" style="font-size:0.75rem; font-weight:700; color:#2563eb;">cm</span>
+          </div>
+          <div style="position:relative;">
+            <input type="number" id="bf-waist" value="85" min="40" max="200" step="0.5" oninput="FitnessCalcs.onBfInput()" class="bf-field-input" style="width:100%; padding:0.6rem 0.85rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; font-weight:600; color:#0f172a; outline:none; transition:border-color 0.15s ease;" onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 3px rgba(59,130,246,0.15)';" onblur="this.style.borderColor='#cbd5e1'; this.style.boxShadow='none';">
+          </div>
+          <span id="bf-waist-hint" style="font-size:0.735rem; color:#64748b; margin-top:0.25rem; display:block;">Men: at navel; Women: narrowest point</span>
+        </div>
+
+        <!-- 6. Hip Circumference (Female only) -->
+        <div class="bf-input-group" id="bf-hip-group" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem;">
+            <label for="bf-hip" style="font-weight:700; font-size:0.875rem; color:#1e293b; margin:0;">Hip Circumference (Females Only)</label>
+            <span id="bf-hip-unit-label" style="font-size:0.75rem; font-weight:700; color:#db2777;">cm</span>
+          </div>
+          <div style="position:relative;">
+            <input type="number" id="bf-hip" value="95" min="50" max="220" step="0.5" oninput="FitnessCalcs.onBfInput()" class="bf-field-input" style="width:100%; padding:0.6rem 0.85rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; font-weight:600; color:#0f172a; outline:none; transition:border-color 0.15s ease;" onfocus="this.style.borderColor='#db2777'; this.style.boxShadow='0 0 0 3px rgba(219,39,119,0.15)';" onblur="this.style.borderColor='#cbd5e1'; this.style.boxShadow='none';">
+          </div>
+          <span style="font-size:0.735rem; color:#64748b; margin-top:0.25rem; display:block;">Measure at the widest point of hips and buttocks</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT CARD: RESULTS (Light Theme: Soft ice-blue background, dark readable slate text) -->
+    <div class="bf-card-results" style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:14px; padding:1.75rem; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+      
+      <!-- Primary Readout Header -->
+      <div style="text-align:center; padding-bottom:1.25rem; border-bottom:1px solid #e0f2fe;">
+        <span style="font-size:0.825rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#0369a1; display:block; margin-bottom:0.35rem;">
+          Estimated Body Fat Percentage
+        </span>
+        <div id="res-bf-val" style="font-size:3rem; font-weight:900; color:#0f172a; line-height:1.1; margin-bottom:0.4rem;">
+          16.4%
+        </div>
+        
+        <!-- ACE Category Badge -->
+        <div style="display:flex; justify-content:center; align-items:center; gap:0.5rem; margin-top:0.5rem;">
+          <span id="res-bf-category-badge" style="display:inline-flex; align-items:center; gap:0.35rem; padding:0.35rem 0.95rem; border-radius:20px; font-size:0.85rem; font-weight:700; background:#dcfce7; color:#15803d; border:1px solid #86efac;">
+            Fitness
+          </span>
+          <span id="res-bf-method-label" style="font-size:0.75rem; color:#64748b; font-weight:600;">
+            (U.S. Navy Method)
+          </span>
+        </div>
+      </div>
+
+      <!-- Visual Multi-Tier ACE Range Bar -->
+      <div style="margin:1.35rem 0;">
+        <div style="display:flex; justify-content:space-between; font-size:0.72rem; font-weight:700; color:#64748b; text-transform:uppercase; margin-bottom:0.35rem;">
+          <span>Essential</span>
+          <span>Athletes</span>
+          <span>Fitness</span>
+          <span>Average</span>
+          <span>Obese</span>
+        </div>
+        
+        <!-- Bar track with colored segments -->
+        <div style="position:relative; width:100%; height:12px; border-radius:6px; background:#e2e8f0; overflow:hidden; display:flex;">
+          <div style="width:12%; background:#38bdf8;" title="Essential Fat"></div>
+          <div style="width:20%; background:#10b981;" title="Athletes"></div>
+          <div style="width:15%; background:#059669;" title="Fitness"></div>
+          <div style="width:25%; background:#f59e0b;" title="Average"></div>
+          <div style="width:28%; background:#ef4444;" title="Obese"></div>
+        </div>
+
+        <!-- Pointer Marker indicator -->
+        <div style="position:relative; width:100%; height:16px; margin-top:2px;">
+          <div id="res-bf-marker" style="position:absolute; left:47%; transform:translateX(-50%); top:0; font-size:0.75rem; font-weight:800; color:#0f172a; display:flex; flex-direction:column; align-items:center;">
+            <span>▲</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Card Breakdown Metrics Grid -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-top:0.5rem;">
+        
+        <!-- 1. Body Fat Mass -->
+        <div style="background:#ffffff; border:1px solid #e0f2fe; border-radius:10px; padding:0.85rem; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.02);">
+          <div style="font-size:0.72rem; font-weight:700; color:#64748b; text-transform:uppercase;">Total Fat Mass</div>
+          <div id="res-bf-fatmass" style="font-size:1.15rem; font-weight:800; color:#0f172a; margin-top:0.25rem;">
+            12.3 kg
+          </div>
+          <div id="res-bf-fatmass-sub" style="font-size:0.725rem; color:#64748b;">
+            27.1 lbs
+          </div>
+        </div>
+
+        <!-- 2. Lean Body Mass -->
+        <div style="background:#ffffff; border:1px solid #e0f2fe; border-radius:10px; padding:0.85rem; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.02);">
+          <div style="font-size:0.72rem; font-weight:700; color:#64748b; text-transform:uppercase;">Lean Body Mass</div>
+          <div id="res-bf-leanmass" style="font-size:1.15rem; font-weight:800; color:#15803d; margin-top:0.25rem;">
+            62.7 kg
+          </div>
+          <div id="res-bf-leanmass-sub" style="font-size:0.725rem; color:#64748b;">
+            138.2 lbs
+          </div>
+        </div>
+
+        <!-- 3. Secondary Formula Estimate (BMI / Navy) -->
+        <div style="background:#ffffff; border:1px solid #e0f2fe; border-radius:10px; padding:0.85rem; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.02);">
+          <div id="res-bf-secondary-label" style="font-size:0.72rem; font-weight:700; color:#64748b; text-transform:uppercase;">BMI-Based Estimate</div>
+          <div id="res-bf-secondary-val" style="font-size:1.15rem; font-weight:800; color:#2563eb; margin-top:0.25rem;">
+            21.5%
+          </div>
+          <div id="res-bf-secondary-sub" style="font-size:0.725rem; color:#64748b;">
+            Deurenberg Formula
+          </div>
+        </div>
+
+        <!-- 4. Ideal Body Fat Range -->
+        <div style="background:#ffffff; border:1px solid #e0f2fe; border-radius:10px; padding:0.85rem; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.02);">
+          <div style="font-size:0.72rem; font-weight:700; color:#64748b; text-transform:uppercase;">Ideal Range (Age &amp; Sex)</div>
+          <div id="res-bf-ideal-range" style="font-size:1.15rem; font-weight:800; color:#0f172a; margin-top:0.25rem;">
+            8% – 19%
+          </div>
+          <div id="res-bf-ideal-sub" style="font-size:0.725rem; color:#64748b;">
+            Men (Age 20–39)
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick Context Box -->
+      <div style="margin-top:1rem; padding:0.65rem 0.85rem; background:#ffffff; border:1px solid #e0f2fe; border-radius:8px; font-size:0.75rem; color:#475569; display:flex; justify-content:space-between; align-items:center;">
+        <span><strong>BMI:</strong> <span id="res-bf-bmi-quick">24.5 kg/m²</span></span>
+        <span><strong>Body Type:</strong> <span id="res-bf-bodytype-quick">Lean / Athletic</span></span>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+        <!-- 4. Water Intake -->
+                <!-- 6. Calorie Calculator (TDEE & Deficit Targets) -->
+                <!-- 7. Pace Calculator -->
+                <!-- 8. Army Body Fat Calculator (AR 600-9) -->
+<!-- 11. Calories Burned Calculator (2024 MET Standard) -->
+                <!-- 12. One Rep Max Calculator (1RM Strength & Load Chart) -->
+                <!-- 13. Target Heart Rate Calculator (Karvonen & Tanaka) -->
+                <!-- 14. Pregnancy Calculator -->
+                <!-- 15. Pregnancy Weight Gain Calculator -->
+        <div class="calc-panel fit-calc-unit" id="sec-pregnancy-weight-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Pregnancy Weight Gain Calculator (IOM & ACOG)</h2>
+            </div>
+            <div class="radio-pill-group">
+              <button class="radio-pill-btn pw-unit-btn active" data-unit="metric">Metric (kg, cm)</button>
+              <button class="radio-pill-btn pw-unit-btn" data-unit="imperial">Imperial (lbs, ft+in)</button>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label>Pregnancy Type</label>
+                <div class="radio-pill-group" style="width:100%; display:flex;">
+                  <button class="radio-pill-btn pw-type-btn active" data-type="singleton" style="flex:1;">Singleton (1 Baby)</button>
+                  <button class="radio-pill-btn pw-type-btn" data-type="twins" style="flex:1;">Twins (2 Babies)</button>
+                </div>
+              </div>
+
+              <!-- Metric Inputs -->
+              <div id="pw-metric-inputs" style="display:flex; flex-direction:column; gap:1.25rem;">
+                <div class="form-group">
+                  <label>Pre-Pregnancy Weight (kg)</label>
+                  <div class="input-with-affix">
+                    <input type="number" id="pw-pre-weight" class="form-input" value="62" min="30" max="250" step="0.5">
+                    <span class="affix">kg</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Height (cm)</label>
+                  <div class="input-with-affix">
+                    <input type="number" id="pw-pre-height" class="form-input" value="165" min="120" max="220" step="0.5">
+                    <span class="affix">cm</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Current Weight (kg)</label>
+                  <div class="input-with-affix">
+                    <input type="number" id="pw-cur-weight" class="form-input" value="67" min="30" max="250" step="0.5">
+                    <span class="affix">kg</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Imperial Inputs -->
+              <div id="pw-imperial-inputs" style="display:none; flex-direction:column; gap:1.25rem;">
+                <div class="form-group">
+                  <label>Pre-Pregnancy Weight (lbs)</label>
+                  <div class="input-with-affix">
+                    <input type="number" id="pw-pre-weight-lbs" class="form-input" value="136" min="60" max="500" step="1">
+                    <span class="affix">lbs</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Height</label>
+                  <div class="form-row" style="display:flex; gap:0.75rem;">
+                    <div class="input-with-affix" style="flex:1;">
+                      <input type="number" id="pw-pre-height-ft" class="form-input" value="5" min="3" max="7">
+                      <span class="affix">ft</span>
+                    </div>
+                    <div class="input-with-affix" style="flex:1;">
+                      <input type="number" id="pw-pre-height-in" class="form-input" value="5" min="0" max="11">
+                      <span class="affix">in</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Current Weight (lbs)</label>
+                  <div class="input-with-affix">
+                    <input type="number" id="pw-cur-weight-lbs" class="form-input" value="147" min="60" max="500" step="1">
+                    <span class="affix">lbs</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Current Gestational Week (1 to 40)</label>
+                <div class="input-with-affix">
+                  <input type="number" id="pw-week" class="form-input" value="20" min="1" max="42">
+                  <span class="affix">weeks</span>
+                </div>
+              </div>
+
+              <!-- Clinical Reference Box -->
+              <div style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md); padding:1rem; margin-top:0.5rem;">
+                <div style="font-size:0.8rem; font-weight:700; color:#10b981; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.35rem;">IOM & ACOG Guidelines</div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">Healthy weight gain supports fetal development while minimizing risk of gestational diabetes, preeclampsia, macrosomia, and post-partum retention.</p>
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary" style="background:linear-gradient(135deg, rgba(16,185,129,0.12) 0%, rgba(6,182,212,0.12) 100%); border-color:rgba(16,185,129,0.3);">
+                <div class="result-label">Weight Gained So Far</div>
+                <div class="result-value-huge" id="res-pw-actual-gain" data-copyable="true" style="color:#10b981;">+5.0 kg (+11.0 lbs)</div>
+                <div style="display:flex; justify-content:center; margin-top:0.4rem;">
+                  <div class="pw-status-pill status-optimal" id="res-pw-status">Within Recommended Range (On Track)</div>
+                </div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Pre-Pregnancy BMI</div>
+                  <div class="stat-box-val" id="res-pw-pre-bmi" data-copyable="true">22.8</div>
+                  <div style="font-size:0.74rem; color:var(--text-secondary); margin-top:2px;" id="res-pw-bmi-cat">Normal Weight (18.5 – 24.9)</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Target for Current Week</div>
+                  <div class="stat-box-val" id="res-pw-expected-range" style="color:var(--text-primary);" data-copyable="true">3.5 – 5.5 kg</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Total Recommended Gain</div>
+                  <div class="stat-box-val" id="res-pw-total-target" style="color:#06b6d4;" data-copyable="true">11.5 – 16.0 kg</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">2nd & 3rd Tri Rate Target</div>
+                  <div class="stat-box-val" id="res-pw-weekly-rate" data-copyable="true">~0.42 kg/wk</div>
+                </div>
+              </div>
+
+              <!-- IOM Guidelines Reference Table -->
+              <div style="margin-top:1.5rem;">
+                <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.75rem; color:var(--text-primary);">Institute of Medicine (IOM) Reference Table</h4>
+                <div class="orm-table-wrap">
+                  <table class="orm-table">
+                    <thead>
+                      <tr>
+                        <th>Pre-Pregnancy BMI</th>
+                        <th>Singleton Gain</th>
+                        <th>Weekly Rate (2nd/3rd)</th>
+                        <th>Twins Gain</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Underweight</strong> (&lt; 18.5)</td>
+                        <td>28 – 40 lbs (12.5 – 18 kg)</td>
+                        <td>1.0 – 1.3 lbs/wk (0.51 kg/wk)</td>
+                        <td>40 – 60 lbs (18 – 27 kg)</td>
+                      </tr>
+                      <tr style="background:rgba(16,185,129,0.06);">
+                        <td><strong>Normal Weight</strong> (18.5 – 24.9)</td>
+                        <td>25 – 35 lbs (11.5 – 16 kg)</td>
+                        <td>0.8 – 1.0 lbs/wk (0.42 kg/wk)</td>
+                        <td>37 – 54 lbs (17 – 25 kg)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Overweight</strong> (25.0 – 29.9)</td>
+                        <td>15 – 25 lbs (7.0 – 11.5 kg)</td>
+                        <td>0.5 – 0.7 lbs/wk (0.28 kg/wk)</td>
+                        <td>31 – 50 lbs (14 – 23 kg)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Obese</strong> (≥ 30.0)</td>
+                        <td>11 – 20 lbs (5.0 – 9.0 kg)</td>
+                        <td>0.4 – 0.6 lbs/wk (0.22 kg/wk)</td>
+                        <td>25 – 42 lbs (11 – 19 kg)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 16. Pregnancy Conception Calculator -->
+                <!-- 17. Due Date Calculator -->
+                <!-- 18. Ovulation Calculator -->
+        <div class="calc-panel fit-calc-unit" id="sec-ovulation-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Ovulation Calculator & Fertile Window</h2>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label>First Day of Last Menstrual Period</label>
+                <input type="date" id="ov-lmp-date" class="form-input">
+              </div>
+              <div class="form-group">
+                <label>Average Menstrual Cycle Length (days)</label>
+                <div class="input-with-affix">
+                  <input type="number" id="ov-cycle-len" class="form-input" value="28" min="20" max="45">
+                  <span class="affix">days</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Luteal Phase Length (typically 14 days)</label>
+                <div class="input-with-affix">
+                  <input type="number" id="ov-luteal-len" class="form-input" value="14" min="10" max="17">
+                  <span class="affix">days</span>
+                </div>
+              </div>
+
+              <div style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md); padding:1rem; margin-top:1.25rem;">
+                <div style="font-size:0.8rem; font-weight:700; color:#ec4899; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.35rem;">Conception Timing Tips</div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">Have intercourse every 1 to 2 days during your fertile window, especially on the 2 days leading up to ovulation and the ovulation day itself, to maximize sperm presence when the egg is released.</p>
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary" style="background:linear-gradient(135deg, rgba(236,72,153,0.12) 0%, rgba(244,63,94,0.12) 100%); border-color:rgba(236,72,153,0.3);">
+                <div class="result-label">Next Estimated Ovulation Day</div>
+                <div class="result-value-huge" id="res-ov-date" data-copyable="true" style="color:#ec4899;">—</div>
+                <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:0.35rem;">Peak egg release occurs on this date</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Most Fertile Window (6 Days)</div>
+                  <div class="stat-box-val" id="res-ov-fertile-window" style="color:#10b981;" data-copyable="true">—</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Peak Fertility Days (Top Odds)</div>
+                  <div class="stat-box-val" id="res-ov-peak-days" style="color:#ec4899;" data-copyable="true">—</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Next Expected Period</div>
+                  <div class="stat-box-val" id="res-ov-next-period" data-copyable="true">—</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Earliest Pregnancy Test</div>
+                  <div class="stat-box-val" id="res-ov-test-date" style="color:#06b6d4;" data-copyable="true">—</div>
+                </div>
+              </div>
+
+              <!-- Next 6 Cycles Forecast Table -->
+              <div style="margin-top:1.5rem;">
+                <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.5rem; color:var(--text-primary);">Upcoming 6 Fertility Cycles Forecast</h4>
+                <table class="cycle-forecast-table">
+                  <thead>
+                    <tr>
+                      <th>Cycle</th>
+                      <th>Period Start</th>
+                      <th>Fertile Window</th>
+                      <th>Ovulation Day</th>
+                      <th>Due Date if Conceived</th>
+                    </tr>
+                  </thead>
+                  <tbody id="res-ov-table-body">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 19. Conception Calculator -->
+                <!-- 20. Period Calculator -->
+        <div class="calc-panel fit-calc-unit" id="sec-period-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Period Calculator & Menstrual Tracker</h2>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label>First Day of Last Period</label>
+                <input type="date" id="period-lmp-date" class="form-input">
+              </div>
+              <div class="form-group">
+                <label>Average Menstrual Cycle Length</label>
+                <div class="input-with-affix">
+                  <input type="number" id="period-cycle-len" class="form-input" value="28" min="20" max="45">
+                  <span class="affix">days</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Period Bleeding Duration</label>
+                <div class="input-with-affix">
+                  <input type="number" id="period-bleed-len" class="form-input" value="5" min="2" max="10">
+                  <span class="affix">days</span>
+                </div>
+              </div>
+
+              <div style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md); padding:1rem; margin-top:1.25rem;">
+                <div style="font-size:0.8rem; font-weight:700; color:#14b8a6; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.35rem;">ACOG Menstrual Norms</div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">A healthy adult menstrual cycle typically spans 21 to 35 days with 2 to 7 days of flow. Tracking helps identify hormonal shifts and irregularities early.</p>
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary" style="background:linear-gradient(135deg, rgba(20,184,166,0.12) 0%, rgba(56,189,248,0.12) 100%); border-color:rgba(20,184,166,0.3);">
+                <div class="result-label">Current Cycle Day</div>
+                <div class="result-value-huge" id="res-period-cycle-day" data-copyable="true" style="color:#14b8a6;">Day 14 of 28</div>
+                <div style="display:flex; justify-content:center; margin-top:0.4rem;">
+                  <span class="badge" id="res-period-phase" style="background:#14b8a6; color:#fff; font-weight:700; font-size:0.8rem;">Ovulatory Phase (Peak Fertility)</span>
+                </div>
+              </div>
+
+              <!-- 4 Cycle Phases Progress Grid -->
+              <div class="cycle-phase-container">
+                <div class="cycle-phase-pill" data-phase="menstrual">
+                  <div class="phase-name">Menstrual</div>
+                  <div class="phase-days">Days 1–5</div>
+                </div>
+                <div class="cycle-phase-pill" data-phase="follicular">
+                  <div class="phase-name">Follicular</div>
+                  <div class="phase-days">Days 6–13</div>
+                </div>
+                <div class="cycle-phase-pill" data-phase="ovulation">
+                  <div class="phase-name">Ovulation</div>
+                  <div class="phase-days">Days 14–16</div>
+                </div>
+                <div class="cycle-phase-pill" data-phase="luteal">
+                  <div class="phase-name">Luteal</div>
+                  <div class="phase-days">Days 17–28</div>
+                </div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Next Expected Period</div>
+                  <div class="stat-box-val" id="res-period-next-date" style="color:#f43f5e;" data-copyable="true">—</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Countdown</div>
+                  <div class="stat-box-val" id="res-period-countdown" style="color:#10b981;" data-copyable="true">—</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Estimated PMS Window</div>
+                  <div class="stat-box-val" id="res-period-pms" style="color:#f59e0b;" data-copyable="true">—</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Fertile Window This Cycle</div>
+                  <div class="stat-box-val" id="res-period-fertile" style="color:#06b6d4;" data-copyable="true">—</div>
+                </div>
+              </div>
+
+              <!-- 6-Month Period Schedule -->
+              <div style="margin-top:1.5rem;">
+                <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.5rem; color:var(--text-primary);">Next 6 Months Menstrual Calendar</h4>
+                <table class="cycle-forecast-table">
+                  <thead>
+                    <tr>
+                      <th>Cycle</th>
+                      <th>Period Dates</th>
+                      <th>Fertile Window</th>
+                      <th>PMS Window</th>
+                    </tr>
+                  </thead>
+                  <tbody id="res-period-table-body">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ======================================================================
+             CALCULATOR 21: MACRO CALCULATOR
+             ====================================================================== -->
+                <!-- ======================================================================
+             CALCULATOR 22: CARBOHYDRATE CALCULATOR
+             ====================================================================== -->
+                <!-- ======================================================================
+             CALCULATOR 23: PROTEIN CALCULATOR
+             ====================================================================== -->
+        <div class="calc-panel fit-calc-unit" id="sec-protein-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Protein Calculator (ISSN Hypertrophy & Satiety Standards)</h2>
+              <span class="panel-subtitle">Scientific evidence-based protein intake targets: hypertrophy 1.6–2.2 g/kg, caloric deficit retention, per-meal muscle protein synthesis thresholds, and real food equivalents</span>
+            </div>
+            <div class="radio-pill-group">
+              <button class="radio-pill-btn prot-unit-btn active" data-unit="metric" type="button">Metric (kg)</button>
+              <button class="radio-pill-btn prot-unit-btn" data-unit="imperial" type="button">Imperial (lbs)</button>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div id="prot-inputs-metric">
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label for="prot-weight">Body Weight</label>
+                    <span class="range-val-badge" id="prot-weight-val">75 kg</span>
+                  </div>
+                  <div class="slider-wrap">
+                    <input type="range" id="prot-weight-range" class="custom-range" min="40" max="160" step="0.5" value="75">
+                  </div>
+                  <div class="input-with-affix" style="margin-top:0.35rem;">
+                    <input type="number" id="prot-weight" class="form-input" value="75" min="30" max="220" step="0.5">
+                    <span class="affix">kg</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="prot-inputs-imperial" style="display:none;">
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label for="prot-weight-lbs">Body Weight</label>
+                    <span class="range-val-badge" id="prot-weight-lbs-val">165 lbs</span>
+                  </div>
+                  <div class="slider-wrap">
+                    <input type="range" id="prot-weight-lbs-range" class="custom-range" min="88" max="350" step="1" value="165">
+                  </div>
+                  <div class="input-with-affix" style="margin-top:0.35rem;">
+                    <input type="number" id="prot-weight-lbs" class="form-input" value="165" min="70" max="450">
+                    <span class="affix">lbs</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="prot-goal">Activity Level & Muscle Goal (ISSN Guidelines)</label>
+                <select id="prot-goal" class="form-select">
+                  <option value="sedentary">Sedentary RDA (Baseline health maintenance: 0.8 g/kg)</option>
+                  <option value="maintenance">Active Lifestyle / Recreational Fitness (1.2 – 1.4 g/kg)</option>
+                  <option value="endurance">Endurance Athlete (Running, cycling, triathlons: 1.4 – 1.6 g/kg)</option>
+                  <option value="strength" selected>Muscle Growth & Hypertrophy (Strength training: 1.6 – 2.2 g/kg)</option>
+                  <option value="deficit">Fat Loss in Caloric Deficit (Preserve lean muscle mass: 2.0 – 2.4 g/kg)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="prot-meals">Daily Meal Frequency (MPS Distribution)</label>
+                <select id="prot-meals" class="form-select">
+                  <option value="2">2 Meals / Feedings</option>
+                  <option value="3">3 Meals</option>
+                  <option value="4" selected>4 Meals (Optimal MPS spacing)</option>
+                  <option value="5">5 Meals</option>
+                  <option value="6">6 Meals</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Recommended Daily Protein Target</div>
+                <div class="result-value-huge" id="res-prot-daily-g" data-copyable="true">150 g / day</div>
+                <div style="margin-top:0.35rem; font-size:0.85rem; color:var(--text-secondary); display:flex; align-items:center; justify-content:center; gap:0.4rem;">
+                  <span id="res-prot-daily-cal" style="font-family:var(--font-mono); font-weight:600; color:#10b981;">600 kcal</span>
+                  <span>•</span>
+                  <span id="res-prot-g-per-kg" style="color:var(--text-muted);">2.0 g/kg bodyweight</span>
+                </div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Per-Meal MPS Target</div>
+                  <div class="stat-box-val" id="res-prot-per-meal" style="color:#10b981;" data-copyable="true">38 g across 4 meals</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Cooked Chicken Breast Equiv.</div>
+                  <div class="stat-box-val" id="res-prot-chicken" data-copyable="true">~484 g cooked</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Whole Large Eggs Equiv.</div>
+                  <div class="stat-box-val" id="res-prot-eggs" data-copyable="true">~25 eggs</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">0% Greek Yogurt Equiv.</div>
+                  <div class="stat-box-val" id="res-prot-yogurt" data-copyable="true">~1,500 g yogurt</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Whey Protein Scoops Equiv.</div>
+                  <div class="stat-box-val" id="res-prot-whey" style="color:#06b6d4;" data-copyable="true">~6.0 scoops</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Muscle Protein Synthesis Rule</div>
+                  <div class="stat-box-val" style="font-size:0.85rem; color:var(--text-secondary);">30–40g protein + 2.5–3g leucine triggers optimal MPS per feeding window.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================================
+             CALCULATOR 24: FAT INTAKE CALCULATOR
+             ====================================================================== -->
+                <!-- ======================================================================
+             CALCULATOR 25: TDEE CALCULATOR
+             ====================================================================== -->
+                <!-- ======================================================================
+             CALCULATOR 26: GFR CALCULATOR
+             ====================================================================== -->
+                <!-- ======================================================================
+             CALCULATOR 28: BODY SURFACE AREA (BSA) CALCULATOR
+             ====================================================================== -->
+        <div class="calc-panel fit-calc-unit" id="sec-bsa-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Body Surface Area (BSA) Calculator</h2>
+              <span class="panel-subtitle">Multi-formula clinical oncology & pharmacology engine: Mosteller, Du Bois, Haycock, Gehan-George, and Boyd formulas with adult reference benchmarking</span>
+            </div>
+            <div class="radio-pill-group">
+              <button class="radio-pill-btn bsa-unit-btn active" data-unit="metric" type="button">Metric (kg, cm)</button>
+              <button class="radio-pill-btn bsa-unit-btn" data-unit="imperial" type="button">Imperial (lbs, ft)</button>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <!-- Metric inputs -->
+              <div id="bsa-inputs-metric">
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label for="bsa-height">Height</label>
+                    <span class="range-val-badge" id="bsa-height-val">175 cm</span>
+                  </div>
+                  <div class="slider-wrap">
+                    <input type="range" id="bsa-height-range" class="custom-range" min="100" max="230" step="1" value="175">
+                  </div>
+                  <div class="input-with-affix" style="margin-top:0.35rem;">
+                    <input type="number" id="bsa-height" class="form-input" value="175" min="80" max="250">
+                    <span class="affix">cm</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label for="bsa-weight">Body Weight</label>
+                    <span class="range-val-badge" id="bsa-weight-val">70 kg</span>
+                  </div>
+                  <div class="slider-wrap">
+                    <input type="range" id="bsa-weight-range" class="custom-range" min="30" max="180" step="0.5" value="70">
+                  </div>
+                  <div class="input-with-affix" style="margin-top:0.35rem;">
+                    <input type="number" id="bsa-weight" class="form-input" value="70" min="20" max="250" step="0.5">
+                    <span class="affix">kg</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Imperial inputs -->
+              <div id="bsa-inputs-imperial" style="display:none;">
+                <div class="form-group">
+                  <label>Height (Feet & Inches)</label>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+                    <div class="input-with-affix">
+                      <input type="number" id="bsa-height-ft" class="form-input" value="5" min="3" max="7">
+                      <span class="affix">ft</span>
+                    </div>
+                    <div class="input-with-affix">
+                      <input type="number" id="bsa-height-in" class="form-input" value="9" min="0" max="11">
+                      <span class="affix">in</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label for="bsa-weight-lbs">Body Weight</label>
+                    <span class="range-val-badge" id="bsa-weight-lbs-val">154 lbs</span>
+                  </div>
+                  <div class="slider-wrap">
+                    <input type="range" id="bsa-weight-lbs-range" class="custom-range" min="66" max="400" step="1" value="154">
+                  </div>
+                  <div class="input-with-affix" style="margin-top:0.35rem;">
+                    <input type="number" id="bsa-weight-lbs" class="form-input" value="154" min="50" max="500">
+                    <span class="affix">lbs</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md); padding:1rem; margin-top:1.25rem;">
+                <div style="font-size:0.8rem; font-weight:700; color:#10b981; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.35rem;">Clinical Pharmacology Utility</div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">BSA is the global medical standard for chemotherapy index dosing, cardiac index normalization (L/min/m²), and burn area fluid resuscitation.</p>
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Mosteller BSA (Clinical Standard)</div>
+                <div class="result-value-huge" id="res-bsa-mosteller" data-copyable="true">1.84 m²</div>
+                <div style="margin-top:0.35rem; font-size:0.85rem; color:var(--text-secondary); display:flex; align-items:center; justify-content:center; gap:0.4rem;">
+                  <span id="res-bsa-norm-diff" style="font-family:var(--font-mono); font-weight:600; color:#10b981;">+6.4% vs. Normal Adult Reference (1.73 m²)</span>
+                </div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Du Bois & Du Bois (1916)</div>
+                  <div class="stat-box-val" id="res-bsa-dubois" data-copyable="true">1.84 m²</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Haycock Formula (1978)</div>
+                  <div class="stat-box-val" id="res-bsa-haycock" data-copyable="true">1.85 m²</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Gehan & George (1970)</div>
+                  <div class="stat-box-val" id="res-bsa-gehan" data-copyable="true">1.84 m²</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Boyd Formula (1935)</div>
+                  <div class="stat-box-val" id="res-bsa-boyd" data-copyable="true">1.84 m²</div>
+                </div>
+                <div class="stat-box" style="grid-column:span 2;">
+                  <div class="stat-box-label">Multi-Formula Consistency</div>
+                  <div class="stat-box-val" id="res-bsa-variance" style="font-size:0.85rem; color:var(--accent-primary);">Formula Variance: ±0.5%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================================
+             CALCULATOR 29: BAC CALCULATOR
+             ====================================================================== -->
+                <!-- SEO & Informational Guide Container (Downward side of Calculator) -->
+        <div class="calc-seo-guide-container" id="fit-seo-guide-container">
+          <section class="calc-seo-guide-wrap" aria-labelledby="fit-seo-guide-heading">
+            <!-- Client-Side Security & Privacy Guarantee Banner -->
+            <div class="seo-privacy-banner">
+              <div class="seo-privacy-icon-box">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+              </div>
+              <div class="seo-privacy-content">
+                <div class="seo-privacy-title">
+                  <span>100% Client-Side &amp; Private Clinical Calculation</span>
+                  <span class="seo-verified-badge">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    WHO Clinical Standard
+                  </span>
+                </div>
+                <p class="seo-privacy-text">
+                  All physiological and health computations run directly within your web browser using client-side JavaScript. <strong>Zero body weights, heights, health measurements, or personal records are ever transmitted over the network or stored on remote servers.</strong> Completely private, secure, and instant.
+                </p>
+              </div>
+            </div>
+
+            <!-- Section Title Row -->
+            <div class="seo-header-row">
+              <div class="seo-header-text">
+                <span class="seo-category-pill">Health, Clinical &amp; Anthropometry</span>
+                <h2 class="seo-main-heading" id="fit-seo-guide-heading">Complete Guide: Body Mass Index (BMI) &amp; Gauge</h2>
+                <p class="seo-tagline">Evaluate clinical BMI classifications across Underweight, Normal, Overweight, and Obese tiers with interactive needle gauge and healthy weight ranges.</p>
+              </div>
+            </div>
+
+            <!-- 2-Column Grid: What is it vs How to Use -->
+            <div class="seo-guide-grid">
+              <article class="seo-card">
+                <div class="seo-card-header">
+                  <div class="seo-card-icon-wrap">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                  </div>
+                  <h3 class="seo-card-title">What is Body Mass Index (BMI)?</h3>
+                </div>
+                <div class="seo-card-body">
+                  <p class="seo-paragraph"><strong>Body Mass Index (BMI)</strong> is an internationally recognized anthropometric screening metric established by the World Health Organization (WHO) and the Centers for Disease Control and Prevention (CDC). It standardizes weight classification relative to height squared, categorizing adults into Underweight, Normal healthy weight, Overweight, and Class I–III Obesity tiers.</p>
+                  <div class="seo-example-box"><strong>Clinical Example:</strong> An individual weighing 70 kg (154.3 lbs) at a height of 175 cm (5 ft 9 in) has a BMI of <strong>22.86 kg/m²</strong>, placing them squarely in the WHO Normal Healthy Weight range (18.5 – 24.9).</div>
+                </div>
+              </article>
+
+              <article class="seo-card">
+                <div class="seo-card-header">
+                  <div class="seo-card-icon-wrap">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                  </div>
+                  <h3 class="seo-card-title">How to Use This Calculator</h3>
+                </div>
+                <div class="seo-steps-container">
+                  <div class="seo-step-item">
+                    <div class="seo-step-num">1</div>
+                    <div class="seo-step-content">
+                      <h4 class="seo-step-title">Select Measurement System</h4>
+                      <p class="seo-step-desc">Choose between Metric (kilograms and centimeters) or Imperial (pounds, feet, and inches) units.</p>
+                    </div>
+                  </div>
+                  <div class="seo-step-item">
+                    <div class="seo-step-num">2</div>
+                    <div class="seo-step-content">
+                      <h4 class="seo-step-title">Input Weight and Height</h4>
+                      <p class="seo-step-desc">Enter your accurate body weight and standing height into the numeric fields or adjust the interactive range sliders.</p>
+                    </div>
+                  </div>
+                  <div class="seo-step-item">
+                    <div class="seo-step-num">3</div>
+                    <div class="seo-step-content">
+                      <h4 class="seo-step-title">Inspect Real-Time Gauge Needle</h4>
+                      <p class="seo-step-desc">Observe the dynamic color-coded dial needle repositioning into Underweight, Normal, Overweight, or Obese categories.</p>
+                    </div>
+                  </div>
+                  <div class="seo-step-item">
+                    <div class="seo-step-num">4</div>
+                    <div class="seo-step-content">
+                      <h4 class="seo-step-title">Review Healthy Weight Boundaries</h4>
+                      <p class="seo-step-desc">Examine your personalized target weight range corresponding to a normal BMI of 18.5 to 24.9 kg/m².</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Formula & Mathematical Foundation -->
+            <article class="seo-card seo-formula-card">
+              <div class="seo-card-header">
+                <div class="seo-card-icon-wrap">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><line x1="8" y1="9" x2="16" y2="9"></line><line x1="9" y1="15" x2="15" y2="15"></line><line x1="12" y1="12" x2="12" y2="12"></line></svg>
+                </div>
+                <h3 class="seo-card-title">Formula &amp; Mathematical Foundation</h3>
+              </div>
+              <div class="seo-card-body">
+                <div class="seo-formula-banner">
+                  <span class="seo-formula-label">WHO Body Mass Index Equation</span>
+                  <code class="seo-formula-code">BMI = \frac{\text{Weight (kg)}}{[\text{Height (m)}]^2} = \frac{703 \times \text{Weight (lbs)}}{[\text{Height (inches)}]^2}</code>
+                </div>
+                <p class="seo-formula-desc">BMI divides total mass in kilograms by height in meters squared. For imperial measurements, mass in pounds is multiplied by the conversion factor 703 and divided by height in inches squared.</p>
+              </div>
+            </article>
+
+            <!-- Structured FAQs for Search Engine Rich Snippets -->
+            <article class="seo-card seo-faq-card">
+              <div class="seo-card-header">
+                <div class="seo-card-icon-wrap">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </div>
+                <h3 class="seo-card-title">Frequently Asked Questions (FAQ)</h3>
+              </div>
+              <div class="seo-faqs-container">
+                <details class="seo-faq-item" open>
+                  <summary class="seo-faq-question">
+                    <span>What are the official WHO BMI classification ranges?</span>
+                    <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </summary>
+                  <div class="seo-faq-answer">
+                    <p>Underweight: &lt; 18.5 kg/m²; Normal healthy weight: 18.5 – 24.9 kg/m²; Overweight: 25.0 – 29.9 kg/m²; Obesity Class I: 30.0 – 34.9 kg/m²; Obesity Class II: 35.0 – 39.9 kg/m²; Obesity Class III (Severe): &ge; 40.0 kg/m².</p>
+                  </div>
+                </details>
+                <details class="seo-faq-item" open>
+                  <summary class="seo-faq-question">
+                    <span>Does BMI distinguish between muscle mass and body fat?</span>
+                    <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </summary>
+                  <div class="seo-faq-answer">
+                    <p>No. BMI is a general population screening metric. Because dense muscle tissue weighs more than fat volume, strength athletes and bodybuilders may register as "overweight" or "obese" despite having low body fat percentages. For body composition analysis, use our Body Fat % (US Navy) and Lean Body Mass calculators.</p>
+                  </div>
+                </details>
+                <details class="seo-faq-item" open>
+                  <summary class="seo-faq-question">
+                    <span>Is my health data stored or transmitted over the internet?</span>
+                    <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </summary>
+                  <div class="seo-faq-answer">
+                    <p><strong>Never.</strong> All calculations run 100% locally within your device's web browser JavaScript engine. No biometric data, height, or weight values are transmitted to or logged on any external server.</p>
+                  </div>
+                </details>
+              </div>
+            </article>
+          </section>
+        </div>
+        </main>
+          </div> <!-- /.calc-detail-body-layout -->
+        </div> <!-- /#fit-detail-view -->
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 5: MATH CALCULATORS
+         ====================================================================== -->

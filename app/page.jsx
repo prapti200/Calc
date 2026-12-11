@@ -86,7 +86,8 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}
       />
-      <OmniCalcClient initialHtml={html} />
+      <div id="omnicalc-app-root" dangerouslySetInnerHTML={{ __html: html }} suppressHydrationWarning />
+      <OmniCalcClient />
     </>
   );
 }

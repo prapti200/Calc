@@ -1,0 +1,2283 @@
+<section class="view-section" id="view-math">
+      <div class="calc-workspace-container">
+
+        <!-- 1. MATH FEATURE BIG BOX CATALOG GRID (Shown initially) -->
+        <div id="math-catalog-view">
+
+          <!-- Top Header & Math Tools Selector -->
+        <div class="financial-selector-header">
+          <div>
+            <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.35rem;">
+              <h2 class="section-heading" style="font-size:1.35rem; margin-bottom:0;">Math Tools & Solvers Suite</h2>
+              <span class="zenith-count-capsule" id="math-count-badge" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 0 0 2px rgba(37,99,235,0.25), 0 2px 6px rgba(37,99,235,0.3);">22 Math & Geometry Solvers</span>
+            </div>
+            <p class="section-subtext">Advanced solvers for Scientific formulas, Percentages, Binary & Hex arithmetic, Half-Life decay, Logarithms, Ratios, Roots, LCM, GCF, Factors, Scientific Notation, and Statistics.</p>
+          </div>
+        </div>
+
+        <!-- Centered Hero Search Bar (Math Tools & Solvers Suite - Matches All Calculators style) -->
+        <div class="zenith-hero-search-container suite-search-container" style="display:none;">
+          <div class="zenith-hero-search-wrapper">
+            <span class="zenith-search-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input 
+              type="search" 
+              id="math-catalog-search" 
+              class="zenith-hero-search-input" 
+              placeholder="Search across 21 math solvers (e.g. Percentage, Statistics, Log)..." 
+              autocomplete="off"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              inputmode="search"
+              enterkeyhint="search"
+              oninput="MathCalcs.searchCatalog(this.value)"
+            >
+            <span class="search-shortcut">⌘K</span>
+            <button type="button" class="zenith-hero-search-clear" id="math-catalog-search-clear" onclick="MathCalcs.resetSearch()" style="display:none;" aria-label="Clear search">✕</button>
+          </div>
+        </div>
+
+        <!-- Math Category Filter Bar -->
+        <div class="fin-catalog-controls fit-catalog-controls">
+          <div class="fin-category-filter-bar fit-category-filter-bar">
+            <button class="math-filter-pill active" data-filter="all" onclick="MathCalcs.filterCatalog('all', this)">All (22 Solvers)</button>
+            <button class="math-filter-pill" data-filter="algebra" onclick="MathCalcs.filterCatalog('algebra', this)">Algebra & Equations (4)</button>
+            <button class="math-filter-pill" data-filter="arithmetic" onclick="MathCalcs.filterCatalog('arithmetic', this)">Arithmetic & Numbers (6)</button>
+            <button class="math-filter-pill" data-filter="cs" onclick="MathCalcs.filterCatalog('cs', this)">Computer Science & Bases (3)</button>
+            <button class="math-filter-pill" data-filter="scientific" onclick="MathCalcs.filterCatalog('scientific', this)">Scientific & Decay (4)</button>
+            <button class="math-filter-pill" data-filter="theory" onclick="MathCalcs.filterCatalog('theory', this)">Number Theory & Analysis (3)</button>
+            <button class="math-filter-pill" data-filter="geometry" onclick="MathCalcs.filterCatalog('geometry', this)">Geometry & Trigonometry (9)</button>
+          </div>
+        </div>
+
+          <div class="calc-page-layout">
+
+        <!-- Right Column: Main Content Area -->
+        <div class="calc-directory-main">
+          
+          <!-- View Mode Toolbar -->
+          <div class="view-mode-toolbar">
+            <div class="view-mode-info">
+              <span class="view-mode-hint">Organized by topics &bull; 22 calculators</span>
+            </div>
+            <div class="view-mode-pill-group">
+              <button class="view-mode-btn active" data-mode="grid" onclick="setCatalogViewMode('grid', this)" title="Rich card boxes">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                Card Grid
+              </button>
+              <button class="view-mode-btn" data-mode="list" onclick="setCatalogViewMode('list', this)" title="Compact alphabetical / topic list">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                Compact List
+              </button>
+            </div>
+          </div>
+
+          <!-- Topics Container -->
+          <div class="calc-topics-container">
+          <!-- Dynamic Priority Search Results Section (Math Solvers Suite) -->
+          <div class="calc-topic-section suite-search-results-section" id="math-search-results-section" style="display:none;">
+            <div class="topic-header-row">
+              <div class="topic-title-wrap">
+                <div class="topic-logo-box topic-logo-search" aria-hidden="true" style="background: rgba(37, 99, 235, 0.12); color: #2563eb;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </div>
+                <h3 class="topic-heading" id="math-search-results-title">Search Results</h3>
+              </div>
+              <span class="topic-count-pill" id="math-search-results-count">0 Solvers</span>
+            </div>
+            <!-- Cards Grid View -->
+            <div class="feature-big-box-grid topic-cards-grid suite-search-results-grid" id="math-search-results-grid"></div>
+            <!-- Compact List View -->
+            <div class="compact-calc-grid topic-compact-list suite-search-results-compact" id="math-search-results-compact" style="display:none;"></div>
+            <!-- No Results State -->
+            <div id="math-search-no-results" style="display:none; text-align:center; padding: 2.5rem 1rem; color: #64748b;">
+              <p style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; color: #1e293b;">No math solvers found</p>
+              <p style="font-size: 0.92rem; color: #64748b;">Try searching for <strong>percentage</strong>, <strong>statistics</strong>, <strong>logarithm</strong>, or <strong>ratio</strong>.</p>
+            </div>
+          </div>
+
+        <!-- Topic Section: Algebra, Numbers & Arithmetic -->
+        <div class="calc-topic-section" id="topic-math-algebra-arithmetic">
+          <div class="topic-header-row">
+            <div class="topic-title-wrap">
+              <div class="topic-logo-box topic-logo-math" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="9" x2="20" y2="9"></line>
+                  <line x1="4" y1="15" x2="20" y2="15"></line>
+                  <line x1="10" y1="3" x2="8" y2="21"></line>
+                  <line x1="16" y1="3" x2="14" y2="21"></line>
+                </svg>
+              </div>
+              <h3 class="topic-heading">Algebra, Numbers & Arithmetic</h3>
+            </div>
+            <span class="topic-count-pill">10 Calculators</span>
+          </div>
+
+          <!-- Card Grid View -->
+          <div class="feature-big-box-grid topic-cards-grid">
+            <div class="feature-big-box" data-math-group="math arithmetic" data-keywords="percentage percent ratio increase decrease difference discount what is x of y arithmetic formulas" onclick="MathCalcs.openCalculator('sec-pct-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
+                </div>
+                <span class="box-region-badge">Arithmetic</span>
+              </div>
+              <h3 class="box-title">Percentage Calculator (3-in-1 Suite)</h3>
+              <p class="box-description">Instant 3-in-1 percentage ratios, what is X% of Y, what percentage is X of Y, and percentage increase or decrease differences.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">3-in-1 Formulas</span>
+                <span class="box-tag">% Increase / Decrease</span>
+                <span class="box-tag">Real-Time</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math theory" data-keywords="gcd lcm greatest common divisor least common multiple prime factorization euclidean algorithm numbers factors" onclick="MathCalcs.openCalculator('sec-gcd-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                </div>
+                <span class="box-region-badge">Number Theory</span>
+              </div>
+              <h3 class="box-title">GCD & LCM Solver</h3>
+              <p class="box-description">Find the Greatest Common Divisor and Least Common Multiple across comma-separated sets of integers with prime factorization trees.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Euclidean Algorithm</span>
+                <span class="box-tag">Multi-Number GCD</span>
+                <span class="box-tag">Prime Factors</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math scientific" data-keywords="scientific calculator trig sin cos tan log ln sqrt radians degrees functions" onclick="MathCalcs.openCalculator('sec-sci-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="10" y2="14"></line><line x1="14" y1="14" x2="16" y2="14"></line><line x1="8" y1="18" x2="10" y2="18"></line><line x1="14" y1="18" x2="16" y2="18"></line></svg>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span class="box-new-badge">NEW</span>
+                  <span class="box-region-badge">Advanced Functions</span>
+                </div>
+              </div>
+              <h3 class="box-title">Scientific Calculator</h3>
+              <p class="box-description">Evaluate complex mathematical expressions: trigonometry, hyperbolic functions, logarithms, roots, permutations, and factorials.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Trig DEG/RAD</span>
+                <span class="box-tag">Hyperbolic</span>
+                <span class="box-tag">Formula Tape</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math algebra" data-keywords="log calculator logarithm natural log ln common log log10 binary log log2 base" onclick="MathCalcs.openCalculator('sec-log-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="20" x2="20" y2="20"></line><path d="M4 20c4-14 8-16 16-16"></path></svg>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span class="box-new-badge">NEW</span>
+                  <span class="box-region-badge">Logarithms</span>
+                </div>
+              </div>
+              <h3 class="box-title">Log Calculator</h3>
+              <p class="box-description">Solve natural logarithms (ln), common logarithms (log₁₀), binary logarithms (log₂), and custom base logs with antilog verification.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Natural Log (ln)</span>
+                <span class="box-tag">Common Log (log10)</span>
+                <span class="box-tag">Arbitrary Base</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math arithmetic" data-keywords="ratio calculator proportion aspect ratio 16:9 scale simplify lowest terms golden ratio" onclick="MathCalcs.openCalculator('sec-ratio-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="2"></circle><circle cx="18" cy="12" r="2"></circle></svg>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span class="box-new-badge">NEW</span>
+                  <span class="box-region-badge">Proportions</span>
+                </div>
+              </div>
+              <h3 class="box-title">Ratio Calculator</h3>
+              <p class="box-description">Solve proportions A : B = C : D, simplify ratios to lowest terms, scale ratios up/down, and compute display aspect ratios (16:9, 4:3).</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Proportions Solver</span>
+                <span class="box-tag">Lowest Terms</span>
+                <span class="box-tag">Aspect Ratios</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math algebra" data-keywords="root calculator square root cube root radical simplification nth root" onclick="MathCalcs.openCalculator('sec-root-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h3l3 8 4-16h6"></path></svg>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span class="box-new-badge">NEW</span>
+                  <span class="box-region-badge">Radicals</span>
+                </div>
+              </div>
+              <h3 class="box-title">Root Calculator</h3>
+              <p class="box-description">Compute square roots, cube roots, and general n-th roots with automatic simplified radical form extraction (√72 = 6√2).</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Square & Cube Root</span>
+                <span class="box-tag">N-th Root Degree</span>
+                <span class="box-tag">Radical Simplification</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math theory" data-keywords="lcm calculator least common multiple lowest common multiple prime factors numbers" onclick="MathCalcs.openCalculator('sec-lcm-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span class="box-new-badge">NEW</span>
+                  <span class="box-region-badge">Number Theory</span>
+                </div>
+              </div>
+              <h3 class="box-title">Least Common Multiple (LCM)</h3>
+              <p class="box-description">Find the Least Common Multiple (LCM) across 2 or more integers with prime factorization trees and common multiples listings.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Multi-Number LCM</span>
+                <span class="box-tag">Prime Factorization</span>
+                <span class="box-tag">Multiples Table</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math theory" data-keywords="gcf calculator hcf greatest common factor divisor euclidean algorithm prime" onclick="MathCalcs.openCalculator('sec-gcf-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v12M6 12h12"></path></svg>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span class="box-new-badge">NEW</span>
+                  <span class="box-region-badge">Number Theory</span>
+                </div>
+              </div>
+              <h3 class="box-title">Greatest Common Factor (GCF / HCF)</h3>
+              <p class="box-description">Calculate Greatest Common Factor (GCF / HCF / GCD) using Euclidean division steps and prime factor intersection sets.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Euclidean Algorithm</span>
+                <span class="box-tag">Common Divisors</span>
+                <span class="box-tag">Factor Sets</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math theory" data-keywords="factor calculator all factors divisors prime factorization perfect abundant composite" onclick="MathCalcs.openCalculator('sec-factor-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span class="box-new-badge">NEW</span>
+                  <span class="box-region-badge">Divisors</span>
+                </div>
+              </div>
+              <h3 class="box-title">Factor Calculator</h3>
+              <p class="box-description">Find all integer divisors, factor pairs, prime factorizations, divisor counts, and prime vs. composite classifications.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">All Divisors</span>
+                <span class="box-tag">Factor Pairs</span>
+                <span class="box-tag">Prime Factorization</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math scientific" data-keywords="scientific notation calculator standard form engineering notation e-notation powers of ten" onclick="MathCalcs.openCalculator('sec-sci-notation-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span class="box-new-badge">NEW</span>
+                  <span class="box-region-badge">Scientific Form</span>
+                </div>
+              </div>
+              <h3 class="box-title">Scientific Notation Calculator</h3>
+              <p class="box-description">Convert decimals to standard scientific notation (a × 10ᵇ), engineering notation, E-notation, and metric SI prefixes.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Standard Form</span>
+                <span class="box-tag">Engineering Notation</span>
+                <span class="box-tag">Metric Prefixes</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+            </div>
+
+          <!-- Compact List View -->
+          <div class="topic-compact-list" style="display:none;">
+            <a class="compact-calc-link" data-calc-id="sec-pct-calc" data-math-group="math arithmetic" data-keywords="percentage percent ratio increase decrease difference discount what is x of y arithmetic formulas" onclick="MathCalcs.openCalculator('sec-pct-calc')" title="Percentage Calculator (3-in-1 Suite)">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Percentage Calculator (3-in-1 Suite)</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-gcd-calc" data-math-group="math theory" data-keywords="gcd lcm greatest common divisor least common multiple prime factorization euclidean algorithm numbers factors" onclick="MathCalcs.openCalculator('sec-gcd-calc')" title="GCD & LCM Solver">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">GCD & LCM Solver</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-sci-calc" data-math-group="math scientific" data-keywords="scientific calculator trig sin cos tan log ln sqrt radians degrees functions" onclick="MathCalcs.openCalculator('sec-sci-calc')" title="Scientific Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Scientific Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-log-calc" data-math-group="math algebra" data-keywords="log calculator logarithm natural log ln common log log10 binary log log2 base" onclick="MathCalcs.openCalculator('sec-log-calc')" title="Log Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Log Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-ratio-calc" data-math-group="math arithmetic" data-keywords="ratio calculator proportion aspect ratio 16:9 scale simplify lowest terms golden ratio" onclick="MathCalcs.openCalculator('sec-ratio-calc')" title="Ratio Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Ratio Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-root-calc" data-math-group="math algebra" data-keywords="root calculator square root cube root radical simplification nth root" onclick="MathCalcs.openCalculator('sec-root-calc')" title="Root Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Root Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-lcm-calc" data-math-group="math theory" data-keywords="lcm calculator least common multiple lowest common multiple prime factors numbers" onclick="MathCalcs.openCalculator('sec-lcm-calc')" title="Least Common Multiple (LCM)">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Least Common Multiple (LCM)</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-gcf-calc" data-math-group="math theory" data-keywords="gcf calculator hcf greatest common factor divisor euclidean algorithm prime" onclick="MathCalcs.openCalculator('sec-gcf-calc')" title="Greatest Common Factor (GCF / HCF)">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Greatest Common Factor (GCF / HCF)</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-factor-calc" data-math-group="math theory" data-keywords="factor calculator all factors divisors prime factorization perfect abundant composite" onclick="MathCalcs.openCalculator('sec-factor-calc')" title="Factor Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Factor Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-sci-notation-calc" data-math-group="math scientific" data-keywords="scientific notation calculator standard form engineering notation e-notation powers of ten" onclick="MathCalcs.openCalculator('sec-sci-notation-calc')" title="Scientific Notation Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Scientific Notation Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Topic Section: Geometry & Trigonometry Solvers -->
+        <div class="calc-topic-section" id="topic-math-geometry-trig">
+          <div class="topic-header-row">
+            <div class="topic-title-wrap">
+              <div class="topic-logo-box topic-logo-math" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21l18 0"></path>
+                  <path d="M3 21l0 -18"></path>
+                  <path d="M3 3l18 18"></path>
+                  <path d="M3 17l4 0"></path>
+                  <path d="M3 13l3 0"></path>
+                  <path d="M3 9l4 0"></path>
+                </svg>
+              </div>
+              <h3 class="topic-heading">Geometry & Trigonometry Solvers</h3>
+            </div>
+            <span class="topic-count-pill">8 Calculators</span>
+          </div>
+
+          <!-- Card Grid View -->
+          <div class="feature-big-box-grid topic-cards-grid">
+            <div class="feature-big-box" data-math-group="math geometry" data-keywords="volume 3d sphere cylinder cone cube cuboid pyramid ellipsoid cubic capacity liters gallons" onclick="MathCalcs.openCalculator('sec-volume-calc')">
+              <div class="box-icon" style="background: rgba(99, 102, 241, 0.15); color: #6366f1;">🧊</div>
+              <div class="box-content">
+                <div class="box-badge-row">
+                  <span class="box-badge" style="background: rgba(99, 102, 241, 0.2); color: #6366f1;">3D SOLIDS</span>
+                  <span class="box-formula">V = 4/3πr³, πr²h, lwh, 1/3s²h</span>
+                </div>
+                <h3 class="box-title">Volume Calculator</h3>
+                <p class="box-description">Calculates 3D cubic volume for Spheres, Cylinders, Cones, Cuboids, Pyramids, and Ellipsoids with metric and US capacity units.</p>
+                <div class="box-tags-row">
+                  <span class="box-tag">7 Solid Shapes</span>
+                  <span class="box-tag">Liters / Gallons</span>
+                  <span class="box-tag">Metric & Imperial</span>
+                </div>
+              </div>
+              <div class="box-arrow">→</div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math geometry" data-keywords="slope gradient point slope intercept rise run delta x delta y inclination grade perpendicular" onclick="MathCalcs.openCalculator('sec-slope-calc')">
+              <div class="box-icon" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">📈</div>
+              <div class="box-content">
+                <div class="box-badge-row">
+                  <span class="box-badge" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b;">COORDINATE GEOMETRY</span>
+                  <span class="box-formula">m = (y₂ - y₁) / (x₂ - x₁)</span>
+                </div>
+                <h3 class="box-title">Slope Calculator</h3>
+                <p class="box-description">Finds line slope, y-intercept, slope-intercept equation (y = mx + b), angle of inclination, grade percentage, and perpendicular slope.</p>
+                <div class="box-tags-row">
+                  <span class="box-tag">Slope-Intercept (y = mx + b)</span>
+                  <span class="box-tag">Grade % & Angle θ</span>
+                  <span class="box-tag">Perpendicular m⊥</span>
+                </div>
+              </div>
+              <div class="box-arrow">→</div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math geometry" data-keywords="area 2d rectangle circle triangle trapezoid polygon regular ellipse sector square feet acres" onclick="MathCalcs.openCalculator('sec-area-calc')">
+              <div class="box-icon" style="background: rgba(14, 165, 233, 0.15); color: #0ea5e9;">🟩</div>
+              <div class="box-content">
+                <div class="box-badge-row">
+                  <span class="box-badge" style="background: rgba(14, 165, 233, 0.2); color: #0ea5e9;">2D PLANAR</span>
+                  <span class="box-formula">A = lw, πr², 1/2bh, (a+b)h/2</span>
+                </div>
+                <h3 class="box-title">Area Calculator</h3>
+                <p class="box-description">Calculates 2D planar surface area and perimeters for Rectangles, Circles, Triangles, Trapezoids, Polygons, Ellipses, and Sectors.</p>
+                <div class="box-tags-row">
+                  <span class="box-tag">8 Planar Shapes</span>
+                  <span class="box-tag">Perimeter / Circumference</span>
+                  <span class="box-tag">Acres / Sq Ft</span>
+                </div>
+              </div>
+              <div class="box-arrow">→</div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math geometry" data-keywords="distance 2d 3d coordinates euclidean manhattan midpoint cartesian vector length" onclick="MathCalcs.openCalculator('sec-distance-calc')">
+              <div class="box-icon" style="background: rgba(236, 72, 153, 0.15); color: #ec4899;">📏</div>
+              <div class="box-content">
+                <div class="box-badge-row">
+                  <span class="box-badge" style="background: rgba(236, 72, 153, 0.2); color: #ec4899;">CARTESIAN SPACE</span>
+                  <span class="box-formula">d = √[(Δx)² + (Δy)² + (Δz)²]</span>
+                </div>
+                <h3 class="box-title">Distance Calculator</h3>
+                <p class="box-description">Computes Euclidean straight-line distance, midpoint coordinates, displacement vectors, and taxicab Manhattan distance in 2D and 3D space.</p>
+                <div class="box-tags-row">
+                  <span class="box-tag">2D Plane & 3D Space</span>
+                  <span class="box-tag">Midpoint Coordinates</span>
+                  <span class="box-tag">Manhattan Distance</span>
+                </div>
+              </div>
+              <div class="box-arrow">→</div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math geometry" data-keywords="circle radius diameter circumference area sector arc length chord segment angle" onclick="MathCalcs.openCalculator('sec-circle-calc')">
+              <div class="box-icon" style="background: rgba(168, 85, 247, 0.15); color: #a855f7;">⭕</div>
+              <div class="box-content">
+                <div class="box-badge-row">
+                  <span class="box-badge" style="background: rgba(168, 85, 247, 0.2); color: #a855f7;">CIRCULAR GEOMETRY</span>
+                  <span class="box-formula">C = 2πr | A = πr² | d = 2r</span>
+                </div>
+                <h3 class="box-title">Circle Calculator</h3>
+                <p class="box-description">Multi-way solver: enter radius, diameter, circumference, or area to solve all metrics, plus sector area, arc length, and chord length.</p>
+                <div class="box-tags-row">
+                  <span class="box-tag">Multi-way Instant Sync</span>
+                  <span class="box-tag">Sector & Arc Length</span>
+                  <span class="box-tag">Chord & Segment</span>
+                </div>
+              </div>
+              <div class="box-arrow">→</div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math geometry" data-keywords="surface area total lateral base sphere cylinder cone cube cuboid pyramid capsule" onclick="MathCalcs.openCalculator('sec-surface-area-calc')">
+              <div class="box-icon" style="background: rgba(20, 184, 166, 0.15); color: #14b8a6;">📦</div>
+              <div class="box-content">
+                <div class="box-badge-row">
+                  <span class="box-badge" style="background: rgba(20, 184, 166, 0.2); color: #14b8a6;">3D SURFACES</span>
+                  <span class="box-formula">Total Area = Lateral + Base(s)</span>
+                </div>
+                <h3 class="box-title">Surface Area Calculator</h3>
+                <p class="box-description">Determines total surface area, lateral curved area, and base areas for Spheres, Cylinders, Cones, Cuboids, Pyramids, and Capsules.</p>
+                <div class="box-tags-row">
+                  <span class="box-tag">Total & Lateral Area</span>
+                  <span class="box-tag">7 Solid Geometries</span>
+                  <span class="box-tag">Slant Height Analysis</span>
+                </div>
+              </div>
+              <div class="box-arrow">→</div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math geometry" data-keywords="pythagorean theorem pythagoras a2 b2 c2 hypotenuse legs right triangle triple primitive" onclick="MathCalcs.openCalculator('sec-pythagorean-calc')">
+              <div class="box-icon" style="background: rgba(239, 68, 68, 0.15); color: #ef4444;">🔺</div>
+              <div class="box-content">
+                <div class="box-badge-row">
+                  <span class="box-badge" style="background: rgba(239, 68, 68, 0.2); color: #ef4444;">RIGHT TRIANGLES</span>
+                  <span class="box-formula">a² + b² = c²</span>
+                </div>
+                <h3 class="box-title">Pythagorean Theorem Calculator</h3>
+                <p class="box-description">Solves for hypotenuse (c) or missing leg (a, b). Outputs exact square roots, altitude, acute angles, and detects Pythagorean triples.</p>
+                <div class="box-tags-row">
+                  <span class="box-tag">Exact Radicals & Decimals</span>
+                  <span class="box-tag">Pythagorean Triples</span>
+                  <span class="box-tag">Altitude & Acute Angles</span>
+                </div>
+              </div>
+              <div class="box-arrow">→</div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math geometry" data-keywords="right triangle trigonometry hypotenuse sine cosine tangent alpha beta altitude area perimeter" onclick="MathCalcs.openCalculator('sec-right-triangle-calc')">
+              <div class="box-icon" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6;">📐</div>
+              <div class="box-content">
+                <div class="box-badge-row">
+                  <span class="box-badge" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6;">TRIGONOMETRY</span>
+                  <span class="box-formula">sin, cos, tan, α + β = 90°</span>
+                </div>
+                <h3 class="box-title">Right Triangle Calculator</h3>
+                <p class="box-description">Solves right triangles from any 2 known values (legs, hypotenuse, or acute angles) with complete trigonometric function values.</p>
+                <div class="box-tags-row">
+                  <span class="box-tag">Trigonometric Ratios</span>
+                  <span class="box-tag">Hypotenuse & Legs</span>
+                  <span class="box-tag">Altitude to Hypotenuse</span>
+                </div>
+              </div>
+              <div class="box-arrow">→</div>
+            </div>
+          </div>
+
+          <!-- Compact List View -->
+          <div class="topic-compact-list" style="display:none;">
+            <a class="compact-calc-link" data-calc-id="sec-volume-calc" data-math-group="math geometry" data-keywords="volume 3d sphere cylinder cone cube cuboid pyramid ellipsoid cubic capacity liters gallons" onclick="MathCalcs.openCalculator('sec-volume-calc')" title="Volume Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Volume Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-slope-calc" data-math-group="math geometry" data-keywords="slope gradient point slope intercept rise run delta x delta y inclination grade perpendicular" onclick="MathCalcs.openCalculator('sec-slope-calc')" title="Slope Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Slope Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-area-calc" data-math-group="math geometry" data-keywords="area 2d rectangle circle triangle trapezoid polygon regular ellipse sector square feet acres" onclick="MathCalcs.openCalculator('sec-area-calc')" title="Area Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Area Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-distance-calc" data-math-group="math geometry" data-keywords="distance 2d 3d coordinates euclidean manhattan midpoint cartesian vector length" onclick="MathCalcs.openCalculator('sec-distance-calc')" title="Distance Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Distance Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-circle-calc" data-math-group="math geometry" data-keywords="circle radius diameter circumference area sector arc length chord segment angle" onclick="MathCalcs.openCalculator('sec-circle-calc')" title="Circle Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Circle Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-surface-area-calc" data-math-group="math geometry" data-keywords="surface area total lateral base sphere cylinder cone cube cuboid pyramid capsule" onclick="MathCalcs.openCalculator('sec-surface-area-calc')" title="Surface Area Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Surface Area Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-pythagorean-calc" data-math-group="math geometry" data-keywords="pythagorean theorem pythagoras a2 b2 c2 hypotenuse legs right triangle triple primitive" onclick="MathCalcs.openCalculator('sec-pythagorean-calc')" title="Pythagorean Theorem Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Pythagorean Theorem Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-right-triangle-calc" data-math-group="math geometry" data-keywords="right triangle trigonometry hypotenuse sine cosine tangent alpha beta altitude area perimeter" onclick="MathCalcs.openCalculator('sec-right-triangle-calc')" title="Right Triangle Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Right Triangle Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Topic Section: Computer Math & Binary -->
+        <div class="calc-topic-section" id="topic-math-computer-math">
+          <div class="topic-header-row">
+            <div class="topic-title-wrap">
+              <div class="topic-logo-box topic-logo-math" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <h3 class="topic-heading">Computer Math & Binary</h3>
+            </div>
+            <span class="topic-count-pill">2 Calculators</span>
+          </div>
+
+          <!-- Card Grid View -->
+          <div class="feature-big-box-grid topic-cards-grid">
+            <div class="feature-big-box" data-math-group="math cs" data-keywords="binary calculator base 2 bitwise and or xor not shift two complement bit logic computer science" onclick="MathCalcs.openCalculator('sec-binary-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span class="box-new-badge">NEW</span>
+                  <span class="box-region-badge">Base 2 Math</span>
+                </div>
+              </div>
+              <h3 class="box-title">Binary Calculator</h3>
+              <p class="box-description">Perform base-2 binary arithmetic (+, -, ×, ÷) and bitwise operations (AND, OR, XOR, NOT, Bit-shift) with hex and decimal sync.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Bitwise Logic</span>
+                <span class="box-tag">Hex & Decimal Sync</span>
+                <span class="box-tag">Bit Shifts</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math cs" data-keywords="hex calculator hexadecimal base 16 hex math memory addresses color codes" onclick="MathCalcs.openCalculator('sec-hex-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"></path></svg>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span class="box-new-badge">NEW</span>
+                  <span class="box-region-badge">Base 16 Math</span>
+                </div>
+              </div>
+              <h3 class="box-title">Hex Calculator</h3>
+              <p class="box-description">Hexadecimal calculator solving arithmetic and bitwise operations between base-16 values with instantaneous decimal and binary conversion.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Hex Arithmetic</span>
+                <span class="box-tag">Modulo & Logic</span>
+                <span class="box-tag">Tri-Base Display</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact List View -->
+          <div class="topic-compact-list" style="display:none;">
+            <a class="compact-calc-link" data-calc-id="sec-binary-calc" data-math-group="math cs" data-keywords="binary calculator base 2 bitwise and or xor not shift two complement bit logic computer science" onclick="MathCalcs.openCalculator('sec-binary-calc')" title="Binary Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Binary Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-hex-calc" data-math-group="math cs" data-keywords="hex calculator hexadecimal base 16 hex math memory addresses color codes" onclick="MathCalcs.openCalculator('sec-hex-calc')" title="Hex Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Hex Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Topic Section: Statistics & Analysis -->
+        <div class="calc-topic-section" id="topic-math-stats-science">
+          <div class="topic-header-row">
+            <div class="topic-title-wrap">
+              <div class="topic-logo-box topic-logo-math" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </div>
+              <h3 class="topic-heading">Statistics & Analysis</h3>
+            </div>
+            <span class="topic-count-pill">2 Calculators</span>
+          </div>
+
+          <!-- Card Grid View -->
+          <div class="feature-big-box-grid topic-cards-grid">
+            <div class="feature-big-box" data-math-group="math theory" data-keywords="statistics stats mean median mode range sum sample variance standard deviation population data analysis" onclick="MathCalcs.openCalculator('sec-stats-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                </div>
+                <span class="box-region-badge">Data Analysis</span>
+              </div>
+              <h3 class="box-title">Statistics & Data Analyzer</h3>
+              <p class="box-description">Enter comma-separated numerical datasets to calculate Mean, Median, Mode, Range, Sum, Sample Variance, and Standard Deviation.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Mean / Median / Mode</span>
+                <span class="box-tag">Sample & Population</span>
+                <span class="box-tag">Standard Deviation</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+            <div class="feature-big-box" data-math-group="math scientific" data-keywords="half life calculator radioactive decay isotope carbon 14 kinetics pharmacology elimination" onclick="MathCalcs.openCalculator('sec-half-life-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span class="box-new-badge">NEW</span>
+                  <span class="box-region-badge">Nuclear & Pharmacology</span>
+                </div>
+              </div>
+              <h3 class="box-title">Half-Life Calculator</h3>
+              <p class="box-description">Model exponential decay and solve for remaining amount, initial quantity, half-life, or elapsed time across radioactive isotopes and pharmacology.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Decay Constant λ</span>
+                <span class="box-tag">Elapsed Cycles</span>
+                <span class="box-tag">Common Presets</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact List View -->
+          <div class="topic-compact-list" style="display:none;">
+            <a class="compact-calc-link" data-calc-id="sec-stats-calc" data-math-group="math theory" data-keywords="statistics stats mean median mode range sum sample variance standard deviation population data analysis" onclick="MathCalcs.openCalculator('sec-stats-calc')" title="Statistics & Data Analyzer">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Statistics & Data Analyzer</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-half-life-calc" data-math-group="math scientific" data-keywords="half life calculator radioactive decay isotope carbon 14 kinetics pharmacology elimination" onclick="MathCalcs.openCalculator('sec-half-life-calc')" title="Half-Life Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Half-Life Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          </div>
+        </div>
+          </div>
+
+        </div> <!-- /.calc-directory-main -->
+
+      </div> <!-- /.calc-page-layout -->
+    </div>
+
+        <!-- 2. DETAIL MATH VIEW (Shown when user clicks any Big Box) -->
+        <div id="math-detail-view" style="display:none;">
+          <div class="calc-detail-header-card">
+            <div class="calc-detail-header-left">
+              <div class="calc-badge-row">
+                <span class="calc-category-badge">Math Solvers</span>
+                <span class="calc-status-dot"></span>
+                <span class="calc-instant-badge">Live Calculator</span>
+              </div>
+              <h1 class="calc-active-main-title" id="math-active-calc-title">Percentage Calculator (3-in-1 Suite)</h1>
+            </div>
+            <div class="calc-detail-header-right">
+              <div class="calc-header-action-group">
+                <button class="calc-nav-action-btn back-btn" onclick="MathCalcs.closeCalculator()" type="button" title="Back to Math Suite Catalog">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  <span>Math Suite</span>
+                </button>
+                <button class="calc-nav-action-btn directory-btn" onclick="backToZenithHub()" type="button" title="Back to All Calculators Directory">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                  <span>All Directory</span>
+                </button>
+                <button class="calc-nav-action-btn pdf-btn" onclick="CalcPdfReport.downloadCurrentPdf()" type="button" title="Download official calculation report as PDF">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <polyline points="9 15 12 18 15 15"></polyline>
+                  </svg>
+                  <span>PDF</span>
+                </button>
+                <button class="calc-nav-action-btn copy-btn" onclick="AppRouter.copyCurrentUrl()" type="button" title="Copy direct link for this calculator">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                  <span>Share</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Detail Body Layout: Left Sidebar (Desktop) / Top Switcher (Mobile) + Main Calculator Content -->
+          <div class="calc-detail-body-layout">
+            
+
+            <main class="calc-detail-main-content">
+
+
+          <!-- 1. Percentage 3-in-1 -->
+          <div class="calc-panel math-calc-unit" id="sec-pct-calc" style="display:none;">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h2 class="section-heading" style="font-size:1.65rem;">Percentage Calculator (3-in-1 Suite)</h2>
+              </div>
+          </div>
+          <div style="padding:1.5rem; display:flex; flex-direction:column; gap:1.75rem;">
+            <!-- Formula 1 -->
+            <div style="background:var(--bg-secondary); padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--card-border);">
+              <div style="font-weight:700; margin-bottom:0.75rem; color:var(--accent-secondary);">1. What is X% of Y?</div>
+              <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+                <span>What is</span>
+                <input type="number" id="pct1-p" class="form-input" style="width:90px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="15">
+                <span>% of</span>
+                <input type="number" id="pct1-y" class="form-input" style="width:110px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="280">
+                <span>=</span>
+                <span class="stat-box-val" id="res-pct-1" style="color:var(--accent-green); font-size:1.35rem;" data-copyable="true">42</span>
+              </div>
+            </div>
+
+            <!-- Formula 2 -->
+            <div style="background:var(--bg-secondary); padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--card-border);">
+              <div style="font-weight:700; margin-bottom:0.75rem; color:var(--accent-secondary);">2. X is what % of Y?</div>
+              <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+                <input type="number" id="pct2-x" class="form-input" style="width:90px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="45">
+                <span>is what % of</span>
+                <input type="number" id="pct2-y" class="form-input" style="width:110px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="180">
+                <span>=</span>
+                <span class="stat-box-val" id="res-pct-2" style="color:var(--accent-primary); font-size:1.35rem;" data-copyable="true">25%</span>
+              </div>
+            </div>
+
+            <!-- Formula 3 -->
+            <div style="background:var(--bg-secondary); padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--card-border);">
+              <div style="font-weight:700; margin-bottom:0.75rem; color:var(--accent-secondary);">3. Percentage Increase / Decrease from X to Y</div>
+              <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+                <span>Change from</span>
+                <input type="number" id="pct3-x" class="form-input" style="width:100px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="50">
+                <span>to</span>
+                <input type="number" id="pct3-y" class="form-input" style="width:100px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="75">
+                <span>=</span>
+                <span class="stat-box-val" id="res-pct-3" style="color:var(--accent-amber); font-size:1.35rem;" data-copyable="true">+50% (Increase ↗)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. GCD & LCM -->
+        <div class="calc-panel math-calc-unit" id="sec-gcd-calc" style="display:none;">
+          <div class="panel-header">
+            <h2 class="section-heading" style="font-size:1.65rem;">GCD & LCM Solver (Greatest Common Divisor & Least Common Multiple)</h2>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label>Enter Positive Integers (comma or space separated)</label>
+                <input type="text" id="gcd-input" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md); font-family:var(--font-mono);" value="24, 36, 60">
+                <span style="font-size:0.75rem; color:var(--text-muted);">Try: 12, 18, 48 or 45, 75, 120</span>
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Greatest Common Divisor (GCD)</div>
+                  <div class="stat-box-val" id="res-gcd-val" style="color:var(--accent-secondary); font-size:1.6rem;" data-copyable="true">12</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Least Common Multiple (LCM)</div>
+                  <div class="stat-box-val" id="res-lcm-val" style="color:var(--accent-green); font-size:1.6rem;" data-copyable="true">360</div>
+                </div>
+              </div>
+              <div class="step-box">
+                <strong>Prime Factorizations:</strong><br>
+                <span id="res-gcd-factors" style="font-family:var(--font-mono);">24 = 2^3 × 3<br>36 = 2^2 × 3^2<br>60 = 2^2 × 3 × 5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Statistics -->
+        <div class="calc-panel math-calc-unit" id="sec-stats-calc" style="display:none;">
+          <div class="panel-header">
+            <h2 class="section-heading" style="font-size:1.65rem;">Statistics & Data Analyzer</h2>
+          </div>
+          <div style="padding:1.5rem;">
+            <div class="form-group" style="margin-bottom:1.5rem;">
+              <label>Enter dataset numbers (separated by commas or spaces)</label>
+              <textarea id="stats-input" class="form-input" rows="3" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md); font-family:var(--font-mono); resize:none;">12, 15, 23, 23, 34, 45, 56</textarea>
+            </div>
+
+            <div class="result-stat-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:1rem;">
+              <div class="stat-box">
+                <div class="stat-box-label">Count (n)</div>
+                <div class="stat-box-val" id="res-stats-count" data-copyable="true">7</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box-label">Sum (∑x)</div>
+                <div class="stat-box-val" id="res-stats-sum" data-copyable="true">208</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box-label">Mean (Average)</div>
+                <div class="stat-box-val" id="res-stats-mean" style="color:var(--accent-primary);" data-copyable="true">29.7143</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box-label">Median</div>
+                <div class="stat-box-val" id="res-stats-median" data-copyable="true">23</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box-label">Mode</div>
+                <div class="stat-box-val" id="res-stats-mode" data-copyable="true">23</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box-label">Range</div>
+                <div class="stat-box-val" id="res-stats-range" data-copyable="true">44</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box-label">Min / Max</div>
+                <div class="stat-box-val" id="res-stats-minmax" data-copyable="true">12 / 56</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box-label">Sample Std Deviation (s)</div>
+                <div class="stat-box-val" id="res-stats-stddev" style="color:var(--accent-secondary);" data-copyable="true">16.0388</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ======================================================================
+             CALCULATOR: SCIENTIFIC CALCULATOR
+             ====================================================================== -->
+        <div class="calc-panel math-calc-unit" id="sec-sci-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Scientific Calculator (Advanced Function Evaluator)</h2>
+              <span class="panel-subtitle">Comprehensive mathematical expression evaluator: trigonometry (sin, cos, tan), hyperbolic, logarithms, roots, powers, factorials, and mathematical constants</span>
+            </div>
+            <div class="radio-pill-group">
+              <button class="radio-pill-btn sci-angle-btn active" data-angle="deg" type="button">DEG (Degrees)</button>
+              <button class="radio-pill-btn sci-angle-btn" data-angle="rad" type="button">RAD (Radians)</button>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="sci-expression">Mathematical Expression</label>
+                <div class="input-with-affix">
+                  <input type="text" id="sci-expression" class="form-input" value="sin(45) + sqrt(144) * 2^3" placeholder="e.g. sin(30) + log(100) * 2^4 - fact(5)" style="font-family:var(--font-mono); font-size:1.05rem;">
+                  <button type="button" class="affix-btn" onclick="MathCalcs.clearSciExpr()" style="background:transparent; border:none; color:var(--text-muted); cursor:pointer; font-weight:700;">CLEAR</button>
+                </div>
+              </div>
+
+              <!-- Quick Function Buttons Grid -->
+              <div style="margin-top:1rem;">
+                <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); margin-bottom:0.4rem;">QUICK FUNCTIONS & CONSTANTS:</div>
+                <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:0.4rem;">
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.appendSciExpr('sin(')">sin</button>
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.appendSciExpr('cos(')">cos</button>
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.appendSciExpr('tan(')">tan</button>
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.appendSciExpr('asin(')">sin⁻¹</button>
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.appendSciExpr('acos(')">cos⁻¹</button>
+
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.appendSciExpr('ln(')">ln</button>
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.appendSciExpr('log(')">log₁₀</button>
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.appendSciExpr('log2(')">log₂</button>
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.appendSciExpr('e')">e</button>
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.appendSciExpr('pi')">π</button>
+
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.appendSciExpr('sqrt(')">√x</button>
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.appendSciExpr('cbrt(')">∛x</button>
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.appendSciExpr('^2')">x²</button>
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.appendSciExpr('^')">xʸ</button>
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.appendSciExpr('!')">n!</button>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.25rem;">
+                <button type="button" class="btn-primary" onclick="MathCalcs.calcSci()" style="padding:0.6rem 1.5rem; font-weight:700;">Calculate Result =</button>
+                <a href="/scientific" class="box-open-btn" style="text-decoration:none; display:inline-flex; align-items:center; gap:0.35rem;">Open Full Keypad View ↗</a>
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Calculated Result</div>
+                <div class="result-value-huge" id="res-sci-val" data-copyable="true">96.7071</div>
+                <div style="margin-top:0.35rem; font-size:0.85rem; color:var(--text-secondary);" id="res-sci-alt">Scientific: 9.670711e+1 | Mode: DEG</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box" style="grid-column:span 2;">
+                  <div class="stat-box-label">Evaluation Summary</div>
+                  <div class="stat-box-val" id="res-sci-steps" style="font-size:0.9rem; line-height:1.4;">sin(45) + sqrt(144) * 2^3 = 0.7071 + 12 * 8 = 96.7071</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================================
+             CALCULATOR: BINARY CALCULATOR
+             ====================================================================== -->
+        <div class="calc-panel math-calc-unit" id="sec-binary-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Binary Calculator (Base 2 Math & Bitwise Logic)</h2>
+              <span class="panel-subtitle">Binary arithmetic (+, -, ×, ÷) and bitwise operations (AND, OR, XOR, NOT, Bit-shift) with hex, octal, and decimal representations</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="bin-val1">First Binary Value</label>
+                <input type="text" id="bin-val1" class="form-input" value="1101" placeholder="e.g. 1101 (13 in dec)" style="font-family:var(--font-mono);">
+              </div>
+
+              <div class="form-group">
+                <label for="bin-op">Operation</label>
+                <select id="bin-op" class="form-select">
+                  <option value="+" selected>+ Addition</option>
+                  <option value="-">- Subtraction</option>
+                  <option value="*">× Multiplication</option>
+                  <option value="/">÷ Division</option>
+                  <option value="AND">AND (Bitwise Conjunction)</option>
+                  <option value="OR">OR (Bitwise Disjunction)</option>
+                  <option value="XOR">XOR (Bitwise Exclusive)</option>
+                  <option value="NOT">NOT (Bitwise Inversion)</option>
+                  <option value="LSHIFT">&lt;&lt; Left Bit Shift</option>
+                  <option value="RSHIFT">&gt;&gt; Right Bit Shift</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="bin-group-v2">
+                <label for="bin-val2">Second Binary Value</label>
+                <input type="text" id="bin-val2" class="form-input" value="1011" placeholder="e.g. 1011 (11 in dec)" style="font-family:var(--font-mono);">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Binary Result (Base 2)</div>
+                <div class="result-value-huge" id="res-bin-val" data-copyable="true" style="font-family:var(--font-mono); font-size:1.8rem; word-break:break-all;">11000</div>
+                <div style="margin-top:0.35rem; font-size:0.9rem; font-weight:700; color:var(--accent-primary);" id="res-bin-dec">Decimal: 24</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Hexadecimal (Base 16)</div>
+                  <div class="stat-box-val" id="res-bin-hex" data-copyable="true">0x18</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Octal (Base 8)</div>
+                  <div class="stat-box-val" id="res-bin-oct" data-copyable="true">0o30</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================================
+             CALCULATOR: HEX CALCULATOR
+             ====================================================================== -->
+        <div class="calc-panel math-calc-unit" id="sec-hex-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Hexadecimal Calculator (Base 16 Math & Logic)</h2>
+              <span class="panel-subtitle">Hexadecimal arithmetic (+, -, ×, ÷, modulo) and bitwise operations with instantaneous decimal and binary synchronization</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="hex-val1">First Hex Value</label>
+                <input type="text" id="hex-val1" class="form-input" value="1A3F" placeholder="e.g. 1A3F" style="font-family:var(--font-mono); text-transform:uppercase;">
+              </div>
+
+              <div class="form-group">
+                <label for="hex-op">Operation</label>
+                <select id="hex-op" class="form-select">
+                  <option value="+" selected>+ Addition</option>
+                  <option value="-">- Subtraction</option>
+                  <option value="*">× Multiplication</option>
+                  <option value="/">÷ Division</option>
+                  <option value="%">% Modulo Remainder</option>
+                  <option value="AND">AND (Bitwise)</option>
+                  <option value="OR">OR (Bitwise)</option>
+                  <option value="XOR">XOR (Bitwise)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="hex-val2">Second Hex Value</label>
+                <input type="text" id="hex-val2" class="form-input" value="B4" placeholder="e.g. B4" style="font-family:var(--font-mono); text-transform:uppercase;">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Hexadecimal Result (Base 16)</div>
+                <div class="result-value-huge" id="res-hex-val" data-copyable="true" style="font-family:var(--font-mono); font-size:1.8rem;">0x1AF3</div>
+                <div style="margin-top:0.35rem; font-size:0.9rem; font-weight:700; color:var(--accent-secondary);" id="res-hex-dec">Decimal: 6,899</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box" style="grid-column:span 2;">
+                  <div class="stat-box-label">Binary Equivalent</div>
+                  <div class="stat-box-val" id="res-hex-bin" data-copyable="true" style="font-family:var(--font-mono); font-size:0.85rem; word-break:break-all;">1101011110011b</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Octal Equivalent</div>
+                  <div class="stat-box-val" id="res-hex-oct" data-copyable="true">0o15363</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================================
+             CALCULATOR: HALF-LIFE CALCULATOR
+             ====================================================================== -->
+        <div class="calc-panel math-calc-unit" id="sec-half-life-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Half-Life Calculator (Exponential Decay & Isotopes)</h2>
+              <span class="panel-subtitle">Radioactive decay, isotope dating, and pharmacokinetics: solve remaining quantity, half-life duration, elapsed time, and decay constant λ</span>
+            </div>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button class="radio-pill-btn" onclick="MathCalcs.setHalfLifePreset(100, 5730, 11460)" type="button">Carbon-14 (5,730y)</button>
+              <button class="radio-pill-btn" onclick="MathCalcs.setHalfLifePreset(100, 8.02, 16.04)" type="button">Iodine-131 (8.02d)</button>
+              <button class="radio-pill-btn" onclick="MathCalcs.setHalfLifePreset(100, 5.0, 15.0)" type="button">Caffeine (5.0h)</button>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="hl-initial">Initial Quantity (N₀)</label>
+                <input type="number" id="hl-initial" class="form-input" value="100" min="0" step="any">
+              </div>
+              <div class="form-group">
+                <label for="hl-halflife">Half-Life Period (t½)</label>
+                <input type="number" id="hl-halflife" class="form-input" value="5730" min="0.0001" step="any">
+              </div>
+              <div class="form-group">
+                <label for="hl-time">Elapsed Time (t)</label>
+                <input type="number" id="hl-time" class="form-input" value="11460" min="0" step="any">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Remaining Amount (N)</div>
+                <div class="result-value-huge" id="res-hl-remaining" data-copyable="true">25.0000</div>
+                <div style="margin-top:0.35rem; font-size:0.85rem; color:#10b981; font-weight:700;" id="res-hl-pct">25.00% remaining</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Decayed Quantity</div>
+                  <div class="stat-box-val" id="res-hl-decayed" data-copyable="true">Decayed: 75.0000 (75.00%)</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Elapsed Half-Lives</div>
+                  <div class="stat-box-val" id="res-hl-cycles" data-copyable="true">2.00 half-lives</div>
+                </div>
+                <div class="stat-box" style="grid-column:span 2;">
+                  <div class="stat-box-label">Decay Constant (λ)</div>
+                  <div class="stat-box-val" id="res-hl-lambda" style="font-size:0.9rem;">λ = ln(2)/t½ = 1.2097e-4 time⁻¹</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================================
+             CALCULATOR: LOG CALCULATOR
+             ====================================================================== -->
+        <div class="calc-panel math-calc-unit" id="sec-log-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Logarithm Calculator (Natural, Common & Custom Base)</h2>
+              <span class="panel-subtitle">Evaluate natural logarithms ($ln x$), common logarithms ($log_{10} x$), binary logarithms ($log_2 x$), and arbitrary base change-of-base rules</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="log-x">Number / Argument (x)</label>
+                <input type="number" id="log-x" class="form-input" value="1000" min="0.0001" step="any">
+              </div>
+
+              <div class="form-group">
+                <label for="log-base-type">Logarithm Base</label>
+                <select id="log-base-type" class="form-select">
+                  <option value="10" selected>Common Logarithm (Base 10: log₁₀)</option>
+                  <option value="e">Natural Logarithm (Base e: ln)</option>
+                  <option value="2">Binary Logarithm (Base 2: log₂)</option>
+                  <option value="custom">Custom Arbitrary Base (b)</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="log-custom-wrap" style="display:none;">
+                <label for="log-custom-base">Custom Base Value (b)</label>
+                <input type="number" id="log-custom-base" class="form-input" value="3" min="0.0001" step="any">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Logarithm Result</div>
+                <div class="result-value-huge" id="res-log-val" data-copyable="true">3.000000</div>
+                <div style="margin-top:0.35rem; font-size:0.85rem; color:var(--text-secondary);" id="res-log-verify">Verification: 10^3 = 1,000</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Common Log (log₁₀)</div>
+                  <div class="stat-box-val" id="res-log-10" data-copyable="true">log₁₀(1000) = 3.0000</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Natural Log (ln)</div>
+                  <div class="stat-box-val" id="res-log-ln" data-copyable="true">ln(1000) = 6.9078</div>
+                </div>
+                <div class="stat-box" style="grid-column:span 2;">
+                  <div class="stat-box-label">Binary Log (log₂)</div>
+                  <div class="stat-box-val" id="res-log-2" data-copyable="true">log₂(1000) = 9.9658</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================================
+             CALCULATOR: RATIO CALCULATOR
+             ====================================================================== -->
+        <div class="calc-panel math-calc-unit" id="sec-ratio-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Ratio & Proportion Calculator</h2>
+              <span class="panel-subtitle">Solve equivalent proportions $A : B = C : D$, simplify ratios to irreducible lowest terms, scale dimensions, and analyze aspect ratios</span>
+            </div>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button class="radio-pill-btn" onclick="MathCalcs.setRatioPreset(16, 9, 1920)" type="button">16:9 (1080p)</button>
+              <button class="radio-pill-btn" onclick="MathCalcs.setRatioPreset(4, 3, 1024)" type="button">4:3 (SD)</button>
+              <button class="radio-pill-btn" onclick="MathCalcs.setRatioPreset(1, 1.618, 100)" type="button">Golden Ratio φ</button>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div style="font-weight:700; margin-bottom:0.4rem; color:var(--text-primary);">Proportion Equation: A : B = C : D</div>
+              <div style="display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; align-items:center; gap:0.4rem;">
+                <input type="number" id="ratio-a" class="form-input" value="16" placeholder="A">
+                <span style="font-weight:700;">:</span>
+                <input type="number" id="ratio-b" class="form-input" value="9" placeholder="B">
+                <span style="font-weight:700;">=</span>
+                <input type="number" id="ratio-c" class="form-input" value="1920" placeholder="C">
+                <span style="font-weight:700;">:</span>
+                <span style="font-weight:700; color:#3b82f6;">D (Solved)</span>
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Solved Value (D)</div>
+                <div class="result-value-huge" id="res-ratio-d" data-copyable="true">1080.00</div>
+                <div style="margin-top:0.35rem; font-size:0.85rem; color:var(--text-secondary);" id="res-ratio-proportion">16 : 9 = 1920 : 1080</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Simplified Lowest Ratio</div>
+                  <div class="stat-box-val" id="res-ratio-simple" data-copyable="true">16 : 9</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Unit Ratio</div>
+                  <div class="stat-box-val" id="res-ratio-unit" data-copyable="true">1 : 0.5625</div>
+                </div>
+                <div class="stat-box" style="grid-column:span 2;">
+                  <div class="stat-box-label">Decimal Ratio Quotient (A / B)</div>
+                  <div class="stat-box-val" id="res-ratio-decimal" data-copyable="true">1.7778</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================================
+             CALCULATOR: ROOT CALCULATOR
+             ====================================================================== -->
+        <div class="calc-panel math-calc-unit" id="sec-root-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Root & Radical Calculator</h2>
+              <span class="panel-subtitle">Compute square roots, cube roots, and general $n$-th degree roots with automatic simplified radical form extraction</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="root-x">Radicand (Number Inside Root, x)</label>
+                <input type="number" id="root-x" class="form-input" value="72" step="any">
+              </div>
+              <div class="form-group">
+                <label for="root-n">Root Degree (n)</label>
+                <input type="number" id="root-n" class="form-input" value="2" min="1" max="100" step="1">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Calculated Root Value</div>
+                <div class="result-value-huge" id="res-root-val" data-copyable="true">8.485281</div>
+                <div style="margin-top:0.35rem; font-size:0.9rem; font-weight:700; color:var(--accent-secondary);" id="res-root-simple">6√2</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Square Root (√x)</div>
+                  <div class="stat-box-val" id="res-root-square" data-copyable="true">8.4853</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Cube Root (∛x)</div>
+                  <div class="stat-box-val" id="res-root-cube" data-copyable="true">4.1602</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================================
+             CALCULATOR: LEAST COMMON MULTIPLE (LCM)
+             ====================================================================== -->
+        <div class="calc-panel math-calc-unit" id="sec-lcm-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Least Common Multiple (LCM) Calculator</h2>
+              <span class="panel-subtitle">Find the smallest positive integer divisible by all numbers in a set, with prime factorization powers and common multiples listing</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="lcm-input">Enter Integers (comma or space separated)</label>
+                <input type="text" id="lcm-input" class="form-input" value="12, 18, 30" placeholder="e.g. 12, 18, 30">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Least Common Multiple (LCM)</div>
+                <div class="result-value-huge" id="res-lcm-main" data-copyable="true">180</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box" style="grid-column:span 2;">
+                  <div class="stat-box-label">Prime Factorization Breakdown</div>
+                  <div class="stat-box-val" id="res-lcm-factors" style="font-size:0.85rem; line-height:1.4;">12 = 2^2 × 3 | 18 = 2 × 3^2 | 30 = 2 × 3 × 5</div>
+                </div>
+                <div class="stat-box" style="grid-column:span 2;">
+                  <div class="stat-box-label">First 5 Common Multiples</div>
+                  <div class="stat-box-val" id="res-lcm-multiples" data-copyable="true" style="font-size:0.85rem;">180, 360, 540, 720, 900</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================================
+             CALCULATOR: GREATEST COMMON FACTOR (GCF)
+             ====================================================================== -->
+        <div class="calc-panel math-calc-unit" id="sec-gcf-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Greatest Common Factor (GCF / HCF / GCD) Calculator</h2>
+              <span class="panel-subtitle">Compute the greatest shared factor of multiple integers using Euclidean division steps and prime factor intersection</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="gcf-input">Enter Integers (comma or space separated)</label>
+                <input type="text" id="gcf-input" class="form-input" value="48, 72, 120" placeholder="e.g. 48, 72, 120">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Greatest Common Factor (GCF)</div>
+                <div class="result-value-huge" id="res-gcf-main" data-copyable="true">24</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box" style="grid-column:span 2;">
+                  <div class="stat-box-label">All Shared Common Divisors</div>
+                  <div class="stat-box-val" id="res-gcf-divisors" data-copyable="true" style="font-size:0.85rem;">1, 2, 3, 4, 6, 8, 12, 24</div>
+                </div>
+                <div class="stat-box" style="grid-column:span 2;">
+                  <div class="stat-box-label">Prime Factorizations</div>
+                  <div class="stat-box-val" id="res-gcf-factors" style="font-size:0.85rem;">48 = 2^4 × 3 | 72 = 2^3 × 3^2 | 120 = 2^3 × 3 × 5</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================================
+             CALCULATOR: FACTOR CALCULATOR
+             ====================================================================== -->
+        <div class="calc-panel math-calc-unit" id="sec-factor-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Factor Calculator (All Divisors & Properties)</h2>
+              <span class="panel-subtitle">Find all integer divisors, factor pairs, prime factor trees, total divisor count, and prime vs. composite classifications</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="factor-n">Integer to Factorize (N)</label>
+                <input type="number" id="factor-n" class="form-input" value="72" min="1" max="1000000000">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Number Classification</div>
+                <div class="result-value-huge" id="res-factor-type" style="font-size:1.4rem;" data-copyable="true">Composite (Abundant)</div>
+                <div style="margin-top:0.35rem; font-size:0.85rem; color:var(--text-secondary);" id="res-factor-count">12 total divisors</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box" style="grid-column:span 2;">
+                  <div class="stat-box-label">All Positive Divisors</div>
+                  <div class="stat-box-val" id="res-factor-main" data-copyable="true" style="font-size:0.85rem; line-height:1.4;">1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72</div>
+                </div>
+                <div class="stat-box" style="grid-column:span 2;">
+                  <div class="stat-box-label">Factor Multiplication Pairs</div>
+                  <div class="stat-box-val" id="res-factor-pairs" style="font-size:0.85rem;">(1 × 72), (2 × 36), (3 × 24), (4 × 18), (6 × 12), (8 × 9)</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Prime Factorization</div>
+                  <div class="stat-box-val" id="res-factor-prime" data-copyable="true">2^3 × 3^2</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Sum of Divisors σ(N)</div>
+                  <div class="stat-box-val" id="res-factor-sum" data-copyable="true">195</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================================
+             CALCULATOR: SCIENTIFIC NOTATION CALCULATOR
+             ====================================================================== -->
+        <div class="calc-panel math-calc-unit" id="sec-sci-notation-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Scientific Notation Calculator</h2>
+              <span class="panel-subtitle">Convert decimal numbers to standard scientific notation (<em>a</em> &times; 10<sup>b</sup>), engineering notation, E-notation, and metric SI prefixes</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="scin-val">Enter Decimal or Scientific Number</label>
+                <input type="text" id="scin-val" class="form-input" value="1234500" placeholder="e.g. 1234500 or 4.5e-6">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Standard Scientific Notation</div>
+                <div class="result-value-huge" id="res-scin-main" data-copyable="true">1.2345 × 10⁶</div>
+                <div style="margin-top:0.35rem; font-size:0.85rem; color:var(--text-secondary);" id="res-scin-standard">1,234,500</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">E-Notation</div>
+                  <div class="stat-box-val" id="res-scin-e" data-copyable="true">1.2345e+6</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Engineering Notation (10³ⁿ)</div>
+                  <div class="stat-box-val" id="res-scin-eng" data-copyable="true">1.2345 × 10⁶</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 22. VOLUME CALCULATOR UNIT -->
+        <div class="calc-panel math-calc-unit" id="sec-volume-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">🧊 Volume Calculator (3D Solid Solids &amp; Capacity)</h2>
+              <span class="panel-subtitle">Calculate cubic volume and capacity (liters, gallons, ft³, cm³) for sphere, cylinder, cone, cuboid, cube, pyramid, and ellipsoid.</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="vol-shape">Select 3D Shape</label>
+                <select id="vol-shape" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" onchange="MathCalcs.updateVolumeFields()">
+                  <option value="sphere">Sphere (4/3 π r³)</option>
+                  <option value="cylinder">Cylinder (π r² h)</option>
+                  <option value="cone">Cone (1/3 π r² h)</option>
+                  <option value="cuboid">Rectangular Prism / Cuboid (l × w × h)</option>
+                  <option value="cube">Cube (s³)</option>
+                  <option value="pyramid">Regular Square Pyramid (1/3 s² h)</option>
+                  <option value="ellipsoid">Ellipsoid (4/3 π a b c)</option>
+                  <option value="capsule">Capsule (π r² h + 4/3 π r³)</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="vol-wrap-1">
+                <label id="vol-label-1" for="vol-p1">Radius (r)</label>
+                <input type="number" id="vol-p1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="3" step="any" min="0.0001" oninput="MathCalcs.calcVolume()">
+              </div>
+              <div class="form-group" id="vol-wrap-2" style="display:none;">
+                <label id="vol-label-2" for="vol-p2">Height (h)</label>
+                <input type="number" id="vol-p2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="5" step="any" min="0.0001" oninput="MathCalcs.calcVolume()">
+              </div>
+              <div class="form-group" id="vol-wrap-3" style="display:none;">
+                <label id="vol-label-3" for="vol-p3">Depth / Height</label>
+                <input type="number" id="vol-p3" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="4" step="any" min="0.0001" oninput="MathCalcs.calcVolume()">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="equation-preview-box" id="vol-formula-banner">V = 4/3 × π × r³</div>
+              <div class="result-card-primary">
+                <div class="result-label">Total 3D Volume (V)</div>
+                <div class="result-value-huge" id="res-vol-value" data-copyable="true">113.0973</div>
+              </div>
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Liters (L)</div>
+                  <div class="stat-box-val" id="res-vol-liters" data-copyable="true">113,097.34 L</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">US Liquid Gallons</div>
+                  <div class="stat-box-val" id="res-vol-gallons" data-copyable="true">29,877.10 gal</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Cubic Centimeters (cm³)</div>
+                  <div class="stat-box-val" id="res-vol-cm3" data-copyable="true">113,097,336 cm³</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Cubic Feet (ft³)</div>
+                  <div class="stat-box-val" id="res-vol-ft3" data-copyable="true">3,993.99 ft³</div>
+                </div>
+              </div>
+              <div class="step-box" id="vol-step-box">Computed cubic capacity with standard metric and imperial liquid conversions.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 23. SLOPE CALCULATOR UNIT -->
+        <div class="calc-panel math-calc-unit" id="sec-slope-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">📈 Slope Calculator (Gradient, Line Equations &amp; Angle)</h2>
+              <span class="panel-subtitle">Find the slope (m = Δy/Δx), slope-intercept form (y = mx + b), standard form (Ax + By = C), angle of inclination, and perpendicular gradient.</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="calc-inputs-grid-2">
+                <div class="form-group">
+                  <label for="slope-x1">Point 1: x₁</label>
+                  <input type="number" id="slope-x1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="1" step="any" oninput="MathCalcs.calcSlope()">
+                </div>
+                <div class="form-group">
+                  <label for="slope-y1">Point 1: y₁</label>
+                  <input type="number" id="slope-y1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="2" step="any" oninput="MathCalcs.calcSlope()">
+                </div>
+              </div>
+              <div class="calc-inputs-grid-2">
+                <div class="form-group">
+                  <label for="slope-x2">Point 2: x₂</label>
+                  <input type="number" id="slope-x2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="4" step="any" oninput="MathCalcs.calcSlope()">
+                </div>
+                <div class="form-group">
+                  <label for="slope-y2">Point 2: y₂</label>
+                  <input type="number" id="slope-y2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="8" step="any" oninput="MathCalcs.calcSlope()">
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="equation-preview-box" id="slope-banner">y = 2.0000x</div>
+              <div class="result-card-primary">
+                <div class="result-label">Slope (m = Δy / Δx)</div>
+                <div class="result-value-huge" id="res-slope-m" data-copyable="true">2.0000 (6/3)</div>
+              </div>
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Slope-Intercept Form</div>
+                  <div class="stat-box-val" id="res-slope-eq" data-copyable="true">y = 2.0000x</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Standard Form (Ax+By=C)</div>
+                  <div class="stat-box-val" id="res-slope-standard" data-copyable="true">2x - y = 0</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Angle of Inclination (θ)</div>
+                  <div class="stat-box-val" id="res-slope-angle" data-copyable="true">63.43°</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Percentage Grade (%)</div>
+                  <div class="stat-box-val" id="res-slope-grade" data-copyable="true">200.00%</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Perpendicular Slope (m⊥)</div>
+                  <div class="stat-box-val" id="res-slope-perp" data-copyable="true">-0.5000</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Distance &amp; Midpoint</div>
+                  <div class="stat-box-val" id="res-slope-dist" style="font-size:0.95rem;" data-copyable="true">d = 6.7082 | M(2.5, 5.0)</div>
+                </div>
+              </div>
+              <div class="step-box" id="slope-step-box">Linear gradient and Cartesian line equations calculated from coordinate endpoints.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 24. AREA CALCULATOR UNIT -->
+        <div class="calc-panel math-calc-unit" id="sec-area-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">🟩 Area Calculator (2D Planar Shapes &amp; Conversions)</h2>
+              <span class="panel-subtitle">Calculate 2D planar area and perimeter with square foot, acre, and metric unit conversions for 9 geometric shapes.</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="area-shape">Select 2D Shape</label>
+                <select id="area-shape" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" onchange="MathCalcs.updateAreaFields()">
+                  <option value="rectangle">Rectangle (l × w)</option>
+                  <option value="square">Square (s²)</option>
+                  <option value="circle">Circle (π r²)</option>
+                  <option value="triangle">Triangle (1/2 b h)</option>
+                  <option value="trapezoid">Trapezoid (1/2(a+b)h)</option>
+                  <option value="parallelogram">Parallelogram (b × h)</option>
+                  <option value="ellipse">Ellipse (π a b)</option>
+                  <option value="polygon">Regular Polygon (n sides)</option>
+                  <option value="sector">Circle Sector (θ/360 × πr²)</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="area-wrap-1">
+                <label id="area-label-1" for="area-p1">Length (l)</label>
+                <input type="number" id="area-p1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="5" step="any" min="0.0001" oninput="MathCalcs.calcArea()">
+              </div>
+              <div class="form-group" id="area-wrap-2">
+                <label id="area-label-2" for="area-p2">Width (w)</label>
+                <input type="number" id="area-p2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="10" step="any" min="0.0001" oninput="MathCalcs.calcArea()">
+              </div>
+              <div class="form-group" id="area-wrap-3" style="display:none;">
+                <label id="area-label-3" for="area-p3">Height (h)</label>
+                <input type="number" id="area-p3" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="4" step="any" min="0.0001" oninput="MathCalcs.calcArea()">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="equation-preview-box" id="area-formula-banner">Area = l × w = 5 × 10 = 50.0000</div>
+              <div class="result-card-primary">
+                <div class="result-label">Total 2D Area</div>
+                <div class="result-value-huge" id="res-area-val" data-copyable="true">50.0000</div>
+              </div>
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Perimeter / Boundary</div>
+                  <div class="stat-box-val" id="res-area-perim" data-copyable="true">30.0000</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Square Feet (ft²)</div>
+                  <div class="stat-box-val" id="res-area-ft2" data-copyable="true">538.20 ft²</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Acres</div>
+                  <div class="stat-box-val" id="res-area-acres" data-copyable="true">0.0124 acres</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Square Meters (m²)</div>
+                  <div class="stat-box-val" id="res-area-m2" data-copyable="true">50.0000 m²</div>
+                </div>
+              </div>
+              <div class="step-box" id="area-step-box">2D geometric planar surface calculated with exact perimeter and area conversions.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 25. DISTANCE CALCULATOR UNIT -->
+        <div class="calc-panel math-calc-unit" id="sec-distance-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">📏 Distance Calculator (2D &amp; 3D Euclidean &amp; Vector Metrics)</h2>
+              <span class="panel-subtitle">Calculate Euclidean straight-line distance, midpoint coordinates, displacement vectors, and taxicab Manhattan distance.</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="dist-dim">Space Dimension</label>
+                <select id="dist-dim" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" onchange="MathCalcs.updateDistanceDim()">
+                  <option value="2d">2D Cartesian Plane (x, y)</option>
+                  <option value="3d">3D Cartesian Space (x, y, z)</option>
+                </select>
+              </div>
+
+              <div class="calc-inputs-grid-2">
+                <div class="form-group">
+                  <label for="dist-x1">Point 1: x₁</label>
+                  <input type="number" id="dist-x1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="0" step="any" oninput="MathCalcs.calcDistance()">
+                </div>
+                <div class="form-group">
+                  <label for="dist-y1">Point 1: y₁</label>
+                  <input type="number" id="dist-y1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="0" step="any" oninput="MathCalcs.calcDistance()">
+                </div>
+              </div>
+              <div class="form-group" id="dist-wrap-z1" style="display:none;">
+                <label for="dist-z1">Point 1: z₁</label>
+                <input type="number" id="dist-z1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="0" step="any" oninput="MathCalcs.calcDistance()">
+              </div>
+
+              <div class="calc-inputs-grid-2">
+                <div class="form-group">
+                  <label for="dist-x2">Point 2: x₂</label>
+                  <input type="number" id="dist-x2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="3" step="any" oninput="MathCalcs.calcDistance()">
+                </div>
+                <div class="form-group">
+                  <label for="dist-y2">Point 2: y₂</label>
+                  <input type="number" id="dist-y2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="4" step="any" oninput="MathCalcs.calcDistance()">
+                </div>
+              </div>
+              <div class="form-group" id="dist-wrap-z2" style="display:none;">
+                <label for="dist-z2">Point 2: z₂</label>
+                <input type="number" id="dist-z2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="0" step="any" oninput="MathCalcs.calcDistance()">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="equation-preview-box" id="dist-formula-banner">d = √[(x₂ - x₁)² + (y₂ - y₁)²] = 5.0000</div>
+              <div class="result-card-primary">
+                <div class="result-label">Euclidean Distance (d)</div>
+                <div class="result-value-huge" id="res-dist-val" data-copyable="true">5.0000</div>
+              </div>
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Midpoint Coordinates (M)</div>
+                  <div class="stat-box-val" id="res-dist-mid" data-copyable="true">(1.50, 2.00)</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Displacement Vector (Δ)</div>
+                  <div class="stat-box-val" id="res-dist-vec" data-copyable="true">⟨3.00, 4.00⟩</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Manhattan Distance (L₁)</div>
+                  <div class="stat-box-val" id="res-dist-manhattan" data-copyable="true">7.00</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Chebyshev Distance (L∞)</div>
+                  <div class="stat-box-val" id="res-dist-chebyshev" data-copyable="true">4.00</div>
+                </div>
+              </div>
+              <div class="step-box" id="dist-step-box">Cartesian vector displacement and straight-line coordinate metric solved.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 26. CIRCLE CALCULATOR UNIT -->
+        <div class="calc-panel math-calc-unit" id="sec-circle-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">⭕ Circle Calculator (Radius, Diameter, Circumference &amp; Sector)</h2>
+              <span class="panel-subtitle">Comprehensive circular solver: input radius, diameter, circumference, or area to update all metrics, plus sector &amp; arc calculations.</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="circ-mode">Given Known Metric</label>
+                <select id="circ-mode" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" onchange="MathCalcs.syncCircleInput()">
+                  <option value="r">Radius (r)</option>
+                  <option value="d">Diameter (d)</option>
+                  <option value="c">Circumference (C)</option>
+                  <option value="a">Area (A)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label id="circ-input-label" for="circ-input-val">Radius (r)</label>
+                <input type="number" id="circ-input-val" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="5" step="any" min="0.0001" oninput="MathCalcs.calcCircleUnified()">
+              </div>
+
+              <div class="form-group">
+                <label for="circ-theta">Central Angle θ (degrees, 0° - 360°)</label>
+                <input type="number" id="circ-theta" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="60" step="any" min="0.01" max="360" oninput="MathCalcs.calcCircleUnified()">
+              </div>
+
+              <!-- Hidden inputs for backward compatibility -->
+              <div style="display:none;">
+                <input type="hidden" id="circ-r" value="5">
+                <input type="hidden" id="circ-d" value="10">
+                <input type="hidden" id="circ-c" value="31.4159">
+                <input type="hidden" id="circ-a" value="78.5398">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="equation-preview-box" id="circ-formula-banner">d = 2r = 10.0000 | C = 2πr = 31.4159 | A = πr² = 78.5398</div>
+              <div class="result-card-primary">
+                <div class="result-label">Circle Area (A)</div>
+                <div class="result-value-huge" id="res-circ-a" data-copyable="true">78.5398</div>
+              </div>
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Circumference (C)</div>
+                  <div class="stat-box-val" id="res-circ-c" data-copyable="true">31.4159</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Radius &amp; Diameter</div>
+                  <div class="stat-box-val" id="res-circ-r" data-copyable="true">r = 5.000, d = 10.000</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Arc Length (L at θ)</div>
+                  <div class="stat-box-val" id="res-circ-arc" data-copyable="true">5.2360 (at θ = 60°)</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Sector Area (at θ)</div>
+                  <div class="stat-box-val" id="res-circ-sec" data-copyable="true">13.0900 (at θ = 60°)</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Chord Length</div>
+                  <div class="stat-box-val" id="res-circ-chord" data-copyable="true">5.0000</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Segment Area</div>
+                  <div class="stat-box-val" id="res-circ-seg" data-copyable="true">2.2649</div>
+                </div>
+              </div>
+              <div class="step-box" id="circ-step-box">Exact circular equations and trigonometric chord/sector integrations applied.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 27. SURFACE AREA CALCULATOR UNIT -->
+        <div class="calc-panel math-calc-unit" id="sec-surface-area-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">📦 Surface Area Calculator (Total, Lateral &amp; Base Areas)</h2>
+              <span class="panel-subtitle">Calculate total, lateral (curved), and base surface areas for 7 three-dimensional solid shapes with formula breakdowns.</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="sa-shape">Select 3D Solid</label>
+                <select id="sa-shape" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" onchange="MathCalcs.updateSurfaceAreaFields()">
+                  <option value="sphere">Sphere (4πr²)</option>
+                  <option value="cylinder">Cylinder (2πrh + 2πr²)</option>
+                  <option value="cone">Cone (πrs + πr²)</option>
+                  <option value="cube">Cube (6s²)</option>
+                  <option value="cuboid">Rectangular Prism / Cuboid (2lw + 2lh + 2wh)</option>
+                  <option value="pyramid">Square Pyramid (s² + 2s·slant)</option>
+                  <option value="capsule">Capsule (2πrh + 4πr²)</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="sa-wrap-1">
+                <label id="sa-label-1" for="sa-p1">Radius (r)</label>
+                <input type="number" id="sa-p1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="3" step="any" min="0.0001" oninput="MathCalcs.calcSurfaceArea()">
+              </div>
+              <div class="form-group" id="sa-wrap-2" style="display:none;">
+                <label id="sa-label-2" for="sa-p2">Height (h)</label>
+                <input type="number" id="sa-p2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="7" step="any" min="0.0001" oninput="MathCalcs.calcSurfaceArea()">
+              </div>
+              <div class="form-group" id="sa-wrap-3" style="display:none;">
+                <label id="sa-label-3" for="sa-p3">Depth / Height</label>
+                <input type="number" id="sa-p3" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="4" step="any" min="0.0001" oninput="MathCalcs.calcSurfaceArea()">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="equation-preview-box" id="sa-formula-banner">Total Area = 4πr² = 4 × π × 3² = 113.0973</div>
+              <div class="result-card-primary">
+                <div class="result-label">Total Surface Area (A_total)</div>
+                <div class="result-value-huge" id="res-sa-total" data-copyable="true">113.0973</div>
+              </div>
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Lateral / Curved Area</div>
+                  <div class="stat-box-val" id="res-sa-lateral" data-copyable="true">113.0973</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Base(s) Surface Area</div>
+                  <div class="stat-box-val" id="res-sa-base" data-copyable="true">0.0000</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Slant Height / Feature</div>
+                  <div class="stat-box-val" id="res-sa-slant" data-copyable="true">N/A</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Surface-to-Volume (A/V)</div>
+                  <div class="stat-box-val" id="res-sa-ratio" data-copyable="true">1.0000</div>
+                </div>
+              </div>
+              <div class="step-box" id="sa-step-box">Three-dimensional boundary area separated into lateral surface and base facets.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 28. PYTHAGOREAN THEOREM CALCULATOR UNIT -->
+        <div class="calc-panel math-calc-unit" id="sec-pythagorean-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">🔺 Pythagorean Theorem Calculator (a² + b² = c²)</h2>
+              <span class="panel-subtitle">Solve a² + b² = c² for legs or hypotenuse with exact simplified radicals, altitudes, area, and Pythagorean triple detection.</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="pyth-solve-mode">Solve For</label>
+                <select id="pyth-solve-mode" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" onchange="MathCalcs.updatePythagoreanMode()">
+                  <option value="c">Solve for Hypotenuse c (given legs a &amp; b)</option>
+                  <option value="a">Solve for Leg a (given leg b &amp; hypotenuse c)</option>
+                  <option value="b">Solve for Leg b (given leg a &amp; hypotenuse c)</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="pyth-wrap-a">
+                <label id="pyth-label-a" for="pyth-a">Leg a</label>
+                <input type="number" id="pyth-a" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="6" step="any" min="0.0001" oninput="MathCalcs.calcPythagorean()">
+              </div>
+              <div class="form-group" id="pyth-wrap-b">
+                <label id="pyth-label-b" for="pyth-b">Leg b</label>
+                <input type="number" id="pyth-b" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="8" step="any" min="0.0001" oninput="MathCalcs.calcPythagorean()">
+              </div>
+              <div class="form-group" id="pyth-wrap-c">
+                <label id="pyth-label-c" for="pyth-c">Hypotenuse c</label>
+                <input type="number" id="pyth-c" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="10" step="any" min="0.0001" disabled oninput="MathCalcs.calcPythagorean()">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="equation-preview-box" id="pyth-formula-banner">c = √(a² + b²) = √(6² + 8²) = 10</div>
+              <div class="result-card-primary">
+                <div class="result-label" id="res-pyth-label">Solved Hypotenuse (c)</div>
+                <div class="result-value-huge" id="res-pyth-hyp" data-copyable="true">10.0000 (Exact: 10)</div>
+              </div>
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Triangle Area (1/2 ab)</div>
+                  <div class="stat-box-val" id="res-pyth-area" data-copyable="true">24.0000</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Perimeter (a + b + c)</div>
+                  <div class="stat-box-val" id="res-pyth-perim" data-copyable="true">24.0000</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Altitude to Hypotenuse</div>
+                  <div class="stat-box-val" id="res-pyth-alt" data-copyable="true">4.8000</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Acute Angles (∠A, ∠B)</div>
+                  <div class="stat-box-val" id="res-pyth-angles" data-copyable="true">36.87°, 53.13°</div>
+                </div>
+                <div class="stat-box" style="grid-column: span 2;">
+                  <div class="stat-box-label">Pythagorean Triple Verification</div>
+                  <div class="stat-box-val" id="res-pyth-triple" style="font-size:0.95rem;" data-copyable="true">✅ Yes, (6, 8, 10) is a Pythagorean Triple!</div>
+                </div>
+              </div>
+              <div class="step-box" id="pyth-step-box">Exact radical reduction and hypotenuse geometry solved.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 29. RIGHT TRIANGLE CALCULATOR UNIT -->
+        <div class="calc-panel math-calc-unit" id="sec-right-triangle-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">📐 Right Triangle Calculator (Trigonometric &amp; Geometric Solver)</h2>
+              <span class="panel-subtitle">Solve any right triangle from 2 known values (legs, hypotenuse, or acute angles) with full trigonometric ratios.</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="rt-mode">Given Known Values</label>
+                <select id="rt-mode" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" onchange="MathCalcs.updateRightTriangleMode()">
+                  <option value="two_legs">Two Legs (a &amp; b)</option>
+                  <option value="leg_hyp">Leg a &amp; Hypotenuse c</option>
+                  <option value="leg_angle">Leg a &amp; Acute Angle α</option>
+                  <option value="hyp_angle">Hypotenuse c &amp; Acute Angle α</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label id="rt-label-1" for="rt-p1">Leg a</label>
+                <input type="number" id="rt-p1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="5" step="any" min="0.0001" oninput="MathCalcs.calcRightTriangle()">
+              </div>
+              <div class="form-group">
+                <label id="rt-label-2" for="rt-p2">Leg b</label>
+                <input type="number" id="rt-p2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="12" step="any" min="0.0001" oninput="MathCalcs.calcRightTriangle()">
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="equation-preview-box" id="rt-formula-banner">c = √(5² + 12²) = 13.0000 | α = 22.62° | β = 67.38°</div>
+              <div class="result-card-primary">
+                <div class="result-label">Sides (a, b, c)</div>
+                <div class="result-value-huge" id="res-rt-sides" data-copyable="true">a = 5.00, b = 12.00, c = 13.00</div>
+              </div>
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Angles (α, β, γ = 90°)</div>
+                  <div class="stat-box-val" id="res-rt-angles" data-copyable="true">α = 22.62°, β = 67.38°</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Triangle Area (1/2 ab)</div>
+                  <div class="stat-box-val" id="res-rt-area" data-copyable="true">30.0000</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Perimeter (a + b + c)</div>
+                  <div class="stat-box-val" id="res-rt-perim" data-copyable="true">30.0000</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Altitude to Hypotenuse</div>
+                  <div class="stat-box-val" id="res-rt-alt" data-copyable="true">4.6154</div>
+                </div>
+                <div class="stat-box" style="grid-column: span 2;">
+                  <div class="stat-box-label">Primary Trigonometric Ratios</div>
+                  <div class="stat-box-val" id="res-rt-trig" style="font-size:0.95rem;" data-copyable="true">sin α = 0.3846 | cos α = 0.9231 | tan α = 0.4167</div>
+                </div>
+                <div class="stat-box" style="grid-column: span 2;">
+                  <div class="stat-box-label">Reciprocal Trigonometric Ratios</div>
+                  <div class="stat-box-val" id="res-rt-trig-recip" style="font-size:0.95rem;" data-copyable="true">csc α = 2.6000 | sec α = 1.0833 | cot α = 2.4000</div>
+                </div>
+              </div>
+              <div class="step-box" id="rt-step-box">Trigonometric proportions and Pythagorean side relations accurately resolved.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEO & Informational Guide Container (Downward side of Calculator) -->
+        <div class="calc-seo-guide-container" id="math-seo-guide-container">
+          <section class="calc-seo-guide-wrap" aria-labelledby="seo-guide-heading">
+            <!-- Client-Side Security & Privacy Guarantee Banner (User Highlighted Requirement) -->
+            <div class="seo-privacy-banner">
+              <div class="seo-privacy-icon-box">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+              </div>
+              <div class="seo-privacy-content">
+                <div class="seo-privacy-title">
+                  <span>100% Client-Side & Private Calculation</span>
+                  <span class="seo-verified-badge">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    Banking Standard Amortization Verified
+                  </span>
+                </div>
+                <p class="seo-privacy-text">
+                  All computations run directly within your web browser using pure client-side JavaScript. <strong>Zero financial figures, loan balances, salary numbers, or personal inputs are ever sent over the network or saved on remote servers.</strong> Completely safe, instant, private, and 100% free to use.
+                </p>
+              </div>
+            </div>
+
+            <!-- SEO Header Row -->
+            <div class="seo-header-row">
+              <div class="seo-header-text">
+                <span class="seo-category-pill">Financial Planning & Banking</span>
+                <h2 class="seo-main-heading" id="seo-guide-heading">Complete Guide: Loan & EMI Payment Calculator</h2>
+                <p class="seo-tagline">Precision monthly loan installments, total interest liability, and dynamic principal-versus-interest ratio distribution.</p>
+              </div>
+            </div>
+
+            <!-- 2-Column Grid: What is it vs How to Use -->
+            <div class="seo-guide-grid">
+              <!-- Column 1: What is this calculator? -->
+              <article class="seo-card">
+                <div class="seo-card-header">
+                  <div class="seo-card-icon-wrap">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="16" x2="12" y2="12"></line>
+                      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                  </div>
+                  <h3 class="seo-card-title">What is this Calculator?</h3>
+                </div>
+                <div class="seo-card-body">
+                  <p class="seo-paragraph">The <strong>Loan & EMI Calculator</strong> is an advanced financial computation tool designed to evaluate personal loans, commercial bank debt, retail financing, and auto loans. It accurately models reducing-balance interest compounding to reveal your exact monthly obligations, total debt liability over the entire tenure, and how each dollar paid breaks down between debt reduction and banking interest charges. Comparing loan offers with an accurate amortization model enables borrowers to negotiate better interest rates, avoid predatory hidden borrowing costs, and choose repayment horizons that fit their budget.</p>
+                  <div class="seo-example-box"><strong>Worked Example:</strong> Borrowing $250,000 at an annual interest rate of 6.5% for 15 years (180 months) yields a fixed monthly payment of <strong>$2,177.77</strong>. Across the entire term, you will repay $250,000 in principal and <strong>$141,998</strong> in cumulative interest, resulting in a total payment of $391,998.</div>
+                </div>
+              </article>
+
+              <!-- Column 2: How to Use It (Step-by-Step) -->
+              <article class="seo-card">
+                <div class="seo-card-header">
+                  <div class="seo-card-icon-wrap">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                  </div>
+                  <h3 class="seo-card-title">How to Use This Calculator</h3>
+                </div>
+                <div class="seo-steps-container">
+                  <div class="seo-step-item">
+                    <div class="seo-step-num">1</div>
+                    <div class="seo-step-content">
+                      <h4 class="seo-step-title">Specify Principal Borrowing Amount</h4>
+                      <p class="seo-step-desc">Enter your target loan sum (e.g. $250,000) using the numeric field or drag the interactive slider to test various loan amounts.</p>
+                    </div>
+                  </div>
+                  <div class="seo-step-item">
+                    <div class="seo-step-num">2</div>
+                    <div class="seo-step-content">
+                      <h4 class="seo-step-title">Configure Annual Interest Rate (APR)</h4>
+                      <p class="seo-step-desc">Enter the annual percentage rate charged by your lender (e.g. 6.5%). Even a 0.5% rate reduction can save thousands in cumulative interest.</p>
+                    </div>
+                  </div>
+                  <div class="seo-step-item">
+                    <div class="seo-step-num">3</div>
+                    <div class="seo-step-content">
+                      <h4 class="seo-step-title">Set Repayment Tenure (Years or Months)</h4>
+                      <p class="seo-step-desc">Adjust your loan term (e.g. 15 or 30 years). Shorter terms increase monthly payments but drastically decrease overall interest liability.</p>
+                    </div>
+                  </div>
+                  <div class="seo-step-item">
+                    <div class="seo-step-num">4</div>
+                    <div class="seo-step-content">
+                      <h4 class="seo-step-title">Analyze Results & Copy Direct Figures</h4>
+                      <p class="seo-step-desc">Inspect your monthly EMI, total interest, and proportional breakdown bar. Click any figure to copy it instantly to your clipboard.</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Formula & Mathematical Foundation -->
+            <article class="seo-card seo-formula-card">
+              <div class="seo-card-header">
+                <div class="seo-card-icon-wrap">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                    <line x1="8" y1="9" x2="16" y2="9"></line>
+                    <line x1="9" y1="15" x2="15" y2="15"></line>
+                    <line x1="12" y1="12" x2="12" y2="12"></line>
+                  </svg>
+                </div>
+                <h3 class="seo-card-title">Formula & Mathematical Foundation</h3>
+              </div>
+              <div class="seo-card-body">
+                <div class="seo-formula-banner">
+                  <span class="seo-formula-label">Reducing Balance Loan Amortization Formula (Standard EMI)</span>
+                  <code class="seo-formula-code">EMI = P × [r(1 + r)^n] / [(1 + r)^n - 1]</code>
+                </div>
+                <p class="seo-formula-desc">Where <strong>P</strong> is the principal loan amount, <strong>r</strong> is the periodic monthly interest rate (annual rate divided by 12 and by 100), and <strong>n</strong> is the total number of monthly repayment periods (tenure in years × 12).</p>
+              </div>
+            </article>
+
+            <!-- Structured FAQs for Search Engine Rich Snippets -->
+            <article class="seo-card seo-faq-card">
+              <div class="seo-card-header">
+                <div class="seo-card-icon-wrap">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </div>
+                <h3 class="seo-card-title">Frequently Asked Questions (FAQ)</h3>
+              </div>
+              <div class="seo-faqs-container">
+                <details class="seo-faq-item" open>
+                  <summary class="seo-faq-question">
+                    <span>What is an Equated Monthly Installment (EMI)?</span>
+                    <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </summary>
+                  <div class="seo-faq-answer">
+                    <p>An EMI is a fixed monthly payment made by a borrower to a lender on a specified calendar date each month. Each payment is split between the repayment of the principal loan balance and accrued interest on the outstanding sum.</p>
+                  </div>
+                </details>
+                <details class="seo-faq-item" open>
+                  <summary class="seo-faq-question">
+                    <span>How does loan tenure affect total borrowing cost?</span>
+                    <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </summary>
+                  <div class="seo-faq-answer">
+                    <p>Lengthening your loan tenure lowers your required monthly installment, making immediate cash flow more manageable. However, extending the repayment period keeps your principal balance outstanding longer, substantially increasing the total interest paid over time.</p>
+                  </div>
+                </details>
+                <details class="seo-faq-item" open>
+                  <summary class="seo-faq-question">
+                    <span>Can extra payments reduce my loan tenure and interest?</span>
+                    <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </summary>
+                  <div class="seo-faq-answer">
+                    <p>Yes! Making extra principal payments or switching to bi-weekly schedules directly reduces the remaining loan balance faster. Because interest is calculated on the remaining balance, every extra dollar paid reduces future interest charges and accelerates your debt-freedom date.</p>
+                  </div>
+                </details>
+                <details class="seo-faq-item" open>
+                  <summary class="seo-faq-question">
+                    <span>Is my financial data stored or transmitted over the internet?</span>
+                    <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </summary>
+                  <div class="seo-faq-answer">
+                    <p><strong>Never.</strong> This calculator runs 100% client-side in your web browser. No loan amounts, salary records, or personal data ever leave your device or get logged on remote servers.</p>
+                  </div>
+                </details>
+              </div>
+            </article>
+          </section>
+        </div>
+        </main>
+          </div> <!-- /.calc-detail-body-layout -->
+        </div> <!-- /#math-detail-view -->
+      </div> <!-- /.calc-workspace-container -->
+    </section>
+
+
+    <!-- ======================================================================
+         VIEW 6: OTHER CALCULATORS & UTILITIES
+         ====================================================================== -->

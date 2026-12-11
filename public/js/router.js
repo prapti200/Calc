@@ -488,6 +488,12 @@
       this.isDispatching = true;
       try {
         if (route.type === 'page') {
+          const targetPageId = `view-page-${route.pageKey}`;
+          if (!document.getElementById(targetPageId) && typeof window.ensureSectionLoaded === 'function') {
+            this.isDispatching = false;
+            window.ensureSectionLoaded(targetPageId).then(() => this.applyRoute(route));
+            return;
+          }
           if (typeof window.navigateToPage === 'function') {
             window.navigateToPage(route.pageKey, false);
           } else {
@@ -539,6 +545,11 @@
         }
 
         if (route.type === 'hub') {
+          if (!document.getElementById('view-zenith-hub') && typeof window.ensureSectionLoaded === 'function') {
+            this.isDispatching = false;
+            window.ensureSectionLoaded('view-zenith-hub').then(() => this.applyRoute(route));
+            return;
+          }
           if (typeof window.backToZenithHub === 'function') {
             window.backToZenithHub();
           } else {
@@ -558,6 +569,17 @@
         }
 
         if (route.type === 'catalog') {
+          const catSecId = `view-${route.category}`;
+          const catMissing = !document.getElementById(catSecId) ||
+            (route.category === 'financial' && !window.FinancialCalcs) ||
+            (route.category === 'fitness' && !window.FitnessCalcs) ||
+            (route.category === 'math' && !window.MathCalcs) ||
+            (route.category === 'other' && !window.OtherCalcs);
+          if (catMissing && typeof window.ensureSectionLoaded === 'function') {
+            this.isDispatching = false;
+            window.ensureSectionLoaded(catSecId).then(() => this.applyRoute(route));
+            return;
+          }
           // Switch to category view
           if (typeof window.navigateToTab === 'function') {
             window.navigateToTab(route.category);
@@ -600,6 +622,17 @@
           const cat = route.category;
           const calcId = route.id;
           const actualViewCat = (cat === 'internet' || cat === 'utility' || cat === 'everyday' || cat === 'weather' || cat === 'transportation' || cat === 'entertainment') ? 'other' : cat;
+          const calcSecId = `view-${actualViewCat}`;
+          const engineMissing = !document.getElementById(calcSecId) ||
+            (cat === 'financial' && !window.FinancialCalcs) ||
+            (cat === 'fitness' && !window.FitnessCalcs) ||
+            (cat === 'math' && !window.MathCalcs) ||
+            (actualViewCat === 'other' && !window.OtherCalcs);
+          if (engineMissing && typeof window.ensureSectionLoaded === 'function') {
+            this.isDispatching = false;
+            window.ensureSectionLoaded(calcSecId).then(() => this.applyRoute(route));
+            return;
+          }
 
           // 1. Switch to appropriate view section
           document.querySelectorAll('.view-section').forEach(sec => {
@@ -699,8 +732,14 @@
      * Initialize event listeners for HTML5 Browser Router
      */
     init() {
+      if (this._inited) {
+        this.dispatch();
+        return;
+      }
+      this._inited = true;
       // Listen for browser forward/back buttons
-      window.addEventListener('popstate', () => {
+      window.addEventListener('popstate', (e) => {
+        if (e && e.state && e.state.mobileOverlay) return;
         this.dispatch();
       });
 

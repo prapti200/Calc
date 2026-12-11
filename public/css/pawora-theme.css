@@ -408,19 +408,19 @@ textarea {
 
 /* Frosted Glass Settings Popover */
 .settings-popover {
-  background: rgba(255, 255, 255, 0.72) !important;
-  backdrop-filter: blur(28px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.86) !important;
-  box-shadow: 0 22px 50px -10px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(24, 24, 27, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.92) !important;
+  background: rgba(255, 255, 255, 0.97) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1px solid rgba(203, 213, 225, 0.9) !important;
+  box-shadow: 0 22px 50px -10px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(24, 24, 27, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.98) !important;
 }
 
 [data-theme="dark"] .settings-popover {
-  background: rgba(15, 23, 42, 0.72) !important;
-  backdrop-filter: blur(28px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  box-shadow: 0 24px 52px -10px rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.14) !important;
+  background: rgba(15, 23, 42, 0.97) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 24px 52px -10px rgba(0, 0, 0, 0.78), inset 0 1px 1px rgba(255, 255, 255, 0.14) !important;
 }
 
 .header-actions {
@@ -5903,6 +5903,20 @@ html:not([data-theme="dark"]) .app-footer.paw-footer {
   .mobile-nav-popover {
     max-width: calc(100vw - 20px) !important;
     right: 0 !important;
+  }
+
+  .settings-currency-select {
+    max-width: 162px !important;
+    width: 162px !important;
+    font-size: 16px !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .settings-action-pill {
+    min-height: 36px !important;
+    min-width: 68px !important;
+    padding: 0.35rem 0.72rem !important;
+    justify-content: center !important;
   }
 
   .mobile-nav-item {

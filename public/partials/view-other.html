@@ -1,0 +1,1125 @@
+<section class="view-section" id="view-other">
+      <div class="calc-workspace-container">
+
+        <!-- 1. UTILITIES FEATURE BIG BOX CATALOG GRID (Shown initially) -->
+        <div id="other-catalog-view">
+
+          <!-- Top Header & Other Utilities Selector -->
+        <div class="financial-selector-header">
+          <div>
+            <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.35rem;">
+              <h2 class="section-heading" style="font-size:1.35rem; margin-bottom:0;">Utilities & Everyday Tools Suite</h2>
+              <span class="zenith-count-capsule" id="other-count-badge" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 2px 6px rgba(37,99,235,0.3);">8 Daily Utilities</span>
+            </div>
+            <p class="section-subtext">Comprehensive daily utilities: weather & climate, transportation & vehicles, dice & entertainment, calendar math, time tracking, global timezones, construction materials & home improvement calculators.</p>
+          </div>
+        </div>
+
+        <!-- Centered Hero Search Bar (Daily Utilities Suite - Matches All Calculators style) -->
+        <div class="zenith-hero-search-container suite-search-container" style="display:none;">
+          <div class="zenith-hero-search-wrapper">
+            <span class="zenith-search-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input 
+              type="search" 
+              id="other-catalog-search" 
+              class="zenith-hero-search-input" 
+              placeholder="Search across 8 daily utilities (e.g. GPA, Grade, Fuel Cost)..." 
+              autocomplete="off"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              inputmode="search"
+              enterkeyhint="search"
+              oninput="OtherCalcs.searchCatalog(this.value)"
+            >
+            <span class="search-shortcut">⌘K</span>
+            <button type="button" class="zenith-hero-search-clear" id="other-catalog-search-clear" onclick="OtherCalcs.resetSearch()" style="display:none;" aria-label="Clear search">✕</button>
+          </div>
+        </div>
+
+
+        <!-- Utilities Category Filter Bar -->
+        <div class="fin-catalog-controls fit-catalog-controls" style="margin-bottom:1rem;">
+          <div class="fin-category-filter-bar fit-category-filter-bar">
+            <button class="other-filter-pill active" data-filter="all" onclick="OtherCalcs.filterCatalog('all', this)">All (8)</button>
+            <button class="other-filter-pill" data-filter="housing" onclick="OtherCalcs.filterCatalog('housing', this)">Housing/Building (2)</button>
+            <button class="other-filter-pill" data-filter="everyday" onclick="OtherCalcs.filterCatalog('everyday', this)">Everyday Utility (3)</button>
+            <button class="other-filter-pill" data-filter="transportation" onclick="OtherCalcs.filterCatalog('transportation', this)">Transportation (2)</button>
+            <button class="other-filter-pill" data-filter="measurements" onclick="OtherCalcs.filterCatalog('measurements', this)">Various Measurements/Units (1)</button>
+          </div>
+        </div>
+
+          <div class="calc-page-layout">
+
+        <!-- Right Column: Main Content Area -->
+        <div class="calc-directory-main">
+          
+          <!-- View Mode Toolbar -->
+          <div class="view-mode-toolbar">
+            <div class="view-mode-info">
+              <span class="view-mode-hint">Organized by topics &bull; 8 calculators</span>
+            </div>
+            <div class="view-mode-pill-group">
+              <button class="view-mode-btn active" data-mode="grid" onclick="setCatalogViewMode('grid', this)" title="Rich card boxes">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                Card Grid
+              </button>
+              <button class="view-mode-btn" data-mode="list" onclick="setCatalogViewMode('list', this)" title="Compact alphabetical / topic list">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                Compact List
+              </button>
+            </div>
+          </div>
+
+          <!-- Topics Container -->
+          <div class="calc-topics-container">
+          <!-- Dynamic Priority Search Results Section (Daily Utilities Suite) -->
+          <div class="calc-topic-section suite-search-results-section" id="other-search-results-section" style="display:none;">
+            <div class="topic-header-row">
+              <div class="topic-title-wrap">
+                <div class="topic-logo-box topic-logo-search" aria-hidden="true" style="background: rgba(37, 99, 235, 0.12); color: #2563eb;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </div>
+                <h3 class="topic-heading" id="other-search-results-title">Search Results</h3>
+              </div>
+              <span class="topic-count-pill" id="other-search-results-count">0 Utilities</span>
+            </div>
+            <!-- Cards Grid View -->
+            <div class="feature-big-box-grid topic-cards-grid suite-search-results-grid" id="other-search-results-grid"></div>
+            <!-- Compact List View -->
+            <div class="compact-calc-grid topic-compact-list suite-search-results-compact" id="other-search-results-compact" style="display:none;"></div>
+            <!-- No Results State -->
+            <div id="other-search-no-results" style="display:none; text-align:center; padding: 2.5rem 1rem; color: #64748b;">
+              <p style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; color: #1e293b;">No utility calculators found</p>
+              <p style="font-size: 0.92rem; color: #64748b;">Try searching for <strong>age</strong>, <strong>gpa</strong>, <strong>unit converter</strong>, <strong>hours</strong>, or <strong>fuel cost</strong>.</p>
+            </div>
+          </div>
+
+        <!-- Topic Section: Date, Time & Timesheet Utilities -->
+        <!-- Topic Section: Internet, Network & Web Tools -->
+        <!-- Topic Section: Housing, Construction & Landscaping -->
+        <div class="calc-topic-section" id="topic-other-construction-housing">
+          <div class="topic-header-row">
+            <div class="topic-title-wrap">
+              <div class="topic-logo-box topic-logo-utility" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </div>
+              <h3 class="topic-heading">Housing, Construction & Landscaping</h3>
+            </div>
+            <span class="topic-count-pill">2 Calculators</span>
+          </div>
+
+          <!-- Card Grid View -->
+          <div class="feature-big-box-grid topic-cards-grid">
+            
+
+            
+
+            
+
+            <div class="feature-big-box" data-other-group="other housing" data-keywords="stair calculator staircase calculator riser height tread depth stringer length stair angle rise and run building code 7-11 rule" onclick="OtherCalcs.openCalculator('sec-stair-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="2 20 7 20 7 15 12 15 12 10 17 10 17 5 22 5"></polyline></svg>
+                </div>
+                <span class="box-region-badge">Building Code</span>
+              </div>
+              <h3 class="box-title">Stair Calculator</h3>
+              <p class="box-description">Architectural stair design tool calculating riser heights, tread run, stringer lengths, and incline angle code compliance.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Risers & Treads</span>
+                <span class="box-tag">Stringer Length</span>
+                <span class="box-tag">Code Compliance (7-11)</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+            
+
+            
+
+            
+
+            <div class="feature-big-box" data-other-group="other housing" data-keywords="gravel calculator crushed stone calculator tons of gravel driveway gravel aggregate calculator cubic yards base rock" onclick="OtherCalcs.openCalculator('sec-gravel-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                </div>
+                <span class="box-region-badge">Tons & Yards</span>
+              </div>
+              <h3 class="box-title">Gravel Calculator</h3>
+              <p class="box-description">Calculate weight in US tons and volume in cubic yards of gravel, crushed stone, or base rock for driveways, patios, and drainage.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">US Tons & Tonnes</span>
+                <span class="box-tag">Cubic Yards</span>
+                <span class="box-tag">Density Factors</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact List View -->
+          <div class="topic-compact-list" style="display:none;">
+            <a class="compact-calc-link" data-calc-id="sec-stair-calc" data-other-group="other housing" data-keywords="stair calculator staircase calculator riser height tread depth stringer length stair angle rise and run building code 7-11 rule" onclick="OtherCalcs.openCalculator('sec-stair-calc')" title="Stair Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Stair Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-gravel-calc" data-other-group="other housing" data-keywords="gravel calculator crushed stone calculator tons of gravel driveway gravel aggregate calculator cubic yards base rock" onclick="OtherCalcs.openCalculator('sec-gravel-calc')" title="Gravel Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Gravel Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Topic Section: Everyday Life, Academics & Clothing -->
+        <div class="calc-topic-section" id="topic-other-everyday-life">
+          <div class="topic-header-row">
+            <div class="topic-title-wrap">
+              <div class="topic-logo-box topic-logo-utility" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                </svg>
+              </div>
+              <h3 class="topic-heading">Everyday Life, Academics & Clothing</h3>
+            </div>
+            <span class="topic-count-pill">3 Calculators</span>
+          </div>
+
+          <!-- Card Grid View -->
+          <div class="feature-big-box-grid topic-cards-grid">
+            
+
+            <div class="feature-big-box" data-other-group="other everyday general" data-keywords="gpa grade point average college university school weighted 4.0 scale semester credits letter grades academic" onclick="OtherCalcs.openCalculator('sec-gpa-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                </div>
+                <span class="box-region-badge">Academic System</span>
+              </div>
+              <h3 class="box-title">College & School GPA Calculator</h3>
+              <p class="box-description">Dynamic multi-course grade ledger calculating weighted cumulative Grade Point Average on the standard 4.0 scale with percentage equivalents.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">4.0 Weighted Scale</span>
+                <span class="box-tag">Credit Weights</span>
+                <span class="box-tag">Letter Grades A+ to F</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+            <div class="feature-big-box" data-other-group="other everyday general" data-keywords="grade calculator final grade calculator required exam score weighted grade course grade college high school letter grade" onclick="OtherCalcs.openCalculator('sec-grade-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container icon-theme-indigo">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                </div>
+                <span class="box-region-badge">Academics & Finals</span>
+              </div>
+              <h3 class="box-title">Grade Calculator</h3>
+              <p class="box-description">Calculate required final exam score to achieve your desired target course grade (A, B, C) and analyze weighted coursework categories.</p>
+              <div class="box-tags-row">
+                <span class="box-mini-tag">Final Exam Target</span>
+                <span class="box-mini-tag">Weighted Categories</span>
+                <span class="box-mini-tag">Letter Scale (A-F)</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-action-link">Open Calculator &rarr;</span>
+                <span class="box-meta-badge">Interactive</span>
+              </div>
+            </div>
+
+            <div class="feature-big-box" data-other-group="other everyday general" data-keywords="bra size calculator cup size band size abtf bra fitting sister sizes international bra size us uk eu au measurement" onclick="OtherCalcs.openCalculator('sec-bra-size-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container icon-theme-rose">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v18M18 3v18M6 8h12M6 16h12"></path></svg>
+                </div>
+                <span class="box-region-badge">Apparel & Fitting</span>
+              </div>
+              <h3 class="box-title">Bra Size Calculator</h3>
+              <p class="box-description">Accurate international bra sizing based on snug/loose underbust and standing/leaning bust with US, UK, EU, and AU conversion charts.</p>
+              <div class="box-tags-row">
+                <span class="box-mini-tag">Underbust & Bust</span>
+                <span class="box-mini-tag">US / UK / EU / AU</span>
+                <span class="box-mini-tag">Sister Sizes</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-action-link">Open Calculator &rarr;</span>
+                <span class="box-meta-badge">Interactive</span>
+              </div>
+            </div>
+
+            
+
+            
+
+            
+
+            
+          </div>
+
+          <!-- Compact List View -->
+          <div class="topic-compact-list" style="display:none;">
+            <a class="compact-calc-link" data-calc-id="sec-gpa-calc" data-other-group="other everyday general" data-keywords="gpa grade point average college university school weighted 4.0 scale semester credits letter grades academic" onclick="OtherCalcs.openCalculator('sec-gpa-calc')" title="College & School GPA Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">College & School GPA Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-grade-calc" data-other-group="other everyday general" data-keywords="grade calculator final grade calculator required exam score weighted grade course grade college high school letter grade" onclick="OtherCalcs.openCalculator('sec-grade-calc')" title="Grade Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Grade Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-bra-size-calc" data-other-group="other everyday general" data-keywords="bra size calculator cup size band size abtf bra fitting sister sizes international bra size us uk eu au measurement" onclick="OtherCalcs.openCalculator('sec-bra-size-calc')" title="Bra Size Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Bra Size Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Topic Section: Weather & Climate -->
+        <!-- Topic Section: Transportation & Automotive -->
+        <div class="calc-topic-section" id="topic-other-transportation-auto">
+          <div class="topic-header-row">
+            <div class="topic-title-wrap">
+              <div class="topic-logo-box topic-logo-utility" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="1" y="3" width="15" height="13"></rect>
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                  <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                  <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                </svg>
+              </div>
+              <h3 class="topic-heading">Transportation & Automotive</h3>
+            </div>
+            <span class="topic-count-pill">2 Calculators</span>
+          </div>
+
+          <!-- Card Grid View -->
+          <div class="feature-big-box-grid topic-cards-grid">
+            <div class="feature-big-box" data-other-group="other transportation" data-keywords="fuel cost calculator road trip gas price trip expense carpool split gallons liters cost per mile" onclick="OtherCalcs.openCalculator('sec-fuel-cost-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container icon-theme-emerald">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="22" x2="21" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+                </div>
+                <span class="box-region-badge">Trip Budget</span>
+              </div>
+              <h3 class="box-title">Fuel Cost Calculator</h3>
+              <p class="box-description">Compute total road trip fuel expenditure, fuel volume needed in gallons or liters, cost per unit distance, and carpooling passenger splits.</p>
+              <div class="box-tags-row">
+                <span class="box-mini-tag">Trip Total ($)</span>
+                <span class="box-mini-tag">Carpool Split</span>
+                <span class="box-mini-tag">Roundtrip Toggle</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-action-link">Open Calculator &rarr;</span>
+                <span class="box-meta-badge">Interactive</span>
+              </div>
+            </div>
+
+            
+
+            
+
+            
+
+            <div class="feature-big-box" data-other-group="other transportation" data-keywords="mileage calculator irs mileage business mileage deduction commute travel tax savings standard mileage rate" onclick="OtherCalcs.openCalculator('sec-mileage-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container icon-theme-indigo">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <span class="box-region-badge">IRS Standard Rate</span>
+              </div>
+              <h3 class="box-title">Mileage Calculator</h3>
+              <p class="box-description">Official IRS standard mileage reimbursement & tax deduction solver across Business, Medical, and Charity rates with commute expense analysis.</p>
+              <div class="box-tags-row">
+                <span class="box-mini-tag">IRS 67¢/mi Rate</span>
+                <span class="box-mini-tag">Tax Savings</span>
+                <span class="box-mini-tag">Commute Analysis</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-action-link">Open Calculator &rarr;</span>
+                <span class="box-meta-badge">Interactive</span>
+              </div>
+            </div>
+
+            
+          </div>
+
+          <!-- Compact List View -->
+          <div class="topic-compact-list" style="display:none;">
+            <a class="compact-calc-link" data-calc-id="sec-fuel-cost-calc" data-other-group="other transportation" data-keywords="fuel cost calculator road trip gas price trip expense carpool split gallons liters cost per mile" onclick="OtherCalcs.openCalculator('sec-fuel-cost-calc')" title="Fuel Cost Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Fuel Cost Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-mileage-calc" data-other-group="other transportation" data-keywords="mileage calculator irs mileage business mileage deduction commute travel tax savings standard mileage rate" onclick="OtherCalcs.openCalculator('sec-mileage-calc')" title="Mileage Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Mileage Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Topic Section: Entertainment & Games -->
+        <!-- Topic Section: Electronics & Electrical -->
+        <!-- Topic Section: Physics, Chemistry & Unit Converters -->
+        <div class="calc-topic-section" id="topic-other-physics-units">
+          <div class="topic-header-row">
+            <div class="topic-title-wrap">
+              <div class="topic-logo-box topic-logo-utility" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 2v7.31L4.69 17.5a2 2 0 0 0 1.7 3.5h11.22a2 2 0 0 0 1.7-3.5L14 9.31V2"></path>
+                  <line x1="8.5" y1="2" x2="15.5" y2="2"></line>
+                  <line x1="14" y1="9" x2="10" y2="9"></line>
+                </svg>
+              </div>
+              <h3 class="topic-heading">Physics, Chemistry & Unit Converters</h3>
+            </div>
+            <span class="topic-count-pill">1 Calculator</span>
+          </div>
+
+          <!-- Card Grid View -->
+          <div class="feature-big-box-grid topic-cards-grid">
+            
+
+            
+
+            
+
+            <div class="feature-big-box" data-other-group="other measurements" data-keywords="density calculator rho m v mass volume material density specific gravity g/cm3 kg/m3 lb/ft3" onclick="OtherCalcs.openCalculator('sec-density-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                </div>
+                <span class="box-region-badge">Mass & Volume</span>
+              </div>
+              <h3 class="box-title">Density Calculator</h3>
+              <p class="box-description">Physics density engine with material presets (Water, Steel, Gold, Aluminum), unit conversions, and specific gravity.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">ρ = m / V</span>
+                <span class="box-tag">Material Presets</span>
+                <span class="box-tag">Specific Gravity</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+            
+
+            
+
+            
+
+            
+
+            
+
+            
+          </div>
+
+          <!-- Compact List View -->
+          <div class="topic-compact-list" style="display:none;">
+            <a class="compact-calc-link" data-calc-id="sec-density-calc" data-other-group="other measurements" data-keywords="density calculator rho m v mass volume material density specific gravity g/cm3 kg/m3 lb/ft3" onclick="OtherCalcs.openCalculator('sec-density-calc')" title="Density Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Density Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          </div>
+        </div>
+          </div>
+
+        </div> <!-- /.calc-directory-main -->
+
+      </div> <!-- /.calc-page-layout -->
+    </div>
+
+        <!-- 2. DETAIL UTILITIES VIEW (Shown when user clicks any Big Box) -->
+        <div id="other-detail-view" style="display:none;">
+          <div class="calc-detail-header-card">
+            <div class="calc-detail-header-left">
+              <div class="calc-badge-row">
+                <span class="calc-category-badge">Daily Utilities</span>
+                <span class="calc-status-dot"></span>
+                <span class="calc-instant-badge">Live Calculator</span>
+              </div>
+              <h1 class="calc-active-main-title" id="other-active-calc-title">College & School GPA Calculator</h1>
+            </div>
+            <div class="calc-detail-header-right">
+              <div class="calc-header-action-group">
+                <button class="calc-nav-action-btn back-btn" onclick="OtherCalcs.closeCalculator()" type="button" title="Back to Utilities Catalog">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  <span>Utilities Catalog</span>
+                </button>
+                <button class="calc-nav-action-btn directory-btn" onclick="backToZenithHub()" type="button" title="Back to All Calculators Directory">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                  <span>All Directory</span>
+                </button>
+                <button class="calc-nav-action-btn pdf-btn" onclick="CalcPdfReport.downloadCurrentPdf()" type="button" title="Download official calculation report as PDF">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <polyline points="9 15 12 18 15 15"></polyline>
+                  </svg>
+                  <span>PDF</span>
+                </button>
+                <button class="calc-nav-action-btn copy-btn" onclick="AppRouter.copyCurrentUrl()" type="button" title="Copy direct link for this calculator">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                  <span>Share</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Detail Body Layout: Left Sidebar (Desktop) / Top Switcher (Mobile) + Main Calculator Content -->
+          <div class="calc-detail-body-layout">
+            
+
+            <main class="calc-detail-main-content">
+
+
+          <!-- 3. GPA Calculator -->
+        <div class="calc-panel other-calc-unit" id="sec-gpa-calc" style="display:none;">
+          <div class="panel-header">
+            <h2 class="section-heading" style="font-size:1.65rem;">College & School GPA Calculator (4.0 Scale)</h2>
+            <button class="btn-primary" id="add-course-btn" style="padding:0.4rem 0.85rem; font-size:0.85rem;">+ Add Course</button>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div style="display:grid; grid-template-columns: 2fr 1fr 1.2fr 40px; gap:0.5rem; font-size:0.78rem; font-weight:700; color:var(--text-muted); padding:0 0.25rem;">
+                <span>COURSE NAME</span>
+                <span>CREDITS</span>
+                <span>GRADE</span>
+                <span></span>
+              </div>
+              <div class="course-list" id="gpa-course-list">
+                <!-- Injected dynamically via other-calcs.js -->
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Cumulative GPA (Weighted)</div>
+                <div class="result-value-huge" id="res-gpa-val" style="color:var(--accent-green);" data-copyable="true">3.80</div>
+              </div>
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Total Credit Hours</div>
+                  <div class="stat-box-val" id="res-gpa-credits" data-copyable="true">15</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Percentage Equivalent</div>
+                  <div class="stat-box-val" id="res-gpa-pct" data-copyable="true">95%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Date Calculator -->
+          
+
+          <!-- 16. Stair Calculator -->
+          <div class="calc-panel other-calc-unit" id="sec-stair-calc" style="display:none;">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h2 class="section-heading" style="font-size:1.65rem;">Stair Calculator</h2>
+                <span class="panel-badge-pill" style="background:rgba(99,102,241,0.15); color:#6366f1; font-weight:700; font-size:0.75rem; padding:2px 8px; border-radius:12px;">Building Code (7-11)</span>
+              </div>
+            </div>
+            <div class="calc-split-layout">
+              <div class="calc-inputs-side">
+                <div class="form-group">
+                  <label>Total Vertical Rise (Floor to Floor, inches)</label>
+                  <input type="number" id="stair-rise" class="form-input" value="105" min="10" step="0.5">
+                </div>
+                <div class="form-group">
+                  <label>Target Riser Height (Standard 7" to 7.75")</label>
+                  <input type="number" id="stair-target-riser" class="form-input" value="7.5" min="4" max="10" step="0.25">
+                </div>
+                <div class="form-group">
+                  <label>Tread Depth (Standard 10" to 11")</label>
+                  <input type="number" id="stair-tread" class="form-input" value="10.5" min="8" max="15" step="0.25">
+                </div>
+              </div>
+              <div class="calc-results-side">
+                <div class="result-card-primary">
+                  <div class="result-label">Riser Configuration</div>
+                  <div class="result-value-huge" id="res-stair-risers" style="font-size:1.75rem;" data-copyable="true">14 Risers @ 7.50" each</div>
+                </div>
+                <div class="result-stat-grid">
+                  <div class="stat-box">
+                    <div class="stat-box-label">Number of Treads</div>
+                    <div class="stat-box-val" id="res-stair-treads" data-copyable="true">13 Treads @ 10.5"</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-box-label">Total Horizontal Run</div>
+                    <div class="stat-box-val" id="res-stair-run" data-copyable="true">11.38 ft (136.5")</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-box-label">Stringer Length</div>
+                    <div class="stat-box-val" id="res-stair-stringer" data-copyable="true">14.35 ft (172.2")</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-box-label">Incline Angle</div>
+                    <div class="stat-box-val" id="res-stair-angle" data-copyable="true">37.6° (✅ Code Compliant)</div>
+                  </div>
+                </div>
+                <div class="step-box" id="stair-banner" style="margin-top:1rem;">
+                  <strong>Stair Design:</strong> 14 risers (7.50"), 13 treads, Total Run: 11.38 ft, Angle: 37.6°.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 20. Gravel Calculator -->
+          <div class="calc-panel other-calc-unit" id="sec-gravel-calc" style="display:none;">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h2 class="section-heading" style="font-size:1.65rem;">Gravel Calculator</h2>
+                <span class="panel-badge-pill" style="background:rgba(225,29,72,0.15); color:#e11d48; font-weight:700; font-size:0.75rem; padding:2px 8px; border-radius:12px;">Tons & Cubic Yards</span>
+              </div>
+            </div>
+            <div class="calc-split-layout">
+              <div class="calc-inputs-side">
+                <div class="form-group">
+                  <label>Driveway / Path Length (ft)</label>
+                  <input type="number" id="gravel-l" class="form-input" value="50" min="1" step="1">
+                </div>
+                <div class="form-group">
+                  <label>Driveway / Path Width (ft)</label>
+                  <input type="number" id="gravel-w" class="form-input" value="10" min="1" step="1">
+                </div>
+                <div class="form-group">
+                  <label>Layer Depth (Inches)</label>
+                  <input type="number" id="gravel-depth" class="form-input" value="4" min="1" max="24" step="0.5">
+                </div>
+                <div class="form-group">
+                  <label>Material Density (Tons / cu yd)</label>
+                  <select id="gravel-density" class="form-select">
+                    <option value="1.4" selected>Standard Gravel / Crushed Stone (~1.4 tons/yd³)</option>
+                    <option value="1.3">Pea Gravel / River Rock (~1.3 tons/yd³)</option>
+                    <option value="1.5">Dense Aggregate Base / Road Base (~1.5 tons/yd³)</option>
+                    <option value="1.2">Sand (~1.2 tons/yd³)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="calc-results-side">
+                <div class="result-card-primary">
+                  <div class="result-label">Total Weight Required</div>
+                  <div class="result-value-huge" id="res-gravel-tons" style="font-size:1.75rem;" data-copyable="true">8.64 US Tons</div>
+                </div>
+                <div class="result-stat-grid">
+                  <div class="stat-box">
+                    <div class="stat-box-label">Cubic Yards</div>
+                    <div class="stat-box-val" id="res-gravel-yds" data-copyable="true">6.17 cu yds</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-box-label">Metric Tonnes</div>
+                    <div class="stat-box-val" id="res-gravel-metric" data-copyable="true">7.84 Metric Tonnes</div>
+                  </div>
+                  <div class="stat-box" style="grid-column: span 2;">
+                    <div class="stat-box-label">Total Volume in Cubic Feet</div>
+                    <div class="stat-box-val" id="res-gravel-cuft" data-copyable="true">166.7 cu ft (500 sq ft)</div>
+                  </div>
+                </div>
+                <div class="step-box" id="gravel-banner" style="margin-top:1rem;">
+                  <strong>Gravel Estimate:</strong> 50ft × 10ft @ 4" depth = 8.64 Tons (6.17 cu yds).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 24. Density Calculator -->
+          <div class="calc-panel other-calc-unit" id="sec-density-calc" style="display:none;">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h2 class="section-heading" style="font-size:1.65rem;">Density Calculator (ρ = m / V)</h2>
+                <span class="panel-badge-pill" style="background:rgba(37,99,235,0.15); color:#2563eb; font-weight:700; font-size:0.75rem; padding:2px 8px; border-radius:12px;">Specific Gravity</span>
+              </div>
+              <select id="density-solve" class="form-select" style="max-width:200px;">
+                <option value="density" selected>Solve for Density (ρ)</option>
+                <option value="mass">Solve for Mass (m)</option>
+                <option value="volume">Solve for Volume (V)</option>
+              </select>
+            </div>
+            <div class="calc-split-layout">
+              <div class="calc-inputs-side">
+                <div class="form-group">
+                  <label>Material Presets (Optional)</label>
+                  <select id="density-preset" class="form-select">
+                    <option value="water" selected>Water (1.00 g/cm³)</option>
+                    <option value="aluminum">Aluminum (2.70 g/cm³)</option>
+                    <option value="steel">Steel / Iron (7.85 g/cm³)</option>
+                    <option value="copper">Copper (8.96 g/cm³)</option>
+                    <option value="lead">Lead (11.34 g/cm³)</option>
+                    <option value="gold">Gold (19.32 g/cm³)</option>
+                    <option value="silver">Silver (10.49 g/cm³)</option>
+                    <option value="concrete">Concrete (2.40 g/cm³)</option>
+                    <option value="oak">Oak Wood (0.75 g/cm³)</option>
+                    <option value="gasoline">Gasoline (0.74 g/cm³)</option>
+                    <option value="air">Air (0.001225 g/cm³)</option>
+                  </select>
+                </div>
+                <div class="form-group" id="density-wrap-mass">
+                  <label>Mass (grams, g)</label>
+                  <input type="number" id="density-mass" class="form-input" value="100" min="0" step="any">
+                </div>
+                <div class="form-group" id="density-wrap-vol">
+                  <label>Volume (cm³ or mL)</label>
+                  <input type="number" id="density-vol" class="form-input" value="50" min="0" step="any">
+                </div>
+                <div class="form-group" id="density-wrap-dens" style="display:none;">
+                  <label>Density (g/cm³)</label>
+                  <input type="number" id="density-val" class="form-input" value="1.0" min="0" step="any">
+                </div>
+              </div>
+              <div class="calc-results-side">
+                <div class="result-card-primary">
+                  <div class="result-label">Calculated Result</div>
+                  <div class="result-value-huge" id="res-density-main" style="font-size:1.75rem;" data-copyable="true">2.0000 g/cm³</div>
+                </div>
+                <div class="result-stat-grid">
+                  <div class="stat-box">
+                    <div class="stat-box-label">Metric kg/m³</div>
+                    <div class="stat-box-val" id="res-density-kgm3" data-copyable="true">2,000.0 kg/m³</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-box-label">Imperial lb/ft³</div>
+                    <div class="stat-box-val" id="res-density-lbft3" data-copyable="true">124.86 lb/ft³</div>
+                  </div>
+                  <div class="stat-box" style="grid-column: span 2;">
+                    <div class="stat-box-label">Specific Gravity (vs Water)</div>
+                    <div class="stat-box-val" id="res-density-sg" data-copyable="true">2.000 (Sinks in water)</div>
+                  </div>
+                </div>
+                <div class="step-box" id="density-banner" style="margin-top:1rem;">
+                  <strong>Density:</strong> ρ = m / V calculated with multi-unit physical equivalents.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================================================================
+             TOOL 40: GRADE CALCULATOR (Finals & Weighted Syllabus)
+             ================================================================== -->
+        <div class="calc-panel other-calc-unit" id="sec-grade-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Course & Final Exam Grade Calculator</h2>
+              <span class="panel-badge-pill" style="background:rgba(99,102,241,0.15); color:#6366f1; font-weight:700; font-size:0.75rem; padding:2px 8px; border-radius:12px;">Weighted Syllabus</span>
+            </div>
+            <button class="btn-copy-url" onclick="window.AppRouter?.copyCurrentUrl()" title="Copy direct link to this calculator">🔗 Copy URL</button>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label>Calculation Mode</label>
+                <div class="radio-pill-group" style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+                  <button type="button" id="grade-mode-final" class="btn-primary" style="padding:0.45rem;" onclick="OtherCalcs.setGradeMode('final');">🎯 Final Exam Grade Needed</button>
+                  <button type="button" id="grade-mode-weighted" class="btn-subtle" style="padding:0.45rem;" onclick="OtherCalcs.setGradeMode('weighted');">📊 Weighted Syllabus Grade</button>
+                </div>
+              </div>
+
+              <!-- Mode 1: Final Exam Needed -->
+              <div id="grade-final-inputs">
+                <div class="form-group">
+                  <label>Current Class Grade (%)</label>
+                  <div class="input-with-affix">
+                    <span class="affix">%</span>
+                    <input type="number" id="grade-current" class="form-input" value="84" min="0" max="150" step="0.5" oninput="OtherCalcs.calcFinalGrade();">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Desired Final Class Grade (%)</label>
+                  <div style="display:grid; grid-template-columns:2fr 1fr; gap:0.5rem;">
+                    <div class="input-with-affix">
+                      <span class="affix">%</span>
+                      <input type="number" id="grade-desired" class="form-input" value="90" min="0" max="150" step="0.5" oninput="OtherCalcs.calcFinalGrade();">
+                    </div>
+                    <select id="grade-target-preset" class="form-select" onchange="document.getElementById('grade-desired').value=this.value; OtherCalcs.calcFinalGrade();">
+                      <option value="90" selected>A (90%)</option>
+                      <option value="93">A (93%)</option>
+                      <option value="87">B+ (87%)</option>
+                      <option value="80">B (80%)</option>
+                      <option value="70">C (70%)</option>
+                      <option value="60">D (60%)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Final Exam Weight (%)</label>
+                  <div class="input-with-affix">
+                    <span class="affix">%</span>
+                    <input type="number" id="grade-weight" class="form-input" value="25" min="1" max="100" step="1" oninput="OtherCalcs.calcFinalGrade();">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mode 2: Weighted Coursework Table -->
+              <div id="grade-weighted-inputs" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                  <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">ASSIGNMENT CATEGORIES</span>
+                  <button type="button" class="btn-subtle" onclick="OtherCalcs.addGradeCategory();" style="font-size:0.75rem; padding:2px 8px;">+ Add Category</button>
+                </div>
+                <div id="grade-category-list" style="display:flex; flex-direction:column; gap:0.4rem;"></div>
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label" id="res-grade-title">Score Needed on Final Exam</div>
+                <div class="result-value-huge" id="res-grade-primary" style="font-size:2.2rem;" data-copyable="true">108.0%</div>
+                <div class="result-subtext" id="res-grade-status" style="color:#f59e0b; font-weight:600;">⚠️ Extra credit needed to achieve an A (90%)</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Target Grade Target</div>
+                  <div class="stat-box-val" id="res-grade-target-stat" data-copyable="true">90.0% (Letter A)</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Final Exam Impact</div>
+                  <div class="stat-box-val" id="res-grade-impact" data-copyable="true">25% of Course Grade</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Current Locked-In Points</div>
+                  <div class="stat-box-val" id="res-grade-locked" data-copyable="true">63.0 / 75.0 Pts</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Max Attainable Grade</div>
+                  <div class="stat-box-val" id="res-grade-max" data-copyable="true">88.0% (with 100% Final)</div>
+                </div>
+              </div>
+
+              <div class="step-box" style="margin-top:1rem;">
+                <div style="font-weight:700; margin-bottom:0.4rem; color:var(--text-primary); font-size:0.85rem;">Score Needed for Each Letter Grade</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.4rem; font-size:0.8rem;" id="res-grade-scale-grid">
+                  <div><strong>A (90%):</strong> <span id="scale-a">108.0%</span></div>
+                  <div><strong>B (80%):</strong> <span id="scale-b">68.0%</span></div>
+                  <div><strong>C (70%):</strong> <span id="scale-c">28.0%</span></div>
+                  <div><strong>D (60%):</strong> <span id="scale-d">0.0% (Locked)</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TOOL 41: BRA SIZE CALCULATOR (International ABTF Standards)
+             ================================================================== -->
+        <div class="calc-panel other-calc-unit" id="sec-bra-size-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">International Bra Size Calculator</h2>
+              <span class="panel-badge-pill" style="background:rgba(244,63,94,0.15); color:#f43f5e; font-weight:700; font-size:0.75rem; padding:2px 8px; border-radius:12px;">Global Standard Fitting</span>
+            </div>
+            <button class="btn-copy-url" onclick="window.AppRouter?.copyCurrentUrl()" title="Copy direct link to this calculator">🔗 Copy URL</button>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label>Measurement Unit</label>
+                <div class="radio-pill-group" style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+                  <button type="button" id="bra-unit-in" class="btn-primary" style="padding:0.45rem;" onclick="OtherCalcs.setBraUnit('in');">Inches (in)</button>
+                  <button type="button" id="bra-unit-cm" class="btn-subtle" style="padding:0.45rem;" onclick="OtherCalcs.setBraUnit('cm');">Centimeters (cm)</button>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+                <div class="form-group">
+                  <label>Snug Underbust (<span class="bra-unit-label">in</span>)</label>
+                  <input type="number" id="bra-snug" class="form-input" value="31.5" min="20" max="60" step="0.5" oninput="OtherCalcs.calcBraSize();">
+                </div>
+                <div class="form-group">
+                  <label>Loose Underbust (<span class="bra-unit-label">in</span>)</label>
+                  <input type="number" id="bra-loose" class="form-input" value="32.5" min="20" max="60" step="0.5" oninput="OtherCalcs.calcBraSize();">
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+                <div class="form-group">
+                  <label>Standing Bust (<span class="bra-unit-label">in</span>)</label>
+                  <input type="number" id="bra-standing" class="form-input" value="36.5" min="20" max="75" step="0.5" oninput="OtherCalcs.calcBraSize();">
+                </div>
+                <div class="form-group">
+                  <label>Leaning Bust (<span class="bra-unit-label">in</span>)</label>
+                  <input type="number" id="bra-leaning" class="form-input" value="37.5" min="20" max="75" step="0.5" oninput="OtherCalcs.calcBraSize();">
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Recommended Starting Size</div>
+                <div class="result-value-huge" id="res-bra-primary" style="font-size:2.2rem;" data-copyable="true">32DD (US / UK)</div>
+                <div class="result-subtext" id="res-bra-eu-text">European Equivalent: 70E</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">US Standard</div>
+                  <div class="stat-box-val" id="res-bra-us" data-copyable="true">32DD</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">UK Standard</div>
+                  <div class="stat-box-val" id="res-bra-uk" data-copyable="true">32DD</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">EU / International</div>
+                  <div class="stat-box-val" id="res-bra-eu" data-copyable="true">70E</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">AU / New Zealand</div>
+                  <div class="stat-box-val" id="res-bra-au" data-copyable="true">10DD</div>
+                </div>
+              </div>
+
+              <div class="step-box" style="margin-top:1rem;">
+                <div style="font-weight:700; margin-bottom:0.35rem; color:var(--text-primary); font-size:0.85rem;">Sister Sizes (Alternative Fits)</div>
+                <div style="font-size:0.8rem; line-height:1.5;" id="res-bra-sister-sizes">
+                  <div><strong>Band Up (Looser Band):</strong> 34D</div>
+                  <div><strong>Band Down (Snugger Band):</strong> 30DDD / 30E</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TOOL 48: FUEL COST CALCULATOR (Road Trip & Expense Splitter)
+             ================================================================== -->
+        <div class="calc-panel other-calc-unit" id="sec-fuel-cost-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Fuel Cost & Trip Expense Calculator</h2>
+              <span class="panel-badge-pill" style="background:rgba(16,185,129,0.15); color:#059669; font-weight:700; font-size:0.75rem; padding:2px 8px; border-radius:12px;">Multi-Unit Carpool</span>
+            </div>
+            <button class="btn-copy-url" onclick="window.AppRouter?.copyCurrentUrl()" title="Copy direct link to this calculator">🔗 Copy URL</button>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label>Trip Distance</label>
+                <div style="display:grid; grid-template-columns:2fr 1fr; gap:0.4rem;">
+                  <input type="number" id="fc-distance" class="form-input" value="350" min="0" step="1" oninput="OtherCalcs.calcFuelCost();">
+                  <select id="fc-unit-dist" class="form-select" onchange="OtherCalcs.calcFuelCost();">
+                    <option value="miles" selected>Miles</option>
+                    <option value="km">Kilometers</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Vehicle Fuel Efficiency</label>
+                <div style="display:grid; grid-template-columns:2fr 1fr; gap:0.4rem;">
+                  <input type="number" id="fc-efficiency" class="form-input" value="28" min="1" step="0.5" oninput="OtherCalcs.calcFuelCost();">
+                  <select id="fc-unit-eff" class="form-select" onchange="OtherCalcs.calcFuelCost();">
+                    <option value="mpg-us" selected>MPG (US)</option>
+                    <option value="mpg-imp">MPG (UK / Imp)</option>
+                    <option value="l100km">L/100km</option>
+                    <option value="kml">km/L</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Fuel Price</label>
+                <div style="display:grid; grid-template-columns:2fr 1fr; gap:0.4rem;">
+                  <input type="number" id="fc-price" class="form-input" value="3.65" min="0" step="0.01" oninput="OtherCalcs.calcFuelCost();">
+                  <select id="fc-price-unit" class="form-select" onchange="OtherCalcs.calcFuelCost();">
+                    <option value="gal" selected>$/gallon</option>
+                    <option value="liter">$/liter</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; align-items:center;">
+                <div>
+                  <label>Passengers (Carpool)</label>
+                  <input type="number" id="fc-passengers" class="form-input" value="2" min="1" max="20" oninput="OtherCalcs.calcFuelCost();">
+                </div>
+                <div style="padding-top:1.2rem;">
+                  <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+                    <input type="checkbox" id="fc-roundtrip" onchange="OtherCalcs.calcFuelCost();">
+                    <span>Round-Trip (2&times;)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Vehicle Class Presets</label>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.35rem;">
+                  <button type="button" class="btn-subtle" onclick="OtherCalcs.setFuelCostPreset(300, 34, 3.65, 2, false);" style="font-size:0.75rem; padding:0.35rem 0.2rem;">🚗 Compact Sedan (34 MPG)</button>
+                  <button type="button" class="btn-subtle" onclick="OtherCalcs.setFuelCostPreset(300, 24, 3.65, 4, false);" style="font-size:0.75rem; padding:0.35rem 0.2rem;">🚙 Midsize SUV (24 MPG)</button>
+                  <button type="button" class="btn-subtle" onclick="OtherCalcs.setFuelCostPreset(300, 18, 3.65, 2, false);" style="font-size:0.75rem; padding:0.35rem 0.2rem;">🛻 Pickup Truck (18 MPG)</button>
+                  <button type="button" class="btn-subtle" onclick="OtherCalcs.setFuelCostPreset(300, 52, 3.65, 2, false);" style="font-size:0.75rem; padding:0.35rem 0.2rem;">⚡ Hybrid Vehicle (52 MPG)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Total Trip Fuel Cost</div>
+                <div class="result-value-huge" id="fc-res-total" style="font-size:2.2rem;" data-copyable="true">$45.63</div>
+                <div class="result-subtext" id="fc-res-split">$22.81 per person (2 passengers)</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Total Fuel Required</div>
+                  <div class="stat-box-val" id="fc-res-fuel-vol" data-copyable="true">12.50 gal / 47.3 L</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Cost per Unit Distance</div>
+                  <div class="stat-box-val" id="fc-res-per-unit-dist" data-copyable="true">$0.130 / mile</div>
+                </div>
+                <div class="stat-box" style="grid-column: span 2;">
+                  <div class="stat-box-label">Distance Logged</div>
+                  <div class="stat-box-val" id="fc-res-oneway-dist" data-copyable="true">350 miles</div>
+                </div>
+                <div class="stat-box" style="grid-column: span 2;">
+                  <div class="stat-box-label">Efficiency Tip</div>
+                  <div class="stat-box-val" id="fc-res-savings" style="font-size:0.85rem; color:#10b981;" data-copyable="true">Save $6.91 if fuel economy improves by 5 MPG</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TOOL 52: MILEAGE CALCULATOR (IRS Reimbursement & Commute Expense)
+             ================================================================== -->
+        <div class="calc-panel other-calc-unit" id="sec-mileage-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="section-heading" style="font-size:1.65rem;">Mileage Reimbursement & Commute Calculator</h2>
+              <span class="panel-badge-pill" style="background:rgba(99,102,241,0.15); color:#6366f1; font-weight:700; font-size:0.75rem; padding:2px 8px; border-radius:12px;">IRS 2026/2024 Standards</span>
+            </div>
+            <button class="btn-copy-url" onclick="window.AppRouter?.copyCurrentUrl()" title="Copy direct link to this calculator">🔗 Copy URL</button>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label>IRS Mileage Purpose / Rate Presets</label>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.35rem; margin-bottom:0.4rem;">
+                  <button type="button" class="btn-subtle" onclick="OtherCalcs.setMileagePurpose('business', 0.67);" style="font-size:0.75rem; padding:0.35rem 0.2rem;">💼 Business (67.0¢ / mi)</button>
+                  <button type="button" class="btn-subtle" onclick="OtherCalcs.setMileagePurpose('medical', 0.21);" style="font-size:0.75rem; padding:0.35rem 0.2rem;">🏥 Medical / Move (21.0¢ / mi)</button>
+                  <button type="button" class="btn-subtle" onclick="OtherCalcs.setMileagePurpose('charity', 0.14);" style="font-size:0.75rem; padding:0.35rem 0.2rem;">🤝 Charitable (14.0¢ / mi)</button>
+                  <button type="button" class="btn-subtle" onclick="OtherCalcs.setMileagePurpose('custom', 0.75);" style="font-size:0.75rem; padding:0.35rem 0.2rem;">⚙️ Custom Client Rate</button>
+                </div>
+                <div style="display:grid; grid-template-columns:2fr 1fr; gap:0.4rem;">
+                  <input type="number" id="mc-rate" class="form-input" value="0.67" step="0.005" oninput="OtherCalcs.calcMileage();">
+                  <select id="mc-unit-dist" class="form-select" onchange="OtherCalcs.calcMileage();">
+                    <option value="miles" selected>$/mile</option>
+                    <option value="km">$/km</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Distance Driven</label>
+                <input type="number" id="mc-miles" class="form-input" value="1250" min="0" step="1" oninput="OtherCalcs.calcMileage();">
+              </div>
+
+              <div class="form-group">
+                <label>Tolls & Parking Expenses ($)</label>
+                <input type="number" id="mc-tolls" class="form-input" value="45" min="0" step="1" oninput="OtherCalcs.calcMileage();">
+              </div>
+
+              <div class="form-group">
+                <label>Marginal Income Tax Bracket</label>
+                <select id="mc-tax-bracket" class="form-select" onchange="OtherCalcs.calcMileage();">
+                  <option value="0.12">12% Federal Bracket</option>
+                  <option value="0.22" selected>22% Federal Bracket</option>
+                  <option value="0.24">24% Federal Bracket</option>
+                  <option value="0.32">32% Federal Bracket</option>
+                  <option value="0.37">37% Top Bracket</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Total Mileage Deduction / Reimbursement</div>
+                <div class="result-value-huge" id="mc-res-total" style="font-size:2.2rem;" data-copyable="true">$882.50</div>
+                <div class="result-subtext" id="mc-res-tax-savings">Est. Tax Savings: $194.15 at 22% bracket</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Standard Mileage Value</div>
+                  <div class="stat-box-val" id="mc-res-mileage-amt" data-copyable="true">$837.50</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Tolls & Parking Added</div>
+                  <div class="stat-box-val" id="mc-res-tolls-amt" data-copyable="true">$45.00</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Effective Rate per Distance</div>
+                  <div class="stat-box-val" id="mc-res-effective-rate" data-copyable="true">$0.706 / mi</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Est. Operating Wear & Gas</div>
+                  <div class="stat-box-val" id="mc-res-operating-cost" data-copyable="true">~$350.00</div>
+                </div>
+                <div class="stat-box" style="grid-column: span 2;">
+                  <div class="stat-box-label">Annualized Commute Projection (12 mo)</div>
+                  <div class="stat-box-val" id="mc-res-annual-proj" style="color:#10b981;" data-copyable="true">$10,590.00 / year</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEO & Informational Guide Container (Downward side of Calculator) -->
+        <div class="calc-seo-guide-container" id="other-seo-guide-container"></div>
+
+        </main>
+          </div> <!-- /.calc-detail-body-layout -->
+        </div> <!-- /#other-detail-view -->
+
+      </div>
+    </section>
+
+  
+
+    <!-- ======================================================================
+         STANDALONE PAGE VIEW 1: ABOUT US (/about)
+         ====================================================================== -->

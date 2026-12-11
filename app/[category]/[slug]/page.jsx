@@ -810,7 +810,8 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
           />
         </>
       )}
-      <OmniCalcClient initialHtml={html} />
+      <div id="omnicalc-app-root" dangerouslySetInnerHTML={{ __html: html }} suppressHydrationWarning />
+      <OmniCalcClient />
     </>
   );
 }

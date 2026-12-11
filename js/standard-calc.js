@@ -1074,9 +1074,14 @@
     }
 
     addToHistory(expr, result) {
+      if (typeof globalScope.recordCalcHistory === 'function') {
+        globalScope.recordCalcHistory(expr, result, globalScope.location?.pathname || '/scientific');
+        return;
+      }
       this.history.unshift({
         expr,
         result: String(result),
+        route: globalScope.location?.pathname || '/scientific',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
       if (this.history.length > 50) this.history.pop();
@@ -1095,6 +1100,17 @@
     }
 
     renderHistory() {
+      try {
+        const stored = JSON.parse(localStorage.getItem('omnicalc_history') || '[]');
+        if (Array.isArray(stored)) this.history = stored;
+      } catch (_) {}
+      if (!this.historyList || !document.body.contains(this.historyList)) {
+        this.historyList = document.getElementById('history-list');
+      }
+      if (typeof globalScope.renderHistoryDrawer === 'function') {
+        globalScope.renderHistoryDrawer();
+        return;
+      }
       if (!this.historyList) return;
       const badge = document.getElementById('history-count-badge');
       if (badge) badge.textContent = this.history.length;
@@ -1105,7 +1121,7 @@
       }
 
       this.historyList.innerHTML = this.history.map((item, idx) => `
-        <div class="history-item" onclick="window.stdCalc.restoreFromHistoryIndex(${idx})">
+        <div class="history-item" onclick="(window.restoreCalcHistoryIndex || window.stdCalc.restoreFromHistoryIndex).call(window.stdCalc, ${idx})">
           <div class="history-expr">${this.escapeHtml(item.expr)}</div>
           <div class="history-res">${this.escapeHtml(item.result)}</div>
         </div>

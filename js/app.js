@@ -195,7 +195,8 @@
     const settingsOpenHistory = document.getElementById('settings-open-history');
     if (settingsOpenHistory && !settingsOpenHistory.dataset.bound) {
       settingsOpenHistory.dataset.bound = '1';
-      settingsOpenHistory.addEventListener('click', () => {
+      settingsOpenHistory.addEventListener('click', (e) => {
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
         toggleSettings(true);
         openHistory();
       });
@@ -204,19 +205,101 @@
     const settingsClearHistory = document.getElementById('settings-clear-history');
     if (settingsClearHistory && !settingsClearHistory.dataset.bound) {
       settingsClearHistory.dataset.bound = '1';
-      settingsClearHistory.addEventListener('click', () => {
-        try { localStorage.removeItem('omnicalc_history'); } catch (_) {}
-        if (window.stdCalc && typeof window.stdCalc.clearHistory === 'function') {
-          window.stdCalc.clearHistory();
-        } else {
-          const badge = document.getElementById('history-count-badge');
-          if (badge) badge.textContent = '0';
-          const list = document.getElementById('history-list');
-          if (list) list.innerHTML = '<div class="history-empty">No calculations recorded yet.<br>Do some math to see history here!</div>';
-          showToast('Calculation history cleared');
-        }
+      settingsClearHistory.addEventListener('click', (e) => {
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+        clearAllCalcHistory();
       });
     }
+  }
+
+  function readCalcHistory() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem('omnicalc_history') || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function escapeHistoryHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderHistoryDrawer() {
+    const items = readCalcHistory();
+    const badge = document.getElementById('history-count-badge');
+    if (badge) badge.textContent = String(items.length);
+
+    const list = document.getElementById('history-list');
+    if (!list) return;
+    if (items.length === 0) {
+      list.innerHTML = '<div class="history-empty">No calculations recorded yet.<br>Do some math to see history here!</div>';
+      return;
+    }
+    list.innerHTML = items.map((item, idx) => `
+      <div class="history-item" role="button" tabindex="0" onclick="window.restoreCalcHistoryIndex(${idx})">
+        <div class="history-expr">${escapeHistoryHtml(item.expr || '')}</div>
+        <div class="history-res">${escapeHistoryHtml(item.result || '')}</div>
+      </div>
+    `).join('');
+  }
+  window.renderHistoryDrawer = renderHistoryDrawer;
+
+  window.recordCalcHistory = function (expr, result, routePath) {
+    const cleanExpr = String(expr || '').trim();
+    const cleanRes = String(result ?? '').trim();
+    if (!cleanExpr || !cleanRes) return;
+    const list = readCalcHistory();
+    if (list.length > 0 && list[0].expr === cleanExpr && list[0].result === cleanRes) {
+      return;
+    }
+    list.unshift({
+      expr: cleanExpr,
+      result: cleanRes,
+      route: routePath || window.location.pathname || '/',
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    });
+    if (list.length > 50) list.length = 50;
+    try { localStorage.setItem('omnicalc_history', JSON.stringify(list)); } catch (_) {}
+    if (window.stdCalc) window.stdCalc.history = list.slice();
+    renderHistoryDrawer();
+  };
+
+  window.restoreCalcHistoryIndex = function (idx) {
+    const items = readCalcHistory();
+    const item = items[idx];
+    if (!item) return;
+    closeHistory();
+    const itemRoute = item.route || '';
+    const activeStd = document.getElementById('view-standard')?.classList.contains('active');
+    if (itemRoute && itemRoute !== '/' && !itemRoute.includes('/standard') && !itemRoute.includes('/scientific') && window.AppRouter) {
+      window.AppRouter.navigate(itemRoute);
+      showToast(`Opened ${item.expr}`);
+      return;
+    }
+    const restoreIntoStd = () => {
+      if (window.stdCalc && typeof window.stdCalc.restoreFromHistory === 'function') {
+        window.stdCalc.restoreFromHistory(item.result);
+      }
+    };
+    if (!activeStd && typeof window.navigateToTab === 'function') {
+      Promise.resolve(window.navigateToTab('standard')).then(() => setTimeout(restoreIntoStd, 40));
+    } else {
+      restoreIntoStd();
+    }
+  };
+
+  function clearAllCalcHistory() {
+    try { localStorage.removeItem('omnicalc_history'); } catch (_) {}
+    if (window.stdCalc) {
+      window.stdCalc.history = [];
+    }
+    renderHistoryDrawer();
+    showToast('Calculation history cleared');
   }
 
   window.bindSettingsControls = bindSettingsControls;
@@ -244,37 +327,107 @@
     }
   });
 
-  // --- 5. HISTORY DRAWER ---
-  const historyToggleBtn = document.getElementById('history-toggle-btn');
-  const historyDrawerBackdrop = document.getElementById('history-drawer-backdrop');
-  const closeHistoryBtn = document.getElementById('close-history-btn');
-
+  // --- 5. HISTORY DRAWER (Live DOM Lookup Safe Across Next.js Transitions) ---
   function openHistory() {
-    if (historyDrawerBackdrop) {
-      historyDrawerBackdrop.classList.add('open');
-      try {
-        history.pushState({ mobileOverlay: 'history' }, '', window.location.href);
-      } catch (_) {}
+    if (typeof window.closeMobileNavMenu === 'function') {
+      window.closeMobileNavMenu(false);
+    }
+    renderHistoryDrawer();
+    const bd = document.getElementById('history-drawer-backdrop');
+    if (bd) {
+      bd.classList.add('open');
     }
   }
+  window.openHistory = openHistory;
 
-  function closeHistory(popHistory = true) {
-    if (historyDrawerBackdrop) {
-      const wasOpen = historyDrawerBackdrop.classList.contains('open');
-      historyDrawerBackdrop.classList.remove('open');
-      if (wasOpen && popHistory && history.state && history.state.mobileOverlay === 'history') {
-        history.back();
-      }
+  function closeHistory() {
+    const bd = document.getElementById('history-drawer-backdrop');
+    if (bd) {
+      bd.classList.remove('open');
     }
   }
+  window.closeHistory = closeHistory;
 
-  if (historyToggleBtn) historyToggleBtn.addEventListener('click', openHistory);
-  if (closeHistoryBtn) closeHistoryBtn.addEventListener('click', closeHistory);
-  if (historyDrawerBackdrop) {
-    historyDrawerBackdrop.addEventListener('click', (e) => {
-      if (e.target === historyDrawerBackdrop) closeHistory();
-    });
+  function bindHistoryControls() {
+    const histBtn = document.getElementById('history-toggle-btn');
+    if (histBtn && !histBtn.dataset.histBound) {
+      histBtn.dataset.histBound = '1';
+      histBtn.addEventListener('click', (e) => {
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+        toggleSettings(true);
+        openHistory();
+      });
+    }
+
+    const closeBtn = document.getElementById('close-history-btn');
+    if (closeBtn && !closeBtn.dataset.histBound) {
+      closeBtn.dataset.histBound = '1';
+      closeBtn.addEventListener('click', (e) => {
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+        closeHistory();
+      });
+    }
+
+    const clearBtn = document.getElementById('clear-history-btn');
+    if (clearBtn && !clearBtn.dataset.histBound) {
+      clearBtn.dataset.histBound = '1';
+      clearBtn.addEventListener('click', (e) => {
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+        clearAllCalcHistory();
+      });
+    }
+
+    const bd = document.getElementById('history-drawer-backdrop');
+    if (bd && !bd.dataset.histBound) {
+      bd.dataset.histBound = '1';
+      bd.addEventListener('click', (e) => {
+        if (e.target === bd) closeHistory();
+      });
+    }
+
+    renderHistoryDrawer();
   }
+  window.bindHistoryControls = bindHistoryControls;
+  bindHistoryControls();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindHistoryControls);
+  }
+
+  // Record interactive category panel calculations (debounced to avoid keystroke spam)
+  let __panelHistTimer = null;
+  function captureActivePanelHistory(targetEl) {
+    const panel = targetEl?.closest?.('.calc-panel');
+    if (!panel || panel.id === 'calc-machine') return;
+    const activeSec = panel.closest('.view-section.active');
+    if (!activeSec || activeSec.id === 'view-zenith-hub' || activeSec.id === 'view-standard') return;
+    const titleEl = panel.querySelector('.panel-title-group h2, .panel-title-group h3') ||
+      document.querySelector(`#${activeSec.id} .calc-active-main-title`);
+    const resultEl = panel.querySelector('.result-value-huge, [id^="res-"], [id$="-res-total"], .stat-box-val');
+    const exprLabel = (titleEl?.textContent || 'Calculator').trim();
+    const resVal = (resultEl?.textContent || '').trim();
+    if (exprLabel && resVal && resVal !== '—' && resVal !== '--' && resVal !== 'NaN') {
+      window.recordCalcHistory(`${exprLabel}`, resVal, window.location.pathname);
+    }
+  }
+  document.addEventListener('change', (e) => {
+    if (e.target?.closest?.('.calc-panel') && !e.target.closest('#calc-machine')) {
+      clearTimeout(__panelHistTimer);
+      __panelHistTimer = setTimeout(() => captureActivePanelHistory(e.target), 350);
+    }
+  });
+  document.addEventListener('input', (e) => {
+    if (e.target?.closest?.('.calc-panel') && !e.target.closest('#calc-machine')) {
+      clearTimeout(__panelHistTimer);
+      __panelHistTimer = setTimeout(() => captureActivePanelHistory(e.target), 1100);
+    }
+  });
+  document.addEventListener('click', (e) => {
+    const btn = e.target?.closest?.('.calc-panel button');
+    if (btn && !btn.closest('#calc-machine') && !btn.classList.contains('pdf-btn')) {
+      clearTimeout(__panelHistTimer);
+      __panelHistTimer = setTimeout(() => captureActivePanelHistory(btn), 180);
+    }
+  });
 
   // --- 5. CATEGORY TABS & VIEW ROUTER ---
   const categoryTabs = document.querySelectorAll('.cat-tab-btn');
@@ -896,6 +1049,55 @@
     }, 40);
   };
 
+  // --- ON-DEMAND SECTION PARTIAL & ENGINE LOADER (Speed Optimization) ---
+  const __partialPromises = {};
+  window.ensureSectionLoaded = function (sectionId) {
+    if (!sectionId) return Promise.resolve();
+    const isPage = sectionId.startsWith('view-page-');
+    const partialKey = isPage ? 'view-pages' : sectionId;
+    const cat = sectionId.startsWith('view-') ? sectionId.slice(5) : null;
+
+    const existingEl = document.getElementById(sectionId);
+    const scriptReadyPromise = (cat && typeof window.__ensureCategoryScripts === 'function' && (cat === 'financial' || cat === 'fitness' || cat === 'math' || cat === 'other'))
+      ? window.__ensureCategoryScripts(cat)
+      : Promise.resolve();
+
+    if (existingEl) {
+      return scriptReadyPromise.then(() => {
+        if (typeof window.initSubEngines === 'function') window.initSubEngines();
+      });
+    }
+
+    if (!__partialPromises[partialKey]) {
+      __partialPromises[partialKey] = Promise.all([
+        fetch(`/partials/${partialKey}.html`).then((r) => (r.ok ? r.text() : '')),
+        scriptReadyPromise
+      ]).then(([htmlText]) => {
+        if (htmlText) {
+          const mainEl = document.querySelector('main.main-wrapper');
+          if (mainEl && !document.getElementById(sectionId)) {
+            mainEl.insertAdjacentHTML('beforeend', htmlText);
+          }
+        }
+        if (typeof window.initSubEngines === 'function') window.initSubEngines();
+        if (window.stdCalc && typeof window.stdCalc.rebind === 'function') window.stdCalc.rebind();
+        if (typeof window.setupAllGlassSearches === 'function') window.setupAllGlassSearches();
+        if (typeof window.syncFavoriteUI === 'function') window.syncFavoriteUI();
+      }).catch((err) => {
+        console.error('Partial load error:', err);
+      });
+    }
+    return __partialPromises[partialKey];
+  };
+
+  // Deferred PDF lazy stub until /js/pdf-report.js finishes idle load
+  if (!window.CalcPdfReport) {
+    window.CalcPdfReport = {
+      downloadCurrentPdf: () => window.__ensureLegacyScript?.('/js/pdf-report.js?v=20261211_v18').then(() => window.CalcPdfReport?.downloadCurrentPdf?.()),
+      openReportModal: () => window.__ensureLegacyScript?.('/js/pdf-report.js?v=20261211_v18').then(() => window.CalcPdfReport?.openReportModal?.())
+    };
+  }
+
   // --- FILEZENITH ROUTING & FILTERING SYSTEM ---
   window.openZenithCalc = function (category, calcId) {
     if (typeof window.normalizeSuiteKey === 'function') {
@@ -904,6 +1106,17 @@
       if (category === 'utility' || category === 'utilities' || category === 'internet' || category === 'everyday' || category === 'weather' || category === 'transportation' || category === 'entertainment') category = 'other';
       if (category === 'finance') category = 'financial';
       if (category === 'health') category = 'fitness';
+    }
+    const targetSecId = `view-${category}`;
+    const hasSection = !!document.getElementById(targetSecId);
+    const engineLoaded = (category === 'standard') ||
+      (category === 'financial' && !!window.FinancialCalcs) ||
+      (category === 'fitness' && !!window.FitnessCalcs) ||
+      (category === 'math' && !!window.MathCalcs) ||
+      (category === 'other' && !!window.OtherCalcs);
+
+    if (!hasSection || !engineLoaded) {
+      return window.ensureSectionLoaded(targetSecId).then(() => window.openZenithCalc(category, calcId));
     }
     // Clear and close any open detail search suggestions dropdowns
     ['fin', 'fit', 'math', 'other'].forEach(p => {
@@ -962,6 +1175,9 @@
   };
 
   window.backToZenithHub = function () {
+    if (!document.getElementById('view-zenith-hub')) {
+      return window.ensureSectionLoaded('view-zenith-hub').then(() => window.backToZenithHub());
+    }
     document.querySelectorAll('.view-section').forEach(sec => {
       sec.classList.toggle('active', sec.id === 'view-zenith-hub');
     });
@@ -983,6 +1199,16 @@
       (tabKey === 'utility' || tabKey === 'utilities' || tabKey === 'other' || tabKey === 'everyday' || tabKey === 'internet' || tabKey === 'weather' || tabKey === 'transportation' || tabKey === 'entertainment') ? 'other' :
       (tabKey === 'scientific' || tabKey === 'standard') ? 'standard' : tabKey
     );
+
+    const targetSecId = (navKey === 'all') ? 'view-zenith-hub' : `view-${navKey}`;
+    const engineLoaded = (navKey === 'all' || navKey === 'standard') ||
+      (navKey === 'financial' && !!window.FinancialCalcs) ||
+      (navKey === 'fitness' && !!window.FitnessCalcs) ||
+      (navKey === 'math' && !!window.MathCalcs) ||
+      (navKey === 'other' && !!window.OtherCalcs);
+    if (!document.getElementById(targetSecId) || !engineLoaded) {
+      return window.ensureSectionLoaded(targetSecId).then(() => window.navigateToTab(navKey, btnEl));
+    }
 
     // Update active state on upper ribbon navigation buttons
     document.querySelectorAll('.zenith-nav-dropdown').forEach(btn => {
@@ -1054,14 +1280,16 @@
     };
 
     const targetId = `view-page-${pageKey}`;
-    const targetSection = document.getElementById(targetId);
-    if (!targetSection) {
-      const info = pageMeta[pageKey];
-      if (info && info.file) {
-        window.location.href = info.file;
-      }
-      return;
+    if (!document.getElementById(targetId)) {
+      return window.ensureSectionLoaded(targetId).then(() => {
+        if (document.getElementById(targetId)) {
+          return window.navigateToPage(pageKey, pushHistory);
+        }
+        const info = pageMeta[pageKey];
+        if (info && info.file) window.location.href = info.file;
+      });
     }
+    const targetSection = document.getElementById(targetId);
 
     // Remember previous calculator view to restore on Back / Close
     const activeSec = document.querySelector('.view-section.active');
@@ -1961,27 +2189,29 @@
 
   // --- 10. INITIALIZE SUB-ENGINES ---
   function initSubEngines() {
-    const root = document.getElementById('omnicalc-app-root');
-    if (root && root.dataset.omniEnginesBound === '1') {
-      return;
-    }
-    if (root) {
-      root.dataset.omniEnginesBound = '1';
-    }
-    try { if (window.FinancialCalcs) window.FinancialCalcs.init(); } catch (e) { console.error('FinancialCalcs init error:', e); }
-    try { if (window.FitnessCalcs) window.FitnessCalcs.init(); } catch (e) { console.error('FitnessCalcs init error:', e); }
-    try { if (window.MathCalcs) window.MathCalcs.init(); } catch (e) { console.error('MathCalcs init error:', e); }
-    try { if (window.OtherCalcs) window.OtherCalcs.init(); } catch (e) { console.error('OtherCalcs init error:', e); }
-    // Initialize AppRouter for direct deep-linking on load
-    if (window.AppRouter) {
-      window.AppRouter.init();
-    } else if (typeof window.filterZenith === 'function') {
-      window.filterZenith('all');
-    }
+    const bindSec = (id, fn) => {
+      const el = document.getElementById(id);
+      if (el && el.dataset.engineBound !== '1' && typeof fn === 'function') {
+        el.dataset.engineBound = '1';
+        try { fn(); } catch (e) { console.error(id + ' init error:', e); }
+      }
+    };
+    bindSec('view-financial', () => window.FinancialCalcs?.init?.());
+    bindSec('view-fitness', () => window.FitnessCalcs?.init?.());
+    bindSec('view-math', () => window.MathCalcs?.init?.());
+    bindSec('view-other', () => window.OtherCalcs?.init?.());
 
-    // Initialize View Mode (Grid vs Compact List)
-    const savedMode = localStorage.getItem('calcCatalogViewMode') || 'grid';
-    window.setCatalogViewMode(savedMode);
+    const root = document.getElementById('omnicalc-app-root');
+    if (root && root.dataset.omniRouterBound !== '1') {
+      root.dataset.omniRouterBound = '1';
+      if (window.AppRouter) {
+        window.AppRouter.init();
+      } else if (typeof window.filterZenith === 'function') {
+        window.filterZenith('all');
+      }
+      const savedMode = localStorage.getItem('calcCatalogViewMode') || 'grid';
+      window.setCatalogViewMode(savedMode);
+    }
   }
   window.initSubEngines = initSubEngines;
   if (document.readyState === 'loading') {

@@ -341,7 +341,8 @@ export default function CategoryPage({ params }) {
           />
         </>
       )}
-      <OmniCalcClient initialHtml={html} />
+      <div id="omnicalc-app-root" dangerouslySetInnerHTML={{ __html: html }} suppressHydrationWarning />
+      <OmniCalcClient />
     </>
   );
 }

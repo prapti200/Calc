@@ -2727,7 +2727,8 @@ if (data.id === 'sec-heloc-calc') {
   window.SeoGuide = {
     updateGuide,
     SEO_DATABASE,
-    ensureEightFaqs
+    ensureEightFaqs,
+    initSeoGuides
   };
 
   // Auto-init on DOMContentLoaded (or immediately if loaded after hydration) for the initial default calculators
