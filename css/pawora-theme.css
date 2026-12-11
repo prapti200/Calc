@@ -101,8 +101,8 @@ textarea {
 }
 
 .brand-logo-frame {
-  width: 34px !important;
-  height: 34px !important;
+  width: 38px !important;
+  height: 38px !important;
   border-radius: 10px !important;
   background: transparent !important;
   display: flex !important;
@@ -114,21 +114,21 @@ textarea {
 }
 
 [data-theme="dark"] .brand-logo-frame {
-  background: #1e293b !important;
-  border: 1px solid rgba(255,255,255,0.14) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
 .brand-logo-img {
-  width: 28px !important;
-  height: 28px !important;
+  width: 34px !important;
+  height: 34px !important;
   object-fit: contain;
 }
 
 .brand-title {
-  font-size: 1.15rem !important;
+  font-size: 1.18rem !important;
   font-weight: 700 !important;
   letter-spacing: -0.025em !important;
-  color: #18181B !important;
+  color: #0F172A !important;
   line-height: 1.1 !important;
 }
 
@@ -136,9 +136,16 @@ textarea {
   color: #F8FAFC !important;
 }
 
-.brand-part-ca,
-.brand-part-lc {
+.brand-part-ca {
   color: inherit !important;
+}
+
+.brand-part-lc {
+  color: #0284C7 !important;
+}
+
+[data-theme="dark"] .brand-part-lc {
+  color: #38BDF8 !important;
 }
 
 .brand-neon-dot {

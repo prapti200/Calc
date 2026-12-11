@@ -33,7 +33,7 @@ export const metadata = {
     description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities.',
     url: 'https://numzyra.com/',
     type: 'website',
-    images: ['/assets/calc-logo-full.jpg'],
+    images: ['/assets/numzyra-logo-full.jpg'],
   },
 };
 
