@@ -246,6 +246,13 @@ const earlyBootstrapScript = `
 export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="light" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9049766896835830"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: earlyBootstrapScript }} />
         {children}
