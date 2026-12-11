@@ -39,6 +39,9 @@ const offsets = boundaries.map((b) => {
 });
 
 fs.mkdirSync(partialsDir, { recursive: true });
+for (const f of fs.readdirSync(partialsDir)) {
+  if (f.endsWith('.html')) fs.unlinkSync(path.join(partialsDir, f));
+}
 
 for (let i = 0; i < offsets.length; i++) {
   const cur = offsets[i];
@@ -47,7 +50,7 @@ for (let i = 0; i < offsets.length; i++) {
   if (cur.key === 'view-zenith-hub') {
     chunk = chunk.replace('<section class="view-section active" id="view-zenith-hub">', '<section class="view-section" id="view-zenith-hub">');
   }
-  fs.writeFileSync(path.join(partialsDir, `${cur.key}.html`), chunk, 'utf8');
+  fs.writeFileSync(path.join(partialsDir, `${cur.key}.txt`), chunk, 'utf8');
 }
 
 console.log(`Generated ${offsets.length} static partials in public/partials/`);

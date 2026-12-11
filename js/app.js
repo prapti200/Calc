@@ -1070,7 +1070,7 @@
 
     if (!__partialPromises[partialKey]) {
       __partialPromises[partialKey] = Promise.all([
-        fetch(`/partials/${partialKey}.html`).then((r) => (r.ok ? r.text() : '')),
+        fetch(`/partials/${partialKey}.txt`).then((r) => (r.ok ? r.text() : '')),
         scriptReadyPromise
       ]).then(([htmlText]) => {
         if (htmlText) {

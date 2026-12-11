@@ -248,6 +248,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="light" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
+        <link rel="preload" href="/js/router.js?v=20261211_v18" as="script" />
+        <link rel="preload" href="/js/standard-calc.js?v=20261211_v18" as="script" />
+        <link rel="preload" href="/js/app.js?v=20261211_v18" as="script" />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9049766896835830"
