@@ -1102,7 +1102,7 @@
         "@context": "https://schema.org",
         "@type": "AboutPage",
         "name": "About CALC • Free Modern Online Calculator Suite (45+ Tools)",
-        "url": "https://calcmoderncalcultor.vercel.app/about",
+        "url": "https://numzyra.com/about",
         "description": "CALC is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools."
       });
     } else if (pageKey === 'methodology') {
@@ -1118,7 +1118,7 @@
         "@type": "TechArticle",
         "headline": "Formula & Accuracy Standards — Verified Financial, Clinical & IEEE 754 Calculator Math",
         "name": "Formula & Accuracy Standards • Verified Calculator Math | CALC",
-        "url": "https://calcmoderncalcultor.vercel.app/methodology",
+        "url": "https://numzyra.com/methodology",
         "description": "Technical verification standards for accurate online calculator formulas, verified financial calculator math, and US Navy body fat & EMI formula standards.",
         "dateModified": "2026-12-01"
       });

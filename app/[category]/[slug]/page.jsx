@@ -239,12 +239,15 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
   }
 
   if (calc) {
+    const calcCanonical = `/${calc.cat}/${calc.slug}`;
     return {
       title: `${calc.title} | CALC• Modern Calculator`,
       description: `Use the free, interactive ${calc.title} on CALC• Modern Calculator - 100% client-side precision calculations, instantaneous results, and comprehensive benchmarks.`,
+      alternates: { canonical: calcCanonical },
       openGraph: {
         title: `${calc.title} | CALC• Modern Calculator`,
         description: `100% Client-Side calculation for ${calc.title}.`,
+        url: calcCanonical,
       },
     };
   }
@@ -325,19 +328,19 @@ export default function CalculatorPage({ params }) {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://calcmoderncalcultor.vercel.app/"
+        "item": "https://numzyra.com/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Health & Fitness Calculators",
-        "item": "https://calcmoderncalcultor.vercel.app/fitness"
+        "item": "https://numzyra.com/fitness"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Body Fat Calculator",
-        "item": "https://calcmoderncalcultor.vercel.app/body-fat-calculator"
+        "item": "https://numzyra.com/body-fat-calculator"
       }
     ]
   };
@@ -406,19 +409,19 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://calcmoderncalcultor.vercel.app/"
+        "item": "https://numzyra.com/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Financial Calculators",
-        "item": "https://calcmoderncalcultor.vercel.app/financial"
+        "item": "https://numzyra.com/financial"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Salary Calculator",
-        "item": "https://calcmoderncalcultor.vercel.app/financial/salary-calculator"
+        "item": "https://numzyra.com/financial/salary-calculator"
       }
     ]
   };
@@ -511,19 +514,19 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://calcmoderncalcultor.vercel.app/"
+        "item": "https://numzyra.com/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Financial Calculators",
-        "item": "https://calcmoderncalcultor.vercel.app/financial"
+        "item": "https://numzyra.com/financial"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Inflation Calculator India",
-        "item": "https://calcmoderncalcultor.vercel.app/financial/inflation-calculator"
+        "item": "https://numzyra.com/financial/inflation-calculator"
       }
     ]
   };
@@ -669,19 +672,19 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://calcmoderncalcultor.vercel.app/"
+        "item": "https://numzyra.com/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Financial Calculators",
-        "item": "https://calcmoderncalcultor.vercel.app/financial"
+        "item": "https://numzyra.com/financial"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "HELOC Calculator",
-        "item": "https://calcmoderncalcultor.vercel.app/financial/heloc-calculator"
+        "item": "https://numzyra.com/financial/heloc-calculator"
       }
     ]
   };
@@ -710,9 +713,9 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcmoderncalcultor.vercel.app/" },
-      { "@type": "ListItem", "position": 2, "name": category.charAt(0).toUpperCase() + category.slice(1), "item": `https://calcmoderncalcultor.vercel.app/${category}` },
-      { "@type": "ListItem", "position": 3, "name": genericCalcTitle, "item": `https://calcmoderncalcultor.vercel.app/${category}/${slug}` }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://numzyra.com/" },
+      { "@type": "ListItem", "position": 2, "name": category.charAt(0).toUpperCase() + category.slice(1), "item": `https://numzyra.com/${category}` },
+      { "@type": "ListItem", "position": 3, "name": genericCalcTitle, "item": `https://numzyra.com/${category}/${slug}` }
     ]
   } : null;
 

@@ -59,14 +59,18 @@ export async function generateMetadata({ params }) {
 if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculator') {
     return {
       title: 'Scientific Calculator | CALC• Modern Calculator',
-      description: 'High-precision interactive scientific calculator with trigonometry, logarithms, powers, and full evaluation history.'
+      description: 'High-precision interactive scientific calculator with trigonometry, logarithms, powers, and full evaluation history.',
+      alternates: { canonical: '/scientific' },
+      openGraph: { url: '/scientific' },
     };
   }
 
   if (lower === 'standard' || lower === 'standard-calculator') {
     return {
       title: 'Standard Calculator | CALC• Modern Calculator',
-      description: 'Clean, responsive standard 4-function calculator with active memory registers.'
+      description: 'Clean, responsive standard 4-function calculator with active memory registers.',
+      alternates: { canonical: '/standard-calculator' },
+      openGraph: { url: '/standard-calculator' },
     };
   }
 
@@ -151,9 +155,14 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
 
   const calc = getCalc(category);
   if (calc) {
+    const calcCanonical = calc.cat === 'standard'
+      ? (calc.id === 'box-sci-mode' ? '/scientific' : '/standard-calculator')
+      : `/${calc.cat}/${calc.slug}`;
     return {
       title: `${calc.title} | CALC• Modern Calculator`,
       description: `Use the free, interactive ${calc.title} on CALC• Modern Calculator.`,
+      alternates: { canonical: calcCanonical },
+      openGraph: { url: calcCanonical },
     };
   }
 
@@ -176,6 +185,8 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
   return {
     title: titles[normalized] || 'CALC• Modern Calculator',
     description: suiteDescs[normalized] || 'Free 100% client-side calculators on CALC• Modern Calculator.',
+    alternates: { canonical: `/${category}` },
+    openGraph: { url: `/${category}` },
   };
 }
 
@@ -195,16 +206,16 @@ export default function CategoryPage({ params }) {
     "description": "Technical verification standards for accurate online calculator formulas, reducing-balance EMI amortization, US Navy body fat & EMI formula standards, IOM maternal targets, and IEEE 754 floating-point precision.",
     "keywords": "accurate online calculator formulas, verified financial calculator math, US Navy body fat & EMI formula standards, IEEE 754 precision",
     "dateModified": "2026-12-01",
-    "url": "https://calcmoderncalcultor.vercel.app/methodology",
+    "url": "https://numzyra.com/methodology",
     "author": {
       "@type": "Organization",
       "name": "CALC Studio",
-      "url": "https://calcmoderncalcultor.vercel.app/"
+      "url": "https://numzyra.com/"
     },
     "publisher": {
       "@type": "Organization",
       "name": "CALC Studio",
-      "url": "https://calcmoderncalcultor.vercel.app/"
+      "url": "https://numzyra.com/"
     }
   } : null;
 
@@ -212,12 +223,12 @@ export default function CategoryPage({ params }) {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "name": "About CALC • Free Modern Online Calculator Suite (45+ Tools)",
-    "url": "https://calcmoderncalcultor.vercel.app/about",
+    "url": "https://numzyra.com/about",
     "description": "CALC is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools across finance, health, math, daily utilities, and scientific computation.",
     "mainEntity": {
       "@type": "Organization",
       "name": "CALC Studio",
-      "url": "https://calcmoderncalcultor.vercel.app/"
+      "url": "https://numzyra.com/"
     }
   } : null;
 
@@ -283,19 +294,19 @@ export default function CategoryPage({ params }) {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://calcmoderncalcultor.vercel.app/"
+        "item": "https://numzyra.com/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Health & Fitness Calculators",
-        "item": "https://calcmoderncalcultor.vercel.app/fitness"
+        "item": "https://numzyra.com/fitness"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Body Fat Calculator",
-        "item": "https://calcmoderncalcultor.vercel.app/body-fat-calculator"
+        "item": "https://numzyra.com/body-fat-calculator"
       }
     ]
   };

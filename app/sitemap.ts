@@ -4,7 +4,7 @@ import { CALC_REGISTRY, STANDALONE_PAGES } from '@/lib/registry';
 export const dynamic = 'force-static';
 
 function getBaseUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL || 'https://getcalcora.com';
+  const raw = process.env.NEXT_PUBLIC_SITE_URL || 'https://numzyra.com';
   return raw.replace(/\/+$/, '');
 }
 

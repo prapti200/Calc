@@ -4,13 +4,19 @@ import OmniCalcClient from '@/components/OmniCalcClient';
 export const metadata = {
   title: 'CALC• Modern Calculator - Professional All-In-One Calculation Suite',
   description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    url: '/',
+  },
 };
 
 const homeWebAppSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   name: 'CALC• Modern Calculator',
-  url: 'https://calcmoderncalcultor.vercel.app/',
+  url: 'https://numzyra.com/',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Any',
   description: '45 free, audited, 100% client-side calculators for finance, health, mathematics, and daily decisions with PDF export and local history.',

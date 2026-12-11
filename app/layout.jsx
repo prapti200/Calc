@@ -19,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL('https://calcmoderncalcultor.vercel.app'),
+  metadataBase: new URL('https://numzyra.com'),
   title: 'CALC• Modern Calculator - Professional All-In-One Calculation Suite',
   description: 'CALC• Modern Calculator - Comprehensive, interactive, professional suite of calculators for US & Indian Finance, Health & Fitness, Math Solvers, and Daily Utilities.',
   keywords: 'calculator, modern calculator, calc, scientific calculator, loan emi, mortgage calculator, 401k planner, compound interest, sip calculator, bmi gauge, unit converter, age calculator, gpa calculator',
@@ -30,6 +30,7 @@ export const metadata = {
   openGraph: {
     title: 'CALC• Modern Calculator - Professional Calculators Suite',
     description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities.',
+    url: 'https://numzyra.com/',
     type: 'website',
     images: ['/assets/calc-logo-full.jpg'],
   },
