@@ -16,7 +16,7 @@
           <span class="paw-eyebrow">BUILT FOR CLARITY, SPEED &amp; PRIVACY</span>
           <h1 class="paw-hero-title">Smart calculation,<br>for every moment.</h1>
           <p class="paw-hero-subtitle">
-            CALC• crafts thoughtfully designed calculators that bring speed, precision, and effortless clarity to everyday finance, health, math, and utility decisions.
+            Numzyra crafts thoughtfully designed calculators that bring speed, precision, and effortless clarity to everyday finance, health, math, and utility decisions.
           </p>
           <div class="paw-hero-cta-row">
             <button type="button" class="paw-btn-obsidian" onclick="window.scrollToHubSection('paw-hub-catalog-section')">
@@ -1227,11 +1227,11 @@
         </div>
       </section>
 
-      <!-- 3. WHY CALC• NUMBERED EDITORIAL LIST -->
+      <!-- 3. WHY NUMZYRA NUMBERED EDITORIAL LIST -->
       <section class="paw-why-section" id="paw-hub-why">
         <div class="paw-why-header">
           <div>
-            <span class="paw-eyebrow">WHY CALC•</span>
+            <span class="paw-eyebrow">WHY NUMZYRA</span>
             <h2 class="paw-why-title">Thoughtful by design.<span>Reliable every day.</span></h2>
           </div>
           <p class="paw-why-intro">From everyday budgets to complex equations, every calculator is engineered for instant clarity and complete privacy.</p>
@@ -1364,11 +1364,11 @@
         </div>
       </section>
 
-      <!-- 4C. HOW CALC WORKS (3-STEP WORKFLOW STRIP) -->
+      <!-- 4C. HOW NUMZYRA WORKS (3-STEP WORKFLOW STRIP) -->
       <section class="paw-steps-section">
         <div class="paw-section" id="paw-how-it-works">
           <div class="paw-section-header">
-            <span class="paw-eyebrow">HOW CALC WORKS</span>
+            <span class="paw-eyebrow">HOW NUMZYRA WORKS</span>
             <h2 class="paw-section-title">Three steps to verified clarity</h2>
           </div>
 
@@ -1419,13 +1419,13 @@
                 <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </summary>
               <div class="seo-faq-answer">
-                <p>Yes. Every calculator on CALC&bull; executes 100% locally inside your browser JavaScript runtime. Your salaries, loan balances, tax figures, and body measurements never leave your device or touch a remote server.</p>
+                <p>Yes. Every calculator on Numzyra executes 100% locally inside your browser JavaScript runtime. Your salaries, loan balances, tax figures, and body measurements never leave your device or touch a remote server.</p>
               </div>
             </details>
 
             <details class="seo-faq-item">
               <summary class="seo-faq-question">
-                <span>2. How accurate are the formulas used across CALC&bull; calculators?</span>
+                <span>2. How accurate are the formulas used across Numzyra calculators?</span>
                 <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </summary>
               <div class="seo-faq-answer">
@@ -1435,7 +1435,7 @@
 
             <details class="seo-faq-item">
               <summary class="seo-faq-question">
-                <span>3. Is CALC&bull; completely free without creating an account?</span>
+                <span>3. Is Numzyra completely free without creating an account?</span>
                 <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </summary>
               <div class="seo-faq-answer">
@@ -1455,7 +1455,7 @@
 
             <details class="seo-faq-item">
               <summary class="seo-faq-question">
-                <span>5. Does CALC&bull; work cleanly on mobile devices and slow connections?</span>
+                <span>5. Does Numzyra work cleanly on mobile devices and slow connections?</span>
                 <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </summary>
               <div class="seo-faq-answer">

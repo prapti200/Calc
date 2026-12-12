@@ -241,11 +241,11 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
   if (calc) {
     const calcCanonical = `/${calc.cat}/${calc.slug}`;
     return {
-      title: `${calc.title} | CALC• Modern Calculator`,
-      description: `Use the free, interactive ${calc.title} on CALC• Modern Calculator - 100% client-side precision calculations, instantaneous results, and comprehensive benchmarks.`,
+      title: `${calc.title} | Numzyra`,
+      description: `Use the free, interactive ${calc.title} on Numzyra - 100% client-side precision calculations, instantaneous results, and comprehensive benchmarks.`,
       alternates: { canonical: calcCanonical },
       openGraph: {
-        title: `${calc.title} | CALC• Modern Calculator`,
+        title: `${calc.title} | Numzyra`,
         description: `100% Client-Side calculation for ${calc.title}.`,
         url: calcCanonical,
       },
@@ -253,7 +253,7 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
   }
 
   return {
-    title: 'Calculator | CALC• Modern Calculator',
+    title: 'Calculator | Numzyra',
   };
 }
 

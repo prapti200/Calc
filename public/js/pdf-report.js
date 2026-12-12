@@ -541,7 +541,7 @@
           <div class="pdf-doc-header" style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #2563eb; padding-bottom:14px; margin-bottom:18px; gap:12px;">
             <div class="pdf-doc-brand">
               <div style="display:flex; align-items:center; gap:8px;">
-                <span style="font-size:20px; font-weight:900; letter-spacing:-0.03em; color:#0f172a;">CALC<span style="color:#2563eb;">•</span></span>
+                <span style="font-size:20px; font-weight:900; letter-spacing:-0.03em; color:#0f172a;">num<span style="color:#0284c7;">zyra</span></span>
                 <span class="pdf-verified-badge" style="font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; padding:2px 7px; border-radius:4px; background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe;">Verified Report</span>
               </div>
               <div style="font-size:11px; color:#64748b; margin-top:3px;">Professional Client-Side Calculation Suite</div>
@@ -627,7 +627,7 @@
 
           <!-- Document Footer -->
           <div class="pdf-doc-footer" style="border-top:1px solid #e2e8f0; padding-top:12px; display:flex; justify-content:space-between; align-items:center; font-size:10.5px; color:#94a3b8; gap:8px;">
-            <div>CALC• Modern Calculator &bull; Single-Page Verified Report</div>
+            <div>Numzyra &bull; Single-Page Verified Report</div>
             <div>Page 1 of 1 &bull; Document Reference: ${data.refId}</div>
           </div>
 
@@ -688,7 +688,7 @@
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7.2);
         doc.setTextColor(148, 163, 184);
-        doc.text('CALC• Modern All-In-One Calculator Suite • 100% Client-Side Privacy Guaranteed', marginL, footY);
+        doc.text('Numzyra Modern All-In-One Calculator Suite • 100% Client-Side Privacy Guaranteed', marginL, footY);
         doc.text(`Page 1 of 1 • Doc Ref: ${data.refId} • ${data.timestamp}`, pageWidth - marginR, footY, { align: 'right' });
       };
 
@@ -701,21 +701,21 @@
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(21);
       doc.setTextColor(15, 23, 42);
-      doc.text('CALC', marginL, curY + 3.8);
+      doc.text('numzyra', marginL, curY + 3.8);
 
-      // Vector Dot in CALC Blue
+      // Vector Dot in Numzyra Blue
       doc.setFillColor(37, 99, 235);
-      drawCircle(marginL + 24.5, curY + 2.2, 1.2, 'F');
+      drawCircle(marginL + 32.5, curY + 2.2, 1.2, 'F');
 
       // Verified Badge Pill
       doc.setFillColor(239, 246, 255);
       doc.setDrawColor(191, 219, 254);
       doc.setLineWidth(0.25);
-      drawRoundedRect(marginL + 28.5, curY - 2.5, 30, 6.2, 1.5, 1.5, 'FD');
+      drawRoundedRect(marginL + 36.5, curY - 2.5, 30, 6.2, 1.5, 1.5, 'FD');
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(7.2);
       doc.setTextColor(37, 99, 235);
-      doc.text('VERIFIED REPORT', marginL + 30.8, curY + 1.8);
+      doc.text('VERIFIED REPORT', marginL + 38.8, curY + 1.8);
 
       // Subtitle
       doc.setFont('helvetica', 'normal');
@@ -1162,7 +1162,7 @@
         <!DOCTYPE html>
         <html>
         <head>
-          <title>${data.title} - CALC• Report</title>
+          <title>${data.title} - Numzyra Report</title>
           <style>
             @page {
               size: A4 portrait;
@@ -1202,7 +1202,7 @@
      */
     copyReportSummary() {
       const data = this.currentReportData || this.getActiveCalculatorData();
-      let text = `CALC• OFFICIAL CALCULATION REPORT: ${data.title}\n`;
+      let text = `NUMZYRA OFFICIAL CALCULATION REPORT: ${data.title}\n`;
       text += `Document Reference: ${data.refId} | Date: ${data.timestamp}\n\n`;
 
       if (data.primaryResult) {

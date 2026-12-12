@@ -2,7 +2,7 @@ import { getAppHtml } from '@/lib/template';
 import OmniCalcClient from '@/components/OmniCalcClient';
 
 export const metadata = {
-  title: 'CALC• Modern Calculator - Professional All-In-One Calculation Suite',
+  title: 'Numzyra - Modern All-In-One Calculator Suite',
   description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
   alternates: {
     canonical: '/',
@@ -15,7 +15,7 @@ export const metadata = {
 const homeWebAppSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
-  name: 'CALC• Modern Calculator',
+  name: 'Numzyra',
   url: 'https://numzyra.com/',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Any',
@@ -36,12 +36,12 @@ const homeFaqSchema = {
       name: 'Are my financial, health, and personal calculations really 100% private?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Every calculator on CALC• executes 100% locally inside your browser JavaScript runtime. Your salaries, loan balances, tax figures, and body measurements never leave your device or touch a server.',
+        text: 'Yes. Every calculator on Numzyra executes 100% locally inside your browser JavaScript runtime. Your salaries, loan balances, tax figures, and body measurements never leave your device or touch a server.',
       },
     },
     {
       '@type': 'Question',
-      name: 'How accurate are the formulas used across CALC• calculators?',
+      name: 'How accurate are the formulas used across Numzyra calculators?',
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'All engines follow established mathematical and clinical formulas—such as reducing-balance loan amortization, Fisher inflation equations against MoSPI CPI benchmarks, U.S. Navy body composition equations, IOM pregnancy guidelines, and IEEE 754 double-precision floating-point arithmetic.',
@@ -49,7 +49,7 @@ const homeFaqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Is CALC• completely free without creating an account?',
+      name: 'Is Numzyra completely free without creating an account?',
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Yes. All 45 calculators, interactive charts, amortization schedules, favorites, and PDF exports are 100% free with zero registration, sign-up walls, or paywalls.',
@@ -65,7 +65,7 @@ const homeFaqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Does CALC• work cleanly on mobile devices and slow connections?',
+      name: 'Does Numzyra work cleanly on mobile devices and slow connections?',
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Yes. Every calculator workspace, chart, and keypad adapts cleanly to mobile, tablet, and desktop screens and continues calculating instantaneously in your browser once loaded.',

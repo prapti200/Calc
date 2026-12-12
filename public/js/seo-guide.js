@@ -528,7 +528,7 @@
     while (faqs.length < 8) {
       faqs.push({
         q: `Can I perform unlimited calculations on the ${title}?`,
-        a: `Yes, CALC• provides 100% free, unrestricted access with unlimited calculations, zero subscription paywalls, and zero forced registration.`
+        a: `Yes, Numzyra provides 100% free, unrestricted access with unlimited calculations, zero subscription paywalls, and zero forced registration.`
       });
     }
 
@@ -1016,7 +1016,7 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
       const appSchema = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": isInflation ? "Inflation Calculator India" : (isHeloc ? "HELOC Calculator" : (isBike ? "Bike EMI Calculator" : (data.title || "CALC• Modern Calculator"))),
+        "name": isInflation ? "Inflation Calculator India" : (isHeloc ? "HELOC Calculator" : (isBike ? "Bike EMI Calculator" : (data.title || "Numzyra"))),
         "operatingSystem": "Any",
         "applicationCategory": getAppCategoryForSchema(data.category),
         "description": isInflation

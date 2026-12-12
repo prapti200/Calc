@@ -111,32 +111,32 @@
     }
   });
 
-  const BASE_APP_TITLE = 'CALC• Modern Calculator';
+  const BASE_APP_TITLE = 'Numzyra';
 
   // Master definition of standalone pages (Privacy Policy, About Us, Methodology, Contact, Terms, Disclaimer, Cookie Policy)
   const STANDALONE_PAGES = {
-    'privacy-policy': { key: 'privacy', slug: 'privacy-policy', title: 'Privacy Policy • CALC Modern Calculator' },
-    'privacy': { key: 'privacy', slug: 'privacy-policy', title: 'Privacy Policy • CALC Modern Calculator' },
-    'about': { key: 'about', slug: 'about', title: 'About CALC • Free Modern Online Calculator Suite (45+ Tools)' },
-    'about-us': { key: 'about', slug: 'about-us', title: 'About CALC • Free Modern Online Calculator Suite (45+ Tools)' },
-    'methodology': { key: 'methodology', slug: 'methodology', title: 'Formula & Accuracy Standards • Verified Calculator Math | CALC' },
-    'formula-standards': { key: 'methodology', slug: 'methodology', title: 'Formula & Accuracy Standards • Verified Calculator Math | CALC' },
-    'contact': { key: 'contact', slug: 'contact', title: 'Contact & Tool Requests • CALC Support | CALC' },
-    'contact-us': { key: 'contact', slug: 'contact', title: 'Contact & Tool Requests • CALC Support | CALC' },
-    'support': { key: 'contact', slug: 'contact', title: 'Contact & Tool Requests • CALC Support | CALC' },
-    'terms': { key: 'terms', slug: 'terms', title: 'Terms of Service • CALC Modern Calculator' },
-    'terms-of-service': { key: 'terms', slug: 'terms-of-service', title: 'Terms of Service • CALC Modern Calculator' },
-    'tos': { key: 'terms', slug: 'terms-of-service', title: 'Terms of Service • CALC Modern Calculator' },
-    'disclaimer': { key: 'disclaimer', slug: 'disclaimer', title: 'Financial & Medical Disclaimer • CALC Modern Calculator' },
-    'cookie-policy': { key: 'cookie', slug: 'cookie-policy', title: 'Cookie Policy • CALC Modern Calculator' },
-    'cookies': { key: 'cookie', slug: 'cookie-policy', title: 'Cookie Policy • CALC Modern Calculator' },
+    'privacy-policy': { key: 'privacy', slug: 'privacy-policy', title: 'Privacy Policy • Numzyra' },
+    'privacy': { key: 'privacy', slug: 'privacy-policy', title: 'Privacy Policy • Numzyra' },
+    'about': { key: 'about', slug: 'about', title: 'About Numzyra • Free Modern Online Calculator Suite (45+ Tools)' },
+    'about-us': { key: 'about', slug: 'about-us', title: 'About Numzyra • Free Modern Online Calculator Suite (45+ Tools)' },
+    'methodology': { key: 'methodology', slug: 'methodology', title: 'Formula & Accuracy Standards • Verified Calculator Math | Numzyra' },
+    'formula-standards': { key: 'methodology', slug: 'methodology', title: 'Formula & Accuracy Standards • Verified Calculator Math | Numzyra' },
+    'contact': { key: 'contact', slug: 'contact', title: 'Contact & Tool Requests • Numzyra Support | Numzyra' },
+    'contact-us': { key: 'contact', slug: 'contact', title: 'Contact & Tool Requests • Numzyra Support | Numzyra' },
+    'support': { key: 'contact', slug: 'contact', title: 'Contact & Tool Requests • Numzyra Support | Numzyra' },
+    'terms': { key: 'terms', slug: 'terms', title: 'Terms of Service • Numzyra' },
+    'terms-of-service': { key: 'terms', slug: 'terms-of-service', title: 'Terms of Service • Numzyra' },
+    'tos': { key: 'terms', slug: 'terms-of-service', title: 'Terms of Service • Numzyra' },
+    'disclaimer': { key: 'disclaimer', slug: 'disclaimer', title: 'Financial & Medical Disclaimer • Numzyra' },
+    'cookie-policy': { key: 'cookie', slug: 'cookie-policy', title: 'Cookie Policy • Numzyra' },
+    'cookies': { key: 'cookie', slug: 'cookie-policy', title: 'Cookie Policy • Numzyra' },
     'editorial-policy': { key: 'editorial', slug: 'editorial-policy', title: 'Editorial Policy & Standards' },
     'editorial': { key: 'editorial', slug: 'editorial-policy', title: 'Editorial Policy & Standards' },
     'affiliate-disclosure': { key: 'affiliate', slug: 'affiliate-disclosure', title: 'Affiliate Disclosure' },
     'affiliate': { key: 'affiliate', slug: 'affiliate-disclosure', title: 'Affiliate Disclosure' },
-    'security': { key: 'security', slug: 'security', title: 'Security Architecture • Client-Side Browser Calculator | CALC' },
-    'security-architecture': { key: 'security', slug: 'security', title: 'Security Architecture • Client-Side Browser Calculator | CALC' },
-    'sandbox': { key: 'security', slug: 'security', title: 'Security Architecture • Client-Side Browser Calculator | CALC' }
+    'security': { key: 'security', slug: 'security', title: 'Security Architecture • Client-Side Browser Calculator | Numzyra' },
+    'security-architecture': { key: 'security', slug: 'security', title: 'Security Architecture • Client-Side Browser Calculator | Numzyra' },
+    'sandbox': { key: 'security', slug: 'security', title: 'Security Architecture • Client-Side Browser Calculator | Numzyra' }
   };
 
   // HTML5 History API Browser Router Engine
@@ -329,33 +329,33 @@
 
     getCategoryTitle(category, filter) {
       if (category === 'financial') {
-        return filter ? `Financial - ${filter.toUpperCase()} | CALC•` : 'Financial Calculators Suite | CALC•';
+        return filter ? `Financial - ${filter.toUpperCase()} | Numzyra` : 'Financial Calculators Suite | Numzyra';
       }
       if (category === 'fitness') {
-        if (filter === 'pregnancy') return 'Pregnancy & Maternal Calculators | CALC•';
-        if (filter === 'fitness') return 'Fitness & Workout Calculators | CALC•';
-        return 'Health & Fitness Suite | CALC•';
+        if (filter === 'pregnancy') return 'Pregnancy & Maternal Calculators | Numzyra';
+        if (filter === 'fitness') return 'Fitness & Workout Calculators | Numzyra';
+        return 'Health & Fitness Suite | Numzyra';
       }
-      if (category === 'math') return 'Math & Algebra Solvers | CALC•';
-      if (category === 'internet' || filter === 'internet') return 'Internet & Networking Tools | CALC•';
-      if (category === 'utility' || category === 'everyday' || filter === 'everyday') return 'Everyday Utility Calculators | CALC•';
-      if (category === 'weather' || filter === 'weather') return 'Weather & Climate Calculators | CALC•';
-      if (category === 'transportation' || filter === 'transportation') return 'Transportation & Vehicle Calculators | CALC•';
-      if (category === 'entertainment' || filter === 'entertainment') return 'Entertainment & Anecdotes Calculators | CALC•';
+      if (category === 'math') return 'Math & Algebra Solvers | Numzyra';
+      if (category === 'internet' || filter === 'internet') return 'Internet & Networking Tools | Numzyra';
+      if (category === 'utility' || category === 'everyday' || filter === 'everyday') return 'Everyday Utility Calculators | Numzyra';
+      if (category === 'weather' || filter === 'weather') return 'Weather & Climate Calculators | Numzyra';
+      if (category === 'transportation' || filter === 'transportation') return 'Transportation & Vehicle Calculators | Numzyra';
+      if (category === 'entertainment' || filter === 'entertainment') return 'Entertainment & Anecdotes Calculators | Numzyra';
       if (category === 'other') {
-        if (filter === 'internet') return 'Internet & Networking Tools | CALC•';
-        if (filter === 'everyday') return 'Everyday Utility Calculators | CALC•';
-        if (filter === 'weather') return 'Weather & Climate Calculators | CALC•';
-        if (filter === 'transportation') return 'Transportation & Vehicle Calculators | CALC•';
-        if (filter === 'entertainment') return 'Entertainment & Anecdotes Calculators | CALC•';
-        if (filter === 'date') return 'Date & Time Calculators | CALC•';
-        if (filter === 'housing') return 'Housing & Building Calculators | CALC•';
-        if (filter === 'measurements') return 'Measurements & Science Calculators | CALC•';
-        if (filter === 'electronics') return 'Electronics & Circuit Calculators | CALC•';
-        if (filter === 'general') return 'Daily Utilities & Tools | CALC•';
-        return 'Daily Utilities & Tools | CALC•';
+        if (filter === 'internet') return 'Internet & Networking Tools | Numzyra';
+        if (filter === 'everyday') return 'Everyday Utility Calculators | Numzyra';
+        if (filter === 'weather') return 'Weather & Climate Calculators | Numzyra';
+        if (filter === 'transportation') return 'Transportation & Vehicle Calculators | Numzyra';
+        if (filter === 'entertainment') return 'Entertainment & Anecdotes Calculators | Numzyra';
+        if (filter === 'date') return 'Date & Time Calculators | Numzyra';
+        if (filter === 'housing') return 'Housing & Building Calculators | Numzyra';
+        if (filter === 'measurements') return 'Measurements & Science Calculators | Numzyra';
+        if (filter === 'electronics') return 'Electronics & Circuit Calculators | Numzyra';
+        if (filter === 'general') return 'Daily Utilities & Tools | Numzyra';
+        return 'Daily Utilities & Tools | Numzyra';
       }
-      if (category === 'standard') return 'Standard Calculator | CALC•';
+      if (category === 'standard') return 'Standard Calculator | Numzyra';
       return BASE_APP_TITLE;
     },
 
@@ -397,7 +397,7 @@
       }
 
       if (newTitle) {
-        const isFullBrandTitle = newTitle.includes('CALC Modern Calculator') || newTitle.includes('Free Modern Online Calculator Suite') || newTitle.includes('Verified Calculator Math | CALC') || newTitle.includes('Client-Side Browser Calculator | CALC') || newTitle.includes('CALC Support | CALC');
+        const isFullBrandTitle = newTitle.includes('Numzyra') || newTitle.includes('Free Modern Online Calculator Suite') || newTitle.includes('Verified Calculator Math | Numzyra') || newTitle.includes('Client-Side Browser Calculator | Numzyra') || newTitle.includes('Numzyra Support');
         const resolvedTitle = isFullBrandTitle ? newTitle : `${newTitle} | ${BASE_APP_TITLE}`;
         document.title = resolvedTitle;
         try {
@@ -405,25 +405,25 @@
             const metaDesc = document.querySelector('meta[name="description"]');
             if (metaDesc) {
               if (cleanPath === '/about' || cleanPath === '/about-us') {
-                metaDesc.setAttribute('content', 'Discover CALC, a privacy-first modern online calculator and free online calculator suite with 45+ audited finance, health, math, daily, and scientific tools.');
+                metaDesc.setAttribute('content', 'Discover Numzyra, a privacy-first modern online calculator and free online calculator suite with 45+ audited finance, health, math, daily, and scientific tools.');
               } else if (cleanPath === '/privacy-policy' || cleanPath === '/privacy') {
-                metaDesc.setAttribute('content', 'CALC Modern Calculator Privacy Policy: 100% client-side in-browser computation, localStorage controls, analytics transparency, and Google AdSense cookie disclosures.');
+                metaDesc.setAttribute('content', 'Numzyra Privacy Policy: 100% client-side in-browser computation, localStorage controls, analytics transparency, and Google AdSense cookie disclosures.');
               } else if (cleanPath === '/methodology' || cleanPath === '/formula-standards') {
-                metaDesc.setAttribute('content', 'Explore accurate online calculator formulas and verified financial calculator math on CALC, including US Navy body fat & EMI formula standards, IOM clinical targets, and IEEE 754 precision.');
+                metaDesc.setAttribute('content', 'Explore accurate online calculator formulas and verified financial calculator math on Numzyra, including US Navy body fat & EMI formula standards, IOM clinical targets, and IEEE 754 precision.');
               } else if (cleanPath === '/security' || cleanPath === '/security-architecture' || cleanPath === '/sandbox') {
-                metaDesc.setAttribute('content', 'Zero-server, zero telemetry online calculator architecture. CALC is a client-side browser calculator and private financial calculator with no data stored on remote servers.');
+                metaDesc.setAttribute('content', 'Zero-server, zero telemetry online calculator architecture. Numzyra is a client-side browser calculator and private financial calculator with no data stored on remote servers.');
               } else if (cleanPath === '/contact' || cleanPath === '/contact-us' || cleanPath === '/support') {
-                metaDesc.setAttribute('content', 'Contact CALC support to request a custom calculator, report formula bugs, or share free online calculator feedback with our engineering studio.');
+                metaDesc.setAttribute('content', 'Contact Numzyra support to request a custom calculator, report formula bugs, or share free online calculator feedback with our engineering studio.');
               } else if (cleanPath === '/terms' || cleanPath === '/terms-of-service' || cleanPath === '/tos') {
-                metaDesc.setAttribute('content', 'Review CALC terms of service and free online calculator usage terms governing client-side tools, PDF exports, disclaimers, intellectual property, and AdSense compliance.');
+                metaDesc.setAttribute('content', 'Review Numzyra terms of service and free online calculator usage terms governing client-side tools, PDF exports, disclaimers, intellectual property, and AdSense compliance.');
               } else if (cleanPath === '/disclaimer') {
-                metaDesc.setAttribute('content', 'Important financial calculator disclaimer, loan EMI estimate disclaimer, and BMI and body fat medical disclaimer. CALC provides automated educational mathematical estimates only.');
+                metaDesc.setAttribute('content', 'Important financial calculator disclaimer, loan EMI estimate disclaimer, and BMI and body fat medical disclaimer. Numzyra provides automated educational mathematical estimates only.');
               } else if (cleanPath === '/cookie-policy' || cleanPath === '/cookies') {
-                metaDesc.setAttribute('content', 'CALC cookie policy explaining localStorage calculation history and favorites on your device versus Google AdSense advertising cookies and how to opt out.');
+                metaDesc.setAttribute('content', 'Numzyra cookie policy explaining localStorage calculation history and favorites on your device versus Google AdSense advertising cookies and how to opt out.');
               } else if (newTitle && newTitle.includes('Interest Calculator From Date to Date')) {
                 metaDesc.setAttribute('content', 'Calculate exact simple and compound returns with our interest calculator from date to date. Use this free simple interest calculator from date to date, bank interest calculator, and compound interest calculator India to compute exact interest, APY, and maturity value for loans, fixed deposits, and investments.');
               } else {
-                metaDesc.setAttribute('content', `Use the free, interactive ${newTitle} on CALC• Modern Calculator - 100% client-side precision calculations, instantaneous results, and comprehensive benchmarks.`);
+                metaDesc.setAttribute('content', `Use the free, interactive ${newTitle} on Numzyra - 100% client-side precision calculations, instantaneous results, and comprehensive benchmarks.`);
               }
             }
             const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -518,9 +518,9 @@
             aboutLd.textContent = JSON.stringify({
               "@context": "https://schema.org",
               "@type": "AboutPage",
-              "name": "About CALC • Free Modern Online Calculator Suite (45+ Tools)",
+              "name": "About Numzyra • Free Modern Online Calculator Suite (45+ Tools)",
               "url": "https://numzyra.com/about",
-              "description": "CALC is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools."
+              "description": "Numzyra is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools."
             });
           } else if (route.pageKey === 'methodology') {
             let methLd = document.getElementById('calc-methodology-schema-ld');
@@ -534,7 +534,7 @@
               "@context": "https://schema.org",
               "@type": "TechArticle",
               "headline": "Formula & Accuracy Standards — Verified Financial, Clinical & IEEE 754 Calculator Math",
-              "name": "Formula & Accuracy Standards • Verified Calculator Math | CALC",
+              "name": "Formula & Accuracy Standards • Verified Calculator Math | Numzyra",
               "url": "https://numzyra.com/methodology",
               "description": "Technical verification standards for accurate online calculator formulas, verified financial calculator math, and US Navy body fat & EMI formula standards.",
               "dateModified": "2026-12-01"

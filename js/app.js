@@ -1267,16 +1267,16 @@
   // --- STANDALONE PAGES (Privacy, About, Methodology, Contact, Terms, Disclaimer, Cookie Policy) ---
   window.navigateToPage = function (pageKey, pushHistory = true) {
     const pageMeta = {
-      about: { slug: '/about', file: 'about-us.html', title: 'About CALC • Free Modern Online Calculator Suite (45+ Tools)' },
-      methodology: { slug: '/methodology', file: 'editorial-policy.html', title: 'Formula & Accuracy Standards • Verified Calculator Math | CALC' },
-      contact: { slug: '/contact', file: 'contact.html', title: 'Contact & Tool Requests • CALC Support | CALC' },
-      privacy: { slug: '/privacy-policy', file: 'privacy-policy.html', title: 'Privacy Policy • CALC Modern Calculator' },
-      terms: { slug: '/terms', file: 'terms-of-service.html', title: 'Terms of Service • CALC Modern Calculator' },
-      disclaimer: { slug: '/disclaimer', file: 'terms-of-service.html', title: 'Financial & Medical Disclaimer • CALC Modern Calculator' },
-      cookie: { slug: '/cookie-policy', file: 'privacy-policy.html', title: 'Cookie Policy • CALC Modern Calculator' },
+      about: { slug: '/about', file: 'about-us.html', title: 'About Numzyra • Free Modern Online Calculator Suite (45+ Tools)' },
+      methodology: { slug: '/methodology', file: 'editorial-policy.html', title: 'Formula & Accuracy Standards • Verified Calculator Math | Numzyra' },
+      contact: { slug: '/contact', file: 'contact.html', title: 'Contact & Tool Requests • Numzyra Support | Numzyra' },
+      privacy: { slug: '/privacy-policy', file: 'privacy-policy.html', title: 'Privacy Policy • Numzyra' },
+      terms: { slug: '/terms', file: 'terms-of-service.html', title: 'Terms of Service • Numzyra' },
+      disclaimer: { slug: '/disclaimer', file: 'terms-of-service.html', title: 'Financial & Medical Disclaimer • Numzyra' },
+      cookie: { slug: '/cookie-policy', file: 'privacy-policy.html', title: 'Cookie Policy • Numzyra' },
       editorial: { slug: '/editorial-policy', file: 'editorial-policy.html', title: 'Editorial Policy & Standards' },
       affiliate: { slug: '/affiliate-disclosure', file: 'affiliate-disclosure.html', title: 'Affiliate Disclosure' },
-      security: { slug: '/security', file: 'security.html', title: 'Security Architecture • Client-Side Browser Calculator | CALC' }
+      security: { slug: '/security', file: 'security.html', title: 'Security Architecture • Client-Side Browser Calculator | Numzyra' }
     };
 
     const targetId = `view-page-${pageKey}`;
@@ -1316,7 +1316,7 @@
     } else {
       document.title = (pageKey === 'about' || pageKey === 'privacy' || pageKey === 'methodology' || pageKey === 'security' || pageKey === 'contact' || pageKey === 'terms' || pageKey === 'disclaimer' || pageKey === 'cookie')
         ? info.title
-        : `${info.title} | CALC• Modern Calculator`;
+        : `${info.title} | Numzyra`;
     }
     if (pageKey === 'about') {
       let aboutLd = document.getElementById('calc-about-schema-ld');
@@ -1329,9 +1329,9 @@
       aboutLd.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "AboutPage",
-        "name": "About CALC • Free Modern Online Calculator Suite (45+ Tools)",
+        "name": "About Numzyra • Free Modern Online Calculator Suite (45+ Tools)",
         "url": "https://numzyra.com/about",
-        "description": "CALC is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools."
+        "description": "Numzyra is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools."
       });
     } else if (pageKey === 'methodology') {
       let methLd = document.getElementById('calc-methodology-schema-ld');
@@ -1345,7 +1345,7 @@
         "@context": "https://schema.org",
         "@type": "TechArticle",
         "headline": "Formula & Accuracy Standards — Verified Financial, Clinical & IEEE 754 Calculator Math",
-        "name": "Formula & Accuracy Standards • Verified Calculator Math | CALC",
+        "name": "Formula & Accuracy Standards • Verified Calculator Math | Numzyra",
         "url": "https://numzyra.com/methodology",
         "description": "Technical verification standards for accurate online calculator formulas, verified financial calculator math, and US Navy body fat & EMI formula standards.",
         "dateModified": "2026-12-01"
@@ -2300,7 +2300,7 @@
 
     if (errEl) errEl.style.display = 'none';
 
-    const subject = encodeURIComponent(`[CALC ${reqType}] ${calcName ? calcName + ' — ' : ''}${name}`);
+    const subject = encodeURIComponent(`[Numzyra ${reqType}] ${calcName ? calcName + ' — ' : ''}${name}`);
     const bodyLines = [
       `Request Type: ${reqType}`,
       `Name: ${name}`,
@@ -2946,7 +2946,7 @@
         if (window.showToast) window.showToast('Please enter a valid email address', '!');
         return false;
       }
-      if (window.showToast) window.showToast('Subscribed! Thank you for joining CALC• updates.');
+      if (window.showToast) window.showToast('Subscribed! Thank you for joining Numzyra updates.');
       if (form && typeof form.reset === 'function') form.reset();
       return false;
     };

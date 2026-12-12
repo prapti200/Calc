@@ -58,7 +58,7 @@ export async function generateMetadata({ params }) {
 
 if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculator') {
     return {
-      title: 'Scientific Calculator | CALC• Modern Calculator',
+      title: 'Scientific Calculator | Numzyra',
       description: 'High-precision interactive scientific calculator with trigonometry, logarithms, powers, and full evaluation history.',
       alternates: { canonical: '/scientific' },
       openGraph: { url: '/scientific' },
@@ -67,7 +67,7 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
 
   if (lower === 'standard' || lower === 'standard-calculator') {
     return {
-      title: 'Standard Calculator | CALC• Modern Calculator',
+      title: 'Standard Calculator | Numzyra',
       description: 'Clean, responsive standard 4-function calculator with active memory registers.',
       alternates: { canonical: '/standard-calculator' },
       openGraph: { url: '/standard-calculator' },
@@ -78,77 +78,77 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
     const p = STANDALONE_PAGES[category];
     if (p.key === 'about') {
       return {
-        title: 'About CALC • Free Modern Online Calculator Suite (45+ Tools)',
-        description: 'CALC is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools across finance, health, math, daily utilities, and scientific calculations.',
+        title: 'About Numzyra • Free Modern Online Calculator Suite (45+ Tools)',
+        description: 'Numzyra is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools across finance, health, math, daily utilities, and scientific calculations.',
         keywords: ['free online calculator suite', 'privacy-first calculator', 'modern online calculator', 'client-side calculator'],
         alternates: { canonical: `/${p.slug}` },
       };
     }
     if (p.key === 'privacy') {
       return {
-        title: 'Privacy Policy • CALC Modern Calculator',
-        description: 'Privacy Policy for CALC Modern Calculator: 100% client-side browser processing, localStorage preferences disclosure, and Google AdSense & cookie compliance.',
+        title: 'Privacy Policy • Numzyra',
+        description: 'Privacy Policy for Numzyra: 100% client-side browser processing, localStorage preferences disclosure, and Google AdSense & cookie compliance.',
         alternates: { canonical: '/privacy-policy' },
       };
     }
     if (p.key === 'methodology') {
       return {
-        title: 'Formula & Accuracy Standards • Verified Calculator Math | CALC',
-        description: 'Explore accurate online calculator formulas and verified financial calculator math on CALC, including US Navy body fat & EMI formula standards, IOM clinical targets, and IEEE 754 precision.',
+        title: 'Formula & Accuracy Standards • Verified Calculator Math | Numzyra',
+        description: 'Explore accurate online calculator formulas and verified financial calculator math on Numzyra, including US Navy body fat & EMI formula standards, IOM clinical targets, and IEEE 754 precision.',
         keywords: ['accurate online calculator formulas', 'verified financial calculator math', 'US Navy body fat & EMI formula standards', 'IEEE 754 calculator precision'],
         alternates: { canonical: '/methodology' },
       };
     }
     if (p.key === 'security') {
       return {
-        title: 'Security Architecture • Client-Side Browser Calculator | CALC',
-        description: 'Zero-server, zero telemetry online calculator architecture. CALC is a client-side browser calculator and private financial calculator with no data stored on remote servers.',
+        title: 'Security Architecture • Client-Side Browser Calculator | Numzyra',
+        description: 'Zero-server, zero telemetry online calculator architecture. Numzyra is a client-side browser calculator and private financial calculator with no data stored on remote servers.',
         keywords: ['client-side browser calculator', 'private financial calculator no data stored', 'zero telemetry online calculator', 'local browser sandbox calculator'],
         alternates: { canonical: '/security' },
       };
     }
     if (p.key === 'contact') {
       return {
-        title: 'Contact & Tool Requests • CALC Support | CALC',
-        description: 'Contact CALC support to request a custom calculator, report formula bugs, or share free online calculator feedback with our engineering studio.',
-        keywords: ['request a custom calculator', 'CALC support', 'free online calculator feedback', 'report calculator bug'],
+        title: 'Contact & Tool Requests • Numzyra Support',
+        description: 'Contact Numzyra support to request a custom calculator, report formula bugs, or share free online calculator feedback with our engineering studio.',
+        keywords: ['request a custom calculator', 'Numzyra support', 'free online calculator feedback', 'report calculator bug'],
         alternates: { canonical: '/contact' },
       };
     }
     if (p.key === 'terms') {
       return {
-        title: 'Terms of Service • CALC Modern Calculator',
-        description: 'Review CALC terms of service and free online calculator usage terms governing client-side tools, PDF exports, disclaimers, intellectual property, and AdSense compliance.',
-        keywords: ['CALC terms of service', 'free online calculator usage terms', 'CALC legal compliance', 'client-side calculator terms'],
+        title: 'Terms of Service • Numzyra',
+        description: 'Review Numzyra terms of service and free online calculator usage terms governing client-side tools, PDF exports, disclaimers, intellectual property, and AdSense compliance.',
+        keywords: ['Numzyra terms of service', 'free online calculator usage terms', 'Numzyra legal compliance', 'client-side calculator terms'],
         alternates: { canonical: '/terms' },
       };
     }
     if (p.key === 'disclaimer') {
       return {
-        title: 'Financial & Medical Disclaimer • CALC Modern Calculator',
-        description: 'Important financial calculator disclaimer, loan EMI estimate disclaimer, and BMI and body fat medical disclaimer. CALC provides automated educational mathematical estimates only.',
+        title: 'Financial & Medical Disclaimer • Numzyra',
+        description: 'Important financial calculator disclaimer, loan EMI estimate disclaimer, and BMI and body fat medical disclaimer. Numzyra provides automated educational mathematical estimates only.',
         keywords: ['financial calculator disclaimer', 'BMI and body fat medical disclaimer', 'loan EMI estimate disclaimer', 'YMYL calculator disclaimer'],
         alternates: { canonical: '/disclaimer' },
       };
     }
     if (p.key === 'cookie') {
       return {
-        title: 'Cookie Policy • CALC Modern Calculator',
-        description: 'CALC cookie policy explaining localStorage calculation history and favorites on your device versus Google AdSense advertising cookies and how to opt out.',
-        keywords: ['CALC cookie policy', 'localStorage calculation history', 'Google AdSense advertising cookies', 'DoubleClick DART opt out'],
+        title: 'Cookie Policy • Numzyra',
+        description: 'Numzyra cookie policy explaining localStorage calculation history and favorites on your device versus Google AdSense advertising cookies and how to opt out.',
+        keywords: ['Numzyra cookie policy', 'localStorage calculation history', 'Google AdSense advertising cookies', 'DoubleClick DART opt out'],
         alternates: { canonical: '/cookie-policy' },
       };
     }
     const descMap = {
-      methodology: 'Detailed breakdown of audited formulas used across CALC•: reducing-balance amortization, US Navy body composition, IOM guidelines, MoSPI CPI, and IEEE 754 precision.',
-      contact: 'Contact CALC Studio for support, bug reports, or custom calculator feature requests.',
-      terms: 'Terms of Service governing usage, intellectual property, and limitations of liability on CALC• Modern Calculator.',
-      disclaimer: 'Financial, tax, loan, and medical/health disclaimer for CALC• calculators.',
+      methodology: 'Detailed breakdown of audited formulas used across Numzyra: reducing-balance amortization, US Navy body composition, IOM guidelines, MoSPI CPI, and IEEE 754 precision.',
+      contact: 'Contact Numzyra for support, bug reports, or custom calculator feature requests.',
+      terms: 'Terms of Service governing usage, intellectual property, and limitations of liability on Numzyra.',
+      disclaimer: 'Financial, tax, loan, and medical/health disclaimer for Numzyra calculators.',
       cookie: 'Cookie Policy explaining client-side localStorage preferences versus third-party analytics and advertising cookies.',
     };
     return {
-      title: `${p.title} | CALC• Modern Calculator`,
-      description: descMap[p.key] || `${p.title} for CALC• Modern Calculator.`,
+      title: `${p.title} | Numzyra`,
+      description: descMap[p.key] || `${p.title} for Numzyra.`,
       alternates: { canonical: `/${p.slug}` },
     };
   }
@@ -159,8 +159,8 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
       ? (calc.id === 'box-sci-mode' ? '/scientific' : '/standard-calculator')
       : `/${calc.cat}/${calc.slug}`;
     return {
-      title: `${calc.title} | CALC• Modern Calculator`,
-      description: `Use the free, interactive ${calc.title} on CALC• Modern Calculator.`,
+      title: `${calc.title} | Numzyra`,
+      description: `Use the free, interactive ${calc.title} on Numzyra.`,
       alternates: { canonical: calcCanonical },
       openGraph: { url: calcCanonical },
     };
@@ -168,11 +168,11 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
 
   const normalized = normalizeSuiteKey(category);
   const titles = {
-    financial: 'Financial Calculators Suite | CALC• Modern Calculator',
-    fitness: 'Health & Fitness Calculators Suite | CALC• Modern Calculator',
-    math: 'Math & Algebra Solvers | CALC• Modern Calculator',
-    other: 'Daily Utilities & Tools | CALC• Modern Calculator',
-    standard: 'Standard & Scientific Calculator | CALC• Modern Calculator',
+    financial: 'Financial Calculators Suite | Numzyra',
+    fitness: 'Health & Fitness Calculators Suite | Numzyra',
+    math: 'Math & Algebra Solvers | Numzyra',
+    other: 'Daily Utilities & Tools | Numzyra',
+    standard: 'Standard & Scientific Calculator | Numzyra',
   };
   const suiteDescs = {
     financial: 'Free client-side financial calculators for Loan EMI, In-Hand Salary, HELOC, Inflation, SIP, ROI, and Price Discounts.',
@@ -183,8 +183,8 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
   };
 
   return {
-    title: titles[normalized] || 'CALC• Modern Calculator',
-    description: suiteDescs[normalized] || 'Free 100% client-side calculators on CALC• Modern Calculator.',
+    title: titles[normalized] || 'Numzyra',
+    description: suiteDescs[normalized] || 'Free 100% client-side calculators on Numzyra.',
     alternates: { canonical: `/${category}` },
     openGraph: { url: `/${category}` },
   };
@@ -202,19 +202,19 @@ export default function CategoryPage({ params }) {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "Formula & Accuracy Standards — Verified Financial, Clinical & IEEE 754 Calculator Math",
-    "name": "Formula & Accuracy Standards • Verified Calculator Math | CALC",
+    "name": "Formula & Accuracy Standards • Verified Calculator Math | Numzyra",
     "description": "Technical verification standards for accurate online calculator formulas, reducing-balance EMI amortization, US Navy body fat & EMI formula standards, IOM maternal targets, and IEEE 754 floating-point precision.",
     "keywords": "accurate online calculator formulas, verified financial calculator math, US Navy body fat & EMI formula standards, IEEE 754 precision",
     "dateModified": "2026-12-01",
     "url": "https://numzyra.com/methodology",
     "author": {
       "@type": "Organization",
-      "name": "CALC Studio",
+      "name": "Numzyra",
       "url": "https://numzyra.com/"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "CALC Studio",
+      "name": "Numzyra",
       "url": "https://numzyra.com/"
     }
   } : null;
@@ -222,12 +222,12 @@ export default function CategoryPage({ params }) {
   const aboutPageSchema = isAbout ? {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "name": "About CALC • Free Modern Online Calculator Suite (45+ Tools)",
+    "name": "About Numzyra • Free Modern Online Calculator Suite (45+ Tools)",
     "url": "https://numzyra.com/about",
-    "description": "CALC is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools across finance, health, math, daily utilities, and scientific computation.",
+    "description": "Numzyra is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools across finance, health, math, daily utilities, and scientific computation.",
     "mainEntity": {
       "@type": "Organization",
-      "name": "CALC Studio",
+      "name": "Numzyra",
       "url": "https://numzyra.com/"
     }
   } : null;

@@ -21,15 +21,20 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata = {
   metadataBase: new URL('https://numzyra.com'),
-  title: 'CALC• Modern Calculator - Professional All-In-One Calculation Suite',
-  description: 'CALC• Modern Calculator - Comprehensive, interactive, professional suite of calculators for US & Indian Finance, Health & Fitness, Math Solvers, and Daily Utilities.',
-  keywords: 'calculator, modern calculator, calc, scientific calculator, loan emi, mortgage calculator, 401k planner, compound interest, sip calculator, bmi gauge, unit converter, age calculator, gpa calculator',
+  title: 'Numzyra - Modern All-In-One Calculator Suite',
+  description: 'Numzyra - Comprehensive, interactive, professional suite of calculators for US & Indian Finance, Health & Fitness, Math Solvers, and Daily Utilities.',
+  keywords: 'numzyra, calculator, modern calculator, scientific calculator, loan emi, mortgage calculator, 401k planner, compound interest, sip calculator, bmi gauge, unit converter, age calculator, gpa calculator',
   icons: {
-    icon: '/favicon.png',
-    apple: '/favicon.png',
+    icon: [
+      { url: '/assets/numzyra-favicon-32.png?v=20261212', sizes: '32x32', type: 'image/png' },
+      { url: '/assets/numzyra-favicon-192.png?v=20261212', sizes: '192x192', type: 'image/png' },
+      { url: '/favicon.ico?v=20261212', type: 'image/x-icon' },
+    ],
+    shortcut: '/assets/numzyra-favicon-32.png?v=20261212',
+    apple: '/assets/numzyra-favicon-192.png?v=20261212',
   },
   openGraph: {
-    title: 'CALC• Modern Calculator - Professional Calculators Suite',
+    title: 'Numzyra - Modern All-In-One Calculator Suite',
     description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities.',
     url: 'https://numzyra.com/',
     type: 'website',

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import styles from './not-found.module.css';
 
 export const metadata: Metadata = {
-  title: '404 — Page Not Found | CALC• Modern Calculator',
+  title: '404 — Page Not Found | Numzyra',
   description:
     'The requested calculator or page could not be found. Browse all 45+ free online calculators across Finance, Health & Fitness, Math Solvers, Daily Utilities, and Scientific.',
   robots: {
@@ -84,11 +84,9 @@ export default function NotFound() {
       <header className={styles.nfHeader}>
         <div className={styles.nfHeaderInner}>
           <Link href="/" className={styles.nfBrand}>
-            <span className={styles.nfBrandBadge} aria-hidden="true">
-              +÷
-            </span>
+            <img src="/assets/numzyra-icon-sm.webp" alt="Numzyra Logo" width="28" height="28" style={{ borderRadius: '6px', objectFit: 'contain' }} />
             <span>
-              CALC<span className={styles.nfBrandDot}>•</span>
+              num<span style={{ color: '#0284c7' }}>zyra</span>
             </span>
           </Link>
           <Link href="/" className={styles.nfHeaderLink}>
