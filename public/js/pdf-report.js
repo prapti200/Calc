@@ -1037,7 +1037,7 @@
 
       // Clean filename
       const cleanTitle = cleanStr(data.title || 'Calculation').replace(/[^a-zA-Z0-9]/g, '_').replace(/_+/g, '_').substring(0, 40);
-      const filename = `Numzyra_${cleanTitle}_Report.pdf`;
+      const filename = `CALC_${cleanTitle}_Report.pdf`;
 
       // Save PDF directly to disk
       doc.save(filename);
@@ -1089,7 +1089,7 @@
           document.body.appendChild(tempDiv);
 
           const cleanTitle = (data.title || 'Calculation').replace(/[^a-zA-Z0-9]/g, '_').replace(/_+/g, '_').substring(0, 40);
-          const filename = `Numzyra_${cleanTitle}_Report.pdf`;
+          const filename = `CALC_${cleanTitle}_Report.pdf`;
 
           const opt = {
             margin: [6, 6, 6, 6],

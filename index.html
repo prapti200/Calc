@@ -10,18 +10,15 @@
   <meta name="theme-color" content="#ffffff">
 
   <!-- Favicon & App Icons -->
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/numzyra-favicon-32.png?v=20261212">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/numzyra-favicon-192.png?v=20261212">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261212">
+  <link rel="apple-touch-icon" href="/assets/numzyra-favicon-192.png?v=20261212">
 
   <link rel="canonical" href="https://numzyra.com/">
 
   <!-- Open Graph -->
-  <meta property="og:site_name" content="Numzyra">
-  <meta property="og:title" content="Numzyra — Free Online Financial, Health & Math Calculators">
+  <meta property="og:title" content="Numzyra - Modern All-In-One Calculator Suite">
   <meta property="og:description" content="100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://numzyra.com/">
@@ -4315,14 +4312,14 @@
         <div class="financial-selector-header">
           <div>
             <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.35rem;">
-              <h1 class="section-heading" style="font-size:1.65rem; margin-bottom:0; font-weight:800;">Health &amp; Fitness Calculators</h1>
-              <span class="zenith-count-capsule" id="fit-count-badge" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 0 0 2px rgba(37,99,235,0.25), 0 2px 6px rgba(37,99,235,0.3);">14 Health &amp; Fitness Tools</span>
+              <h2 class="section-heading" style="font-size:1.35rem; margin-bottom:0;">Fitness & Health Calculators Suite</h2>
+              <span class="zenith-count-capsule" id="fit-count-badge" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 0 0 2px rgba(37,99,235,0.25), 0 2px 6px rgba(37,99,235,0.3);">6 Clinical, Maternal & Fitness Tools</span>
             </div>
-            <p class="section-subtext">Explore free, evidence-based health and fitness calculators on Numzyra—including our BMI calculator, calorie calculator, BMR &amp; TDEE calculator, body fat percentage calculator, and pregnancy tools. Every calculator executes 100% client-side in your browser for instant, private, clinical-grade results.</p>
+            <p class="section-subtext">Precision calculations for Body Fat % (US Navy Method), Pregnancy Weight Gain, Ovulation peak, Period cycle forecasting, Daily Protein targets, and Body Surface Area (BSA).</p>
           </div>
         </div>
 
-        <!-- Centered Hero Search Bar (Health & Fitness Suite) -->
+        <!-- Centered Hero Search Bar (Health & Fitness Suite - Matches All Calculators style) -->
         <div class="zenith-hero-search-container suite-search-container" style="display:none;">
           <div class="zenith-hero-search-wrapper">
             <span class="zenith-search-icon">
@@ -4335,7 +4332,7 @@
               type="search" 
               id="fit-catalog-search" 
               class="zenith-hero-search-input" 
-              placeholder="Search health & fitness calculators (BMI, Calorie, BMR, TDEE, Body Fat, Pregnancy)..." 
+              placeholder="Search across 6 health, fitness & pregnancy tools (e.g. Body Fat, Protein, Ovulation)..." 
               autocomplete="off"
               autocapitalize="none"
               autocorrect="off"
@@ -4352,116 +4349,29 @@
         <!-- Health & Fitness Filter Bar -->
         <div class="fin-catalog-controls fit-catalog-controls">
           <div class="fin-category-filter-bar fit-category-filter-bar">
-            <button type="button" class="fit-filter-pill active" data-filter="all" onclick="FitnessCalcs.filterCatalog('all', this)">All Tools</button>
-            <button type="button" class="fit-filter-pill" data-filter="body" onclick="FitnessCalcs.filterCatalog('body', this)">Body &amp; Weight</button>
-            <button type="button" class="fit-filter-pill" data-filter="nutrition" onclick="FitnessCalcs.filterCatalog('nutrition', this)">Calories &amp; Macros</button>
-            <button type="button" class="fit-filter-pill" data-filter="pregnancy" onclick="FitnessCalcs.filterCatalog('pregnancy', this)">Fitness &amp; Pregnancy</button>
+            <button class="fit-filter-pill active" data-filter="all" onclick="FitnessCalcs.filterCatalog('all', this)">All (6 Tools)</button>
+            <button class="fit-filter-pill" data-filter="body" onclick="FitnessCalcs.filterCatalog('body', this)">Body & Metrics (2)</button>
+            <button class="fit-filter-pill" data-filter="pregnancy" onclick="FitnessCalcs.filterCatalog('pregnancy', this)">Pregnancy (3)</button>
+            <button class="fit-filter-pill" data-filter="nutrition" onclick="FitnessCalcs.filterCatalog('nutrition', this)">Nutrition (1)</button>
           </div>
         </div>
 
           <div class="calc-page-layout">
 
-        <!-- Main Content Area -->
+        <!-- Right Column: Main Content Area -->
         <div class="calc-directory-main">
-
-          <!-- Inline Interactive Quick Health & Fitness Calculator (Opened on click for BMI / Calorie / BMR / TDEE / Ideal Weight / Water / HR / Pace) -->
-          <div id="fit-quick-estimator" class="seo-card" style="display:none; scroll-margin-top:76px; margin-bottom:1.25rem; border:1.5px solid #bfdbfe; background:#ffffff;">
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.65rem; margin-bottom:1rem; padding-bottom:0.75rem; border-bottom:1px solid #e2e8f0;">
-              <div>
-                <span class="seo-category-pill" style="margin-bottom:0.25rem; display:inline-block;">Instant Interactive Estimator</span>
-                <h2 id="fit-quick-title" style="font-size:1.2rem; font-weight:800; margin:0; color:#0f172a;">BMI Calculator</h2>
-              </div>
-              <div style="display:flex; align-items:center; gap:0.5rem;">
-                <div class="radio-pill-group" style="display:inline-flex; gap:0.25rem;">
-                  <button type="button" class="radio-pill-btn active" id="fit-quick-unit-metric" style="white-space:nowrap;" onclick="FitnessCalcs.setQuickToolUnit('metric')">Metric (kg/cm)</button>
-                  <button type="button" class="radio-pill-btn" id="fit-quick-unit-us" style="white-space:nowrap;" onclick="FitnessCalcs.setQuickToolUnit('imperial')">US (lbs/in)</button>
-                </div>
-                <button type="button" class="calc-nav-action-btn" onclick="document.getElementById('fit-quick-estimator').style.display='none'">Close ✕</button>
-              </div>
-            </div>
-            <div class="calc-split-layout">
-              <div class="calc-inputs-side">
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap:0.75rem;">
-                  <div class="form-group">
-                    <label for="fit-q-gender">Gender</label>
-                    <div class="input-with-affix">
-                      <select id="fit-q-gender" class="form-input" onchange="FitnessCalcs.calcQuickTool()">
-                        <option value="male">Male</option>
-                        <option value="female">Female</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label for="fit-q-age">Age (Years)</label>
-                    <div class="input-with-affix">
-                      <input type="number" id="fit-q-age" class="form-input" inputmode="decimal" value="28" min="15" max="100" oninput="FitnessCalcs.calcQuickTool()">
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label for="fit-q-height">Height (<span class="fit-q-h-unit">cm</span>)</label>
-                    <div class="input-with-affix">
-                      <input type="number" id="fit-q-height" class="form-input" inputmode="decimal" value="175" min="50" max="260" oninput="FitnessCalcs.calcQuickTool()">
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label for="fit-q-weight">Weight (<span class="fit-q-w-unit">kg</span>)</label>
-                    <div class="input-with-affix">
-                      <input type="number" id="fit-q-weight" class="form-input" inputmode="decimal" value="72" min="20" max="300" oninput="FitnessCalcs.calcQuickTool()">
-                    </div>
-                  </div>
-                </div>
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:0.75rem;">
-                  <div class="form-group" id="fit-q-activity-wrap">
-                    <label for="fit-q-activity">Activity Level</label>
-                    <div class="input-with-affix">
-                      <select id="fit-q-activity" class="form-input" onchange="FitnessCalcs.calcQuickTool()">
-                        <option value="1.2">Sedentary (1.2×)</option>
-                        <option value="1.375">Light Exercise (1.375×)</option>
-                        <option value="1.55" selected>Moderate Exercise (1.55×)</option>
-                        <option value="1.725">Very Active (1.725×)</option>
-                        <option value="1.9">Athlete (1.9×)</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="form-group" id="fit-q-pace-wrap" style="display:none;">
-                    <label for="fit-q-dist">Run Distance (<span class="fit-q-d-unit">km</span>) &amp; Mins</label>
-                    <div style="display:flex; gap:0.4rem;">
-                      <div class="input-with-affix"><input type="number" id="fit-q-dist" class="form-input" inputmode="decimal" value="5" min="0.5" step="0.5" oninput="FitnessCalcs.calcQuickTool()"></div>
-                      <div class="input-with-affix"><input type="number" id="fit-q-mins" class="form-input" inputmode="decimal" value="28" min="1" step="1" oninput="FitnessCalcs.calcQuickTool()"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="calc-results-side">
-                <div class="result-card-primary">
-                  <div class="result-label" id="fit-q-res-label">Your Result</div>
-                  <div class="result-value-huge" id="fit-q-res-main">23.5 kg/m²</div>
-                </div>
-                <div class="result-stat-grid">
-                  <div class="stat-box">
-                    <div class="stat-box-label" id="fit-q-sub1-label">Details</div>
-                    <div class="stat-box-val" id="fit-q-sub1-val">—</div>
-                  </div>
-                  <div class="stat-box">
-                    <div class="stat-box-label" id="fit-q-sub2-label">Target Range</div>
-                    <div class="stat-box-val" id="fit-q-sub2-val">—</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
           
           <!-- View Mode Toolbar -->
           <div class="view-mode-toolbar">
             <div class="view-mode-info">
-              <span class="view-mode-hint">Organized by topics &bull; 14 calculators</span>
+              <span class="view-mode-hint">Organized by topics &bull; 6 calculators</span>
             </div>
             <div class="view-mode-pill-group">
-              <button type="button" class="view-mode-btn active" data-mode="grid" onclick="setCatalogViewMode('grid', this)" title="Rich card boxes">
+              <button class="view-mode-btn active" data-mode="grid" onclick="setCatalogViewMode('grid', this)" title="Rich card boxes">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
                 Card Grid
               </button>
-              <button type="button" class="view-mode-btn" data-mode="list" onclick="setCatalogViewMode('list', this)" title="Compact alphabetical / topic list">
+              <button class="view-mode-btn" data-mode="list" onclick="setCatalogViewMode('list', this)" title="Compact alphabetical / topic list">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
                 Compact List
               </button>
@@ -4470,7 +4380,7 @@
 
           <!-- Topics Container -->
           <div class="calc-topics-container">
-          <!-- Dynamic Priority Search Results Section -->
+          <!-- Dynamic Priority Search Results Section (Health & Fitness Suite) -->
           <div class="calc-topic-section suite-search-results-section" id="fit-search-results-section" style="display:none;">
             <div class="topic-header-row">
               <div class="topic-title-wrap">
@@ -4484,15 +4394,18 @@
               </div>
               <span class="topic-count-pill" id="fit-search-results-count">0 Calculators</span>
             </div>
+            <!-- Cards Grid View -->
             <div class="feature-big-box-grid topic-cards-grid suite-search-results-grid" id="fit-search-results-grid"></div>
+            <!-- Compact List View -->
             <div class="compact-calc-grid topic-compact-list suite-search-results-compact" id="fit-search-results-compact" style="display:none;"></div>
+            <!-- No Results State -->
             <div id="fit-search-no-results" style="display:none; text-align:center; padding: 2.5rem 1rem; color: #64748b;">
-              <p style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; color: #1e293b;">No health &amp; fitness calculators found</p>
-              <p style="font-size: 0.92rem; color: #64748b;">Try searching for <strong>bmi</strong>, <strong>calorie</strong>, <strong>bmr</strong>, <strong>tdee</strong>, <strong>pregnancy</strong>, or <strong>body fat</strong>.</p>
+              <p style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; color: #1e293b;">No health & fitness calculators found</p>
+              <p style="font-size: 0.92rem; color: #64748b;">Try searching for <strong>bmi</strong>, <strong>calorie</strong>, <strong>pregnancy</strong>, <strong>due date</strong>, or <strong>body fat</strong>.</p>
             </div>
           </div>
 
-        <!-- 1. Body Composition & Weight -->
+        <!-- Topic Section: Body Composition & Metrics -->
         <div class="calc-topic-section" id="topic-fitness-body-composition">
           <div class="topic-header-row">
             <div class="topic-title-wrap">
@@ -4501,83 +4414,76 @@
                   <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
                 </svg>
               </div>
-              <h2 class="topic-heading">Body Composition &amp; Weight</h2>
+              <h3 class="topic-heading">Body Composition & Metrics</h3>
             </div>
-            <span class="topic-count-pill">5 Calculators</span>
+            <span class="topic-count-pill">2 Calculators</span>
           </div>
 
+          <!-- Card Grid View -->
           <div class="feature-big-box-grid topic-cards-grid">
-            <div class="feature-big-box" data-fit-group="fitness body" data-keywords="bmi calculator body mass index healthy weight height who range" onclick="FitnessCalcs.openQuickTool('bmi')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                </div>
-                <span class="box-region-badge">WHO Standard</span>
-              </div>
-              <h3 class="box-title">BMI Calculator</h3>
-              <p class="box-description">Check your Body Mass Index and healthy weight range in Metric or US units using WHO adult classifications.</p>
-              <div class="box-footer-row"><span class="box-open-btn">Open Calculator →</span></div>
-            </div>
-
-            <div class="feature-big-box" data-fit-group="fitness body" data-keywords="body fat calculator us navy skinfold adipose lean mass neck waist hip" onclick="FitnessCalcs.openCalculator('sec-bf-calc')">
+<div class="feature-big-box" data-fit-group="fitness body" data-keywords="body fat navy method adipose lean mass circumference neck waist hip composition percentage" onclick="FitnessCalcs.openCalculator('sec-bf-calc')">
               <div class="box-header-row">
                 <div class="box-icon-container">
                   <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"></path></svg>
                 </div>
                 <span class="box-region-badge">Body Composition</span>
               </div>
-              <h3 class="box-title">Body Fat Calculator (US Navy &amp; Skinfold)</h3>
-              <p class="box-description">Estimate total body fat percentage, fat mass, and ACE fitness category using tape circumferences or BMI.</p>
-              <div class="box-footer-row"><span class="box-open-btn">Open Calculator →</span></div>
-            </div>
-
-            <div class="feature-big-box" data-fit-group="fitness body" data-keywords="ideal weight calculator devine robinson healthy frame weight" onclick="FitnessCalcs.openQuickTool('ideal')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M5 7h14M7 17h10"></path></svg>
-                </div>
-                <span class="box-region-badge">Devine &amp; Robinson</span>
+              <h3 class="box-title">Body Fat % (US Navy Method)</h3>
+              <p class="box-description">Circumference-based anthropometric estimation of total adipose tissue percentage, fat mass, and lean body mass.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">US Navy Protocol</span>
+                <span class="box-tag">Fat Mass vs Lean Mass</span>
+                <span class="box-tag">Fitness Categories</span>
               </div>
-              <h3 class="box-title">Ideal Weight Calculator</h3>
-              <p class="box-description">Compute healthy ideal body weight targets by height and biological sex using Devine and Robinson equations.</p>
-              <div class="box-footer-row"><span class="box-open-btn">Open Calculator →</span></div>
-            </div>
-
-            <div class="feature-big-box" data-fit-group="fitness body" data-keywords="lean body mass calculator lbm muscle mass fat free mass" onclick="FitnessCalcs.openCalculator('sec-bf-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                </div>
-                <span class="box-region-badge">Muscle &amp; Bone</span>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
               </div>
-              <h3 class="box-title">Lean Body Mass Calculator</h3>
-              <p class="box-description">Separate fat-free muscle, bone, and organ mass from total body weight with our Body Fat &amp; LBM analyzer.</p>
-              <div class="box-footer-row"><span class="box-open-btn">Open Calculator →</span></div>
             </div>
 
-            <div class="feature-big-box" data-fit-group="fitness body" data-keywords="bsa body surface area calculator mosteller dubois clinical dosing" onclick="FitnessCalcs.openCalculator('sec-bsa-calc')">
+<div class="feature-big-box" data-fit-group="fitness body" data-keywords="body surface area calculator bsa mosteller dubois haycock boyd gehan oncology dosing" onclick="FitnessCalcs.openCalculator('sec-bsa-calc')">
               <div class="box-header-row">
                 <div class="box-icon-container">
                   <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
                 </div>
-                <span class="box-region-badge">Clinical Formulas</span>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span class="box-new-badge">NEW</span>
+                  <span class="box-region-badge">Pharmacology & Oncology</span>
+                </div>
               </div>
-              <h3 class="box-title">BSA (Body Surface Area) Calculator</h3>
-              <p class="box-description">Compute clinical Body Surface Area (m²) across Mosteller, Du Bois, Haycock, and Boyd medical equations.</p>
-              <div class="box-footer-row"><span class="box-open-btn">Open Calculator →</span></div>
+              <h3 class="box-title">Body Surface Area (BSA)</h3>
+              <p class="box-description">Compute clinical Body Surface Area (BSA) across Mosteller, Du Bois, Haycock, Boyd, and Gehan-George formulas with normal variance benchmarking.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">5 Clinical Formulas</span>
+                <span class="box-tag">Mosteller Standard</span>
+                <span class="box-tag">Population Normal</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
             </div>
           </div>
 
+          <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-bf-calc" data-fit-group="fitness body" onclick="FitnessCalcs.openQuickTool('bmi')"><div class="compact-calc-left"><span class="compact-calc-bullet"></span><span class="compact-calc-title">BMI Calculator</span></div><span class="compact-calc-arrow">→</span></a>
-            <a class="compact-calc-link" data-calc-id="sec-bf-calc" data-fit-group="fitness body" onclick="FitnessCalcs.openCalculator('sec-bf-calc')"><div class="compact-calc-left"><span class="compact-calc-bullet"></span><span class="compact-calc-title">Body Fat Calculator (US Navy &amp; Skinfold)</span></div><span class="compact-calc-arrow">→</span></a>
-            <a class="compact-calc-link" data-calc-id="sec-bf-calc" data-fit-group="fitness body" onclick="FitnessCalcs.openQuickTool('ideal')"><div class="compact-calc-left"><span class="compact-calc-bullet"></span><span class="compact-calc-title">Ideal Weight Calculator</span></div><span class="compact-calc-arrow">→</span></a>
-            <a class="compact-calc-link" data-calc-id="sec-bf-calc" data-fit-group="fitness body" onclick="FitnessCalcs.openCalculator('sec-bf-calc')"><div class="compact-calc-left"><span class="compact-calc-bullet"></span><span class="compact-calc-title">Lean Body Mass Calculator</span></div><span class="compact-calc-arrow">→</span></a>
-            <a class="compact-calc-link" data-calc-id="sec-bsa-calc" data-fit-group="fitness body" onclick="FitnessCalcs.openCalculator('sec-bsa-calc')"><div class="compact-calc-left"><span class="compact-calc-bullet"></span><span class="compact-calc-title">BSA (Body Surface Area) Calculator</span></div><span class="compact-calc-arrow">→</span></a>
+            <a class="compact-calc-link" data-calc-id="sec-bf-calc" data-fit-group="fitness body" data-keywords="body fat navy method adipose lean mass circumference neck waist hip composition percentage" onclick="FitnessCalcs.openCalculator('sec-bf-calc')" title="Body Fat % (US Navy Method)">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Body Fat % (US Navy Method)</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-bsa-calc" data-fit-group="fitness body" data-keywords="body surface area calculator bsa mosteller dubois haycock boyd gehan oncology dosing" onclick="FitnessCalcs.openCalculator('sec-bsa-calc')" title="Body Surface Area (BSA)">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Body Surface Area (BSA)</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
           </div>
         </div>
 
-        <!-- 2. Calories, Metabolism & Nutrition -->
+        <!-- Topic Section: Caloric Expenditure & Metabolism -->
+                <!-- Topic Section: Diet, Nutrition & Hydration -->
         <div class="calc-topic-section" id="topic-fitness-diet-nutrition">
           <div class="topic-header-row">
             <div class="topic-title-wrap">
@@ -4586,83 +4492,51 @@
                   <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
                 </svg>
               </div>
-              <h2 class="topic-heading">Calories, Metabolism &amp; Nutrition</h2>
+              <h3 class="topic-heading">Diet, Nutrition & Hydration</h3>
             </div>
-            <span class="topic-count-pill">5 Calculators</span>
+            <span class="topic-count-pill">1 Calculator</span>
           </div>
 
+          <!-- Card Grid View -->
           <div class="feature-big-box-grid topic-cards-grid">
-            <div class="feature-big-box" data-fit-group="fitness nutrition" data-keywords="calorie calculator daily calories weight loss deficit maintenance bulking" onclick="FitnessCalcs.openQuickTool('calorie')">
+                                                <div class="feature-big-box" data-fit-group="fitness nutrition" data-keywords="protein calculator protein intake muscle building hypertrophy rda issn athlete" onclick="FitnessCalcs.openCalculator('sec-protein-calc')">
               <div class="box-header-row">
                 <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2c.5 4.5 4 6.5 4 11a4 4 0 1 1-8 0c0-2.2.8-4 2-5.5C10.5 6 11.5 4 12 2z"></path></svg>
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
                 </div>
-                <span class="box-region-badge">Daily Intake</span>
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                  <span class="box-new-badge">NEW</span>
+                  <span class="box-region-badge">ISSN Standard</span>
+                </div>
               </div>
-              <h3 class="box-title">Calorie Calculator</h3>
-              <p class="box-description">Plan daily calorie targets for healthy fat loss (-500 kcal), weight maintenance, or lean muscle gain.</p>
-              <div class="box-footer-row"><span class="box-open-btn">Open Calculator →</span></div>
+              <h3 class="box-title">Protein Calculator</h3>
+              <p class="box-description">Calculate scientific daily protein requirements for hypertrophy, athletic maintenance, and deficit retention with food equivalents.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Hypertrophy 2.0g/kg</span>
+                <span class="box-tag">Per-Meal MPS Threshold</span>
+                <span class="box-tag">Food Equivalents</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
             </div>
 
-            <div class="feature-big-box" data-fit-group="fitness nutrition" data-keywords="bmr calculator mifflin st jeor harris benedict basal metabolic rate" onclick="FitnessCalcs.openQuickTool('bmr')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
-                </div>
-                <span class="box-region-badge">Mifflin-St Jeor</span>
-              </div>
-              <h3 class="box-title">BMR Calculator (Mifflin-St Jeor &amp; Harris-Benedict)</h3>
-              <p class="box-description">Measure resting Basal Metabolic Rate calories burned at complete rest comparing both clinical formulas.</p>
-              <div class="box-footer-row"><span class="box-open-btn">Open Calculator →</span></div>
-            </div>
+                      </div>
 
-            <div class="feature-big-box" data-fit-group="fitness nutrition" data-keywords="tdee calculator total daily energy expenditure activity multiplier" onclick="FitnessCalcs.openQuickTool('tdee')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline></svg>
-                </div>
-                <span class="box-region-badge">Energy Output</span>
-              </div>
-              <h3 class="box-title">TDEE Calculator</h3>
-              <p class="box-description">Calculate Total Daily Energy Expenditure by multiplying your BMR by daily activity multipliers (1.2×–1.9×).</p>
-              <div class="box-footer-row"><span class="box-open-btn">Open Calculator →</span></div>
-            </div>
-
-            <div class="feature-big-box" data-fit-group="fitness nutrition" data-keywords="macro protein intake calculator muscle hypertrophy diet nutrition" onclick="FitnessCalcs.openCalculator('sec-protein-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path></svg>
-                </div>
-                <span class="box-region-badge">ISSN Standard</span>
-              </div>
-              <h3 class="box-title">Macro &amp; Protein Intake Calculator</h3>
-              <p class="box-description">Determine optimal daily protein grams per meal and food equivalents for fat loss or muscle hypertrophy.</p>
-              <div class="box-footer-row"><span class="box-open-btn">Open Calculator →</span></div>
-            </div>
-
-            <div class="feature-big-box" data-fit-group="fitness nutrition" data-keywords="water intake calculator daily hydration liters ounces" onclick="FitnessCalcs.openQuickTool('water')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
-                </div>
-                <span class="box-region-badge">Hydration</span>
-              </div>
-              <h3 class="box-title">Water Intake Calculator</h3>
-              <p class="box-description">Estimate daily fluid requirements in liters and 250 ml glasses based on bodyweight and exercise duration.</p>
-              <div class="box-footer-row"><span class="box-open-btn">Open Calculator →</span></div>
-            </div>
-          </div>
-
+          <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-protein-calc" data-fit-group="fitness nutrition" onclick="FitnessCalcs.openQuickTool('calorie')"><div class="compact-calc-left"><span class="compact-calc-bullet"></span><span class="compact-calc-title">Calorie Calculator</span></div><span class="compact-calc-arrow">→</span></a>
-            <a class="compact-calc-link" data-calc-id="sec-protein-calc" data-fit-group="fitness nutrition" onclick="FitnessCalcs.openQuickTool('bmr')"><div class="compact-calc-left"><span class="compact-calc-bullet"></span><span class="compact-calc-title">BMR Calculator (Mifflin-St Jeor &amp; Harris-Benedict)</span></div><span class="compact-calc-arrow">→</span></a>
-            <a class="compact-calc-link" data-calc-id="sec-protein-calc" data-fit-group="fitness nutrition" onclick="FitnessCalcs.openQuickTool('tdee')"><div class="compact-calc-left"><span class="compact-calc-bullet"></span><span class="compact-calc-title">TDEE Calculator</span></div><span class="compact-calc-arrow">→</span></a>
-            <a class="compact-calc-link" data-calc-id="sec-protein-calc" data-fit-group="fitness nutrition" onclick="FitnessCalcs.openCalculator('sec-protein-calc')"><div class="compact-calc-left"><span class="compact-calc-bullet"></span><span class="compact-calc-title">Macro &amp; Protein Intake Calculator</span></div><span class="compact-calc-arrow">→</span></a>
-            <a class="compact-calc-link" data-calc-id="sec-protein-calc" data-fit-group="fitness nutrition" onclick="FitnessCalcs.openQuickTool('water')"><div class="compact-calc-left"><span class="compact-calc-bullet"></span><span class="compact-calc-title">Water Intake Calculator</span></div><span class="compact-calc-arrow">→</span></a>
+            <a class="compact-calc-link" data-calc-id="sec-protein-calc" data-fit-group="fitness nutrition" data-keywords="protein calculator protein intake muscle building hypertrophy rda issn athlete" onclick="FitnessCalcs.openCalculator('sec-protein-calc')" title="Protein Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Protein Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
           </div>
         </div>
 
-        <!-- 3. Heart Rate, Fitness & Pregnancy -->
+        <!-- Topic Section: Cardio, Pace & Athletic Training -->
+                <!-- Topic Section: Pregnancy & Family Planning -->
         <div class="calc-topic-section" id="topic-fitness-pregnancy-family">
           <div class="topic-header-row">
             <div class="topic-title-wrap">
@@ -4671,195 +4545,98 @@
                   <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
                 </svg>
               </div>
-              <h2 class="topic-heading">Heart Rate, Fitness &amp; Pregnancy</h2>
+              <h3 class="topic-heading">Pregnancy & Family Planning</h3>
             </div>
-            <span class="topic-count-pill">4 Calculators</span>
+            <span class="topic-count-pill">3 Calculators</span>
           </div>
 
+          <!-- Card Grid View -->
           <div class="feature-big-box-grid topic-cards-grid">
-            <div class="feature-big-box" data-fit-group="pregnancy fitness" data-keywords="target heart rate zone calculator max bpm zone 2 cardio training" onclick="FitnessCalcs.openQuickTool('hr')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
-                </div>
-                <span class="box-region-badge">Cardio Zones</span>
-              </div>
-              <h3 class="box-title">Target Heart Rate Zone Calculator</h3>
-              <p class="box-description">Find your Zone 2 fat-burn and peak VO2 max heart rate BPM training targets based on age.</p>
-              <div class="box-footer-row"><span class="box-open-btn">Open Calculator →</span></div>
-            </div>
-
-            <div class="feature-big-box" data-fit-group="pregnancy fitness" data-keywords="pace running calorie calculator min per km mile marathon calories burned" onclick="FitnessCalcs.openQuickTool('pace')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                </div>
-                <span class="box-region-badge">Running &amp; Speed</span>
-              </div>
-              <h3 class="box-title">Pace &amp; Running Calorie Calculator</h3>
-              <p class="box-description">Compute running pace per km/mile, speed, and estimated kcal burned across any distance and duration.</p>
-              <div class="box-footer-row"><span class="box-open-btn">Open Calculator →</span></div>
-            </div>
-
-            <div class="feature-big-box" data-fit-group="pregnancy fertility" data-keywords="ovulation fertility calculator fertile window period cycle calendar" onclick="FitnessCalcs.openCalculator('sec-ovulation-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
-                </div>
-                <span class="box-region-badge">Fertility Window</span>
-              </div>
-              <h3 class="box-title">Ovulation &amp; Fertility Calculator</h3>
-              <p class="box-description">Pinpoint your upcoming ovulation day, 6-day fertile window, and peak conception dates across 6 cycles.</p>
-              <div class="box-footer-row"><span class="box-open-btn">Open Calculator →</span></div>
-            </div>
-
-            <div class="feature-big-box" data-fit-group="pregnancy maternity" data-keywords="pregnancy due date weight gain calculator iom acog trimester" onclick="FitnessCalcs.openCalculator('sec-pregnancy-weight-calc')">
+                        <div class="feature-big-box" data-fit-group="pregnancy maternity" data-keywords="pregnancy weight gain calculator iom acog pre-pregnancy bmi singleton twins recommended weight targets" onclick="FitnessCalcs.openCalculator('sec-pregnancy-weight-calc')">
               <div class="box-header-row">
                 <div class="box-icon-container">
                   <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M16 12l-4-4-4 4M12 8v8"></path></svg>
                 </div>
-                <span class="box-region-badge">IOM Maternal Standards</span>
+                <span class="box-region-badge">IOM 2009 Standards</span>
               </div>
-              <h3 class="box-title">Pregnancy Due Date &amp; Weight Gain Calculator</h3>
-              <p class="box-description">Track weekly pregnancy weight gain targets by pre-pregnancy BMI and singleton/twin IOM guidelines.</p>
-              <div class="box-footer-row"><span class="box-open-btn">Open Calculator →</span></div>
+              <h3 class="box-title">Pregnancy Weight Gain</h3>
+              <p class="box-description">Track maternal weight gain progression by week against Institute of Medicine target ranges for singleton and twins pregnancies.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">IOM Guidelines</span>
+                <span class="box-tag">Singleton & Twins</span>
+                <span class="box-tag">Weekly Rate Target</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+                                    <div class="feature-big-box" data-fit-group="pregnancy fertility" data-keywords="ovulation calculator fertile window peak fertility luteal phase get pregnant lh surge calendar" onclick="FitnessCalcs.openCalculator('sec-ovulation-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                </div>
+                <span class="box-region-badge">Fertility & Conception</span>
+              </div>
+              <h3 class="box-title">Ovulation Calculator</h3>
+              <p class="box-description">Pinpoint your upcoming ovulation day, 6-day fertile window, and peak conception days, plus 6-month cycle forecast table.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Peak Fertile Window</span>
+                <span class="box-tag">Luteal Adjustment</span>
+                <span class="box-tag">6-Month Calendar</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
+            </div>
+
+                        <div class="feature-big-box" data-fit-group="pregnancy fertility" data-keywords="period calculator menstrual cycle tracker period predictor pms follicular luteal ovulation days" onclick="FitnessCalcs.openCalculator('sec-period-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
+                </div>
+                <span class="box-region-badge">Cycle Health</span>
+              </div>
+              <h3 class="box-title">Period Calculator</h3>
+              <p class="box-description">Menstrual cycle predictor tracking follicular, ovulatory, and luteal phases, PMS warning windows, and 6-month period calendar.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Next Period Countdown</span>
+                <span class="box-tag">4 Cycle Phases</span>
+                <span class="box-tag">PMS Symptom Window</span>
+              </div>
+              <div class="box-footer-row">
+                <span class="box-open-btn">Open Calculator →</span>
+              </div>
             </div>
           </div>
 
+          <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-ovulation-calc" data-fit-group="pregnancy fitness" onclick="FitnessCalcs.openQuickTool('hr')"><div class="compact-calc-left"><span class="compact-calc-bullet"></span><span class="compact-calc-title">Target Heart Rate Zone Calculator</span></div><span class="compact-calc-arrow">→</span></a>
-            <a class="compact-calc-link" data-calc-id="sec-ovulation-calc" data-fit-group="pregnancy fitness" onclick="FitnessCalcs.openQuickTool('pace')"><div class="compact-calc-left"><span class="compact-calc-bullet"></span><span class="compact-calc-title">Pace &amp; Running Calorie Calculator</span></div><span class="compact-calc-arrow">→</span></a>
-            <a class="compact-calc-link" data-calc-id="sec-ovulation-calc" data-fit-group="pregnancy fertility" onclick="FitnessCalcs.openCalculator('sec-ovulation-calc')"><div class="compact-calc-left"><span class="compact-calc-bullet"></span><span class="compact-calc-title">Ovulation &amp; Fertility Calculator</span></div><span class="compact-calc-arrow">→</span></a>
-            <a class="compact-calc-link" data-calc-id="sec-pregnancy-weight-calc" data-fit-group="pregnancy maternity" onclick="FitnessCalcs.openCalculator('sec-pregnancy-weight-calc')"><div class="compact-calc-left"><span class="compact-calc-bullet"></span><span class="compact-calc-title">Pregnancy Due Date &amp; Weight Gain Calculator</span></div><span class="compact-calc-arrow">→</span></a>
+            <a class="compact-calc-link" data-calc-id="sec-pregnancy-weight-calc" data-fit-group="pregnancy maternity" data-keywords="pregnancy weight gain calculator iom acog pre-pregnancy bmi singleton twins recommended weight targets" onclick="FitnessCalcs.openCalculator('sec-pregnancy-weight-calc')" title="Pregnancy Weight Gain">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Pregnancy Weight Gain</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-ovulation-calc" data-fit-group="pregnancy fertility" data-keywords="ovulation calculator fertile window peak fertility luteal phase get pregnant lh surge calendar" onclick="FitnessCalcs.openCalculator('sec-ovulation-calc')" title="Ovulation Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Ovulation Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-period-calc" data-fit-group="pregnancy fertility" data-keywords="period calculator menstrual cycle tracker period predictor pms follicular luteal ovulation days" onclick="FitnessCalcs.openCalculator('sec-period-calc')" title="Period Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Period Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
           </div>
         </div>
 
-        <!-- Below-the-Fold SEO Educational Guides & Reference Tables -->
-        <section class="calc-seo-guide-wrap" style="margin-top:2rem;" aria-label="Health and Fitness Formulas and Guide">
-          <article class="seo-card" style="margin-bottom:1.25rem;">
-            <div class="seo-card-header">
-              <div class="seo-card-icon-wrap">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><line x1="8" y1="9" x2="16" y2="9"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
-              </div>
-              <h2 class="seo-card-title" style="font-size:1.2rem; margin:0;">Essential Health &amp; Fitness Formulas Explained</h2>
-            </div>
-            <div class="seo-card-body">
-              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem; margin-bottom:1rem;">
-                <div class="seo-formula-banner" style="margin:0;">
-                  <span class="seo-formula-label">BMI Formula</span>
-                  <code class="seo-formula-code">BMI = Weight (kg) / [Height (m)]²</code>
-                  <p class="seo-paragraph" style="margin-top:0.5rem; margin-bottom:0; font-size:0.84rem;">Standard World Health Organization screening metric comparing weight to squared height.</p>
-                </div>
-                <div class="seo-formula-banner" style="margin:0;">
-                  <span class="seo-formula-label">BMR Formula (Mifflin-St Jeor)</span>
-                  <code class="seo-formula-code">Male: 10W + 6.25H - 5A + 5</code>
-                  <code class="seo-formula-code">Female: 10W + 6.25H - 5A - 161</code>
-                  <p class="seo-paragraph" style="margin-top:0.4rem; margin-bottom:0; font-size:0.82rem;">Where W = weight (kg), H = height (cm), and A = age (years).</p>
-                </div>
-                <div class="seo-formula-banner" style="margin:0;">
-                  <span class="seo-formula-label">TDEE Formula</span>
-                  <code class="seo-formula-code">TDEE = BMR × Activity Multiplier</code>
-                  <p class="seo-paragraph" style="margin-top:0.5rem; margin-bottom:0; font-size:0.84rem;">Multipliers span Sedentary (1.2), Light (1.375), Moderate (1.55), Very Active (1.725), to Athlete (1.9).</p>
-                </div>
-              </div>
-
-              <h3 style="font-size:1rem; font-weight:700; margin:1rem 0 0.5rem; color:#0f172a;">WHO Adult BMI Classification Table</h3>
-              <div style="overflow-x:auto; border-radius:8px; border:1px solid #e2e8f0;">
-                <table class="breakdown-table" style="margin-top:0;">
-                  <thead>
-                    <tr>
-                      <th>BMI Category</th>
-                      <th>BMI Range (kg/m²)</th>
-                      <th>Health Risk Screening</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>Underweight</td><td>&lt; 18.5</td><td>Elevated nutritional deficiency risk</td></tr>
-                    <tr><td>Normal Weight</td><td>18.5 – 24.9</td><td>Optimal low metabolic risk range</td></tr>
-                    <tr><td>Overweight</td><td>25.0 – 29.9</td><td>Moderate cardiometabolic risk</td></tr>
-                    <tr><td>Obese</td><td>&ge; 30.0</td><td>High cardiometabolic &amp; joint risk</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </article>
-
-          <article class="seo-card" style="margin-bottom:1.25rem;">
-            <div class="seo-card-header">
-              <div class="seo-card-icon-wrap">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-              </div>
-              <h2 class="seo-card-title" style="font-size:1.2rem; margin:0;">Which Health Calculator Should You Use? (Quick Guide)</h2>
-            </div>
-            <div class="seo-card-body">
-              <div style="overflow-x:auto; border-radius:8px; border:1px solid #e2e8f0;">
-                <table class="breakdown-table" style="margin-top:0;">
-                  <thead>
-                    <tr>
-                      <th>Your Fitness Goal</th>
-                      <th>Recommended Numzyra Tool</th>
-                      <th>Required Inputs</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>Check healthy weight range</td><td><strong>BMI &amp; Ideal Weight Calculator</strong></td><td>Height, Weight, Sex</td></tr>
-                    <tr><td>Plan daily weight-loss calories</td><td><strong>BMR, TDEE &amp; Calorie Calculator</strong></td><td>Age, Sex, Height, Weight, Activity</td></tr>
-                    <tr><td>Measure body fat vs. muscle</td><td><strong>Body Fat &amp; Lean Body Mass Calculator</strong></td><td>Waist, Neck, Hip, Height, Weight</td></tr>
-                    <tr><td>Track pregnancy milestones</td><td><strong>Pregnancy Weight Gain &amp; Ovulation Tools</strong></td><td>Pre-pregnancy BMI, Week / LMP Date</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </article>
-
-          <article class="seo-card seo-faq-card">
-            <div class="seo-card-header">
-              <div class="seo-card-icon-wrap">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-              </div>
-              <h2 class="seo-card-title" style="font-size:1.2rem; margin:0;">Frequently Asked Questions (Health &amp; Fitness Calculators)</h2>
-            </div>
-            <div class="seo-faqs-container">
-              <details class="seo-faq-item" open>
-                <summary class="seo-faq-question">
-                  <span>Which is better for tracking fitness: BMI or Body Fat Percentage?</span>
-                  <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </summary>
-                <div class="seo-faq-answer"><p>Body fat percentage is far better for tracking active fitness progress because it separates fat mass from skeletal muscle, whereas BMI measures only total weight relative to height squared.</p></div>
-              </details>
-              <details class="seo-faq-item">
-                <summary class="seo-faq-question">
-                  <span>How do BMR and TDEE calculators differ when planning weight loss?</span>
-                  <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </summary>
-                <div class="seo-faq-answer"><p>BMR estimates the calories your body burns at complete bed rest, while TDEE multiplies BMR by your activity multiplier (1.2 to 1.9). Always subtract your weight-loss deficit from TDEE rather than dropping below BMR.</p></div>
-              </details>
-              <details class="seo-faq-item">
-                <summary class="seo-faq-question">
-                  <span>Are Numzyra’s health and fitness calculators accurate for both men and women?</span>
-                  <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </summary>
-                <div class="seo-faq-answer"><p>Yes. Every formula—including Mifflin-St Jeor BMR (+5 vs. -161), US Navy body fat, and Devine ideal weight—applies sex-specific clinical constants calibrated for both men and women.</p></div>
-              </details>
-              <details class="seo-faq-item">
-                <summary class="seo-faq-question">
-                  <span>Does Numzyra store my weight, height, or health measurements?</span>
-                  <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </summary>
-                <div class="seo-faq-answer"><p>No. Numzyra executes 100% locally in your browser with zero server tracking, ensuring your weight, height, body measurements, and cycle dates never leave your device.</p></div>
-              </details>
-              <details class="seo-faq-item">
-                <summary class="seo-faq-question">
-                  <span>Can I switch between Metric (kg/cm) and US/Imperial (lbs/ft-in) units?</span>
-                  <svg class="seo-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </summary>
-                <div class="seo-faq-answer"><p>Yes. All health calculators on Numzyra support instant switching between Metric (kg, cm, liters) and US/Imperial (lbs, inches, oz) units with automatic mathematical conversion.</p></div>
-              </details>
-            </div>
-          </article>
-        </section>
-
-        <!-- End topics container -->
+        <!-- Topic Section: Clinical & Health Diagnostics -->
                   </div>
 
         </div> <!-- /.calc-directory-main -->
