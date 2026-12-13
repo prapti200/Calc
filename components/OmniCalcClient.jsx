@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
-const VER = '20261211_v18';
+const VER = '20261213_v19';
 
 const ESSENTIAL_SCRIPTS = [
   `/js/router.js?v=${VER}`,
@@ -84,6 +84,7 @@ function ensureRouteScriptsLoaded(pathname) {
   const initialBatch = [...ESSENTIAL_SCRIPTS];
   if (activeSuite && SUITE_SCRIPT_MAP[activeSuite]) {
     initialBatch.push(SUITE_SCRIPT_MAP[activeSuite]);
+    initialBatch.push(`/js/seo-guide.js?v=${VER}`);
   }
 
   return injectOrderedBatch(initialBatch).then(() => {

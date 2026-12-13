@@ -1,6 +1,7 @@
 import { getAppHtml } from '@/lib/template';
 import { getAllStaticCalcParams, getCalc } from '@/lib/registry';
 import OmniCalcClient from '@/components/OmniCalcClient';
+import { buildCalculatorPageSchemas, getCalculatorSeo } from '@/lib/calculator-seo';
 
 export async function generateStaticParams() {
   return getAllStaticCalcParams();
@@ -30,27 +31,13 @@ export async function generateMetadata({ params }) {
         'mospi cpi'
       ],
       alternates: {
-        canonical: '/financial/inflation-calculator',
+        canonical: 'https://numzyra.com/financial/inflation-calculator',
       },
       openGraph: {
+        siteName: 'Numzyra',
         title: 'Inflation Calculator India – Future Value & Purchasing Power',
         description: 'Free Inflation Calculator India to check future value of money, purchasing power loss, and real returns using RBI & MoSPI CPI rates. Fast, accurate & mobile-ready.',
-      keywords: [
-        'inflation calculator',
-        'inflation calculator india',
-        'future value of money calculator',
-        'purchasing power calculator',
-        'CPI inflation calculator India',
-        'rupee value over time',
-        'inflation adjusted return calculator',
-        'historical inflation rate in India',
-        'CAGR inflation formula',
-        'consumer price index',
-        'rbi inflation target',
-        'cpi inflation',
-        'mospi cpi'
-      ],
-        url: '/financial/inflation-calculator',
+        url: 'https://numzyra.com/financial/inflation-calculator',
         type: 'website',
       },
       twitter: {
@@ -89,20 +76,13 @@ export async function generateMetadata({ params }) {
         'lean body mass calculator'
       ],
       alternates: {
-        canonical: '/body-fat-calculator',
+        canonical: 'https://numzyra.com/fitness/body-fat-calculator',
       },
       openGraph: {
+        siteName: 'Numzyra',
         title: 'Body Fat Calculator – Free US Navy & BMI Fat % Estimator',
         description: 'Calculate your body fat percentage, fat mass, and lean body mass instantly with our free Body Fat Calculator using the U.S. Navy tape method and BMI formula.',
-        keywords: [
-          'body fat calculator',
-          'body fat percentage calculator',
-          'us navy body fat calculator',
-          'body fat calculator men',
-          'body fat calculator women',
-          'lean body mass calculator'
-        ],
-        url: '/body-fat-calculator',
+        url: 'https://numzyra.com/fitness/body-fat-calculator',
         type: 'website',
       },
       twitter: {
@@ -139,18 +119,13 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
         'fy 2026-27 salary calculator'
       ],
       alternates: {
-        canonical: '/financial/salary-calculator',
+        canonical: 'https://numzyra.com/financial/salary-calculator',
       },
       openGraph: {
+        siteName: 'Numzyra',
         title: 'Salary Calculator – In Hand, ADP & 8th Pay Commission (2026)',
         description: 'Free online Salary Calculator to check monthly take-home pay. Use our In Hand Salary Calculator, ADP Salary Calculator paycheck estimator, and 8th Pay Commission Salary Calculator.',
-        keywords: [
-          'salary calculator',
-          'in hand salary calculator',
-          'adp salary calculator',
-          '8th pay commission salary calculator'
-        ],
-        url: '/financial/salary-calculator',
+        url: 'https://numzyra.com/financial/salary-calculator',
         type: 'website',
       },
       twitter: {
@@ -185,23 +160,13 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
         'payment shock'
       ],
       alternates: {
-        canonical: '/financial/heloc-calculator',
+        canonical: 'https://numzyra.com/financial/heloc-calculator',
       },
       openGraph: {
+        siteName: 'Numzyra',
         title: 'HELOC Calculator – Monthly Draw & Repayment Payment Estimator',
         description: 'Free HELOC Calculator to estimate your monthly payment during both the interest-only draw period and principal-and-interest repayment phase, plus max credit line.',
-        keywords: [
-          'heloc calculator',
-          'heloc calculator payment',
-          'home equity line of credit calculator',
-          'heloc payment calculator',
-          'heloc interest only payment calculator',
-          'heloc draw period and repayment period calculator',
-          'combined loan to value (CLTV) calculator',
-          'how much equity can I borrow',
-          'heloc amortization schedule'
-        ],
-        url: '/financial/heloc-calculator',
+        url: 'https://numzyra.com/financial/heloc-calculator',
         type: 'website',
       },
       twitter: {
@@ -224,36 +189,63 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
   }
 
     if (slug === 'bike-emi-calculator' || slug === 'loan-calculator' || calc?.id === 'sec-loan-calc') {
+    const bikeTitle = 'Bike EMI Calculator – Two-Wheeler Loan EMI & Interest Calculator | Numzyra';
+    const bikeDesc = 'Calculate your monthly two-wheeler loan EMI instantly with Numzyra’s free Bike EMI Calculator. Check down payment impact, reducing-balance interest, tenure comparison, and amortization schedule.';
     return {
-      title: 'Bike EMI Calculator – Two-Wheeler, Car & Loan EMI Calculator',
-      description: 'Calculate your monthly installments instantly with our free Bike EMI Calculator. Check exact interest and repayment schedules for two-wheeler, car, and personal loans.',
+      title: {
+        absolute: bikeTitle,
+      },
+      description: bikeDesc,
+      keywords: [
+        'bike emi calculator',
+        'two wheeler loan emi calculator',
+        'bike loan emi calculator',
+        'scooter loan emi calculator',
+      ],
       alternates: {
-        canonical: '/financial/bike-emi-calculator',
+        canonical: 'https://numzyra.com/financial/bike-emi-calculator',
       },
       openGraph: {
-        title: 'Bike EMI Calculator – Two-Wheeler, Car & Loan EMI Calculator',
-        description: 'Calculate your monthly installments instantly with our free Bike EMI Calculator. Check exact interest and repayment schedules for two-wheeler, car, and personal loans.',
-        url: '/financial/bike-emi-calculator',
+        siteName: 'Numzyra',
+        type: 'website',
+        title: bikeTitle,
+        description: bikeDesc,
+        url: 'https://numzyra.com/financial/bike-emi-calculator',
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: bikeTitle,
+        description: bikeDesc,
       },
     };
   }
 
   if (calc) {
-    const calcCanonical = `/${calc.cat}/${calc.slug}`;
+    const calcSeo = getCalculatorSeo(calc);
+    const calcCanonical = calcSeo?.canonicalPath || `/${calc.cat}/${calc.slug}`;
+    const calcDesc = calcSeo?.description || `Use the free, interactive ${calc.title} on Numzyra - 100% client-side precision calculations, instantaneous results, and comprehensive benchmarks.`;
     return {
-      title: `${calc.title} | Numzyra`,
-      description: `Use the free, interactive ${calc.title} on Numzyra - 100% client-side precision calculations, instantaneous results, and comprehensive benchmarks.`,
-      alternates: { canonical: calcCanonical },
+      title: calc.title,
+      description: calcDesc,
+      ...(calc.keywords ? { keywords: calc.keywords } : {}),
+      alternates: { canonical: `https://numzyra.com${calcCanonical}` },
       openGraph: {
+        siteName: 'Numzyra',
+        type: 'website',
         title: `${calc.title} | Numzyra`,
-        description: `100% Client-Side calculation for ${calc.title}.`,
-        url: calcCanonical,
+        description: calcDesc,
+        url: `https://numzyra.com${calcCanonical}`,
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: `${calc.title} | Numzyra`,
+        description: calcDesc,
       },
     };
   }
 
   return {
-    title: 'Calculator | Numzyra',
+    title: 'Calculator',
   };
 }
 
@@ -270,6 +262,7 @@ export default function CalculatorPage({ params }) {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Body Fat Calculator – US Navy & BMI Fat % Estimator",
+    "url": "https://numzyra.com/fitness/body-fat-calculator",
     "operatingSystem": "Any",
     "applicationCategory": "HealthApplication",
     "description": "Calculate your body fat percentage, fat mass, and lean body mass instantly with our free Body Fat Calculator using the U.S. Navy tape method and BMI formula.",
@@ -340,7 +333,7 @@ export default function CalculatorPage({ params }) {
         "@type": "ListItem",
         "position": 3,
         "name": "Body Fat Calculator",
-        "item": "https://numzyra.com/body-fat-calculator"
+        "item": "https://numzyra.com/fitness/body-fat-calculator"
       }
     ]
   };
@@ -351,6 +344,7 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Salary Calculator – In Hand, ADP & 8th Pay Commission",
+    "url": "https://numzyra.com/financial/salary-calculator",
     "operatingSystem": "Any",
     "applicationCategory": "FinanceApplication",
     "description": "Free online Salary Calculator to check monthly take-home pay. Use our In Hand Salary Calculator, ADP Salary Calculator paycheck estimator, and 8th Pay Commission Salary Calculator.",
@@ -432,6 +426,7 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Inflation Calculator India",
+    "url": "https://numzyra.com/financial/inflation-calculator",
     "operatingSystem": "Any",
     "applicationCategory": "FinanceApplication",
     "description": "Free Inflation Calculator India to check future value of money, purchasing power loss, and real returns using RBI & MoSPI CPI rates. Fast, accurate & mobile-ready.",
@@ -534,16 +529,27 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
 
   const softwareSchema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "WebApplication",
     "name": "Bike EMI Calculator",
+    "url": "https://numzyra.com/financial/bike-emi-calculator",
     "operatingSystem": "Any",
     "applicationCategory": "FinanceApplication",
-    "description": "Calculate your monthly installments instantly with our free Bike EMI Calculator. Check exact interest and repayment schedules for two-wheeler, car, and personal loans.",
+    "description": "Calculate your monthly two-wheeler loan EMI instantly with Numzyra’s free Bike EMI Calculator. Check down payment impact, reducing-balance interest, tenure comparison, and amortization schedule.",
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "INR"
     }
+  };
+
+  const bikeBreadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://numzyra.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Financial Calculators", "item": "https://numzyra.com/financial" },
+      { "@type": "ListItem", "position": 3, "name": "Bike EMI Calculator", "item": "https://numzyra.com/financial/bike-emi-calculator" }
+    ]
   };
 
   const faqSchema = {
@@ -552,34 +558,50 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How is bike EMI calculated?",
+        "name": "How is bike loan EMI calculated in India?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Bike EMI is calculated using the reducing-balance formula: EMI = P × r × (1 + r)^n / ((1 + r)^n - 1), where P is the principal loan amount, r is the monthly interest rate (annual rate divided by 12 and 100), and n is the tenure in months."
+          "text": "Bike loan EMI in India is calculated using the reducing-balance formula: EMI = [P × R × (1 + R)^N] / [(1 + R)^N - 1], where P is the net loan principal (On-Road Price minus Down Payment), R is the monthly interest rate (Annual Rate ÷ 12 ÷ 100), and N is the loan tenure in months."
         }
       },
       {
         "@type": "Question",
-        "name": "Can I use this tool as a car loan EMI calculator?",
+        "name": "What is the typical interest rate for a two-wheeler loan in 2026?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, absolutely. By clicking the Car Loan preset or adjusting the sliders to your vehicle's loan amount (e.g. ₹8,00,000) and tenure (e.g. 5 years), this universal EMI engine computes the exact monthly installment, interest liability, and amortization schedule for auto loans."
+          "text": "Two-wheeler and scooter loan interest rates in India in 2026 typically range from 9.5% to 16.5% per annum (reducing balance) at leading banks and NBFCs, depending on your CIBIL score, down payment ratio, and whether you buy an electric or petrol two-wheeler."
         }
       },
       {
         "@type": "Question",
-        "name": "Does a longer loan tenure reduce my monthly EMI?",
+        "name": "How does a higher down payment reduce my bike EMI?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Choosing a longer tenure spreads the principal repayment across more months, resulting in a lower monthly EMI. However, interest accrues over a longer period, which increases the total cumulative interest paid over the life of the loan."
+          "text": "Paying a higher down payment (for example 20%–30% of the on-road bike price) directly reduces the loan principal P. Because interest accrues only on P, both your monthly EMI and cumulative interest outflow drop significantly."
         }
       },
       {
         "@type": "Question",
-        "name": "What is the typical interest rate for a two-wheeler loan in India?",
+        "name": "Is two-wheeler loan interest calculated on a flat rate or reducing balance?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Two-wheeler and bike loan interest rates in India typically range from 9.5% to 18% per annum, depending on the lender, loan amount, your credit score (CIBIL), and whether the vehicle is new or pre-owned."
+          "text": "Scheduled banks use the reducing-balance method where interest is charged only on the unpaid principal each month. Some dealers quote a flat interest rate on the original loan amount—a 10% flat rate is roughly equivalent to an 18%–19% reducing-balance rate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use this calculator for electric scooters (EV) and superbikes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Whether you are financing a commuter scooter, an electric two-wheeler (such as Ather or Ola), or a 350cc+ cruiser or superbike up to ₹25,00,000, the reducing-balance EMI engine calculates exact monthly installments and schedules."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I prepay or foreclose my bike loan early?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most banks and NBFCs allow partial prepayment or full foreclosure of two-wheeler loans after 6 to 12 EMIs, often with a nominal foreclosure charge of 2%–5% on the remaining principal. Prepaying early in the tenure maximizes interest savings."
         }
       }
     ]
@@ -590,6 +612,7 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "HELOC Calculator",
+    "url": "https://numzyra.com/financial/heloc-calculator",
     "operatingSystem": "Any",
     "applicationCategory": "FinanceApplication",
     "description": "Free HELOC Calculator to estimate your monthly payment during both the interest-only draw period and principal-and-interest repayment phase, plus max credit line.",
@@ -690,16 +713,18 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
   };
 
   const hasCustomSchema = isInflationCalc || isBfCalc || isSalaryCalc || isHelocCalc || isBikeCalc;
+  const genericCalcBundle = !hasCustomSchema && calc ? buildCalculatorPageSchemas(calc) : null;
   const genericCalcTitle = calc?.title || slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   const genericAppCat =
     (calc?.cat === 'financial' || category === 'finance' || category === 'financial') ? 'FinanceApplication'
     : (calc?.cat === 'fitness' || category === 'health' || category === 'fitness') ? 'HealthApplication'
     : (calc?.cat === 'math' || category === 'math') ? 'EducationalApplication'
     : 'UtilitiesApplication';
-  const genericSoftwareSchema = !hasCustomSchema ? {
+  const genericSoftwareSchema = !hasCustomSchema ? (genericCalcBundle?.softwareSchema || {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": genericCalcTitle,
+    "url": `https://numzyra.com/${category}/${slug}`,
     "operatingSystem": "Any",
     "applicationCategory": genericAppCat,
     "description": `Free 100% client-side ${genericCalcTitle} with mathematical formula reference, worked example, and local PDF export.`,
@@ -708,8 +733,9 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
       "price": "0",
       "priceCurrency": "USD"
     }
-  } : null;
-  const genericBreadcrumbSchema = !hasCustomSchema ? {
+  }) : null;
+  const genericFaqSchema = !hasCustomSchema ? (genericCalcBundle?.faqSchema || null) : null;
+  const genericBreadcrumbSchema = !hasCustomSchema ? (genericCalcBundle?.breadcrumbSchema || {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
@@ -717,7 +743,7 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
       { "@type": "ListItem", "position": 2, "name": category.charAt(0).toUpperCase() + category.slice(1), "item": `https://numzyra.com/${category}` },
       { "@type": "ListItem", "position": 3, "name": genericCalcTitle, "item": `https://numzyra.com/${category}/${slug}` }
     ]
-  } : null;
+  }) : null;
 
   return (
     <>
@@ -727,6 +753,12 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(genericSoftwareSchema) }}
           />
+          {genericFaqSchema && (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(genericFaqSchema) }}
+            />
+          )}
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(genericBreadcrumbSchema) }}
@@ -807,6 +839,10 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(bikeBreadcrumbSchema) }}
           />
         </>
       )}

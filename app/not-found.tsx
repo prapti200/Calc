@@ -3,7 +3,7 @@ import Link from 'next/link';
 import styles from './not-found.module.css';
 
 export const metadata: Metadata = {
-  title: '404 — Page Not Found | Numzyra',
+  title: '404 — Page Not Found',
   description:
     'The requested calculator or page could not be found. Browse all 45+ free online calculators across Finance, Health & Fitness, Math Solvers, Daily Utilities, and Scientific.',
   robots: {

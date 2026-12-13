@@ -21,23 +21,35 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata = {
   metadataBase: new URL('https://numzyra.com'),
-  title: 'Numzyra - Modern All-In-One Calculator Suite',
-  description: 'Numzyra - Comprehensive, interactive, professional suite of calculators for US & Indian Finance, Health & Fitness, Math Solvers, and Daily Utilities.',
+  title: {
+    default: 'Numzyra — Free Online Financial, Health & Math Calculators',
+    template: '%s | Numzyra',
+  },
+  description: 'Numzyra — Free 100% client-side suite of calculators for US & Indian Finance, Health & Fitness, Math Solvers, and Daily Utilities.',
   keywords: 'numzyra, calculator, modern calculator, scientific calculator, loan emi, mortgage calculator, 401k planner, compound interest, sip calculator, bmi gauge, unit converter, age calculator, gpa calculator',
   icons: {
     icon: [
-      { url: '/assets/numzyra-favicon-32.png?v=20261212', sizes: '32x32', type: 'image/png' },
-      { url: '/assets/numzyra-favicon-192.png?v=20261212', sizes: '192x192', type: 'image/png' },
-      { url: '/favicon.ico?v=20261212', type: 'image/x-icon' },
+      { url: '/icon.png', sizes: '192x192', type: 'image/png' },
+      { url: '/assets/numzyra-favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon.ico', sizes: '32x32', type: 'image/x-icon' },
     ],
-    shortcut: '/assets/numzyra-favicon-32.png?v=20261212',
-    apple: '/assets/numzyra-favicon-192.png?v=20261212',
+    shortcut: '/favicon.ico',
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '192x192', type: 'image/png' },
+    ],
   },
   openGraph: {
-    title: 'Numzyra - Modern All-In-One Calculator Suite',
+    siteName: 'Numzyra',
+    title: 'Numzyra — Free Online Financial, Health & Math Calculators',
     description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities.',
-    url: 'https://numzyra.com/',
+    url: 'https://numzyra.com',
     type: 'website',
+    images: ['/assets/numzyra-logo-full.jpg'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Numzyra — Free Online Financial, Health & Math Calculators',
+    description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities.',
     images: ['/assets/numzyra-logo-full.jpg'],
   },
 };
@@ -253,9 +265,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="light" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/js/router.js?v=20261211_v18" as="script" />
-        <link rel="preload" href="/js/standard-calc.js?v=20261211_v18" as="script" />
-        <link rel="preload" href="/js/app.js?v=20261211_v18" as="script" />
+        <link rel="preload" href="/js/router.js?v=20261213_v19" as="script" />
+        <link rel="preload" href="/js/standard-calc.js?v=20261213_v19" as="script" />
+        <link rel="preload" href="/js/app.js?v=20261213_v19" as="script" />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9049766896835830"

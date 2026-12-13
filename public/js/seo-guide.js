@@ -116,37 +116,45 @@
     },
     'sec-loan-calc': {
       id: 'sec-loan-calc',
-      title: 'Bike EMI Calculator – Two-Wheeler, Car & Loan EMI Calculator',
+      title: 'Bike EMI Calculator – Two-Wheeler Loan EMI & Interest Calculator',
       category: 'Financial Planning & Banking',
       badge: 'Banking Standard Amortization',
-      tagline: 'Calculate two-wheeler, car, and personal loan installments with real-time amortization modeling.',
-      overview: 'Calculate your monthly two-wheeler installments instantly with our free Bike EMI Calculator. You can also use this universal EMI Calculator to check interest, principal breakdown, and repayment schedules for car and personal loans.',
+      tagline: 'Calculate two-wheeler loan EMI, scooter loan EMI, car loan, and personal loan installments with reducing-balance precision.',
+      overview: 'Use Numzyra’s free Bike EMI Calculator and two-wheeler loan EMI calculator to compute exact monthly installments, down payment impact, and reducing-balance interest. Plan financing for commuter bikes, scooter loan EMI, electric two-wheelers, or car loans in seconds.',
       steps: [
-        { title: 'Select Bike, Car or General EMI Preset', desc: 'Choose Bike Loan (₹1,00,000 / 11.5% / 3 Yrs), Car Loan, or General EMI to auto-populate borrowing presets.' },
+        { title: 'Select Bike, Car or General EMI Preset', desc: 'Choose Bike Loan (₹1,00,000 / 11.5% / 3 Yrs), Car Loan (₹8,00,000 / 9.2% / 5 Yrs), or General EMI (₹2,00,000 / 12% / 2 Yrs) instantly.' },
         { title: 'Specify Principal Borrowing Amount', desc: 'Enter your vehicle on-road price minus down payment using the numeric input or interactive slider.' },
-        { title: 'Configure Annual Interest Rate (APR)', desc: 'Enter the annual percentage rate (e.g. 11.5%) charged by your financing bank or NBFC.' },
-        { title: 'Set Repayment Tenure (Years or Months)', desc: 'Adjust your loan term (e.g. 3 years for bikes, 5 years for cars) to see immediate monthly payments.' }
+        { title: 'Configure Annual Interest Rate (APR)', desc: 'Enter the annual percentage rate (e.g. 11.5% or 0% zero-interest scheme) charged by your bank or NBFC.' },
+        { title: 'Set Repayment Tenure (Years)', desc: 'Adjust your loan term (e.g. 3 years / 36 months for bikes, 5 years for cars) to compare monthly cash flow against cumulative interest.' }
       ],
       formulaName: 'Reducing Balance Loan Amortization Formula (Standard EMI)',
-      formulaExpr: 'EMI = P × r × (1 + r)ⁿ / ((1 + r)ⁿ − 1)',
-      formulaExplanation: 'Where P is the principal loan amount (₹1,00,000), r is the periodic monthly interest rate (annual rate divided by 12 and 100), and n is the total number of monthly repayment periods (tenure in years &times; 12).',
-      example: '<strong>Worked Example:</strong> Borrowing <strong>₹1,00,000</strong> for a two-wheeler bike loan at an annual interest rate of <strong>11.5%</strong> for <strong>3 years (36 months)</strong> yields a fixed monthly payment of <strong>₹3,298.05</strong>. Across the entire term, you will repay ₹1,00,000 in principal and <strong>₹18,729.85</strong> in cumulative interest, resulting in a total payment of ₹1,18,729.85.',
+      formulaExpr: 'EMI = P × R × (1 + R)^N / [(1 + R)^N − 1]',
+      formulaExplanation: 'Where P is Net Loan Principal (On-Road Bike Price minus Down Payment), R is Monthly Interest Rate (Annual Rate ÷ 12 ÷ 100), and N is Total Tenure in Months (Years × 12).',
+      example: '<strong>Worked Example (2026 Indian Commuter Bike):</strong> Buying a ₹1,20,000 bike with a ₹20,000 down payment gives a net loan of <strong>₹1,00,000</strong>. At <strong>11.5% p.a.</strong> for <strong>36 months (3 years)</strong>, the monthly EMI is <strong>₹3,298/month (exact: ₹3,297.60)</strong>, with <strong>₹18,713.62</strong> total interest and <strong>₹1,18,713.62</strong> total payable.',
       faqs: [
         {
-          q: 'How is bike EMI calculated?',
-          a: 'Bike EMI is calculated using the reducing-balance formula: EMI = P × r × (1 + r)^n / ((1 + r)^n - 1), where P is the principal loan amount, r is the monthly interest rate (annual rate divided by 12 and 100), and n is the tenure in months. In this structure, every payment covers accrued interest on the remaining balance with the rest paying down principal.'
+          q: 'How is bike loan EMI calculated in India?',
+          a: 'Bike loan EMI in India is calculated using the reducing-balance formula: EMI = [P × R × (1 + R)^N] / [(1 + R)^N - 1], where P is the net loan principal (On-Road Price minus Down Payment), R is the monthly interest rate (Annual Rate ÷ 12 ÷ 100), and N is the loan tenure in months.'
         },
         {
-          q: 'Can I use this tool as a car loan EMI calculator?',
-          a: 'Yes, absolutely. By clicking the Car Loan preset or adjusting the sliders to your vehicle\'s loan amount (e.g. ₹8,00,000) and tenure (e.g. 5 years), this universal EMI engine computes the exact monthly installment, interest liability, and amortization schedule for auto loans.'
+          q: 'What is the typical interest rate for a two-wheeler loan in 2026?',
+          a: 'Two-wheeler and scooter loan interest rates in India in 2026 typically range from 9.5% to 16.5% per annum (reducing balance) at leading banks and NBFCs, depending on your CIBIL score, down payment ratio, and whether you buy an electric or petrol two-wheeler.'
         },
         {
-          q: 'Does a longer loan tenure reduce my monthly EMI?',
-          a: 'Yes. Choosing a longer tenure spreads the principal repayment across more months, resulting in a lower monthly EMI. However, interest accrues over a longer period, which increases the total cumulative interest paid over the life of the loan.'
+          q: 'How does a higher down payment reduce my bike EMI?',
+          a: 'Paying a higher down payment (for example 20%–30% of the on-road bike price) directly reduces the loan principal P. Because interest accrues only on P, both your monthly EMI and cumulative interest outflow drop significantly.'
         },
         {
-          q: 'What is the typical interest rate for a two-wheeler loan in India?',
-          a: 'Two-wheeler and bike loan interest rates in India typically range from 9.5% to 18% per annum, depending on the lender, loan amount, your credit score (CIBIL), and whether the vehicle is new or pre-owned.'
+          q: 'Is two-wheeler loan interest calculated on a flat rate or reducing balance?',
+          a: 'Scheduled banks use the reducing-balance method where interest is charged only on the unpaid principal each month. Some dealers quote a flat interest rate on the original loan amount—a 10% flat rate is roughly equivalent to an 18%–19% reducing-balance rate.'
+        },
+        {
+          q: 'Can I use this calculator for electric scooters (EV) and superbikes?',
+          a: 'Yes. Whether you are financing a commuter scooter, an electric two-wheeler (such as Ather or Ola), or a 350cc+ cruiser or superbike up to ₹25,00,000, the reducing-balance EMI engine calculates exact monthly installments and schedules.'
+        },
+        {
+          q: 'Can I prepay or foreclose my bike loan early?',
+          a: 'Most banks and NBFCs allow partial prepayment or full foreclosure of two-wheeler loans after 6 to 12 EMIs, often with a nominal foreclosure charge of 2%–5% on the remaining principal. Prepaying early in the tenure maximizes interest savings.'
         }
       ]
     },
@@ -400,7 +408,7 @@
 
   function ensureEightFaqs(faqs, title, category) {
     if (title && (title.includes('Bike EMI') || title.includes('Loan & EMI') || title.includes('Two-Wheeler'))) {
-      return (faqs || []).slice(0, 4);
+      return (faqs || []).slice(0, 6);
     }
     if (title && (title.includes('Inflation') || title.includes('Purchasing Power'))) {
       return (faqs || []).slice(0, 7);
@@ -2477,7 +2485,7 @@ if (data.id === 'sec-heloc-calc') {
             </article>
           </div>
 
-          <!-- Formula & Mathematical Foundation -->
+          <!-- Formula & Worked Example -->
           <article class="seo-card seo-formula-card">
             <div class="seo-card-header">
               <div class="seo-card-icon-wrap">
@@ -2488,33 +2496,112 @@ if (data.id === 'sec-heloc-calc') {
                   <line x1="12" y1="12" x2="12" y2="12"></line>
                 </svg>
               </div>
-              <h2 class="seo-card-title" style="font-size:1.15rem; margin:0;">Loan EMI Calculator Formula &amp; Example</h2>
+              <h2 class="seo-card-title" style="font-size:1.15rem; margin:0;">How Two-Wheeler Loan EMI is Calculated (Formula &amp; Example)</h2>
             </div>
             <div class="seo-card-body">
               <div class="seo-formula-banner">
                 <span class="seo-formula-label">Reducing Balance Equated Monthly Installment Formula</span>
-                <code class="seo-formula-code">EMI = P &times; r &times; (1 + r)^n / ((1 + r)^n - 1)</code>
+                <code class="seo-formula-code">EMI = P &times; R &times; (1 + R)^N / [(1 + R)^N - 1]</code>
               </div>
               <p class="seo-formula-desc">
-                Where <strong>P</strong> is the principal loan amount, <strong>r</strong> is the periodic monthly interest rate (Annual Rate / 12 / 100), and <strong>n</strong> is the total tenure in months.<br><br>
-                <strong>Worked Example:</strong> For a ₹1,00,000 two-wheeler loan at 11.5% annual interest for 3 years (36 months):<br>
-                &bull; Monthly Rate (r) = 11.5 / 1200 &asymp; 0.0095833<br>
-                &bull; Calculated Monthly EMI = <strong>₹3,298.05</strong><br>
-                &bull; Total Repayment Over 3 Years = ₹3,298.05 &times; 36 = <strong>₹1,18,729.85</strong><br>
-                &bull; Total Interest Charge = ₹1,18,729.85 - ₹1,00,000 = <strong>₹18,729.85</strong> (84.2% Principal, 15.8% Interest)
+                Where <strong>P</strong> is Net Loan Principal (On-Road Price minus Down Payment), <strong>R</strong> is Monthly Interest Rate (Annual Rate &divide; 12 &divide; 100), and <strong>N</strong> is Loan Tenure in Months.<br><br>
+                <strong>2026 Commuter Bike Example:</strong> Buying a bike priced at <strong>₹1,20,000</strong> with a <strong>₹20,000</strong> down payment yields a net loan principal of <strong>₹1,00,000</strong>. At <strong>11.5% p.a.</strong> for <strong>36 months (3 years)</strong>:<br>
+                &bull; Monthly Rate (R) = 11.5 &divide; 1200 &asymp; 0.0095833<br>
+                &bull; Monthly EMI = <strong>₹3,298/month (exact: ₹3,297.60)</strong><br>
+                &bull; Total Interest Paid = <strong>₹18,713.62</strong> (15.8% of total outflow)<br>
+                &bull; Total Repayment = <strong>₹1,18,713.62</strong> (84.2% Principal, 15.8% Interest)
+              </p>
+            </div>
+          </article>
+
+          <!-- Bike Loan EMI Comparison Table -->
+          <article class="seo-card" style="margin-top:1.25rem;">
+            <div class="seo-card-header">
+              <div class="seo-card-icon-wrap">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                  <line x1="9" y1="21" x2="9" y2="9"></line>
+                </svg>
+              </div>
+              <h2 class="seo-card-title" style="font-size:1.15rem; margin:0;">Bike Loan EMI Comparison by Loan Amount &amp; Tenure (11.5% p.a.)</h2>
+            </div>
+            <div class="seo-card-body">
+              <div style="overflow-x:auto; border-radius:var(--radius-md); border:1px solid var(--card-border);">
+                <table class="breakdown-table" style="margin-top:0;">
+                  <thead>
+                    <tr>
+                      <th>Loan Amount</th>
+                      <th>12 Months</th>
+                      <th>24 Months</th>
+                      <th>36 Months</th>
+                      <th>48 Months</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>₹75,000</strong></td>
+                      <td>₹6,646/mo</td>
+                      <td>₹3,513/mo</td>
+                      <td>₹2,473/mo</td>
+                      <td>₹1,957/mo</td>
+                    </tr>
+                    <tr>
+                      <td><strong>₹1,00,000</strong></td>
+                      <td>₹8,862/mo</td>
+                      <td>₹4,684/mo</td>
+                      <td>₹3,298/mo</td>
+                      <td>₹2,609/mo</td>
+                    </tr>
+                    <tr>
+                      <td><strong>₹1,50,000</strong></td>
+                      <td>₹13,292/mo</td>
+                      <td>₹7,026/mo</td>
+                      <td>₹4,946/mo</td>
+                      <td>₹3,913/mo</td>
+                    </tr>
+                    <tr>
+                      <td><strong>₹2,00,000</strong></td>
+                      <td>₹17,723/mo</td>
+                      <td>₹9,368/mo</td>
+                      <td>₹6,595/mo</td>
+                      <td>₹5,218/mo</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <!-- Key Factors Card -->
+          <article class="seo-card" style="margin-top:1.25rem;">
+            <div class="seo-card-header">
+              <div class="seo-card-icon-wrap">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path>
+                </svg>
+              </div>
+              <h2 class="seo-card-title" style="font-size:1.15rem; margin:0;">Key Factors That Affect Your Bike &amp; Scooter Loan EMI</h2>
+            </div>
+            <div class="seo-card-body">
+              <p class="seo-paragraph">
+                &bull; <strong>Down Payment:</strong> Paying 20%–30% upfront lowers net loan principal directly and reduces interest.<br>
+                &bull; <strong>Interest Rate (Fixed vs. Reducing Balance):</strong> Scheduled banks charge reducing balance; a 10% flat dealer rate equals roughly an 18%–19% reducing-balance rate.<br>
+                &bull; <strong>Loan Tenure:</strong> Longer tenure cuts monthly EMI outflow but increases cumulative interest paid.<br>
+                &bull; <strong>Credit Score (CIBIL):</strong> Scores above 750 qualify for lower APRs and reduced processing charges.
               </p>
             </div>
           </article>
 
           <!-- Frequently Asked Questions -->
-          <article class="seo-card seo-faq-card">
+          <article class="seo-card seo-faq-card" style="margin-top:1.25rem;">
             <div class="seo-card-header">
               <div class="seo-card-icon-wrap">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                 </svg>
               </div>
-              <h2 class="seo-card-title" style="font-size:1.15rem; margin:0;">Frequently Asked Questions</h2>
+              <h2 class="seo-card-title" style="font-size:1.15rem; margin:0;">Frequently Asked Questions (Bike &amp; Two-Wheeler Loan EMI)</h2>
             </div>
             <div class="seo-faqs-container">
               ${loanFaqsHtml}

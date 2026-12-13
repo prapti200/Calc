@@ -2,14 +2,33 @@ import { getAppHtml } from '@/lib/template';
 import OmniCalcClient from '@/components/OmniCalcClient';
 
 export const metadata = {
-  title: 'Numzyra - Modern All-In-One Calculator Suite',
+  title: {
+    absolute: 'Numzyra — Free Online Financial, Health & Math Calculators',
+  },
   description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
   alternates: {
-    canonical: '/',
+    canonical: 'https://numzyra.com',
   },
   openGraph: {
-    url: '/',
+    siteName: 'Numzyra',
+    title: 'Numzyra — Free Online Financial, Health & Math Calculators',
+    description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
+    url: 'https://numzyra.com',
+    type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Numzyra — Free Online Financial, Health & Math Calculators',
+    description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
+  },
+};
+
+const homeWebSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Numzyra',
+  alternateName: 'numzyra.com',
+  url: 'https://numzyra.com',
 };
 
 const homeWebAppSchema = {
@@ -78,6 +97,10 @@ export default function HomePage() {
   const html = getAppHtml('/');
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeWebSiteSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeWebAppSchema) }}

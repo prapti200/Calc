@@ -166,7 +166,7 @@ const FinancialCalcs = {
     const rawY = parseFloat(document.getElementById('loan-years')?.value);
 
     const principal = isNaN(rawP) ? 0 : Math.max(0, rawP);
-    const annualRate = isNaN(rawR) ? 0 : Math.max(0, rawR);
+    const annualRate = isNaN(rawR) ? 0 : Math.min(35, Math.max(0, rawR));
     const tenureYears = isNaN(rawY) ? 0 : Math.max(0, rawY);
 
     if (principal <= 0 || tenureYears <= 0) {
@@ -174,11 +174,7 @@ const FinancialCalcs = {
       return;
     }
 
-    const totalMonths = tenureYears * 12;
-    if (totalMonths <= 0) {
-      this.updateLoanOutputs(0, 0, 0, 100, 0);
-      return;
-    }
+    const totalMonths = Math.max(1, Math.round(tenureYears * 12));
 
     // Handle 0% interest rate without dividing by zero
     if (annualRate <= 0) {
@@ -187,12 +183,22 @@ const FinancialCalcs = {
       return;
     }
 
+    const round2 = (v) => Math.round((v + Number.EPSILON) * 100) / 100;
     const monthlyRate = (annualRate / 12) / 100;
     const factor = Math.pow(1 + monthlyRate, totalMonths);
     const emi = (principal * monthlyRate * factor) / (factor - 1);
-    const totalPayment = emi * totalMonths;
-    const totalInterest = totalPayment - principal;
 
+    // Exact reducing-balance amortization pass so final closing balance hits ₹0.00 cleanly
+    let balance = round2(principal);
+    let totalInterest = 0;
+    for (let m = 1; m <= totalMonths; m++) {
+      const intPaid = round2(balance * monthlyRate);
+      const prinPaid = m === totalMonths ? balance : round2(Math.min(balance, Math.max(0, emi - intPaid)));
+      balance = m === totalMonths ? 0 : round2(Math.max(0, balance - prinPaid));
+      totalInterest = round2(totalInterest + intPaid);
+    }
+
+    const totalPayment = round2(principal + totalInterest);
     const principalPct = totalPayment > 0 ? Math.round((principal / totalPayment) * 100) : 100;
     const interestPct = 100 - principalPct;
 
@@ -3319,7 +3325,9 @@ const FinancialCalcs = {
     };
 
     numInput.addEventListener('input', () => {
-      rangeInput.value = numInput.value;
+      if (numInput.value !== '' && !isNaN(parseFloat(numInput.value))) {
+        rangeInput.value = numInput.value;
+      }
       updatePreview();
       if (callback) callback();
     });

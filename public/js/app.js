@@ -2189,17 +2189,18 @@
 
   // --- 10. INITIALIZE SUB-ENGINES ---
   function initSubEngines() {
-    const bindSec = (id, fn) => {
+    const bindSec = (id, getEngine) => {
       const el = document.getElementById(id);
-      if (el && el.dataset.engineBound !== '1' && typeof fn === 'function') {
+      const engine = typeof getEngine === 'function' ? getEngine() : null;
+      if (el && el.dataset.engineBound !== '1' && engine && typeof engine.init === 'function') {
         el.dataset.engineBound = '1';
-        try { fn(); } catch (e) { console.error(id + ' init error:', e); }
+        try { engine.init(); } catch (e) { console.error(id + ' init error:', e); }
       }
     };
-    bindSec('view-financial', () => window.FinancialCalcs?.init?.());
-    bindSec('view-fitness', () => window.FitnessCalcs?.init?.());
-    bindSec('view-math', () => window.MathCalcs?.init?.());
-    bindSec('view-other', () => window.OtherCalcs?.init?.());
+    bindSec('view-financial', () => window.FinancialCalcs);
+    bindSec('view-fitness', () => window.FitnessCalcs);
+    bindSec('view-math', () => window.MathCalcs);
+    bindSec('view-other', () => window.OtherCalcs);
 
     const root = document.getElementById('omnicalc-app-root');
     if (root && root.dataset.omniRouterBound !== '1') {
