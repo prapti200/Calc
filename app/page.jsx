@@ -15,12 +15,28 @@ export const metadata = {
     description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
     url: 'https://numzyra.com',
     type: 'website',
+    images: ['/assets/numzyra-logo-full.jpg'],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Numzyra — Free Online Financial, Health & Math Calculators',
     description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
+    images: ['/assets/numzyra-logo-full.jpg'],
   },
+};
+
+const homeOrganizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Numzyra',
+  url: 'https://numzyra.com/',
+  logo: {
+    '@type': 'ImageObject',
+    url: 'https://numzyra.com/assets/numzyra-logo-512.png',
+    width: 512,
+    height: 512,
+  },
+  image: 'https://numzyra.com/assets/numzyra-logo-512.png',
 };
 
 const homeWebSiteSchema = {
@@ -29,6 +45,16 @@ const homeWebSiteSchema = {
   name: 'Numzyra',
   alternateName: 'numzyra.com',
   url: 'https://numzyra.com',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Numzyra',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://numzyra.com/assets/numzyra-logo-512.png',
+      width: 512,
+      height: 512,
+    },
+  },
 };
 
 const homeWebAppSchema = {
@@ -97,6 +123,10 @@ export default function HomePage() {
   const html = getAppHtml('/');
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeOrganizationSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeWebSiteSchema) }}
