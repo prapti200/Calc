@@ -199,6 +199,42 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
   }
 
   const normalized = normalizeSuiteKey(category);
+
+  if (normalized === 'fitness') {
+    const fitTitle = 'Health & Fitness Calculators – Free BMI, Calorie, BMR & Body Fat Tools | Numzyra';
+    const fitDesc = 'Explore free, accurate Health and Fitness Calculators on Numzyra—including BMI Calculator, Calorie Calculator, BMR, TDEE, Body Fat, Ideal Weight, and Pregnancy tools. Instant, 100% private client-side results.';
+    const fitCanonical = `https://numzyra.com/${category}`;
+    return {
+      title: {
+        absolute: fitTitle,
+      },
+      description: fitDesc,
+      keywords: [
+        'health and fitness calculators',
+        'bmi calculator',
+        'calorie calculator',
+        'bmr calculator',
+        'tdee calculator',
+        'body fat percentage calculator',
+        'ideal weight calculator',
+        'pregnancy calculator',
+      ],
+      alternates: { canonical: fitCanonical },
+      openGraph: {
+        siteName: 'Numzyra',
+        type: 'website',
+        title: fitTitle,
+        description: fitDesc,
+        url: fitCanonical,
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: fitTitle,
+        description: fitDesc,
+      },
+    };
+  }
+
   const titles = {
     financial: 'Financial Calculators Suite',
     fitness: 'Health & Fitness Calculators Suite',
@@ -239,7 +275,83 @@ export default function CategoryPage({ params }) {
   const isBf = lower === 'body-fat-calculator' || lower === 'body-fat' || lower === 'bf' || lower === 'body-fat-percentage';
   const isAbout = lower === 'about' || lower === 'about-us';
   const isMethodology = lower === 'methodology' || lower === 'formula-standards';
+  const isHealthHub = !singleCalc && !isBf && normalizeSuiteKey(category) === 'fitness';
   const singleCalcSchemas = singleCalc && !isBf ? buildCalculatorPageSchemas(singleCalc) : null;
+
+  const healthHubCollectionSchema = isHealthHub ? {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Health & Fitness Calculators – Free BMI, Calorie, BMR & Body Fat Tools",
+    "url": `https://numzyra.com/${lower}`,
+    "description": "Explore free, accurate Health and Fitness Calculators on Numzyra—including BMI Calculator, Calorie Calculator, BMR, TDEE, Body Fat, Ideal Weight, and Pregnancy tools.",
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Body Fat Calculator (US Navy & BMI)", "url": "https://numzyra.com/health-fitness/body-fat-calculator" },
+        { "@type": "ListItem", "position": 2, "name": "Body Surface Area (BSA) Calculator", "url": "https://numzyra.com/health-fitness/bsa-calculator" },
+        { "@type": "ListItem", "position": 3, "name": "Macro & Protein Intake Calculator", "url": "https://numzyra.com/health-fitness/protein-calculator" },
+        { "@type": "ListItem", "position": 4, "name": "Pregnancy Due Date & Weight Gain Calculator", "url": "https://numzyra.com/health-fitness/pregnancy-weight-gain-calculator" },
+        { "@type": "ListItem", "position": 5, "name": "Ovulation & Fertility Calculator", "url": "https://numzyra.com/health-fitness/ovulation-calculator" },
+        { "@type": "ListItem", "position": 6, "name": "Period Calculator", "url": "https://numzyra.com/health-fitness/period-calculator" }
+      ]
+    }
+  } : null;
+
+  const healthHubBreadcrumbSchema = isHealthHub ? {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://numzyra.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Health & Fitness Calculators", "item": `https://numzyra.com/${lower}` }
+    ]
+  } : null;
+
+  const healthHubFaqSchema = isHealthHub ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which is better for tracking fitness: BMI or Body Fat Percentage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Body fat percentage is far better for tracking active fitness progress because it separates fat mass from skeletal muscle, whereas BMI measures only total weight relative to height squared."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do BMR and TDEE calculators differ when planning weight loss?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "BMR estimates the calories your body burns at complete bed rest, while TDEE multiplies BMR by your activity multiplier (1.2 to 1.9). Always subtract your weight-loss deficit from TDEE rather than dropping below BMR."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are Numzyra’s health and fitness calculators accurate for both men and women?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every formula—including Mifflin-St Jeor BMR (+5 vs. -161), US Navy body fat, and Devine ideal weight—applies sex-specific clinical constants calibrated for both men and women."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Numzyra store my weight, height, or health measurements?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Numzyra executes 100% locally in your browser with zero server tracking, ensuring your weight, height, body measurements, and cycle dates never leave your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I switch between Metric (kg/cm) and US/Imperial (lbs/ft-in) units?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. All health calculators on Numzyra support instant switching between Metric (kg, cm, liters) and US/Imperial (lbs, inches, oz) units with automatic mathematical conversion."
+        }
+      }
+    ]
+  } : null;
 
   const methodologySchema = isMethodology ? {
     "@context": "https://schema.org",
@@ -384,6 +496,22 @@ export default function CategoryPage({ params }) {
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(singleCalcSchemas.breadcrumbSchema) }}
+          />
+        </>
+      )}
+      {isHealthHub && (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(healthHubCollectionSchema) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(healthHubBreadcrumbSchema) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(healthHubFaqSchema) }}
           />
         </>
       )}

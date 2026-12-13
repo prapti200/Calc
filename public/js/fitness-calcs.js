@@ -1084,17 +1084,17 @@ const FitnessCalcs = {
       if (filterKey === 'fitness') {
         badge.textContent = `${visibleCount} Fitness & Workout Calculators`;
       } else if (filterKey === 'pregnancy') {
-        badge.textContent = `${visibleCount} Pregnancy & Maternal Calculators`;
+        badge.textContent = `${visibleCount} Fitness & Pregnancy Tools`;
       } else if (filterKey === 'nutrition') {
-        badge.textContent = `${visibleCount} Nutrition & Macro Calculators`;
+        badge.textContent = `${visibleCount} Calories & Macro Tools`;
       } else if (filterKey === 'metabolism') {
         badge.textContent = `${visibleCount} Metabolism & TDEE Calculators`;
       } else if (filterKey === 'clinical') {
         badge.textContent = `${visibleCount} Clinical & Renal Tools`;
       } else if (filterKey === 'body') {
-        badge.textContent = `${visibleCount} Body & Frame Calculators`;
+        badge.textContent = `${visibleCount} Body & Weight Tools`;
       } else if (filterKey === 'all') {
-        badge.textContent = `${visibleCount} Clinical, Maternal & Fitness Tools`;
+        badge.textContent = `${visibleCount} Health & Fitness Tools`;
       } else {
         badge.textContent = `${visibleCount} Calculators`;
       }
@@ -1195,6 +1195,191 @@ const FitnessCalcs = {
     } else {
       const input = document.getElementById('fit-catalog-search');
       if (input) input.value = '';
+    }
+  },
+
+  quickToolKey: 'bmi',
+  quickToolUnit: 'metric',
+
+  setQuickToolUnit(unit) {
+    this.quickToolUnit = unit === 'imperial' ? 'imperial' : 'metric';
+    const mBtn = document.getElementById('fit-quick-unit-metric');
+    const uBtn = document.getElementById('fit-quick-unit-us');
+    if (mBtn) mBtn.classList.toggle('active', this.quickToolUnit === 'metric');
+    if (uBtn) uBtn.classList.toggle('active', this.quickToolUnit === 'imperial');
+
+    const hInp = document.getElementById('fit-q-height');
+    const wInp = document.getElementById('fit-q-weight');
+    const dInp = document.getElementById('fit-q-dist');
+    document.querySelectorAll('.fit-q-h-unit').forEach(el => { el.textContent = this.quickToolUnit === 'metric' ? 'cm' : 'in'; });
+    document.querySelectorAll('.fit-q-w-unit').forEach(el => { el.textContent = this.quickToolUnit === 'metric' ? 'kg' : 'lbs'; });
+    document.querySelectorAll('.fit-q-d-unit').forEach(el => { el.textContent = this.quickToolUnit === 'metric' ? 'km' : 'mi'; });
+
+    if (this.quickToolUnit === 'imperial') {
+      if (hInp) hInp.value = Math.round((parseFloat(hInp.value) || 175) / 2.54);
+      if (wInp) wInp.value = Math.round((parseFloat(wInp.value) || 72) / 0.45359237);
+      if (dInp) dInp.value = ((parseFloat(dInp.value) || 5) * 0.621371).toFixed(1);
+    } else {
+      if (hInp) hInp.value = Math.round((parseFloat(hInp.value) || 69) * 2.54);
+      if (wInp) wInp.value = Math.round((parseFloat(wInp.value) || 159) * 0.45359237);
+      if (dInp) dInp.value = ((parseFloat(dInp.value) || 3.1) / 0.621371).toFixed(1);
+    }
+    this.calcQuickTool();
+  },
+
+  openQuickTool(toolKey) {
+    this.quickToolKey = toolKey || 'bmi';
+    const panel = document.getElementById('fit-quick-estimator');
+    const titleEl = document.getElementById('fit-quick-title');
+    const actWrap = document.getElementById('fit-q-activity-wrap');
+    const paceWrap = document.getElementById('fit-q-pace-wrap');
+
+    const titles = {
+      bmi: 'BMI Calculator (WHO Standard)',
+      ideal: 'Ideal Weight Calculator (Devine & Robinson)',
+      calorie: 'Daily Calorie Calculator (Weight Loss / Maintain / Gain)',
+      bmr: 'BMR Calculator (Mifflin-St Jeor & Harris-Benedict)',
+      tdee: 'TDEE Calculator (Total Daily Energy Expenditure)',
+      water: 'Daily Water Intake Calculator',
+      hr: 'Target Heart Rate Zone Calculator',
+      pace: 'Pace & Running Calorie Calculator'
+    };
+    if (titleEl) titleEl.textContent = titles[this.quickToolKey] || 'Health Calculator';
+    if (actWrap) actWrap.style.display = (this.quickToolKey === 'calorie' || this.quickToolKey === 'tdee' || this.quickToolKey === 'water') ? 'block' : 'none';
+    if (paceWrap) paceWrap.style.display = this.quickToolKey === 'pace' ? 'block' : 'none';
+
+    if (panel) {
+      panel.style.display = 'block';
+      this.calcQuickTool();
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  },
+
+  calcQuickTool() {
+    const isMetric = this.quickToolUnit !== 'imperial';
+    const gender = document.getElementById('fit-q-gender')?.value || 'male';
+    const age = Math.max(10, Math.min(110, parseFloat(document.getElementById('fit-q-age')?.value) || 28));
+    const rawH = Math.max(20, parseFloat(document.getElementById('fit-q-height')?.value) || (isMetric ? 175 : 69));
+    const rawW = Math.max(20, parseFloat(document.getElementById('fit-q-weight')?.value) || (isMetric ? 72 : 159));
+    const mult = parseFloat(document.getElementById('fit-q-activity')?.value) || 1.55;
+    const rawDist = Math.max(0.1, parseFloat(document.getElementById('fit-q-dist')?.value) || 5);
+    const mins = Math.max(1, parseFloat(document.getElementById('fit-q-mins')?.value) || 28);
+
+    const hCm = isMetric ? rawH : rawH * 2.54;
+    const hM = hCm / 100;
+    const wKg = isMetric ? rawW : rawW * 0.45359237;
+    const hIn = hCm / 2.54;
+
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+    const mifflin = gender === 'male' ? (10 * wKg + 6.25 * hCm - 5 * age + 5) : (10 * wKg + 6.25 * hCm - 5 * age - 161);
+    const harris = gender === 'male'
+      ? (88.362 + 13.397 * wKg + 4.799 * hCm - 5.677 * age)
+      : (447.593 + 9.247 * wKg + 3.098 * hCm - 4.330 * age);
+    const tdee = mifflin * mult;
+
+    switch (this.quickToolKey) {
+      case 'ideal': {
+        const over60 = Math.max(0, hIn - 60);
+        const devineKg = gender === 'male' ? 50 + 2.3 * over60 : 45.5 + 2.3 * over60;
+        const robinsonKg = gender === 'male' ? 52 + 1.9 * over60 : 49 + 1.7 * over60;
+        const bmiMinKg = 18.5 * hM * hM;
+        const bmiMaxKg = 24.9 * hM * hM;
+        const fmtW = (kg) => isMetric ? `${kg.toFixed(1)} kg` : `${(kg * 2.20462).toFixed(1)} lbs`;
+        set('fit-q-res-label', 'Ideal Body Weight (Devine Formula)');
+        set('fit-q-res-main', fmtW(devineKg));
+        set('fit-q-sub1-label', 'Robinson Formula');
+        set('fit-q-sub1-val', fmtW(robinsonKg));
+        set('fit-q-sub2-label', 'Healthy BMI Range');
+        set('fit-q-sub2-val', `${fmtW(bmiMinKg)} – ${fmtW(bmiMaxKg)}`);
+        break;
+      }
+      case 'bmr': {
+        set('fit-q-res-label', 'Basal Metabolic Rate (Mifflin-St Jeor)');
+        set('fit-q-res-main', `${Math.round(mifflin).toLocaleString('en-US')} kcal/day`);
+        set('fit-q-sub1-label', 'Harris-Benedict BMR');
+        set('fit-q-sub1-val', `${Math.round(harris).toLocaleString('en-US')} kcal/day`);
+        set('fit-q-sub2-label', 'Daily TDEE Estimate');
+        set('fit-q-sub2-val', `${Math.round(tdee).toLocaleString('en-US')} kcal/day`);
+        break;
+      }
+      case 'tdee': {
+        set('fit-q-res-label', 'Total Daily Energy Expenditure (TDEE)');
+        set('fit-q-res-main', `${Math.round(tdee).toLocaleString('en-US')} kcal/day`);
+        set('fit-q-sub1-label', 'Resting BMR');
+        set('fit-q-sub1-val', `${Math.round(mifflin).toLocaleString('en-US')} kcal/day`);
+        set('fit-q-sub2-label', 'Mild Cut (-500 kcal)');
+        set('fit-q-sub2-val', `${Math.max(1200, Math.round(tdee - 500)).toLocaleString('en-US')} kcal/day`);
+        break;
+      }
+      case 'calorie': {
+        set('fit-q-res-label', 'Maintenance Calorie Target');
+        set('fit-q-res-main', `${Math.round(tdee).toLocaleString('en-US')} kcal/day`);
+        set('fit-q-sub1-label', 'Fat Loss (-0.5 kg/wk)');
+        set('fit-q-sub1-val', `${Math.max(1200, Math.round(tdee - 500)).toLocaleString('en-US')} kcal`);
+        set('fit-q-sub2-label', 'Lean Gain (+300 kcal)');
+        set('fit-q-sub2-val', `${Math.round(tdee + 300).toLocaleString('en-US')} kcal`);
+        break;
+      }
+      case 'water': {
+        const baseMl = wKg * 35 + (mult >= 1.55 ? 500 : mult >= 1.375 ? 250 : 0);
+        const liters = (baseMl / 1000).toFixed(2);
+        const glasses = Math.round(baseMl / 250);
+        const oz = Math.round(baseMl * 0.033814);
+        set('fit-q-res-label', 'Recommended Daily Water Intake');
+        set('fit-q-res-main', `${liters} L / day`);
+        set('fit-q-sub1-label', '250 ml Glasses');
+        set('fit-q-sub1-val', `~${glasses} glasses`);
+        set('fit-q-sub2-label', 'US Fluid Ounces');
+        set('fit-q-sub2-val', `${oz} fl oz`);
+        break;
+      }
+      case 'hr': {
+        const maxHr = Math.round(220 - age);
+        const z2Low = Math.round(maxHr * 0.6);
+        const z2High = Math.round(maxHr * 0.7);
+        const z4Low = Math.round(maxHr * 0.8);
+        const z4High = Math.round(maxHr * 0.9);
+        set('fit-q-res-label', 'Estimated Max Heart Rate');
+        set('fit-q-res-main', `${maxHr} BPM`);
+        set('fit-q-sub1-label', 'Zone 2 Fat Burn (60-70%)');
+        set('fit-q-sub1-val', `${z2Low}–${z2High} BPM`);
+        set('fit-q-sub2-label', 'Threshold Zone (80-90%)');
+        set('fit-q-sub2-val', `${z4Low}–${z4High} BPM`);
+        break;
+      }
+      case 'pace': {
+        const km = isMetric ? rawDist : rawDist / 0.621371;
+        const mi = km * 0.621371;
+        const minPerKm = mins / km;
+        const fmtPace = (p) => `${Math.floor(p)}:${String(Math.round((p % 1) * 60)).padStart(2, '0')}`;
+        const speedKmh = km / (mins / 60);
+        const calBurned = Math.round(1.036 * wKg * km);
+        set('fit-q-res-label', 'Average Running Pace');
+        set('fit-q-res-main', `${fmtPace(minPerKm)} /km`);
+        set('fit-q-sub1-label', 'Pace per Mile / Speed');
+        set('fit-q-sub1-val', `${fmtPace(mins / mi)}/mi • ${speedKmh.toFixed(1)} km/h`);
+        set('fit-q-sub2-label', 'Calories Burned');
+        set('fit-q-sub2-val', `~${calBurned} kcal`);
+        break;
+      }
+      case 'bmi':
+      default: {
+        const bmi = wKg / (hM * hM);
+        const cat = bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Normal Weight' : bmi < 30 ? 'Overweight' : 'Obese';
+        const minW = (18.5 * hM * hM);
+        const maxW = (24.9 * hM * hM);
+        const rangeTxt = isMetric
+          ? `${minW.toFixed(1)} – ${maxW.toFixed(1)} kg`
+          : `${(minW * 2.20462).toFixed(1)} – ${(maxW * 2.20462).toFixed(1)} lbs`;
+        set('fit-q-res-label', 'Body Mass Index (BMI)');
+        set('fit-q-res-main', `${bmi.toFixed(1)} kg/m²`);
+        set('fit-q-sub1-label', 'WHO Classification');
+        set('fit-q-sub1-val', cat);
+        set('fit-q-sub2-label', 'Healthy Weight Range');
+        set('fit-q-sub2-val', rangeTxt);
+        break;
+      }
     }
   }
 };

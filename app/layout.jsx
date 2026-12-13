@@ -29,9 +29,11 @@ export const metadata = {
   keywords: 'numzyra, calculator, modern calculator, scientific calculator, loan emi, mortgage calculator, 401k planner, compound interest, sip calculator, bmi gauge, unit converter, age calculator, gpa calculator',
   icons: {
     icon: [
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
       { url: '/icon.png', sizes: '192x192', type: 'image/png' },
-      { url: '/assets/numzyra-favicon-32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicon.ico', sizes: '32x32', type: 'image/x-icon' },
+      { url: '/favicon.png', sizes: '512x512', type: 'image/png' },
+      { url: '/favicon.ico', type: 'image/x-icon' },
     ],
     shortcut: '/favicon.ico',
     apple: [
@@ -265,9 +267,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="light" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/js/router.js?v=20261213_v19" as="script" />
-        <link rel="preload" href="/js/standard-calc.js?v=20261213_v19" as="script" />
-        <link rel="preload" href="/js/app.js?v=20261213_v19" as="script" />
+        <link rel="preload" href="/js/router.js?v=20261213_v20" as="script" />
+        <link rel="preload" href="/js/standard-calc.js?v=20261213_v20" as="script" />
+        <link rel="preload" href="/js/app.js?v=20261213_v20" as="script" />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9049766896835830"

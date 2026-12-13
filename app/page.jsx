@@ -23,6 +23,14 @@ export const metadata = {
   },
 };
 
+const homeOrganizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Numzyra',
+  url: 'https://numzyra.com',
+  logo: 'https://numzyra.com/favicon.png',
+};
+
 const homeWebSiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -97,6 +105,10 @@ export default function HomePage() {
   const html = getAppHtml('/');
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeOrganizationSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeWebSiteSchema) }}
