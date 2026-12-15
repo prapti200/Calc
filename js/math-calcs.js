@@ -906,9 +906,8 @@ const MathCalcs = {
       inp.classList.remove('is-invalid');
       inp.focus();
     }
-    document.querySelectorAll('.factor-sample-pill').forEach(p => p.classList.remove('active'));
     if (errEl) {
-      errEl.textContent = 'Cleared. Enter a non-zero integer up to ±10,000,000 or pick a sample below.';
+      errEl.textContent = 'Cleared. Enter a non-zero integer up to ±10,000,000.';
       errEl.classList.remove('is-error');
     }
     this.setFactorEmptyState('Enter a whole integer above to calculate factors.');
@@ -916,6 +915,8 @@ const MathCalcs = {
 
   setFactorEmptyState(msg) {
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    this._factorCopyCache = { all: '', pairs: '', prime: '', tree: '' };
+    this._lastFactorTreeSteps = [];
     setTxt('res-factor-type', '—');
     const pill = document.getElementById('res-factor-class-pill');
     if (pill) {
@@ -933,13 +934,25 @@ const MathCalcs = {
     setTxt('prop-factor-square', '—');
     setTxt('prop-factor-proper-sum', '—');
     setTxt('prop-factor-prime-count', '—');
+    setTxt('factor-tree-node-info', 'Enter a non-zero integer to inspect tree nodes');
     const treeWrap = document.getElementById('factor-tree-svg-wrap');
     if (treeWrap) treeWrap.innerHTML = '<div style="padding:1.2rem; color:#64748b; font-size:0.86rem; font-weight:600;">Enter a valid non-zero integer to generate the Prime Factor Tree diagram.</div>';
+    setTxt('factor-trial-summary', 'Enter a valid non-zero integer to view trial-division steps.');
+    const trialSteps = document.getElementById('factor-trial-steps');
+    if (trialSteps) trialSteps.innerHTML = '<span class="factor-trial-step-pill">—</span>';
+    setTxt('factor-pair-formula-plug', 'Awaiting valid integer.');
+    setTxt('factor-tau-plug', 'Awaiting valid integer.');
+    setTxt('factor-sigma-plug', 'Awaiting valid integer.');
   },
 
   copyFactorBlock(key, btnEl) {
     const text = this._factorCopyCache[key] || '';
-    if (!text) return;
+    if (!text) {
+      if (typeof window.showToast === 'function') {
+        window.showToast('Nothing to copy yet. Enter an integer first.', 'ℹ️');
+      }
+      return;
+    }
     const finish = () => {
       if (btnEl) {
         const span = btnEl.querySelector('span');
@@ -955,18 +968,21 @@ const MathCalcs = {
         window.showToast('Copied to clipboard!', '📋');
       }
     };
+    const fallbackCopy = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      finish();
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(finish).catch(() => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch (_) {}
-        document.body.removeChild(ta);
-        finish();
-      });
+      navigator.clipboard.writeText(text).then(finish).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
     }
   },
 

@@ -1472,7 +1472,7 @@
           </div>
 
           <div class="calc-split-layout">
-            <!-- LEFT COLUMN: Input + Quick Samples + Negative Toggle + Quick Number Properties -->
+            <!-- LEFT COLUMN: Input + Negative Toggle + Quick Number Properties -->
             <div class="calc-inputs-side">
               <div class="form-group">
                 <label for="factor-n">Integer to Factorize (N)</label>
@@ -1484,15 +1484,6 @@
                 <div id="factor-error-msg" class="factor-helper-msg" role="status" aria-live="polite">
                   Enter a non-zero integer up to &plusmn;10,000,000.
                 </div>
-              </div>
-
-              <div class="factor-samples-row">
-                <span class="factor-samples-label">Quick Samples</span>
-                <button type="button" class="factor-sample-pill" data-sample="36" onclick="MathCalcs.setFactorPreset(36, this)">36</button>
-                <button type="button" class="factor-sample-pill" data-sample="48" onclick="MathCalcs.setFactorPreset(48, this)">48</button>
-                <button type="button" class="factor-sample-pill active" data-sample="72" onclick="MathCalcs.setFactorPreset(72, this)">72</button>
-                <button type="button" class="factor-sample-pill" data-sample="120" onclick="MathCalcs.setFactorPreset(120, this)">120</button>
-                <button type="button" class="factor-sample-pill" data-sample="360" onclick="MathCalcs.setFactorPreset(360, this)">360</button>
               </div>
 
               <label class="factor-toggle-row" for="factor-include-neg">
