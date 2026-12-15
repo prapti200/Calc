@@ -6784,7 +6784,7 @@ html:not([data-theme="dark"]) .app-footer.paw-footer {
 }
 
 /* ==========================================================================
-   FACTOR CALCULATOR (STRICT LIGHT MODE UI & INTERACTIVE VISUAL FACTOR TREE)
+   FACTOR CALCULATOR (STRICT LIGHT MODE UI, FACTOR TREE & LIVE FORMULAS)
    ========================================================================== */
 #sec-factor-calc,
 html[data-theme="dark"] #sec-factor-calc,
@@ -6802,6 +6802,31 @@ html[data-theme="dark"] .factor-guide-root {
   color-scheme: light;
 }
 
+/* Fix H1 heading spacing & prevent clipping/overlap above Factor Calculator */
+#math-detail-view .calc-detail-header-card {
+  padding: 1.15rem 1.4rem !important;
+  margin-top: 0.25rem !important;
+  margin-bottom: 1.15rem !important;
+  overflow: visible !important;
+}
+
+#math-detail-view .calc-detail-header-left {
+  flex: 1 1 320px !important;
+  min-width: 0 !important;
+  gap: 0.4rem !important;
+}
+
+#math-detail-view .calc-active-main-title,
+#math-active-calc-title {
+  font-size: 1.65rem !important;
+  line-height: 1.32 !important;
+  padding-top: 0.08rem !important;
+  padding-bottom: 0.08rem !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  word-break: break-word !important;
+}
+
 #sec-factor-calc {
   background: #ffffff !important;
   border: 1px solid #dbeafe !important;
@@ -6812,8 +6837,10 @@ html[data-theme="dark"] .factor-guide-root {
 }
 
 #sec-factor-calc .panel-header {
-  border-bottom: 1px solid #dbeafe !important;
-  padding-bottom: 1rem !important;
+  background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%) !important;
+  border: 1px solid #dbeafe !important;
+  border-radius: 12px !important;
+  padding: 1rem 1.2rem !important;
   margin-bottom: 1.25rem !important;
 }
 
@@ -6821,47 +6848,66 @@ html[data-theme="dark"] .factor-guide-root {
   color: #0f172a !important;
   font-weight: 800 !important;
   letter-spacing: -0.02em;
+  line-height: 1.3 !important;
 }
 
 #sec-factor-calc .panel-subtitle {
   color: #475569 !important;
 }
 
-.factor-input-card {
-  background: #f8fafc;
-  border: 1px solid #dbeafe;
-  border-radius: 14px;
-  padding: 1.15rem 1.25rem;
-  margin-bottom: 1.25rem;
+#sec-factor-calc .calc-split-layout {
+  display: grid !important;
+  grid-template-columns: minmax(290px, 0.92fr) minmax(0, 1.35fr) !important;
+  gap: 1.25rem !important;
+  align-items: stretch !important;
 }
 
-.factor-input-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 0.75rem;
+#sec-factor-calc .calc-inputs-side {
+  background: #f8fafc !important;
+  border: 1px solid #dbeafe !important;
+  border-radius: 14px !important;
+  padding: 1.15rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
 }
 
-.factor-input-field-wrap {
-  flex: 1 1 240px;
-  min-width: 0;
+#sec-factor-calc .calc-results-side {
+  background: #ffffff !important;
+  border: 1px solid #dbeafe !important;
+  border-radius: 14px !important;
+  padding: 1.15rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
 }
 
-.factor-input-label {
+#sec-factor-calc .form-group {
+  margin-bottom: 0 !important;
+}
+
+#sec-factor-calc .form-group label {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 0.4rem;
+  color: #0f172a !important;
+  margin-bottom: 0.42rem;
+}
+
+.factor-input-action-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
 }
 
 #sec-factor-calc #factor-n {
-  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
   background: #ffffff !important;
   color: #0f172a !important;
   border: 1.5px solid #bfdbfe !important;
   border-radius: 10px !important;
-  padding: 0.68rem 0.9rem !important;
+  padding: 0.65rem 0.85rem !important;
   font-size: 1.08rem !important;
   font-weight: 700 !important;
   font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace !important;
@@ -6879,26 +6925,20 @@ html[data-theme="dark"] .factor-guide-root {
   box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
 }
 
-.factor-btn-group {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  flex-wrap: wrap;
-}
-
 .factor-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   background: #2563eb;
   color: #ffffff;
   border: 1px solid #2563eb;
   border-radius: 10px;
-  padding: 0.68rem 1.25rem;
-  font-size: 0.92rem;
+  padding: 0.65rem 1.05rem;
+  font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
   transition: background-color 0.15s ease, transform 0.12s ease;
 }
 
@@ -6915,8 +6955,8 @@ html[data-theme="dark"] .factor-guide-root {
   color: #334155;
   border: 1px solid #dbeafe;
   border-radius: 10px;
-  padding: 0.68rem 1rem;
-  font-size: 0.9rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -6929,11 +6969,11 @@ html[data-theme="dark"] .factor-guide-root {
 }
 
 .factor-helper-msg {
-  margin-top: 0.5rem;
-  font-size: 0.82rem;
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: #475569;
-  min-height: 1.15rem;
+  line-height: 1.4;
 }
 
 .factor-helper-msg.is-error {
@@ -6944,17 +6984,17 @@ html[data-theme="dark"] .factor-guide-root {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.75rem;
+  gap: 0.4rem;
 }
 
 .factor-samples-label {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  color: #64748b;
+  color: #475569;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  margin-right: 0.15rem;
+  width: 100%;
+  margin-bottom: 0.1rem;
 }
 
 .factor-sample-pill {
@@ -6962,7 +7002,7 @@ html[data-theme="dark"] .factor-guide-root {
   color: #1d4ed8;
   border: 1px solid #dbeafe;
   border-radius: 999px;
-  padding: 0.28rem 0.78rem;
+  padding: 0.28rem 0.75rem;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
@@ -6976,94 +7016,233 @@ html[data-theme="dark"] .factor-guide-root {
   border-color: #2563eb;
 }
 
-.factor-results-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.factor-result-block {
-  background: #ffffff;
-  border: 1px solid #dbeafe;
-  border-radius: 14px;
-  padding: 1.05rem 1.15rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.factor-result-block:hover {
-  border-color: #93c5fd;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.06);
-}
-
-.factor-result-block.is-wide {
-  grid-column: span 2;
-}
-
-.factor-block-header {
+/* Toggle Switch: Include Negative Factors */
+.factor-toggle-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
-  flex-wrap: wrap;
+  gap: 0.75rem;
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  cursor: pointer;
 }
 
-.factor-block-title-wrap {
+.factor-toggle-text {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 0.12rem;
 }
 
-.factor-block-title {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 800;
+.factor-toggle-title {
+  font-size: 0.84rem;
+  font-weight: 700;
   color: #0f172a;
 }
 
-.factor-badge {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background: #eff6ff;
-  color: #1d4ed8;
-  border: 1px solid #dbeafe;
+.factor-toggle-sub {
+  font-size: 0.75rem;
+  color: #64748b;
 }
 
-.factor-badge.is-prime {
+.factor-switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.factor-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.factor-switch-slider {
+  position: absolute;
+  inset: 0;
+  background: #cbd5e1;
+  border-radius: 999px;
+  transition: background-color 0.18s ease;
+}
+
+.factor-switch-slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  transition: transform 0.18s ease;
+}
+
+.factor-switch input:checked + .factor-switch-slider {
+  background: #2563eb;
+}
+
+.factor-switch input:checked + .factor-switch-slider::before {
+  transform: translateX(18px);
+}
+
+/* Left Panel: Quick Number Properties Card */
+.factor-props-card {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 0.9rem;
+  margin-top: auto;
+}
+
+.factor-props-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.65rem 0;
+}
+
+.factor-props-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.factor-prop-cell {
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  padding: 0.55rem 0.65rem;
+}
+
+.factor-prop-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  margin-bottom: 0.18rem;
+}
+
+.factor-prop-val {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+/* Right Panel: Primary Classification & Stat Boxes */
+#sec-factor-calc .result-card-primary {
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%) !important;
+  border: 1px solid #dbeafe !important;
+  border-radius: 12px !important;
+  padding: 1rem 1.15rem !important;
+  margin: 0 !important;
+}
+
+#sec-factor-calc .result-label {
+  font-size: 0.76rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: #2563eb !important;
+}
+
+.factor-class-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+}
+
+#sec-factor-calc #res-factor-type {
+  font-size: 1.45rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  line-height: 1.25 !important;
+}
+
+.factor-sub-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.24rem 0.7rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.factor-sub-pill.is-prime {
   background: #ecfdf5;
   color: #065f46;
   border-color: #a7f3d0;
 }
 
-.factor-badge.is-composite {
-  background: #eff6ff;
-  color: #1d4ed8;
-  border-color: #bfdbfe;
-}
-
-.factor-badge.is-unit {
+.factor-sub-pill.is-unit {
   background: #f8fafc;
   color: #475569;
   border-color: #cbd5e1;
 }
 
+#sec-factor-calc #res-factor-count {
+  margin-top: 0.4rem !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+}
+
+#sec-factor-calc .result-stat-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0.75rem !important;
+}
+
+#sec-factor-calc .stat-box {
+  background: #f8fafc !important;
+  border: 1px solid #dbeafe !important;
+  border-radius: 12px !important;
+  padding: 0.85rem 0.95rem !important;
+}
+
+.factor-stat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+#sec-factor-calc .stat-box-label {
+  font-size: 0.75rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  color: #475569 !important;
+  margin: 0 !important;
+}
+
+#sec-factor-calc .stat-box-val {
+  color: #0f172a !important;
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace !important;
+  font-weight: 700 !important;
+}
+
 .factor-copy-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.32rem;
-  background: #f8fafc;
+  gap: 0.3rem;
+  background: #ffffff;
   color: #334155;
   border: 1px solid #dbeafe;
-  border-radius: 8px;
-  padding: 0.3rem 0.65rem;
-  font-size: 0.76rem;
+  border-radius: 7px;
+  padding: 0.22rem 0.58rem;
+  font-size: 0.73rem;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -7081,32 +7260,10 @@ html[data-theme="dark"] .factor-guide-root {
   border-color: #a7f3d0;
 }
 
-.factor-all-list {
-  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.6;
-  color: #0f172a;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 0.75rem 0.9rem;
-  word-break: break-word;
-}
-
-.factor-sub-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem 1.25rem;
-  font-size: 0.82rem;
-  color: #475569;
-  font-weight: 600;
-}
-
 .factor-pairs-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .factor-pair-pill {
@@ -7115,73 +7272,52 @@ html[data-theme="dark"] .factor-guide-root {
   background: #eff6ff;
   color: #1e3a8a;
   border: 1px solid #dbeafe;
-  border-radius: 8px;
-  padding: 0.35rem 0.68rem;
-  font-size: 0.85rem;
+  border-radius: 7px;
+  padding: 0.28rem 0.58rem;
+  font-size: 0.82rem;
   font-weight: 700;
   font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-.factor-prime-boxes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
-}
-
-.factor-prime-sub {
-  background: #f8fafc;
-  border: 1px solid #dbeafe;
-  border-radius: 10px;
-  padding: 0.7rem 0.85rem;
-}
-
-.factor-prime-sub-label {
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #64748b;
-  margin-bottom: 0.25rem;
-}
-
-.factor-prime-sub-val {
-  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.98rem;
-  font-weight: 800;
-  color: #0f172a;
-  word-break: break-word;
-}
-
-.factor-tree-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-}
-
-.factor-tree-mode-btn {
-  background: #f8fafc;
+.factor-prime-expanded-note {
+  margin-top: 0.28rem;
+  font-size: 0.78rem;
   color: #475569;
-  border: 1px solid #dbeafe;
-  border-radius: 8px;
-  padding: 0.28rem 0.65rem;
-  font-size: 0.76rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.15s ease;
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  font-weight: 600;
 }
 
-.factor-tree-mode-btn.active {
-  background: #2563eb;
-  color: #ffffff;
-  border-color: #2563eb;
-}
-
-.factor-tree-stage {
+/* Interactive Prime Factor Tree Card inside Results */
+.factor-tree-card {
   background: #f8fafc;
   border: 1px solid #dbeafe;
   border-radius: 12px;
-  padding: 0.85rem;
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.factor-tree-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.factor-tree-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.factor-tree-stage {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  padding: 0.75rem;
   overflow-x: auto;
   text-align: center;
 }
@@ -7198,8 +7334,8 @@ html[data-theme="dark"] .factor-guide-root {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
-  font-size: 0.78rem;
+  gap: 0.5rem;
+  font-size: 0.77rem;
   color: #475569;
 }
 
@@ -7214,7 +7350,7 @@ html[data-theme="dark"] .factor-guide-root {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .factor-legend-swatch {
@@ -7239,24 +7375,239 @@ html[data-theme="dark"] .factor-guide-root {
   color: #1d4ed8;
 }
 
-/* Related Math Calculators inside Factor panel */
-.factor-related-section {
+/* Live Formulas & Step-by-Step Working Section */
+.factor-formulas-section {
   margin-top: 1.35rem;
-  padding-top: 1.2rem;
+  padding-top: 1.25rem;
   border-top: 1px solid #dbeafe;
 }
 
-.factor-related-heading {
-  margin: 0 0 0.75rem 0;
-  font-size: 1rem;
+.factor-section-heading {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.15rem;
   font-weight: 800;
   color: #0f172a;
+}
+
+.factor-section-sub {
+  margin: 0 0 1rem 0;
+  font-size: 0.87rem;
+  color: #475569;
+}
+
+.factor-formulas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.factor-formula-card {
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.factor-formula-card-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #1e3a8a;
+}
+
+.factor-formula-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 9px;
+  padding: 0.65rem 0.85rem;
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+.factor-formula-plug {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.84rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.factor-trial-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.factor-trial-step-pill {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  padding: 0.3rem 0.6rem;
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.factor-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.15rem;
+  font-size: 0.88em;
+  line-height: 1.15;
+}
+
+.factor-frac-num {
+  border-bottom: 1.5px solid #0f172a;
+  padding: 0 0.25rem 0.1rem;
+}
+
+.factor-frac-den {
+  padding: 0.1rem 0.25rem 0;
+}
+
+/* Factor SEO Content Guide & Reference Table */
+.factor-guide-root {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  color: #0f172a;
+}
+
+.factor-guide-card {
+  background: #ffffff !important;
+  border: 1px solid #dbeafe !important;
+  border-radius: 16px;
+  padding: 1.45rem;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+}
+
+.factor-guide-card h2 {
+  margin: 0 0 0.7rem 0;
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: #0f172a !important;
+}
+
+.factor-guide-card h3 {
+  margin: 0.9rem 0 0.4rem 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a !important;
+}
+
+.factor-guide-card p,
+.factor-guide-card li {
+  color: #334155 !important;
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+.factor-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #dbeafe;
+}
+
+.factor-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  margin-top: 0.75rem;
+}
+
+.factor-examples-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: left;
+  background: #ffffff;
+}
+
+.factor-examples-table th {
+  background: #eff6ff;
+  color: #0f172a;
+  font-weight: 800;
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid #dbeafe;
+  white-space: nowrap;
+}
+
+.factor-examples-table td {
+  padding: 0.62rem 0.85rem;
+  color: #334155;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.factor-examples-table tr:last-child td {
+  border-bottom: none;
+}
+
+.factor-ref-num-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 0.24rem 0.55rem;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.factor-ref-num-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.factor-class-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.factor-class-card {
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 0.95rem 1rem;
+}
+
+.factor-class-card h3 {
+  margin-top: 0 !important;
+  color: #1e3a8a !important;
 }
 
 .factor-related-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
+  margin-top: 0.75rem;
 }
 
 .factor-related-card {
@@ -7266,7 +7617,7 @@ html[data-theme="dark"] .factor-guide-root {
   background: #f8fafc;
   border: 1px solid #dbeafe;
   border-radius: 12px;
-  padding: 0.8rem 0.9rem;
+  padding: 0.85rem 0.95rem;
   text-decoration: none !important;
   color: #0f172a !important;
   transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
@@ -7288,103 +7639,6 @@ html[data-theme="dark"] .factor-guide-root {
   font-size: 0.78rem;
   color: #475569;
   line-height: 1.4;
-}
-
-/* Factor Educational Guide & FAQ Accordion (Strictly Light Mode) */
-.factor-guide-root {
-  margin-top: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  color: #0f172a;
-}
-
-.factor-guide-card {
-  background: #ffffff !important;
-  border: 1px solid #dbeafe !important;
-  border-radius: 16px;
-  padding: 1.5rem;
-  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
-}
-
-.factor-guide-card h2 {
-  margin: 0 0 0.75rem 0;
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: #0f172a !important;
-}
-
-.factor-guide-card h3 {
-  margin: 1.1rem 0 0.45rem 0;
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: #0f172a !important;
-}
-
-.factor-guide-card p,
-.factor-guide-card li {
-  color: #334155 !important;
-  font-size: 0.93rem;
-  line-height: 1.65;
-}
-
-.factor-callout-box {
-  background: #eff6ff;
-  border: 1px solid #dbeafe;
-  border-left: 4px solid #2563eb;
-  border-radius: 10px;
-  padding: 0.9rem 1.05rem;
-  margin: 0.85rem 0;
-  color: #0f172a;
-}
-
-.factor-formula-display {
-  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: #1e3a8a;
-  background: #ffffff;
-  border: 1px solid #bfdbfe;
-  border-radius: 8px;
-  padding: 0.65rem 0.9rem;
-  margin: 0.5rem 0;
-  display: inline-block;
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-.factor-table-wrap {
-  overflow-x: auto;
-  border: 1px solid #dbeafe;
-  border-radius: 12px;
-  margin-top: 0.75rem;
-}
-
-.factor-examples-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.86rem;
-  text-align: left;
-  background: #ffffff;
-}
-
-.factor-examples-table th {
-  background: #eff6ff;
-  color: #0f172a;
-  font-weight: 800;
-  padding: 0.7rem 0.85rem;
-  border-bottom: 1px solid #dbeafe;
-}
-
-.factor-examples-table td {
-  padding: 0.65rem 0.85rem;
-  color: #334155;
-  border-bottom: 1px solid #e2e8f0;
-  vertical-align: top;
-}
-
-.factor-examples-table tr:last-child td {
-  border-bottom: none;
 }
 
 .factor-faq-list {
@@ -7437,12 +7691,17 @@ html[data-theme="dark"] .factor-guide-root {
 .factor-faq-answer {
   padding: 0 1.05rem 0.95rem 1.05rem;
   font-size: 0.9rem;
-  line-height: 1.65;
+  line-height: 1.62;
   color: #334155;
   border-top: 1px solid #eff6ff;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
+  #sec-factor-calc .calc-split-layout {
+    grid-template-columns: 1fr !important;
+  }
+  .factor-formulas-grid,
+  .factor-class-grid,
   .factor-related-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -7452,13 +7711,14 @@ html[data-theme="dark"] .factor-guide-root {
   #sec-factor-calc {
     padding: 1rem !important;
   }
-  .factor-results-grid,
-  .factor-prime-boxes,
+  #sec-factor-calc .result-stat-grid,
+  .factor-formulas-grid,
+  .factor-class-grid,
   .factor-related-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
   }
-  .factor-result-block.is-wide {
-    grid-column: span 1;
+  #sec-factor-calc .stat-box[style*="span 2"] {
+    grid-column: span 1 !important;
   }
   .factor-guide-card {
     padding: 1.1rem;

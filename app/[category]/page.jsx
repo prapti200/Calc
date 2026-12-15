@@ -173,8 +173,8 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
 
   const calc = getCalc(category);
   if (calc?.id === 'sec-factor-calc' || lower === 'factor-calculator' || lower === 'factor' || lower === 'factors' || lower === 'prime-factors' || lower === 'divisors') {
-    const factorTitle = 'Factor Calculator – Find All Factors, Factor Pairs & Prime Factor Tree | Numzyra';
-    const factorDesc = 'Free factor calculator to find all factors of a number, factor pairs, prime factorization, and an interactive visual factor tree with step-by-step math.';
+    const factorTitle = 'Factor Calculator – Find All Factors, Factor Pairs & Factor Tree | Numzyra';
+    const factorDesc = 'Free online Factor Calculator to find all positive and negative factors, factor pairs, prime factorization, visual factor tree, and divisor formulas instantly.';
     return {
       title: {
         absolute: factorTitle,

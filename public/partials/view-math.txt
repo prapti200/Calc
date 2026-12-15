@@ -1464,176 +1464,241 @@
         <div class="calc-panel math-calc-unit" id="sec-factor-calc" style="display:none;">
           <div class="panel-header">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
-              <h2 class="section-heading" style="font-size:1.65rem; margin:0;">Factor Calculator – Find All Factors, Factor Pairs &amp; Prime Factor Tree</h2>
+              <h2 class="section-heading" style="font-size:1.55rem; margin:0;">Factor Calculator (All Divisors &amp; Properties)</h2>
               <p class="panel-subtitle" style="margin:0; font-size:0.9rem; line-height:1.5;">
-                Instantly find all positive and negative factors of a number, factor pairs, expanded and exponential prime factorization, and an interactive visual factor tree.
+                Find all positive and negative divisors, factor pairs, prime factorization, visual prime factor tree, and live step-by-step divisor formulas.
               </p>
             </div>
           </div>
 
-          <!-- Input Section -->
-          <div class="factor-input-card">
-            <div class="factor-input-row">
-              <div class="factor-input-field-wrap">
-                <label class="factor-input-label" for="factor-n">Enter an Integer to Factorize (N)</label>
-                <input type="text" inputmode="numeric" id="factor-n" class="form-input" value="120" placeholder="e.g., 120 or -120" autocomplete="off">
+          <div class="calc-split-layout">
+            <!-- LEFT COLUMN: Input + Quick Samples + Negative Toggle + Quick Number Properties -->
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="factor-n">Integer to Factorize (N)</label>
+                <div class="factor-input-action-row">
+                  <input type="text" inputmode="numeric" id="factor-n" class="form-input" value="72" placeholder="e.g., 72 or -72" autocomplete="off">
+                  <button type="button" id="factor-calc-btn" class="factor-btn-primary" onclick="MathCalcs.calcFactor()">Calculate</button>
+                  <button type="button" id="factor-clear-btn" class="factor-btn-secondary" onclick="MathCalcs.clearFactorCalc()">Clear</button>
+                </div>
+                <div id="factor-error-msg" class="factor-helper-msg" role="status" aria-live="polite">
+                  Enter a non-zero integer up to &plusmn;10,000,000.
+                </div>
               </div>
-              <div class="factor-btn-group">
-                <button type="button" id="factor-calc-btn" class="factor-btn-primary" onclick="MathCalcs.calcFactor(true)">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-                  Calculate
-                </button>
-                <button type="button" id="factor-clear-btn" class="factor-btn-secondary" onclick="MathCalcs.clearFactorCalc()">Clear</button>
-              </div>
-            </div>
-            <div id="factor-error-msg" class="factor-helper-msg" role="status" aria-live="polite">
-              Supports positive or negative whole integers (up to 10,000,000,000).
-            </div>
-            <div class="factor-samples-row">
-              <span class="factor-samples-label">Quick Examples:</span>
-              <button type="button" class="factor-sample-pill active" data-sample="120" onclick="MathCalcs.setFactorPreset(120, this)">120</button>
-              <button type="button" class="factor-sample-pill" data-sample="72" onclick="MathCalcs.setFactorPreset(72, this)">72</button>
-              <button type="button" class="factor-sample-pill" data-sample="144" onclick="MathCalcs.setFactorPreset(144, this)">144</button>
-              <button type="button" class="factor-sample-pill" data-sample="360" onclick="MathCalcs.setFactorPreset(360, this)">360</button>
-            </div>
-          </div>
 
-          <!-- Comprehensive 4-Block Result Card -->
-          <div class="factor-results-grid" aria-live="polite">
-            <!-- Block 1: All Factors -->
-            <div class="factor-result-block is-wide">
-              <div class="factor-block-header">
-                <div class="factor-block-title-wrap">
-                  <h3 class="factor-block-title">1. All Factors</h3>
-                  <span class="factor-badge" id="res-factor-count">Total Factors: 16</span>
-                  <span class="factor-badge is-composite" id="res-factor-type">Composite</span>
-                </div>
-                <button type="button" class="factor-copy-btn" onclick="MathCalcs.copyFactorBlock('all', this)">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                  <span>Copy Factors</span>
-                </button>
+              <div class="factor-samples-row">
+                <span class="factor-samples-label">Quick Samples</span>
+                <button type="button" class="factor-sample-pill" data-sample="36" onclick="MathCalcs.setFactorPreset(36, this)">36</button>
+                <button type="button" class="factor-sample-pill" data-sample="48" onclick="MathCalcs.setFactorPreset(48, this)">48</button>
+                <button type="button" class="factor-sample-pill active" data-sample="72" onclick="MathCalcs.setFactorPreset(72, this)">72</button>
+                <button type="button" class="factor-sample-pill" data-sample="120" onclick="MathCalcs.setFactorPreset(120, this)">120</button>
+                <button type="button" class="factor-sample-pill" data-sample="360" onclick="MathCalcs.setFactorPreset(360, this)">360</button>
               </div>
-              <div class="factor-all-list" id="res-factor-main">1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 60, 120</div>
-              <div class="factor-sub-meta">
-                <span id="res-factor-class-detail">Classification: Composite (Abundant — proper divisors sum to 240 &gt; 120)</span>
-                <span id="res-factor-sum">Sum of positive divisors σ(N): 360</span>
-              </div>
-            </div>
 
-            <!-- Block 2: Factor Pairs -->
-            <div class="factor-result-block">
-              <div class="factor-block-header">
-                <div class="factor-block-title-wrap">
-                  <h3 class="factor-block-title">2. Factor Pairs</h3>
-                </div>
-                <button type="button" class="factor-copy-btn" onclick="MathCalcs.copyFactorBlock('pairs', this)">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                  <span>Copy Pairs</span>
-                </button>
-              </div>
-              <div class="factor-pairs-grid" id="res-factor-pairs">
-                <span class="factor-pair-pill">(1, 120)</span>
-                <span class="factor-pair-pill">(2, 60)</span>
-                <span class="factor-pair-pill">(3, 40)</span>
-                <span class="factor-pair-pill">(4, 30)</span>
-                <span class="factor-pair-pill">(5, 24)</span>
-                <span class="factor-pair-pill">(6, 20)</span>
-                <span class="factor-pair-pill">(8, 15)</span>
-                <span class="factor-pair-pill">(10, 12)</span>
-              </div>
-            </div>
+              <label class="factor-toggle-row" for="factor-include-neg">
+                <span class="factor-toggle-text">
+                  <span class="factor-toggle-title">Include Negative Factors (&plusmn;)</span>
+                  <span class="factor-toggle-sub">Also list negative divisors &amp; pairs (e.g., &minus;1 &times; &minus;72)</span>
+                </span>
+                <span class="factor-switch">
+                  <input type="checkbox" id="factor-include-neg" onchange="MathCalcs.calcFactor()">
+                  <span class="factor-switch-slider"></span>
+                </span>
+              </label>
 
-            <!-- Block 3: Prime Factorization -->
-            <div class="factor-result-block">
-              <div class="factor-block-header">
-                <div class="factor-block-title-wrap">
-                  <h3 class="factor-block-title">3. Prime Factorization</h3>
-                </div>
-                <button type="button" class="factor-copy-btn" onclick="MathCalcs.copyFactorBlock('prime', this)">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                  <span>Copy Prime</span>
-                </button>
-              </div>
-              <div class="factor-prime-boxes">
-                <div class="factor-prime-sub">
-                  <div class="factor-prime-sub-label">Expanded Form</div>
-                  <div class="factor-prime-sub-val" id="res-factor-prime-expanded">120 = 2 × 2 × 2 × 3 × 5</div>
-                </div>
-                <div class="factor-prime-sub">
-                  <div class="factor-prime-sub-label">Exponential Form</div>
-                  <div class="factor-prime-sub-val" id="res-factor-prime">2³ × 3¹ × 5¹</div>
+              <div class="factor-props-card" aria-label="Quick Number Properties">
+                <h3 class="factor-props-title">Quick Number Properties</h3>
+                <div class="factor-props-grid">
+                  <div class="factor-prop-cell">
+                    <div class="factor-prop-label">Is Prime?</div>
+                    <div class="factor-prop-val" id="prop-factor-prime">No (Composite)</div>
+                  </div>
+                  <div class="factor-prop-cell">
+                    <div class="factor-prop-label">Is Perfect Square?</div>
+                    <div class="factor-prop-val" id="prop-factor-square">No</div>
+                  </div>
+                  <div class="factor-prop-cell">
+                    <div class="factor-prop-label">Proper Divisors Sum</div>
+                    <div class="factor-prop-val" id="prop-factor-proper-sum">123</div>
+                  </div>
+                  <div class="factor-prop-cell">
+                    <div class="factor-prop-label">Prime Factor Count</div>
+                    <div class="factor-prop-val" id="prop-factor-prime-count">5 (2 distinct)</div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- Block 4: Interactive Visual Factor Tree -->
-            <div class="factor-result-block is-wide">
-              <div class="factor-block-header">
-                <div class="factor-block-title-wrap">
-                  <h3 class="factor-block-title">4. Interactive Visual Factor Tree</h3>
+            <!-- RIGHT COLUMN: Results + Interactive Prime Factor Tree + PDF Export Hook -->
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Number Classification</div>
+                <div class="factor-class-head-row">
+                  <div class="result-value-huge" id="res-factor-type">Composite Number</div>
+                  <span class="factor-sub-pill" id="res-factor-class-pill">Abundant Number (Sum of proper divisors &gt; N)</span>
                 </div>
-                <div class="factor-tree-controls">
-                  <button type="button" class="factor-tree-mode-btn active" data-tree-mode="balanced" onclick="MathCalcs.setFactorTreeMode('balanced', this)">Balanced Split</button>
-                  <button type="button" class="factor-tree-mode-btn" data-tree-mode="smallest" onclick="MathCalcs.setFactorTreeMode('smallest', this)">Smallest Prime First</button>
+                <div id="res-factor-count">12 total positive divisors</div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box" style="grid-column:span 2;">
+                  <div class="factor-stat-head">
+                    <div class="stat-box-label" id="lbl-factor-main">All Positive Divisors</div>
+                    <button type="button" class="factor-copy-btn" onclick="MathCalcs.copyFactorBlock('all', this)">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                  <div class="stat-box-val" id="res-factor-main" style="font-size:0.88rem; line-height:1.5;">1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72</div>
+                </div>
+
+                <div class="stat-box" style="grid-column:span 2;">
+                  <div class="factor-stat-head">
+                    <div class="stat-box-label">Factor Multiplication Pairs</div>
+                    <button type="button" class="factor-copy-btn" onclick="MathCalcs.copyFactorBlock('pairs', this)">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                  <div class="stat-box-val factor-pairs-grid" id="res-factor-pairs" style="font-size:0.84rem;">
+                    <span class="factor-pair-pill">(1 &times; 72)</span>
+                    <span class="factor-pair-pill">(2 &times; 36)</span>
+                    <span class="factor-pair-pill">(3 &times; 24)</span>
+                    <span class="factor-pair-pill">(4 &times; 18)</span>
+                    <span class="factor-pair-pill">(6 &times; 12)</span>
+                    <span class="factor-pair-pill">(8 &times; 9)</span>
+                  </div>
+                </div>
+
+                <div class="stat-box">
+                  <div class="factor-stat-head">
+                    <div class="stat-box-label">Prime Factorization</div>
+                    <button type="button" class="factor-copy-btn" onclick="MathCalcs.copyFactorBlock('prime', this)">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                  <div class="stat-box-val" id="res-factor-prime">2³ × 3²</div>
+                  <div class="factor-prime-expanded-note" id="res-factor-prime-expanded">72 = 2 &times; 2 &times; 2 &times; 3 &times; 3</div>
+                </div>
+
+                <div class="stat-box">
+                  <div class="factor-stat-head">
+                    <div class="stat-box-label">Sum of Divisors σ(N)</div>
+                  </div>
+                  <div class="stat-box-val" id="res-factor-sum" style="font-size:1.25rem;">195</div>
+                  <div class="factor-prime-expanded-note" id="res-factor-sum-note">Positive divisors sum (incl. N)</div>
+                </div>
+              </div>
+
+              <!-- Interactive Prime Factor Tree Diagram -->
+              <div class="factor-tree-card">
+                <div class="factor-tree-header">
+                  <h3 class="factor-tree-title">Prime Factor Tree Diagram</h3>
                   <button type="button" class="factor-copy-btn" onclick="MathCalcs.copyFactorBlock('tree', this)">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                     <span>Copy Tree</span>
                   </button>
                 </div>
-              </div>
-              <div class="factor-tree-stage" id="factor-tree-svg-wrap">
-                <svg viewBox="0 0 460 272" width="460" height="272" role="img" aria-label="Visual factor tree of 120 showing prime leaves 2, 5, 3, 2, 2">
-                  <line x1="200" y1="36" x2="110" y2="102" stroke="#93C5FD" stroke-width="2.2"/>
-                  <line x1="200" y1="36" x2="290" y2="102" stroke="#93C5FD" stroke-width="2.2"/>
-                  <line x1="110" y1="102" x2="70" y2="168" stroke="#93C5FD" stroke-width="2.2"/>
-                  <line x1="110" y1="102" x2="150" y2="168" stroke="#93C5FD" stroke-width="2.2"/>
-                  <line x1="290" y1="102" x2="230" y2="168" stroke="#93C5FD" stroke-width="2.2"/>
-                  <line x1="290" y1="102" x2="350" y2="168" stroke="#93C5FD" stroke-width="2.2"/>
-                  <line x1="350" y1="168" x2="310" y2="234" stroke="#93C5FD" stroke-width="2.2"/>
-                  <line x1="350" y1="168" x2="390" y2="234" stroke="#93C5FD" stroke-width="2.2"/>
-                  <g class="factor-tree-node" style="cursor:pointer" data-tree-note="120 = 10 × 12 (Composite)"><circle cx="200" cy="36" r="22" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/><text x="200" y="41" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">120</text></g>
-                  <g class="factor-tree-node" style="cursor:pointer" data-tree-note="10 = 2 × 5 (Composite)"><circle cx="110" cy="102" r="21" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><text x="110" y="107" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">10</text></g>
-                  <g class="factor-tree-node" style="cursor:pointer" data-tree-note="12 = 3 × 4 (Composite)"><circle cx="290" cy="102" r="21" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><text x="290" y="107" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">12</text></g>
-                  <g class="factor-tree-node" style="cursor:pointer" data-tree-note="2 is a prime leaf"><circle cx="70" cy="168" r="20" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/><text x="70" y="173" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">2</text></g>
-                  <g class="factor-tree-node" style="cursor:pointer" data-tree-note="5 is a prime leaf"><circle cx="150" cy="168" r="20" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/><text x="150" y="173" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">5</text></g>
-                  <g class="factor-tree-node" style="cursor:pointer" data-tree-note="3 is a prime leaf"><circle cx="230" cy="168" r="20" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/><text x="230" y="173" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">3</text></g>
-                  <g class="factor-tree-node" style="cursor:pointer" data-tree-note="4 = 2 × 2 (Composite)"><circle cx="350" cy="168" r="21" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/><text x="350" y="173" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">4</text></g>
-                  <g class="factor-tree-node" style="cursor:pointer" data-tree-note="2 is a prime leaf"><circle cx="310" cy="234" r="20" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/><text x="310" y="239" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">2</text></g>
-                  <g class="factor-tree-node" style="cursor:pointer" data-tree-note="2 is a prime leaf"><circle cx="390" cy="234" r="20" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/><text x="390" y="239" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">2</text></g>
-                </svg>
-              </div>
-              <div class="factor-tree-legend">
-                <div class="factor-tree-legend-dots">
-                  <span class="factor-legend-item"><span class="factor-legend-swatch is-comp"></span> Composite Branch</span>
-                  <span class="factor-legend-item"><span class="factor-legend-swatch is-prime"></span> Prime Factor Leaf</span>
+                <div class="factor-tree-stage" id="factor-tree-svg-wrap">
+                  <svg viewBox="0 0 540 330" width="540" height="330" role="img" aria-label="Prime factor tree diagram of 72 splitting into 2, 2, 2, 3, and 3">
+                    <line x1="190" y1="36" x2="110" y2="100" stroke="#93C5FD" stroke-width="2.2"/>
+                    <line x1="190" y1="36" x2="270" y2="100" stroke="#93C5FD" stroke-width="2.2"/>
+                    <line x1="270" y1="100" x2="190" y2="164" stroke="#93C5FD" stroke-width="2.2"/>
+                    <line x1="270" y1="100" x2="350" y2="164" stroke="#93C5FD" stroke-width="2.2"/>
+                    <line x1="350" y1="164" x2="270" y2="228" stroke="#93C5FD" stroke-width="2.2"/>
+                    <line x1="350" y1="164" x2="410" y2="228" stroke="#93C5FD" stroke-width="2.2"/>
+                    <line x1="410" y1="228" x2="355" y2="292" stroke="#93C5FD" stroke-width="2.2"/>
+                    <line x1="410" y1="228" x2="465" y2="292" stroke="#93C5FD" stroke-width="2.2"/>
+                    <g class="factor-tree-node" style="cursor:pointer" data-tree-note="72 = 2 × 36 (Composite Node)"><circle cx="190" cy="36" r="22" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/><text x="190" y="41" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">72</text></g>
+                    <g class="factor-tree-node" style="cursor:pointer" data-tree-note="2 is a prime leaf"><circle cx="110" cy="100" r="20" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/><text x="110" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">2</text></g>
+                    <g class="factor-tree-node" style="cursor:pointer" data-tree-note="36 = 2 × 18 (Composite Node)"><circle cx="270" cy="100" r="21" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.1"/><text x="270" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">36</text></g>
+                    <g class="factor-tree-node" style="cursor:pointer" data-tree-note="2 is a prime leaf"><circle cx="190" cy="164" r="20" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/><text x="190" y="169" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">2</text></g>
+                    <g class="factor-tree-node" style="cursor:pointer" data-tree-note="18 = 2 × 9 (Composite Node)"><circle cx="350" cy="164" r="21" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.1"/><text x="350" y="169" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">18</text></g>
+                    <g class="factor-tree-node" style="cursor:pointer" data-tree-note="2 is a prime leaf"><circle cx="270" cy="228" r="20" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/><text x="270" y="233" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">2</text></g>
+                    <g class="factor-tree-node" style="cursor:pointer" data-tree-note="9 = 3 × 3 (Composite Node)"><circle cx="410" cy="228" r="21" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.1"/><text x="410" y="233" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">9</text></g>
+                    <g class="factor-tree-node" style="cursor:pointer" data-tree-note="3 is a prime leaf"><circle cx="355" cy="292" r="20" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/><text x="355" y="297" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">3</text></g>
+                    <g class="factor-tree-node" style="cursor:pointer" data-tree-note="3 is a prime leaf"><circle cx="465" cy="292" r="20" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/><text x="465" y="297" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">3</text></g>
+                  </svg>
                 </div>
-                <span class="factor-tree-node-info" id="factor-tree-node-info">Click any node in the tree to inspect its split</span>
+                <div class="factor-tree-legend">
+                  <div class="factor-tree-legend-dots">
+                    <span class="factor-legend-item"><span class="factor-legend-swatch is-comp"></span> Blue = Composite Node</span>
+                    <span class="factor-legend-item"><span class="factor-legend-swatch is-prime"></span> Green = Prime Leaf</span>
+                  </div>
+                  <span class="factor-tree-node-info" id="factor-tree-node-info">Click any node to inspect its split</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Related Math Calculators Section -->
-          <div class="factor-related-section">
-            <h3 class="factor-related-heading">Related Math Calculators</h3>
-            <div class="factor-related-grid">
-              <a class="factor-related-card" href="/math/least-common-multiple-calculator" onclick="MathCalcs.openCalculator('sec-lcm-calc'); return false;">
-                <span class="factor-related-title">LCM Calculator &rarr;</span>
-                <span class="factor-related-desc">Find the Least Common Multiple using prime factorization.</span>
-              </a>
-              <a class="factor-related-card" href="/math/greatest-common-factor-calculator" onclick="MathCalcs.openCalculator('sec-gcf-calc'); return false;">
-                <span class="factor-related-title">GCF Calculator &rarr;</span>
-                <span class="factor-related-desc">Compute the Greatest Common Factor &amp; shared divisors.</span>
-              </a>
-              <a class="factor-related-card" href="/math/gcd-calculator" onclick="MathCalcs.openCalculator('sec-gcd-calc'); return false;">
-                <span class="factor-related-title">GCD &amp; Prime Solver &rarr;</span>
-                <span class="factor-related-desc">Solve simultaneous GCD, LCM, and prime decompositions.</span>
-              </a>
-              <a class="factor-related-card" href="/math/ratio-calculator" onclick="MathCalcs.openCalculator('sec-ratio-calc'); return false;">
-                <span class="factor-related-title">Ratio &amp; Fraction Simplifier &rarr;</span>
-                <span class="factor-related-desc">Simplify ratios &amp; fractions using common factors.</span>
-              </a>
+          <!-- Live Formulas & Step-by-Step Working Section -->
+          <section class="factor-formulas-section" aria-label="Live Formulas and Step-by-Step Calculation">
+            <h2 class="factor-section-heading">Formulas &amp; Step-by-Step Calculation</h2>
+            <p class="factor-section-sub">Live trial-division steps and divisor formulas computed directly for your current integer <strong>N</strong>.</p>
+            <div class="factor-formulas-grid">
+              <!-- Card 1: Live Step-by-Step Trial Division -->
+              <article class="factor-formula-card">
+                <h3 class="factor-formula-card-title">1. Live Step-by-Step Trial Division</h3>
+                <div class="factor-formula-plug" id="factor-trial-summary">
+                  Testing divisors <strong>a</strong> from <code>1</code> up to <code>&lfloor;&radic;72&rfloor; = 8</code>:
+                </div>
+                <div class="factor-trial-steps" id="factor-trial-steps">
+                  <span class="factor-trial-step-pill">72 &divide; 1 = 72 &rarr; (1, 72)</span>
+                  <span class="factor-trial-step-pill">72 &divide; 2 = 36 &rarr; (2, 36)</span>
+                  <span class="factor-trial-step-pill">72 &divide; 3 = 24 &rarr; (3, 24)</span>
+                  <span class="factor-trial-step-pill">72 &divide; 4 = 18 &rarr; (4, 18)</span>
+                  <span class="factor-trial-step-pill">72 &divide; 6 = 12 &rarr; (6, 12)</span>
+                  <span class="factor-trial-step-pill">72 &divide; 8 = 9 &rarr; (8, 9)</span>
+                </div>
+              </article>
+
+              <!-- Card 2: Divisibility & Factor Pair Formula -->
+              <article class="factor-formula-card">
+                <h3 class="factor-formula-card-title">2. Divisibility &amp; Factor Pair Formula</h3>
+                <div class="factor-formula-box">
+                  If <em>N</em> mod <em>a</em> = 0, then <em>a</em> and <em>b</em> =
+                  <span class="factor-frac"><span class="factor-frac-num">N</span><span class="factor-frac-den">a</span></span>
+                  are a factor pair where <em>a</em> &times; <em>b</em> = <em>N</em>
+                </div>
+                <div class="factor-formula-plug" id="factor-pair-formula-plug">
+                  For <strong>N = 72</strong>, testing <code>a = 6</code> gives remainder <code>0</code> and <code>b = 72 &divide; 6 = 12</code>, producing the factor pair <code>(6 &times; 12)</code>.
+                </div>
+              </article>
+
+              <!-- Card 3: Total Number of Divisors Formula τ(N) -->
+              <article class="factor-formula-card">
+                <h3 class="factor-formula-card-title">3. Total Number of Divisors Formula &tau;(N)</h3>
+                <div class="factor-formula-box">
+                  N = p&#8321;<sup>e&#8321;</sup> &times; p&#8322;<sup>e&#8322;</sup> &times; &hellip; &times; p<sub>k</sub><sup>e<sub>k</sub></sup>
+                  &nbsp;&rArr;&nbsp;
+                  &tau;(N) = (e&#8321; + 1)(e&#8322; + 1)&hellip;(e<sub>k</sub> + 1)
+                </div>
+                <div class="factor-formula-plug" id="factor-tau-plug">
+                  <strong>Live Plug-In:</strong> <code>72 = 2&sup3; &times; 3&sup2;</code> &rArr; <code>(3 + 1)(2 + 1) = 4 &times; 3 = 12 factors</code>.
+                </div>
+              </article>
+
+              <!-- Card 4: Sum of All Divisors Formula σ(N) -->
+              <article class="factor-formula-card">
+                <h3 class="factor-formula-card-title">4. Sum of All Divisors Formula &sigma;(N)</h3>
+                <div class="factor-formula-box">
+                  &sigma;(N) =
+                  <span class="factor-frac"><span class="factor-frac-num">p&#8321;<sup>e&#8321;+1</sup> &minus; 1</span><span class="factor-frac-den">p&#8321; &minus; 1</span></span>
+                  &times;
+                  <span class="factor-frac"><span class="factor-frac-num">p&#8322;<sup>e&#8322;+1</sup> &minus; 1</span><span class="factor-frac-den">p&#8322; &minus; 1</span></span>
+                  &times; &hellip;
+                </div>
+                <div class="factor-formula-plug" id="factor-sigma-plug">
+                  <strong>Live Plug-In:</strong>
+                  <span class="factor-frac"><span class="factor-frac-num">2&#8308; &minus; 1</span><span class="factor-frac-den">2 &minus; 1</span></span>
+                  &times;
+                  <span class="factor-frac"><span class="factor-frac-num">3&sup3; &minus; 1</span><span class="factor-frac-den">3 &minus; 1</span></span>
+                  = <code>15 &times; 13 = 195</code>.
+                </div>
+              </article>
             </div>
-          </div>
+          </section>
         </div>
 
         <!-- ======================================================================

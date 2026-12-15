@@ -221,8 +221,8 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
   }
 
   if (calc?.id === 'sec-factor-calc' || slug === 'factor-calculator' || slug === 'factor' || slug === 'factors' || slug === 'prime-factors' || slug === 'divisors') {
-    const factorTitle = 'Factor Calculator – Find All Factors, Factor Pairs & Prime Factor Tree | Numzyra';
-    const factorDesc = 'Free factor calculator to find all factors of a number, factor pairs, prime factorization, and an interactive visual factor tree with step-by-step math.';
+    const factorTitle = 'Factor Calculator – Find All Factors, Factor Pairs & Factor Tree | Numzyra';
+    const factorDesc = 'Free online Factor Calculator to find all positive and negative factors, factor pairs, prime factorization, visual factor tree, and divisor formulas instantly.';
     return {
       title: {
         absolute: factorTitle,

@@ -244,7 +244,13 @@
       const statBoxes = resultsSide.querySelectorAll('.stat-box');
       statBoxes.forEach(sb => {
         const lbl = sb.querySelector('.stat-box-label')?.textContent.trim();
-        const val = sb.querySelector('.stat-box-val')?.textContent.trim();
+        const pairPills = sb.querySelectorAll('.factor-pair-pill');
+        let val = '';
+        if (pairPills && pairPills.length > 0) {
+          val = Array.from(pairPills).map(p => p.textContent.trim()).join(', ');
+        } else {
+          val = sb.querySelector('.stat-box-val')?.textContent.trim() || '';
+        }
         if (lbl && val) {
           secondaryResults.push({ label: lbl, value: val });
         }
@@ -307,6 +313,13 @@
         minute: '2-digit'
       });
 
+      const isFactorCalc = calcId === 'sec-factor-calc';
+      const factorTreeSvg = isFactorCalc ? (document.getElementById('factor-tree-svg-wrap')?.innerHTML || '') : '';
+      const factorTreeSteps = isFactorCalc && window.MathCalcs ? (window.MathCalcs._lastFactorTreeSteps || []) : [];
+      const factorN = isFactorCalc && window.MathCalcs ? window.MathCalcs._lastFactorN : null;
+      const factorPillText = isFactorCalc ? (document.getElementById('res-factor-class-pill')?.textContent.trim() || '') : '';
+      const factorCountText = isFactorCalc ? (document.getElementById('res-factor-count')?.textContent.trim() || '') : '';
+
       return {
         calcId,
         title,
@@ -316,8 +329,11 @@
         inputs,
         primaryResult,
         secondaryResults,
-        breakdownNotes,
+        breakdownNotes: (isFactorCalc && (factorPillText || factorCountText)) ? [factorPillText, factorCountText].filter(Boolean).join(' • ') : breakdownNotes,
         formula,
+        factorTreeSvg,
+        factorTreeSteps,
+        factorN,
         currSymbol,
         refId,
         timestamp,
@@ -614,6 +630,19 @@
             </div>` : ''}
             ${data.formula.explanation ? `<p style="font-size:10.5px; color:#475569; margin:0; line-height:1.45;">${data.formula.explanation}</p>` : ''}
             ${data.formula.example ? `<p style="font-size:10px; color:#64748b; margin:4px 0 0 0; line-height:1.4;">${data.formula.example}</p>` : ''}
+          </div>
+          ` : ''}
+
+          <!-- Visual Prime Factor Tree Diagram (Factor Calculator) -->
+          ${data.factorTreeSvg ? `
+          <div class="pdf-formula-card" style="background:#f8fafc; border:1px solid #dbeafe; border-radius:10px; padding:12px 16px; margin-bottom:16px; box-sizing:border-box;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <div style="font-size:11px; font-weight:800; color:#0f172a; text-transform:uppercase; letter-spacing:0.04em;">Prime Factor Tree Diagram</div>
+              <span style="font-size:10px; color:#475569; font-weight:600;">Blue = Composite Node &bull; Green = Prime Leaf</span>
+            </div>
+            <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:8px; text-align:center; overflow:hidden;">
+              ${data.factorTreeSvg}
+            </div>
           </div>
           ` : ''}
 
@@ -1012,6 +1041,87 @@
         }
 
         curY += formBoxH + 4;
+      }
+
+      // 6b. Vector Prime Factor Tree Diagram (for Factor Calculator)
+      if (data.calcId === 'sec-factor-calc') {
+        const treeSteps = Array.isArray(data.factorTreeSteps) ? data.factorTreeSteps : [];
+        const maxDrawSteps = Math.min(treeSteps.length, 6);
+        const availH = Math.max(24, 272 - curY - 14);
+        const treeBoxH = Math.min(availH, maxDrawSteps > 0 ? (18 + maxDrawSteps * 9.5) : 26);
+
+        doc.setFillColor(248, 250, 252);
+        doc.setDrawColor(219, 234, 254);
+        doc.setLineWidth(0.3);
+        drawRoundedRect(marginL, curY, contentWidth, treeBoxH, 2, 2, 'FD');
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7.5);
+        doc.setTextColor(15, 23, 42);
+        doc.text('PRIME FACTOR TREE DIAGRAM', marginL + 4, curY + 4.8);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(6.6);
+        doc.setTextColor(71, 85, 105);
+        doc.text('Blue = Composite Node  |  Green = Prime Leaf', pageWidth - marginR - 4, curY + 4.8, { align: 'right' });
+
+        if (maxDrawSteps > 0) {
+          const innerTop = curY + 10.5;
+          const innerH = treeBoxH - 13.5;
+          const dy = maxDrawSteps > 1 ? Math.min(9.5, innerH / maxDrawSteps) : 8;
+          const dx = Math.min(14, (contentWidth - 36) / ((maxDrawSteps + 1) * 1.4));
+          const r = Math.min(3.4, dy * 0.38);
+          let cx = marginL + (contentWidth / 2) - ((maxDrawSteps - 1) * dx * 0.45);
+          let cy = innerTop;
+
+          const drawVectorTreeNode = (nx, ny, val, isPrime) => {
+            if (isPrime) {
+              doc.setFillColor(236, 253, 245);
+              doc.setDrawColor(16, 185, 129);
+            } else {
+              doc.setFillColor(239, 246, 255);
+              doc.setDrawColor(37, 99, 235);
+            }
+            doc.setLineWidth(0.35);
+            drawCircle(nx, ny, r, 'FD');
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(String(val).length > 4 ? 5.6 : 6.6);
+            doc.setTextColor(isPrime ? 6 : 15, isPrime ? 95 : 23, isPrime ? 70 : 42);
+            doc.text(String(val), nx, ny + 1.1, { align: 'center' });
+          };
+
+          for (let i = 0; i < maxDrawSteps; i++) {
+            const st = treeSteps[i];
+            const lx = cx - dx;
+            const rx = cx + dx;
+            const ny = cy + dy;
+
+            doc.setDrawColor(147, 197, 253);
+            doc.setLineWidth(0.35);
+            doc.line(cx, cy, lx, ny);
+            doc.line(cx, cy, rx, ny);
+
+            if (i === 0) drawVectorTreeNode(cx, cy, st.parent, false);
+            drawVectorTreeNode(lx, ny, st.left, true);
+            const isTruncatedLast = (i === maxDrawSteps - 1 && treeSteps.length > maxDrawSteps && !st.rightIsPrime);
+            drawVectorTreeNode(rx, ny, isTruncatedLast ? (st.right + '...') : st.right, st.rightIsPrime);
+
+            cx = rx;
+            cy = ny;
+          }
+        } else {
+          const singleVal = Math.abs(Number(data.factorN || 1));
+          const isPrimeRoot = singleVal > 1;
+          doc.setFillColor(isPrimeRoot ? 236 : 248, isPrimeRoot ? 253 : 250, isPrimeRoot ? 245 : 252);
+          doc.setDrawColor(isPrimeRoot ? 16 : 100, isPrimeRoot ? 185 : 116, isPrimeRoot ? 129 : 139);
+          drawCircle(marginL + contentWidth / 2, curY + 14.5, 4.5, 'FD');
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(7.5);
+          doc.setTextColor(15, 23, 42);
+          doc.text(String(singleVal), marginL + contentWidth / 2, curY + 15.8, { align: 'center' });
+        }
+
+        curY += treeBoxH + 4;
       }
 
       // 7. 100% Client-Side Privacy Guarantee Banner

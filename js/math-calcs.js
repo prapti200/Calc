@@ -659,15 +659,21 @@ const MathCalcs = {
   },
 
   // ========================================================================
-  // 18. FACTOR CALCULATOR (All Divisors, Pairs, Prime Tree & Properties)
+  // 18. FACTOR CALCULATOR (All Divisors, Pairs, Prime Tree & Live Formulas)
   // ========================================================================
-  _factorTreeMode: 'balanced',
   _factorCopyCache: {
-    all: '1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 60, 120',
-    pairs: '(1, 120), (2, 60), (3, 40), (4, 30), (5, 24), (6, 20), (8, 15), (10, 12)',
-    prime: '120 = 2 × 2 × 2 × 3 × 5 (2³ × 3¹ × 5¹)',
-    tree: '120 = 10 × 12 | 10 = 2 × 5 | 12 = 3 × 4 | 4 = 2 × 2'
+    all: '1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72',
+    pairs: '(1 × 72), (2 × 36), (3 × 24), (4 × 18), (6 × 12), (8 × 9)',
+    prime: '2³ × 3² (72 = 2 × 2 × 2 × 3 × 3)',
+    tree: '72 = 2 × 36 | 36 = 2 × 18 | 18 = 2 × 9 | 9 = 3 × 3'
   },
+  _lastFactorTreeSteps: [
+    { parent: 72, left: 2, right: 36, rightIsPrime: false },
+    { parent: 36, left: 2, right: 18, rightIsPrime: false },
+    { parent: 18, left: 2, right: 9, rightIsPrime: false },
+    { parent: 9, left: 3, right: 3, rightIsPrime: true }
+  ],
+  _lastFactorN: 72,
 
   toSuperscript(num) {
     const map = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
@@ -697,120 +703,179 @@ const MathCalcs = {
     return { groups, expanded };
   },
 
-  findTreeSplit(n, mode) {
-    if (mode === 'smallest') {
-      if (n % 2 === 0) return [2, n / 2];
-      for (let d = 3; d * d <= n; d += 2) {
-        if (n % d === 0) return [d, n / d];
+  buildSmallestPrimeTreeSteps(n) {
+    const steps = [];
+    let cur = n;
+    while (cur > 1) {
+      let smallest = cur;
+      if (cur % 2 === 0) {
+        smallest = 2;
+      } else {
+        for (let d = 3; d * d <= cur; d += 2) {
+          if (cur % d === 0) {
+            smallest = d;
+            break;
+          }
+        }
       }
-      return null;
+      if (smallest === cur) break;
+      const right = Math.floor(cur / smallest);
+      const rightIsPrime = this.factorizePrimes(right).expanded.length === 1;
+      steps.push({ parent: cur, left: smallest, right, rightIsPrime });
+      if (rightIsPrime) break;
+      cur = right;
     }
-    const root = Math.floor(Math.sqrt(n));
-    for (let d = root; d >= 2; d--) {
-      if (n % d === 0) return [d, n / d];
-    }
-    return null;
+    return steps;
   },
 
-  buildFactorTreeData(n, mode) {
-    const split = this.findTreeSplit(n, mode);
-    if (!split) {
-      return { val: n, isPrime: n > 1, isUnit: n === 1, left: null, right: null };
-    }
-    const [a, b] = split;
-    return {
-      val: n,
-      isPrime: false,
-      isUnit: false,
-      left: this.buildFactorTreeData(a, mode),
-      right: this.buildFactorTreeData(b, mode)
-    };
-  },
-
-  renderFactorTreeSvg(n, mode, isNegativeInput) {
+  renderFactorTreeSvg(n, isNegativeInput) {
     const wrap = document.getElementById('factor-tree-svg-wrap');
     const infoEl = document.getElementById('factor-tree-node-info');
     if (!wrap) return '';
 
     if (n === 1) {
+      this._lastFactorTreeSteps = [];
       wrap.innerHTML = `<svg viewBox="0 0 320 110" width="320" height="110" role="img" aria-label="Factor tree for 1">
-        <g class="factor-tree-node" style="cursor:pointer" data-tree-note="1 is a unit (neither prime nor composite)">
+        <g class="factor-tree-node" style="cursor:pointer" data-tree-note="1 is neither prime nor composite">
           <circle cx="160" cy="55" r="24" fill="#F8FAFC" stroke="#64748B" stroke-width="2.2"/>
           <text x="160" y="60" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A">1</text>
         </g>
       </svg>`;
-      if (infoEl) infoEl.textContent = '1 has only one positive factor and no prime factors';
+      if (infoEl) infoEl.textContent = '1 has only 1 positive divisor and no prime factors';
       return '1 (Unit)';
     }
 
-    const root = this.buildFactorTreeData(n, mode);
-    let leafIndex = 0;
-    const nodes = [];
+    const steps = this.buildSmallestPrimeTreeSteps(n);
+    this._lastFactorTreeSteps = steps;
+
+    if (steps.length === 0) {
+      const r = Math.max(22, Math.min(34, 15 + String(n).length * 4));
+      wrap.innerHTML = `<svg viewBox="0 0 320 110" width="320" height="110" role="img" aria-label="Prime factor tree for prime number ${n}">
+        <g class="factor-tree-node" style="cursor:pointer" data-tree-note="${n.toLocaleString()} is a prime leaf">
+          <circle cx="160" cy="55" r="${r}" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
+          <text x="160" y="60" text-anchor="middle" font-size="${String(n).length >= 6 ? 11 : 13.5}" font-weight="800" fill="#065F46">${n}</text>
+        </g>
+      </svg>`;
+      if (infoEl) infoEl.textContent = `${n.toLocaleString()} is prime (no further branching)`;
+      return `${n} (Prime)`;
+    }
+
+    const stepX = steps.length > 6 ? 56 : 74;
+    const stepY = 64;
+    const padX = 96;
+    const padY = 36;
+    const svgW = Math.max(440, padX * 2 + steps.length * stepX);
+    const svgH = Math.max(150, padY * 2 + steps.length * stepY);
+
     const edges = [];
-    const steps = [];
-
-    const assignDepthAndX = (node, depth) => {
-      if (!node.left && !node.right) {
-        node.xIndex = leafIndex++;
-        node.depth = depth;
-        return;
-      }
-      assignDepthAndX(node.left, depth + 1);
-      assignDepthAndX(node.right, depth + 1);
-      node.xIndex = (node.left.xIndex + node.right.xIndex) / 2;
-      node.depth = depth;
-      steps.push(`${node.val} = ${node.left.val} × ${node.right.val}`);
-    };
-    assignDepthAndX(root, 0);
-
-    const maxDepth = (function getD(nd) {
-      if (!nd.left && !nd.right) return nd.depth;
-      return Math.max(getD(nd.left), getD(nd.right));
-    })(root);
-
-    const colWidth = leafIndex > 10 ? 58 : 78;
-    const padX = 44;
-    const padY = 38;
-    const rowGap = 66;
-    const svgW = Math.max(360, padX * 2 + Math.max(1, leafIndex - 1) * colWidth);
-    const svgH = Math.max(120, padY * 2 + maxDepth * rowGap);
-
-    const collectSvg = (node) => {
-      const cx = leafIndex === 1 ? svgW / 2 : padX + node.xIndex * colWidth;
-      const cy = padY + node.depth * rowGap;
-      node.cx = cx;
-      node.cy = cy;
-
-      if (node.left && node.right) {
-        collectSvg(node.left);
-        collectSvg(node.right);
-        edges.push(`<line x1="${cx}" y1="${cy}" x2="${node.left.cx}" y2="${node.left.cy}" stroke="#93C5FD" stroke-width="2.2"/>`);
-        edges.push(`<line x1="${cx}" y1="${cy}" x2="${node.right.cx}" y2="${node.right.cy}" stroke="#93C5FD" stroke-width="2.2"/>`);
-      }
-
-      const txt = String(node.val);
-      const isLeaf = !node.left && !node.right;
-      const r = Math.max(20, Math.min(34, 14 + txt.length * 4.2));
-      const fontSize = txt.length >= 7 ? 10 : (txt.length >= 5 ? 11.5 : 13);
-      const fill = isLeaf ? '#ECFDF5' : '#EFF6FF';
-      const stroke = isLeaf ? '#10B981' : '#2563EB';
-      const textFill = isLeaf ? '#065F46' : '#0F172A';
-      const note = isLeaf
-        ? `${node.val.toLocaleString()} is a prime leaf`
-        : `${node.val.toLocaleString()} = ${node.left.val.toLocaleString()} × ${node.right.val.toLocaleString()} (Composite)`;
-
-      nodes.push(`<g class="factor-tree-node" style="cursor:pointer" data-tree-note="${note}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2.1"/><text x="${cx}" y="${cy + 4.5}" text-anchor="middle" font-size="${fontSize}" font-weight="800" fill="${textFill}">${txt}</text></g>`);
+    const nodes = [];
+    const makeNode = (cx, cy, val, isPrime, note) => {
+      const txt = String(val);
+      const r = Math.max(20, Math.min(32, 14 + txt.length * 4));
+      const fs = txt.length >= 6 ? 10.5 : (txt.length >= 4 ? 12 : 13);
+      const fill = isPrime ? '#ECFDF5' : '#EFF6FF';
+      const stroke = isPrime ? '#10B981' : '#2563EB';
+      const tfill = isPrime ? '#065F46' : '#0F172A';
+      return `<g class="factor-tree-node" style="cursor:pointer" data-tree-note="${note}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2.1"/><text x="${cx}" y="${cy + 4.5}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${tfill}">${txt}</text></g>`;
     };
 
-    collectSvg(root);
+    const startX = Math.max(padX + stepX, Math.round((svgW - steps.length * stepX) / 2) + 20);
+    let curX = startX;
+    let curY = padY;
 
-    wrap.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" role="img" aria-label="Visual factor tree for ${n}">${edges.join('')}${nodes.join('')}</svg>`;
+    steps.forEach((st, idx) => {
+      const lx = curX - stepX;
+      const rx = curX + stepX;
+      const ny = curY + stepY;
+
+      edges.push(`<line x1="${curX}" y1="${curY}" x2="${lx}" y2="${ny}" stroke="#93C5FD" stroke-width="2.2"/>`);
+      edges.push(`<line x1="${curX}" y1="${curY}" x2="${rx}" y2="${ny}" stroke="#93C5FD" stroke-width="2.2"/>`);
+
+      if (idx === 0) {
+        nodes.push(makeNode(curX, curY, st.parent, false, `${st.parent.toLocaleString()} = ${st.left} × ${st.right.toLocaleString()} (Composite Node)`));
+      }
+      nodes.push(makeNode(lx, ny, st.left, true, `${st.left.toLocaleString()} is a prime leaf`));
+
+      if (st.rightIsPrime) {
+        nodes.push(makeNode(rx, ny, st.right, true, `${st.right.toLocaleString()} is a prime leaf`));
+      } else {
+        const nextSt = steps[idx + 1];
+        const note = nextSt
+          ? `${st.right.toLocaleString()} = ${nextSt.left} × ${nextSt.right.toLocaleString()} (Composite Node)`
+          : `${st.right.toLocaleString()} (Composite Node)`;
+        nodes.push(makeNode(rx, ny, st.right, false, note));
+      }
+
+      curX = rx;
+      curY = ny;
+    });
+
+    wrap.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" role="img" aria-label="Prime factor tree diagram for ${n}">${edges.join('')}${nodes.join('')}</svg>`;
     if (infoEl) {
       infoEl.textContent = isNegativeInput
-        ? `Showing factor tree for |−${n.toLocaleString()}| = ${n.toLocaleString()}. Click any node to inspect.`
-        : 'Click any node in the tree to inspect its split';
+        ? `Factor tree for |−${n.toLocaleString()}| = ${n.toLocaleString()}. Click any node to inspect.`
+        : 'Click any node to inspect its split';
     }
-    return steps.length ? steps.join(' | ') : `${n} (Prime)`;
+    return steps.map(s => `${s.parent} = ${s.left} × ${s.right}`).join(' | ');
+  },
+
+  updateFactorFormulas(n, posFactors, groups, sumPos) {
+    const trialSummary = document.getElementById('factor-trial-summary');
+    const trialSteps = document.getElementById('factor-trial-steps');
+    const pairPlug = document.getElementById('factor-pair-formula-plug');
+    const tauPlug = document.getElementById('factor-tau-plug');
+    const sigmaPlug = document.getElementById('factor-sigma-plug');
+
+    const sqrtFloor = Math.floor(Math.sqrt(n));
+    if (trialSummary) {
+      trialSummary.innerHTML = `Testing divisors <strong>a</strong> from <code>1</code> up to <code>&lfloor;&radic;${n.toLocaleString()}&rfloor; = ${sqrtFloor.toLocaleString()}</code>:`;
+    }
+
+    const pairCount = Math.ceil(posFactors.length / 2);
+    if (trialSteps) {
+      const maxPills = 20;
+      const pills = [];
+      for (let i = 0; i < Math.min(pairCount, maxPills); i++) {
+        const a = posFactors[i];
+        const b = n / a;
+        pills.push(`<span class="factor-trial-step-pill">${n} &divide; ${a} = ${b} &rarr; (${a}, ${b})</span>`);
+      }
+      if (pairCount > maxPills) {
+        pills.push(`<span class="factor-trial-step-pill">+${pairCount - maxPills} more pairs</span>`);
+      }
+      trialSteps.innerHTML = pills.join('');
+    }
+
+    if (pairPlug) {
+      const sampleIdx = Math.min(Math.max(0, pairCount - 2), pairCount - 1);
+      const a = posFactors[sampleIdx] || 1;
+      const b = n / a;
+      pairPlug.innerHTML = `For <strong>N = ${n.toLocaleString()}</strong>, testing <code>a = ${a.toLocaleString()}</code> gives remainder <code>0</code> and <code>b = ${n.toLocaleString()} &divide; ${a.toLocaleString()} = ${b.toLocaleString()}</code>, producing the factor pair <code>(${a.toLocaleString()} &times; ${b.toLocaleString()})</code>.`;
+    }
+
+    if (tauPlug) {
+      if (n === 1) {
+        tauPlug.innerHTML = '<strong>Live Plug-In:</strong> <code>1</code> has no prime factors (empty product), so <code>&tau;(1) = 1 factor</code>.';
+      } else {
+        const primePowStr = groups.map(g => `${g.prime}${g.exp > 1 ? this.toSuperscript(g.exp) : '¹'}`).join(' &times; ');
+        const terms = groups.map(g => `(${g.exp} + 1)`).join('');
+        const vals = groups.map(g => g.exp + 1).join(' &times; ');
+        tauPlug.innerHTML = `<strong>Live Plug-In:</strong> <code>${n.toLocaleString()} = ${primePowStr}</code> &rArr; <code>${terms} = ${groups.length > 1 ? vals + ' = ' : ''}${posFactors.length} factors</code>.`;
+      }
+    }
+
+    if (sigmaPlug) {
+      if (n === 1) {
+        sigmaPlug.innerHTML = '<strong>Live Plug-In:</strong> The only positive divisor of <code>1</code> is <code>1</code>, so <code>&sigma;(1) = 1</code>.';
+      } else {
+        const fracParts = groups.map(g =>
+          `<span class="factor-frac"><span class="factor-frac-num">${g.prime}${this.toSuperscript(g.exp + 1)} &minus; 1</span><span class="factor-frac-den">${g.prime} &minus; 1</span></span>`
+        ).join(' &times; ');
+        const factorSums = groups.map(g => (Math.pow(g.prime, g.exp + 1) - 1) / (g.prime - 1));
+        const prodLine = factorSums.length > 1 ? `${factorSums.map(v => v.toLocaleString()).join(' &times; ')} = ` : '';
+        sigmaPlug.innerHTML = `<strong>Live Plug-In:</strong> ${fracParts} = <code>${prodLine}${sumPos.toLocaleString()}</code>.`;
+      }
+    }
   },
 
   setFactorPreset(val, btnEl) {
@@ -819,7 +884,18 @@ const MathCalcs = {
     document.querySelectorAll('.factor-sample-pill').forEach(p => {
       p.classList.toggle('active', p === btnEl || Number(p.dataset.sample) === Number(val));
     });
-    this.calcFactor(true);
+    this.calcFactor();
+  },
+
+  loadFactorFromTable(val) {
+    this.setFactorPreset(val, null);
+    const panel = document.getElementById('sec-factor-calc');
+    if (panel) {
+      const headerEl = document.querySelector('.app-header');
+      const hh = headerEl ? headerEl.offsetHeight : 64;
+      const top = panel.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - hh - 12;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
   },
 
   clearFactorCalc() {
@@ -832,37 +908,33 @@ const MathCalcs = {
     }
     document.querySelectorAll('.factor-sample-pill').forEach(p => p.classList.remove('active'));
     if (errEl) {
-      errEl.textContent = 'Cleared. Enter a non-zero whole integer (e.g., 120) or pick a quick example below.';
+      errEl.textContent = 'Cleared. Enter a non-zero integer up to ±10,000,000 or pick a sample below.';
       errEl.classList.remove('is-error');
     }
     this.setFactorEmptyState('Enter a whole integer above to calculate factors.');
   },
 
-  setFactorTreeMode(mode, btnEl) {
-    this._factorTreeMode = mode === 'smallest' ? 'smallest' : 'balanced';
-    document.querySelectorAll('.factor-tree-mode-btn').forEach(b => {
-      b.classList.toggle('active', b === btnEl || b.dataset.treeMode === this._factorTreeMode);
-    });
-    this.calcFactor();
-  },
-
   setFactorEmptyState(msg) {
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-    setTxt('res-factor-main', msg);
-    setTxt('res-factor-count', 'Total Factors: —');
-    const typeBadge = document.getElementById('res-factor-type');
-    if (typeBadge) {
-      typeBadge.textContent = '—';
-      typeBadge.className = 'factor-badge';
+    setTxt('res-factor-type', '—');
+    const pill = document.getElementById('res-factor-class-pill');
+    if (pill) {
+      pill.textContent = 'Awaiting valid integer';
+      pill.className = 'factor-sub-pill';
     }
-    setTxt('res-factor-class-detail', 'Classification: —');
-    setTxt('res-factor-sum', 'Sum of positive divisors σ(N): —');
+    setTxt('res-factor-count', '—');
+    setTxt('res-factor-main', msg);
     const pairsEl = document.getElementById('res-factor-pairs');
     if (pairsEl) pairsEl.innerHTML = '<span class="factor-pair-pill">—</span>';
-    setTxt('res-factor-prime-expanded', '—');
     setTxt('res-factor-prime', '—');
+    setTxt('res-factor-prime-expanded', '—');
+    setTxt('res-factor-sum', '—');
+    setTxt('prop-factor-prime', '—');
+    setTxt('prop-factor-square', '—');
+    setTxt('prop-factor-proper-sum', '—');
+    setTxt('prop-factor-prime-count', '—');
     const treeWrap = document.getElementById('factor-tree-svg-wrap');
-    if (treeWrap) treeWrap.innerHTML = '<div style="padding:1.25rem; color:#64748b; font-size:0.88rem; font-weight:600;">Enter a valid non-zero integer to generate the visual factor tree.</div>';
+    if (treeWrap) treeWrap.innerHTML = '<div style="padding:1.2rem; color:#64748b; font-size:0.86rem; font-weight:600;">Enter a valid non-zero integer to generate the Prime Factor Tree diagram.</div>';
   },
 
   copyFactorBlock(key, btnEl) {
@@ -901,7 +973,8 @@ const MathCalcs = {
   calcFactor() {
     const inp = document.getElementById('factor-n');
     const errEl = document.getElementById('factor-error-msg');
-    const raw = (inp ? inp.value : '120').trim();
+    const negToggle = document.getElementById('factor-include-neg');
+    const raw = (inp ? inp.value : '72').trim();
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
     document.querySelectorAll('.factor-sample-pill').forEach(p => {
@@ -911,7 +984,7 @@ const MathCalcs = {
     if (!raw) {
       if (inp) inp.classList.remove('is-invalid');
       if (errEl) {
-        errEl.textContent = 'Enter a non-zero integer (e.g., 120 or -120).';
+        errEl.textContent = 'Enter a non-zero integer up to ±10,000,000 (e.g., 72).';
         errEl.classList.remove('is-error');
       }
       this.setFactorEmptyState('Enter a whole integer above to view all factors.');
@@ -921,15 +994,16 @@ const MathCalcs = {
     if (!/^-?\d+$/.test(raw)) {
       if (inp) inp.classList.add('is-invalid');
       if (errEl) {
-        errEl.textContent = 'Please enter a valid whole integer without decimals or letters (e.g., 120 or -120).';
+        errEl.textContent = 'Please enter a valid whole integer without decimals or letters (e.g., 72 or -72).';
         errEl.classList.add('is-error');
       }
-      this.setFactorEmptyState('Invalid input: decimals and non-numeric characters are not supported.');
+      this.setFactorEmptyState('Invalid input: decimals and non-numeric strings are not allowed.');
       return;
     }
 
     const parsed = Number(raw);
-    const isNegative = parsed < 0;
+    const isNegativeInput = parsed < 0;
+    const includeNeg = isNegativeInput || Boolean(negToggle && negToggle.checked);
     const n = Math.abs(parsed);
 
     if (n === 0) {
@@ -942,21 +1016,24 @@ const MathCalcs = {
       return;
     }
 
-    if (!Number.isSafeInteger(n) || n > 1e10) {
+    if (!Number.isSafeInteger(n) || n > 1e7) {
       if (inp) inp.classList.add('is-invalid');
       if (errEl) {
-        errEl.textContent = 'Number too large. Please enter an integer between -10,000,000,000 and 10,000,000,000.';
+        errEl.textContent = 'Number too large. Please enter an integer between -10,000,000 and 10,000,000.';
         errEl.classList.add('is-error');
       }
-      this.setFactorEmptyState('Maximum supported magnitude is 10,000,000,000.');
+      this.setFactorEmptyState('Maximum supported magnitude is 10,000,000.');
       return;
     }
 
+    this._lastFactorN = parsed;
     if (inp) inp.classList.remove('is-invalid');
     if (errEl) {
-      errEl.textContent = isNegative
-        ? `Showing positive and negative factor pairs for ${parsed.toLocaleString()}.`
-        : 'Supports positive or negative whole integers (up to 10,000,000,000).';
+      errEl.textContent = isNegativeInput
+        ? `Factorizing negative integer ${parsed.toLocaleString()} (signed factor pairs shown).`
+        : (includeNeg
+          ? `Showing both positive and negative factors (±) for ${n.toLocaleString()}.`
+          : 'Enter a non-zero integer up to ±10,000,000.');
       errEl.classList.remove('is-error');
     }
 
@@ -971,61 +1048,74 @@ const MathCalcs = {
 
     const isPrime = n > 1 && posFactors.length === 2;
     const isUnit = n === 1;
+    const sqrtInt = Math.floor(Math.sqrt(n));
+    const isPerfectSquare = sqrtInt * sqrtInt === n;
+    const sumPos = posFactors.reduce((a, b) => a + b, 0);
+    const properSum = sumPos - n;
+    const { groups, expanded } = this.factorizePrimes(n);
 
-    // 1. All Factors block
-    const allFactorsDisplay = isNegative
-      ? [...posFactors.slice().reverse().map(f => -f), ...posFactors]
-      : posFactors;
-    const allFactorsText = allFactorsDisplay.join(', ');
-    setTxt('res-factor-main', allFactorsText);
-    setTxt(
-      'res-factor-count',
-      isNegative
-        ? `Total Factors: ${allFactorsDisplay.length} (${posFactors.length} pos + ${posFactors.length} neg)`
-        : `Total Factors: ${posFactors.length}`
-    );
+    // Left Panel: Quick Number Properties
+    setTxt('prop-factor-prime', isUnit ? 'No (Unit)' : (isPrime ? 'Yes (Prime)' : 'No (Composite)'));
+    setTxt('prop-factor-square', isPerfectSquare ? `Yes (${sqrtInt.toLocaleString()} × ${sqrtInt.toLocaleString()})` : 'No');
+    setTxt('prop-factor-proper-sum', properSum.toLocaleString());
+    setTxt('prop-factor-prime-count', isUnit ? '0' : `${expanded.length} (${groups.length} distinct)`);
 
-    const typeBadge = document.getElementById('res-factor-type');
-    if (typeBadge) {
-      if (isUnit) {
-        typeBadge.textContent = 'Unit';
-        typeBadge.className = 'factor-badge is-unit';
-      } else if (isPrime) {
-        typeBadge.textContent = 'Prime';
-        typeBadge.className = 'factor-badge is-prime';
-      } else {
-        typeBadge.textContent = 'Composite';
-        typeBadge.className = 'factor-badge is-composite';
+    // Right Panel: Primary Classification Card (No nested parentheses)
+    const pillEl = document.getElementById('res-factor-class-pill');
+    if (isUnit) {
+      setTxt('res-factor-type', 'Neither Prime nor Composite');
+      if (pillEl) {
+        pillEl.textContent = 'Unit (Only 1 positive divisor)';
+        pillEl.className = 'factor-sub-pill is-unit';
+      }
+    } else if (isPrime) {
+      setTxt('res-factor-type', 'Prime Number');
+      if (pillEl) {
+        pillEl.textContent = 'Divisible only by 1 and itself';
+        pillEl.className = 'factor-sub-pill is-prime';
+      }
+    } else {
+      setTxt('res-factor-type', 'Composite Number');
+      if (pillEl) {
+        pillEl.className = 'factor-sub-pill';
+        if (properSum === n) {
+          pillEl.textContent = 'Perfect Number (Sum of proper divisors = N)';
+        } else if (properSum > n) {
+          pillEl.textContent = 'Abundant Number (Sum of proper divisors > N)';
+        } else {
+          pillEl.textContent = 'Deficient Number (Sum of proper divisors < N)';
+        }
       }
     }
 
-    const sumPos = posFactors.reduce((a, b) => a + b, 0);
-    const properSum = sumPos - n;
-    let classDetail = '';
-    if (isUnit) {
-      classDetail = 'Classification: Unit (1 is neither prime nor composite)';
-    } else if (isPrime) {
-      classDetail = `Classification: Prime Number (divisible only by 1 and ${n.toLocaleString()})`;
-    } else if (properSum === n) {
-      classDetail = `Classification: Composite (Perfect Number — proper divisors sum to ${properSum.toLocaleString()} = ${n.toLocaleString()})`;
-    } else if (properSum > n) {
-      classDetail = `Classification: Composite (Abundant — proper divisors sum to ${properSum.toLocaleString()} > ${n.toLocaleString()})`;
-    } else {
-      classDetail = `Classification: Composite (Deficient — proper divisors sum to ${properSum.toLocaleString()} < ${n.toLocaleString()})`;
-    }
-    setTxt('res-factor-class-detail', classDetail);
-    setTxt('res-factor-sum', `Sum of positive divisors σ(N): ${sumPos.toLocaleString()}`);
+    // All Divisors block
+    const allFactorsList = includeNeg
+      ? [...posFactors.slice().reverse().map(f => -f), ...posFactors]
+      : posFactors;
+    const allFactorsText = allFactorsList.join(', ');
+    setTxt('lbl-factor-main', includeNeg ? 'All Factors (Positive & Negative)' : 'All Positive Divisors');
+    setTxt('res-factor-main', allFactorsText);
+    setTxt(
+      'res-factor-count',
+      includeNeg
+        ? `${allFactorsList.length} total divisors (${posFactors.length} positive + ${posFactors.length} negative)`
+        : `${posFactors.length} total positive ${posFactors.length === 1 ? 'divisor' : 'divisors'}`
+    );
 
-    // 2. Factor Pairs block
+    // Factor Multiplication Pairs block
     const pairItems = [];
     for (let i = 0; i < Math.ceil(posFactors.length / 2); i++) {
       const a = posFactors[i];
       const b = n / a;
-      if (isNegative) {
-        pairItems.push(`(-${a}, ${b})`);
-        pairItems.push(`(${a}, -${b})`);
+      if (isNegativeInput) {
+        pairItems.push(`(-${a} × ${b})`);
+        if (a !== b) pairItems.push(`(${a} × -${b})`);
+        else pairItems.push(`(${a} × -${b})`);
       } else {
-        pairItems.push(`(${a}, ${b})`);
+        pairItems.push(`(${a} × ${b})`);
+        if (includeNeg) {
+          pairItems.push(`(-${a} × -${b})`);
+        }
       }
     }
     const pairsContainer = document.getElementById('res-factor-pairs');
@@ -1033,30 +1123,33 @@ const MathCalcs = {
       pairsContainer.innerHTML = pairItems.map(p => `<span class="factor-pair-pill">${p}</span>`).join('');
     }
 
-    // 3. Prime Factorization block (Expanded & Exponential)
-    const { groups, expanded } = this.factorizePrimes(n);
+    // Prime Factorization block
     let expandedStr = '';
     let expStr = '';
     if (isUnit) {
-      expandedStr = isNegative ? '-1 = -1' : '1 = 1 (no prime factors)';
-      expStr = isNegative ? '-1 (Unit)' : '1 (Unit)';
+      expandedStr = isNegativeInput ? '-1 = -1 (no prime factors)' : '1 = 1 (no prime factors)';
+      expStr = isNegativeInput ? '-1 (Unit)' : '1 (Unit)';
     } else {
-      expandedStr = isNegative
+      expandedStr = isNegativeInput
         ? `-${n} = -1 × ${expanded.join(' × ')}`
         : `${n} = ${expanded.join(' × ')}`;
-      const expCore = groups.map(g => `${g.prime}${this.toSuperscript(g.exp)}`).join(' × ');
-      expStr = isNegative ? `-1 × ${expCore}` : expCore;
+      const expCore = groups.map(g => g.exp > 1 ? `${g.prime}${this.toSuperscript(g.exp)}` : `${g.prime}`).join(' × ');
+      expStr = isNegativeInput ? `-1 × ${expCore}` : expCore;
     }
-    setTxt('res-factor-prime-expanded', expandedStr);
     setTxt('res-factor-prime', expStr);
+    setTxt('res-factor-prime-expanded', expandedStr);
+    setTxt('res-factor-sum', sumPos.toLocaleString());
 
-    // 4. Visual Factor Tree SVG
-    const treeText = this.renderFactorTreeSvg(n, this._factorTreeMode, isNegative);
+    // Visual Prime Factor Tree SVG
+    const treeText = this.renderFactorTreeSvg(n, isNegativeInput);
+
+    // Live Formulas & Step-by-Step Working
+    this.updateFactorFormulas(n, posFactors, groups, sumPos);
 
     this._factorCopyCache = {
       all: allFactorsText,
       pairs: pairItems.join(', '),
-      prime: `${expandedStr} (${expStr})`,
+      prime: `${expStr} (${expandedStr})`,
       tree: treeText
     };
   },
