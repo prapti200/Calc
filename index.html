@@ -7211,32 +7211,40 @@
         <div class="calc-panel math-calc-unit" id="sec-factor-calc" style="display:none;">
           <div class="panel-header">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
-              <h2 class="section-heading" style="font-size:1.55rem; margin:0;">Factor Calculator (All Divisors &amp; Properties)</h2>
+              <h2 class="section-heading" style="font-size:1.55rem; margin:0;">Factor Calculator &ndash; All Divisors, Factor Pairs &amp; Prime Factor Tree</h2>
               <p class="panel-subtitle" style="margin:0; font-size:0.9rem; line-height:1.5;">
-                Find all positive and negative divisors, factor pairs, prime factorization, visual prime factor tree, and live step-by-step divisor formulas.
+                Universal factoring calculator and all divisors calculator: find all factors of a number, positive and negative factor pairs, prime factorization, an interactive prime factor tree, and step-by-step divisor count formulas for any integer <em>N</em>.
               </p>
             </div>
           </div>
 
           <div class="calc-split-layout">
-            <!-- LEFT COLUMN: Input + Negative Toggle + Quick Number Properties -->
+            <!-- LEFT COLUMN: Input + Preset Chips + Negative Toggle + Number Properties -->
             <div class="calc-inputs-side">
               <div class="form-group">
                 <label for="factor-n">Integer to Factorize (N)</label>
                 <div class="factor-input-action-row">
-                  <input type="text" inputmode="numeric" id="factor-n" class="form-input" value="72" placeholder="e.g., 72 or -72" autocomplete="off">
+                  <input type="text" inputmode="numeric" id="factor-n" class="form-input" value="72" placeholder="Enter an integer" autocomplete="off">
                   <button type="button" id="factor-calc-btn" class="factor-btn-primary" onclick="MathCalcs.calcFactor()">Calculate</button>
                   <button type="button" id="factor-clear-btn" class="factor-btn-secondary" onclick="MathCalcs.clearFactorCalc()">Clear</button>
                 </div>
                 <div id="factor-error-msg" class="factor-helper-msg" role="status" aria-live="polite">
-                  Enter a non-zero integer up to &plusmn;10,000,000.
+                  Enter any non-zero whole integer up to &plusmn;10,000,000.
                 </div>
+              </div>
+
+              <div class="factor-samples-row">
+                <span class="factor-samples-label">Try a number:</span>
+                <button type="button" class="factor-sample-pill" data-sample="24" onclick="MathCalcs.setFactorPreset(24, this)">24</button>
+                <button type="button" class="factor-sample-pill active" data-sample="72" onclick="MathCalcs.setFactorPreset(72, this)">72</button>
+                <button type="button" class="factor-sample-pill" data-sample="120" onclick="MathCalcs.setFactorPreset(120, this)">120</button>
+                <button type="button" class="factor-sample-pill" data-sample="360" onclick="MathCalcs.setFactorPreset(360, this)">360</button>
               </div>
 
               <label class="factor-toggle-row" for="factor-include-neg">
                 <span class="factor-toggle-text">
                   <span class="factor-toggle-title">Include Negative Factors (&plusmn;)</span>
-                  <span class="factor-toggle-sub">Also list negative divisors &amp; pairs (e.g., &minus;1 &times; &minus;72)</span>
+                  <span class="factor-toggle-sub">Also list negative divisors and signed factor pairs</span>
                 </span>
                 <span class="factor-switch">
                   <input type="checkbox" id="factor-include-neg" onchange="MathCalcs.calcFactor()">
@@ -7244,15 +7252,15 @@
                 </span>
               </label>
 
-              <div class="factor-props-card" aria-label="Quick Number Properties">
-                <h3 class="factor-props-title">Quick Number Properties</h3>
+              <div class="factor-props-card" aria-label="Number Properties">
+                <h3 class="factor-props-title">Number Properties</h3>
                 <div class="factor-props-grid">
                   <div class="factor-prop-cell">
-                    <div class="factor-prop-label">Is Prime?</div>
-                    <div class="factor-prop-val" id="prop-factor-prime">No (Composite)</div>
+                    <div class="factor-prop-label">Classification</div>
+                    <div class="factor-prop-val" id="prop-factor-prime">Composite</div>
                   </div>
                   <div class="factor-prop-cell">
-                    <div class="factor-prop-label">Is Perfect Square?</div>
+                    <div class="factor-prop-label">Perfect Square</div>
                     <div class="factor-prop-val" id="prop-factor-square">No</div>
                   </div>
                   <div class="factor-prop-cell">
@@ -7260,20 +7268,20 @@
                     <div class="factor-prop-val" id="prop-factor-proper-sum">123</div>
                   </div>
                   <div class="factor-prop-cell">
-                    <div class="factor-prop-label">Prime Factor Count</div>
-                    <div class="factor-prop-val" id="prop-factor-prime-count">5 (2 distinct)</div>
+                    <div class="factor-prop-label">Aliquot Type</div>
+                    <div class="factor-prop-val" id="prop-factor-aliquot">Abundant</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- RIGHT COLUMN: Results + Interactive Prime Factor Tree + PDF Export Hook -->
+            <!-- RIGHT COLUMN: Results + Dynamic SVG Prime Factor Tree + PDF Export Hook -->
             <div class="calc-results-side">
               <div class="result-card-primary">
                 <div class="result-label">Number Classification</div>
                 <div class="factor-class-head-row">
                   <div class="result-value-huge" id="res-factor-type">Composite Number</div>
-                  <span class="factor-sub-pill" id="res-factor-class-pill">Abundant Number (Sum of proper divisors &gt; N)</span>
+                  <span class="factor-sub-pill" id="res-factor-class-pill">Abundant Number</span>
                 </div>
                 <div id="res-factor-count">12 total positive divisors</div>
               </div>
@@ -7281,7 +7289,10 @@
               <div class="result-stat-grid">
                 <div class="stat-box" style="grid-column:span 2;">
                   <div class="factor-stat-head">
-                    <div class="stat-box-label" id="lbl-factor-main">All Positive Divisors</div>
+                    <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                      <div class="stat-box-label" id="lbl-factor-main">All Positive Divisors</div>
+                      <span class="factor-badge" id="res-factor-count-badge">12 divisors</span>
+                    </div>
                     <button type="button" class="factor-copy-btn" onclick="MathCalcs.copyFactorBlock('all', this)">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                       <span>Copy</span>
@@ -7325,11 +7336,11 @@
                     <div class="stat-box-label">Sum of Divisors σ(N)</div>
                   </div>
                   <div class="stat-box-val" id="res-factor-sum" style="font-size:1.25rem;">195</div>
-                  <div class="factor-prime-expanded-note" id="res-factor-sum-note">Positive divisors sum (incl. N)</div>
+                  <div class="factor-prime-expanded-note" id="res-factor-sum-note">Sum of all positive divisors of N</div>
                 </div>
               </div>
 
-              <!-- Interactive Prime Factor Tree Diagram -->
+              <!-- Dynamic SVG Prime Factor Tree Diagram -->
               <div class="factor-tree-card">
                 <div class="factor-tree-header">
                   <h3 class="factor-tree-title">Prime Factor Tree Diagram</h3>
@@ -7339,7 +7350,7 @@
                   </button>
                 </div>
                 <div class="factor-tree-stage" id="factor-tree-svg-wrap">
-                  <svg viewBox="0 0 540 330" width="540" height="330" role="img" aria-label="Prime factor tree diagram of 72 splitting into 2, 2, 2, 3, and 3">
+                  <svg viewBox="0 0 540 330" width="540" height="330" role="img" aria-label="Dynamic prime factor tree diagram for the active integer N">
                     <line x1="190" y1="36" x2="110" y2="100" stroke="#93C5FD" stroke-width="2.2"/>
                     <line x1="190" y1="36" x2="270" y2="100" stroke="#93C5FD" stroke-width="2.2"/>
                     <line x1="270" y1="100" x2="190" y2="164" stroke="#93C5FD" stroke-width="2.2"/>
@@ -7361,8 +7372,8 @@
                 </div>
                 <div class="factor-tree-legend">
                   <div class="factor-tree-legend-dots">
-                    <span class="factor-legend-item"><span class="factor-legend-swatch is-comp"></span> Blue = Composite Node</span>
-                    <span class="factor-legend-item"><span class="factor-legend-swatch is-prime"></span> Green = Prime Leaf</span>
+                    <span class="factor-legend-item"><span class="factor-legend-swatch is-comp"></span> Composite Node</span>
+                    <span class="factor-legend-item"><span class="factor-legend-swatch is-prime"></span> Prime Factor Leaf</span>
                   </div>
                   <span class="factor-tree-node-info" id="factor-tree-node-info">Click any node to inspect its split</span>
                 </div>
@@ -7370,14 +7381,59 @@
             </div>
           </div>
 
-          <!-- Live Formulas & Step-by-Step Working Section -->
-          <section class="factor-formulas-section" aria-label="Live Formulas and Step-by-Step Calculation">
-            <h2 class="factor-section-heading">Formulas &amp; Step-by-Step Calculation</h2>
-            <p class="factor-section-sub">Live trial-division steps and divisor formulas computed directly for your current integer <strong>N</strong>.</p>
+          <!-- Universal Formulas & Dynamic Step-by-Step Section -->
+          <section class="factor-formulas-section" aria-label="Mathematical Formulas and Method">
+            <h2 class="factor-section-heading">Mathematical Formulas &amp; Method</h2>
+            <p class="factor-section-sub">General factoring equations for any non-zero integer <em>N</em>, paired with live step-by-step working for your current input.</p>
             <div class="factor-formulas-grid">
-              <!-- Card 1: Live Step-by-Step Trial Division -->
+              <!-- 1. Factor & Factor Pair Definition -->
               <article class="factor-formula-card">
-                <h3 class="factor-formula-card-title">1. Live Step-by-Step Trial Division</h3>
+                <h3 class="factor-formula-card-title">1. Factor &amp; Factor Pair Definition</h3>
+                <div class="factor-formula-box">
+                  <em>N</em> &divide; <em>a</em> = <em>b</em> &nbsp;(remainder 0) &nbsp;&rArr;&nbsp; <em>a</em> &times; <em>b</em> = <em>N</em>
+                </div>
+                <div class="factor-formula-plug">
+                  <strong>&radic;N Trial Division Rule:</strong> Test each integer <em>a</em> from <code>1</code> up to <code>&lfloor;&radic;N&rfloor;</code>. Every exact divisor <em>a</em> yields the multiplication pair <code>(a, N/a)</code> without needing to test beyond <code>&radic;N</code>.
+                </div>
+              </article>
+
+              <!-- 2. Prime Factorization (Fundamental Theorem of Arithmetic) -->
+              <article class="factor-formula-card">
+                <h3 class="factor-formula-card-title">2. Prime Factorization (Fundamental Theorem of Arithmetic)</h3>
+                <div class="factor-formula-box">
+                  <em>N</em> = p&#8321;<sup>e&#8321;</sup> &times; p&#8322;<sup>e&#8322;</sup> &times; &hellip; &times; p<sub>k</sub><sup>e<sub>k</sub></sup>
+                </div>
+                <div class="factor-formula-plug">
+                  Every integer <code>N &gt; 1</code> decomposes uniquely into distinct prime factors <code>p&#8321;, p&#8322;, &hellip;, p<sub>k</sub></code> raised to positive integer exponents <code>e&#8321;, e&#8322;, &hellip;, e<sub>k</sub></code>.
+                </div>
+              </article>
+
+              <!-- 3. Total Number of Factors Formula τ(N) -->
+              <article class="factor-formula-card">
+                <h3 class="factor-formula-card-title">3. Total Number of Factors Formula &tau;(N)</h3>
+                <div class="factor-formula-box">
+                  &tau;(N) = (e&#8321; + 1)(e&#8322; + 1)&hellip;(e<sub>k</sub> + 1)
+                </div>
+                <div class="factor-formula-plug">
+                  Adding 1 to each prime exponent and multiplying the terms counts every distinct combination of prime powers dividing <em>N</em>.
+                </div>
+              </article>
+
+              <!-- 4. Sum of All Positive Divisors Formula σ(N) -->
+              <article class="factor-formula-card">
+                <h3 class="factor-formula-card-title">4. Sum of All Positive Divisors Formula &sigma;(N)</h3>
+                <div class="factor-formula-box">
+                  &sigma;(N) = &prod;<sub>i=1..k</sub>
+                  <span class="factor-frac"><span class="factor-frac-num">p<sub>i</sub><sup>e<sub>i</sub>+1</sup> &minus; 1</span><span class="factor-frac-den">p<sub>i</sub> &minus; 1</span></span>
+                </div>
+                <div class="factor-formula-plug">
+                  Applies the geometric series sum to each prime-power factor; subtracting <em>N</em> gives the sum of proper divisors <code>s(N) = &sigma;(N) &minus; N</code>.
+                </div>
+              </article>
+
+              <!-- 5. Dynamic Step-by-Step Working Box (Live for Current Input N) -->
+              <article class="factor-formula-card is-full">
+                <h3 class="factor-formula-card-title">5. Dynamic Step-by-Step Working (Live for Current Input N)</h3>
                 <div class="factor-formula-plug" id="factor-trial-summary">
                   Testing divisors <strong>a</strong> from <code>1</code> up to <code>&lfloor;&radic;72&rfloor; = 8</code>:
                 </div>
@@ -7389,50 +7445,8 @@
                   <span class="factor-trial-step-pill">72 &divide; 6 = 12 &rarr; (6, 12)</span>
                   <span class="factor-trial-step-pill">72 &divide; 8 = 9 &rarr; (8, 9)</span>
                 </div>
-              </article>
-
-              <!-- Card 2: Divisibility & Factor Pair Formula -->
-              <article class="factor-formula-card">
-                <h3 class="factor-formula-card-title">2. Divisibility &amp; Factor Pair Formula</h3>
-                <div class="factor-formula-box">
-                  If <em>N</em> mod <em>a</em> = 0, then <em>a</em> and <em>b</em> =
-                  <span class="factor-frac"><span class="factor-frac-num">N</span><span class="factor-frac-den">a</span></span>
-                  are a factor pair where <em>a</em> &times; <em>b</em> = <em>N</em>
-                </div>
-                <div class="factor-formula-plug" id="factor-pair-formula-plug">
-                  For <strong>N = 72</strong>, testing <code>a = 6</code> gives remainder <code>0</code> and <code>b = 72 &divide; 6 = 12</code>, producing the factor pair <code>(6 &times; 12)</code>.
-                </div>
-              </article>
-
-              <!-- Card 3: Total Number of Divisors Formula τ(N) -->
-              <article class="factor-formula-card">
-                <h3 class="factor-formula-card-title">3. Total Number of Divisors Formula &tau;(N)</h3>
-                <div class="factor-formula-box">
-                  N = p&#8321;<sup>e&#8321;</sup> &times; p&#8322;<sup>e&#8322;</sup> &times; &hellip; &times; p<sub>k</sub><sup>e<sub>k</sub></sup>
-                  &nbsp;&rArr;&nbsp;
-                  &tau;(N) = (e&#8321; + 1)(e&#8322; + 1)&hellip;(e<sub>k</sub> + 1)
-                </div>
                 <div class="factor-formula-plug" id="factor-tau-plug">
-                  <strong>Live Plug-In:</strong> <code>72 = 2&sup3; &times; 3&sup2;</code> &rArr; <code>(3 + 1)(2 + 1) = 4 &times; 3 = 12 factors</code>.
-                </div>
-              </article>
-
-              <!-- Card 4: Sum of All Divisors Formula σ(N) -->
-              <article class="factor-formula-card">
-                <h3 class="factor-formula-card-title">4. Sum of All Divisors Formula &sigma;(N)</h3>
-                <div class="factor-formula-box">
-                  &sigma;(N) =
-                  <span class="factor-frac"><span class="factor-frac-num">p&#8321;<sup>e&#8321;+1</sup> &minus; 1</span><span class="factor-frac-den">p&#8321; &minus; 1</span></span>
-                  &times;
-                  <span class="factor-frac"><span class="factor-frac-num">p&#8322;<sup>e&#8322;+1</sup> &minus; 1</span><span class="factor-frac-den">p&#8322; &minus; 1</span></span>
-                  &times; &hellip;
-                </div>
-                <div class="factor-formula-plug" id="factor-sigma-plug">
-                  <strong>Live Plug-In:</strong>
-                  <span class="factor-frac"><span class="factor-frac-num">2&#8308; &minus; 1</span><span class="factor-frac-den">2 &minus; 1</span></span>
-                  &times;
-                  <span class="factor-frac"><span class="factor-frac-num">3&sup3; &minus; 1</span><span class="factor-frac-den">3 &minus; 1</span></span>
-                  = <code>15 &times; 13 = 195</code>.
+                  <strong>Live Divisor Count &amp; Sum:</strong> <code>72 = 2&sup3; &times; 3&sup2;</code> &rArr; <code>&tau;(72) = (3 + 1)(2 + 1) = 12 factors</code> &bull; <code>&sigma;(72) = 195</code>.
                 </div>
               </article>
             </div>

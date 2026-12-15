@@ -222,7 +222,7 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
 
   if (calc?.id === 'sec-factor-calc' || slug === 'factor-calculator' || slug === 'factor' || slug === 'factors' || slug === 'prime-factors' || slug === 'divisors') {
     const factorTitle = 'Factor Calculator – Find All Factors, Factor Pairs & Factor Tree | Numzyra';
-    const factorDesc = 'Free online Factor Calculator to find all positive and negative factors, factor pairs, prime factorization, visual factor tree, and divisor formulas instantly.';
+    const factorDesc = 'Free online Factor Calculator to instantly find all positive and negative factors, factor pairs, prime factorization, visual factor tree, and divisor formulas for any integer.';
     return {
       title: {
         absolute: factorTitle,
@@ -230,12 +230,14 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
       description: factorDesc,
       keywords: [
         'factor calculator',
-        'find factors of a number',
+        'factoring calculator',
+        'find all factors of a number',
         'factor pairs calculator',
         'prime factorization calculator',
         'factor tree calculator',
-        'factors of 120',
-        'how to find factors',
+        'all divisors calculator',
+        'positive and negative factors',
+        'divisor count formula',
       ],
       alternates: {
         canonical: 'https://numzyra.com/math/factor-calculator',

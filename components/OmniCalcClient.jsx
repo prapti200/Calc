@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
-const VER = '20261215_v22';
+const VER = '20261215_v23';
 
 const ESSENTIAL_SCRIPTS = [
   `/js/router.js?v=${VER}`,

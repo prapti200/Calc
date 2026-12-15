@@ -822,9 +822,7 @@ const MathCalcs = {
   updateFactorFormulas(n, posFactors, groups, sumPos) {
     const trialSummary = document.getElementById('factor-trial-summary');
     const trialSteps = document.getElementById('factor-trial-steps');
-    const pairPlug = document.getElementById('factor-pair-formula-plug');
     const tauPlug = document.getElementById('factor-tau-plug');
-    const sigmaPlug = document.getElementById('factor-sigma-plug');
 
     const sqrtFloor = Math.floor(Math.sqrt(n));
     if (trialSummary) {
@@ -846,34 +844,13 @@ const MathCalcs = {
       trialSteps.innerHTML = pills.join('');
     }
 
-    if (pairPlug) {
-      const sampleIdx = Math.min(Math.max(0, pairCount - 2), pairCount - 1);
-      const a = posFactors[sampleIdx] || 1;
-      const b = n / a;
-      pairPlug.innerHTML = `For <strong>N = ${n.toLocaleString()}</strong>, testing <code>a = ${a.toLocaleString()}</code> gives remainder <code>0</code> and <code>b = ${n.toLocaleString()} &divide; ${a.toLocaleString()} = ${b.toLocaleString()}</code>, producing the factor pair <code>(${a.toLocaleString()} &times; ${b.toLocaleString()})</code>.`;
-    }
-
     if (tauPlug) {
       if (n === 1) {
-        tauPlug.innerHTML = '<strong>Live Plug-In:</strong> <code>1</code> has no prime factors (empty product), so <code>&tau;(1) = 1 factor</code>.';
+        tauPlug.innerHTML = '<strong>Live Divisor Count &amp; Sum:</strong> <code>1</code> has no prime factors, so <code>&tau;(1) = 1 factor</code> &bull; <code>&sigma;(1) = 1</code>.';
       } else {
         const primePowStr = groups.map(g => `${g.prime}${g.exp > 1 ? this.toSuperscript(g.exp) : '¹'}`).join(' &times; ');
         const terms = groups.map(g => `(${g.exp} + 1)`).join('');
-        const vals = groups.map(g => g.exp + 1).join(' &times; ');
-        tauPlug.innerHTML = `<strong>Live Plug-In:</strong> <code>${n.toLocaleString()} = ${primePowStr}</code> &rArr; <code>${terms} = ${groups.length > 1 ? vals + ' = ' : ''}${posFactors.length} factors</code>.`;
-      }
-    }
-
-    if (sigmaPlug) {
-      if (n === 1) {
-        sigmaPlug.innerHTML = '<strong>Live Plug-In:</strong> The only positive divisor of <code>1</code> is <code>1</code>, so <code>&sigma;(1) = 1</code>.';
-      } else {
-        const fracParts = groups.map(g =>
-          `<span class="factor-frac"><span class="factor-frac-num">${g.prime}${this.toSuperscript(g.exp + 1)} &minus; 1</span><span class="factor-frac-den">${g.prime} &minus; 1</span></span>`
-        ).join(' &times; ');
-        const factorSums = groups.map(g => (Math.pow(g.prime, g.exp + 1) - 1) / (g.prime - 1));
-        const prodLine = factorSums.length > 1 ? `${factorSums.map(v => v.toLocaleString()).join(' &times; ')} = ` : '';
-        sigmaPlug.innerHTML = `<strong>Live Plug-In:</strong> ${fracParts} = <code>${prodLine}${sumPos.toLocaleString()}</code>.`;
+        tauPlug.innerHTML = `<strong>Live Divisor Count &amp; Sum:</strong> <code>${n.toLocaleString()} = ${primePowStr}</code> &rArr; <code>&tau;(${n.toLocaleString()}) = ${terms} = ${posFactors.length} ${posFactors.length === 1 ? 'factor' : 'factors'}</code> &bull; <code>&sigma;(${n.toLocaleString()}) = ${sumPos.toLocaleString()}</code>.`;
       }
     }
   },
@@ -924,6 +901,7 @@ const MathCalcs = {
       pill.className = 'factor-sub-pill';
     }
     setTxt('res-factor-count', '—');
+    setTxt('res-factor-count-badge', '0 divisors');
     setTxt('res-factor-main', msg);
     const pairsEl = document.getElementById('res-factor-pairs');
     if (pairsEl) pairsEl.innerHTML = '<span class="factor-pair-pill">—</span>';
@@ -933,16 +911,14 @@ const MathCalcs = {
     setTxt('prop-factor-prime', '—');
     setTxt('prop-factor-square', '—');
     setTxt('prop-factor-proper-sum', '—');
-    setTxt('prop-factor-prime-count', '—');
+    setTxt('prop-factor-aliquot', '—');
     setTxt('factor-tree-node-info', 'Enter a non-zero integer to inspect tree nodes');
     const treeWrap = document.getElementById('factor-tree-svg-wrap');
     if (treeWrap) treeWrap.innerHTML = '<div style="padding:1.2rem; color:#64748b; font-size:0.86rem; font-weight:600;">Enter a valid non-zero integer to generate the Prime Factor Tree diagram.</div>';
     setTxt('factor-trial-summary', 'Enter a valid non-zero integer to view trial-division steps.');
     const trialSteps = document.getElementById('factor-trial-steps');
     if (trialSteps) trialSteps.innerHTML = '<span class="factor-trial-step-pill">—</span>';
-    setTxt('factor-pair-formula-plug', 'Awaiting valid integer.');
     setTxt('factor-tau-plug', 'Awaiting valid integer.');
-    setTxt('factor-sigma-plug', 'Awaiting valid integer.');
   },
 
   copyFactorBlock(key, btnEl) {
@@ -1000,7 +976,7 @@ const MathCalcs = {
     if (!raw) {
       if (inp) inp.classList.remove('is-invalid');
       if (errEl) {
-        errEl.textContent = 'Enter a non-zero integer up to ±10,000,000 (e.g., 72).';
+        errEl.textContent = 'Enter any non-zero whole integer up to ±10,000,000.';
         errEl.classList.remove('is-error');
       }
       this.setFactorEmptyState('Enter a whole integer above to view all factors.');
@@ -1010,7 +986,7 @@ const MathCalcs = {
     if (!/^-?\d+$/.test(raw)) {
       if (inp) inp.classList.add('is-invalid');
       if (errEl) {
-        errEl.textContent = 'Please enter a valid whole integer without decimals or letters (e.g., 72 or -72).';
+        errEl.textContent = 'Please enter a valid whole integer without decimals or letters.';
         errEl.classList.add('is-error');
       }
       this.setFactorEmptyState('Invalid input: decimals and non-numeric strings are not allowed.');
@@ -1070,37 +1046,36 @@ const MathCalcs = {
     const properSum = sumPos - n;
     const { groups, expanded } = this.factorizePrimes(n);
 
-    // Left Panel: Quick Number Properties
-    setTxt('prop-factor-prime', isUnit ? 'No (Unit)' : (isPrime ? 'Yes (Prime)' : 'No (Composite)'));
+    // Left Panel: Number Properties
+    let aliquotType = 'Deficient';
+    if (isUnit) aliquotType = 'Unit';
+    else if (properSum === n) aliquotType = 'Perfect';
+    else if (properSum > n) aliquotType = 'Abundant';
+
+    setTxt('prop-factor-prime', isUnit ? 'Neither' : (isPrime ? 'Prime' : 'Composite'));
     setTxt('prop-factor-square', isPerfectSquare ? `Yes (${sqrtInt.toLocaleString()} × ${sqrtInt.toLocaleString()})` : 'No');
     setTxt('prop-factor-proper-sum', properSum.toLocaleString());
-    setTxt('prop-factor-prime-count', isUnit ? '0' : `${expanded.length} (${groups.length} distinct)`);
+    setTxt('prop-factor-aliquot', aliquotType);
 
-    // Right Panel: Primary Classification Card (No nested parentheses)
+    // Right Panel: Primary Classification Card (Clean badge, no nested parentheses)
     const pillEl = document.getElementById('res-factor-class-pill');
     if (isUnit) {
       setTxt('res-factor-type', 'Neither Prime nor Composite');
       if (pillEl) {
-        pillEl.textContent = 'Unit (Only 1 positive divisor)';
+        pillEl.textContent = 'Unit';
         pillEl.className = 'factor-sub-pill is-unit';
       }
     } else if (isPrime) {
       setTxt('res-factor-type', 'Prime Number');
       if (pillEl) {
-        pillEl.textContent = 'Divisible only by 1 and itself';
+        pillEl.textContent = 'Prime';
         pillEl.className = 'factor-sub-pill is-prime';
       }
     } else {
       setTxt('res-factor-type', 'Composite Number');
       if (pillEl) {
         pillEl.className = 'factor-sub-pill';
-        if (properSum === n) {
-          pillEl.textContent = 'Perfect Number (Sum of proper divisors = N)';
-        } else if (properSum > n) {
-          pillEl.textContent = 'Abundant Number (Sum of proper divisors > N)';
-        } else {
-          pillEl.textContent = 'Deficient Number (Sum of proper divisors < N)';
-        }
+        pillEl.textContent = `${aliquotType} Number`;
       }
     }
 
@@ -1111,6 +1086,7 @@ const MathCalcs = {
     const allFactorsText = allFactorsList.join(', ');
     setTxt('lbl-factor-main', includeNeg ? 'All Factors (Positive & Negative)' : 'All Positive Divisors');
     setTxt('res-factor-main', allFactorsText);
+    setTxt('res-factor-count-badge', `${allFactorsList.length} ${allFactorsList.length === 1 ? 'divisor' : 'divisors'}`);
     setTxt(
       'res-factor-count',
       includeNeg

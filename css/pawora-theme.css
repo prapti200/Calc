@@ -7411,6 +7411,10 @@ html[data-theme="dark"] .factor-guide-root {
   gap: 0.55rem;
 }
 
+.factor-formula-card.is-full {
+  grid-column: span 2;
+}
+
 .factor-formula-card-title {
   margin: 0;
   font-size: 0.92rem;
@@ -7688,6 +7692,41 @@ html[data-theme="dark"] .factor-guide-root {
   transform: rotate(180deg);
 }
 
+.factor-worked-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0.85rem 0 1rem;
+}
+
+.factor-example-card {
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 1rem 1.05rem;
+}
+
+.factor-example-card h3 {
+  margin: 0 0 0.45rem 0 !important;
+  color: #1e3a8a !important;
+  font-size: 0.96rem;
+}
+
+.factor-example-card p {
+  margin: 0.3rem 0 !important;
+  font-size: 0.88rem !important;
+  line-height: 1.5 !important;
+}
+
+.factor-examples-table tbody tr.factor-clickable-row {
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.factor-examples-table tbody tr.factor-clickable-row:hover {
+  background: #eff6ff;
+}
+
 .factor-faq-answer {
   padding: 0 1.05rem 0.95rem 1.05rem;
   font-size: 0.9rem;
@@ -7713,11 +7752,13 @@ html[data-theme="dark"] .factor-guide-root {
   }
   #sec-factor-calc .result-stat-grid,
   .factor-formulas-grid,
+  .factor-worked-examples-grid,
   .factor-class-grid,
   .factor-related-grid {
     grid-template-columns: 1fr !important;
   }
-  #sec-factor-calc .stat-box[style*="span 2"] {
+  #sec-factor-calc .stat-box[style*="span 2"],
+  .factor-formula-card.is-full {
     grid-column: span 1 !important;
   }
   .factor-guide-card {
