@@ -6782,3 +6782,685 @@ html:not([data-theme="dark"]) .app-footer.paw-footer {
     font-size: 1.2rem !important;
   }
 }
+
+/* ==========================================================================
+   FACTOR CALCULATOR (STRICT LIGHT MODE UI & INTERACTIVE VISUAL FACTOR TREE)
+   ========================================================================== */
+#sec-factor-calc,
+html[data-theme="dark"] #sec-factor-calc,
+.factor-guide-root,
+html[data-theme="dark"] .factor-guide-root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #eff6ff;
+  --card-bg: #ffffff;
+  --card-border: #dbeafe;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent-primary: #2563eb;
+  color-scheme: light;
+}
+
+#sec-factor-calc {
+  background: #ffffff !important;
+  border: 1px solid #dbeafe !important;
+  border-radius: 16px !important;
+  padding: 1.5rem !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.05) !important;
+}
+
+#sec-factor-calc .panel-header {
+  border-bottom: 1px solid #dbeafe !important;
+  padding-bottom: 1rem !important;
+  margin-bottom: 1.25rem !important;
+}
+
+#sec-factor-calc .section-heading {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+#sec-factor-calc .panel-subtitle {
+  color: #475569 !important;
+}
+
+.factor-input-card {
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.factor-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.factor-input-field-wrap {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.factor-input-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.4rem;
+}
+
+#sec-factor-calc #factor-n {
+  width: 100%;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1.5px solid #bfdbfe !important;
+  border-radius: 10px !important;
+  padding: 0.68rem 0.9rem !important;
+  font-size: 1.08rem !important;
+  font-weight: 700 !important;
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#sec-factor-calc #factor-n:focus {
+  outline: none !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+}
+
+#sec-factor-calc #factor-n.is-invalid {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+}
+
+.factor-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.factor-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: #2563eb;
+  color: #ffffff;
+  border: 1px solid #2563eb;
+  border-radius: 10px;
+  padding: 0.68rem 1.25rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.factor-btn-primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.factor-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  padding: 0.68rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.factor-btn-secondary:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #0f172a;
+}
+
+.factor-helper-msg {
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+  min-height: 1.15rem;
+}
+
+.factor-helper-msg.is-error {
+  color: #dc2626;
+}
+
+.factor-samples-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.factor-samples-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 0.15rem;
+}
+
+.factor-sample-pill {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #dbeafe;
+  border-radius: 999px;
+  padding: 0.28rem 0.78rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.factor-sample-pill:hover,
+.factor-sample-pill.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.factor-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.factor-result-block {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  padding: 1.05rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.factor-result-block:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.06);
+}
+
+.factor-result-block.is-wide {
+  grid-column: span 2;
+}
+
+.factor-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.factor-block-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.factor-block-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.factor-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #dbeafe;
+}
+
+.factor-badge.is-prime {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.factor-badge.is-composite {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.factor-badge.is-unit {
+  background: #f8fafc;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+.factor-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  background: #f8fafc;
+  color: #334155;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.factor-copy-btn:hover {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #93c5fd;
+}
+
+.factor-copy-btn.copied {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.factor-all-list {
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #0f172a;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  word-break: break-word;
+}
+
+.factor-sub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  font-size: 0.82rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.factor-pairs-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.factor-pair-pill {
+  display: inline-flex;
+  align-items: center;
+  background: #eff6ff;
+  color: #1e3a8a;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  padding: 0.35rem 0.68rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+.factor-prime-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.factor-prime-sub {
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+}
+
+.factor-prime-sub-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin-bottom: 0.25rem;
+}
+
+.factor-prime-sub-val {
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.factor-tree-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.factor-tree-mode-btn {
+  background: #f8fafc;
+  color: #475569;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.factor-tree-mode-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.factor-tree-stage {
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 0.85rem;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.factor-tree-stage svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.factor-tree-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.factor-tree-legend-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.factor-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.factor-legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.factor-legend-swatch.is-comp {
+  background: #eff6ff;
+  border: 2px solid #2563eb;
+}
+
+.factor-legend-swatch.is-prime {
+  background: #ecfdf5;
+  border: 2px solid #10b981;
+}
+
+.factor-tree-node-info {
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+/* Related Math Calculators inside Factor panel */
+.factor-related-section {
+  margin-top: 1.35rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #dbeafe;
+}
+
+.factor-related-heading {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.factor-related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.factor-related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+  text-decoration: none !important;
+  color: #0f172a !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.factor-related-card:hover {
+  background: #eff6ff;
+  border-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.factor-related-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #1d4ed8;
+}
+
+.factor-related-desc {
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+/* Factor Educational Guide & FAQ Accordion (Strictly Light Mode) */
+.factor-guide-root {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  color: #0f172a;
+}
+
+.factor-guide-card {
+  background: #ffffff !important;
+  border: 1px solid #dbeafe !important;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+}
+
+.factor-guide-card h2 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a !important;
+}
+
+.factor-guide-card h3 {
+  margin: 1.1rem 0 0.45rem 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #0f172a !important;
+}
+
+.factor-guide-card p,
+.factor-guide-card li {
+  color: #334155 !important;
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.factor-callout-box {
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-left: 4px solid #2563eb;
+  border-radius: 10px;
+  padding: 0.9rem 1.05rem;
+  margin: 0.85rem 0;
+  color: #0f172a;
+}
+
+.factor-formula-display {
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  margin: 0.5rem 0;
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.factor-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  margin-top: 0.75rem;
+}
+
+.factor-examples-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  text-align: left;
+  background: #ffffff;
+}
+
+.factor-examples-table th {
+  background: #eff6ff;
+  color: #0f172a;
+  font-weight: 800;
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.factor-examples-table td {
+  padding: 0.65rem 0.85rem;
+  color: #334155;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.factor-examples-table tr:last-child td {
+  border-bottom: none;
+}
+
+.factor-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.factor-faq-item {
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.factor-faq-item[open] {
+  background: #ffffff;
+  border-color: #93c5fd;
+}
+
+.factor-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.9rem 1.05rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.factor-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.factor-faq-chevron {
+  color: #2563eb;
+  font-size: 1rem;
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.factor-faq-item[open] .factor-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.factor-faq-answer {
+  padding: 0 1.05rem 0.95rem 1.05rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #334155;
+  border-top: 1px solid #eff6ff;
+}
+
+@media (max-width: 900px) {
+  .factor-related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  #sec-factor-calc {
+    padding: 1rem !important;
+  }
+  .factor-results-grid,
+  .factor-prime-boxes,
+  .factor-related-grid {
+    grid-template-columns: 1fr;
+  }
+  .factor-result-block.is-wide {
+    grid-column: span 1;
+  }
+  .factor-guide-card {
+    padding: 1.1rem;
+  }
+}
