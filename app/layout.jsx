@@ -1,4 +1,5 @@
 import { Inter, JetBrains_Mono } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 import '../public/css/style.css';
 import '../public/css/calculators.css';
@@ -269,9 +270,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="light" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/js/router.js?v=20261215_v23" as="script" />
-        <link rel="preload" href="/js/standard-calc.js?v=20261215_v23" as="script" />
-        <link rel="preload" href="/js/app.js?v=20261215_v23" as="script" />
+        <link rel="preload" href="/js/router.js?v=20261216_v24" as="script" />
+        <link rel="preload" href="/js/standard-calc.js?v=20261216_v24" as="script" />
+        <link rel="preload" href="/js/app.js?v=20261216_v24" as="script" />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9049766896835830"
@@ -281,6 +282,18 @@ export default function RootLayout({ children }) {
       <body suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: earlyBootstrapScript }} />
         {children}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-3FXQ2P3NRK"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics-ga4" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-3FXQ2P3NRK');
+          `}
+        </Script>
       </body>
     </html>
   );

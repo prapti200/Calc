@@ -2,6 +2,12 @@ import { getAppHtml } from '@/lib/template';
 import { getAllSingleSegmentParams, getCalc, STANDALONE_PAGES, normalizeSuiteKey } from '@/lib/registry';
 import OmniCalcClient from '@/components/OmniCalcClient';
 import { buildCalculatorPageSchemas, getCalculatorSeo } from '@/lib/calculator-seo';
+import {
+  SLOPE_SEO_META,
+  SLOPE_SOFTWARE_SCHEMA,
+  SLOPE_FAQ_SCHEMA,
+  SLOPE_BREADCRUMB_SCHEMA,
+} from '@/lib/slope-guide';
 
 export async function generateStaticParams() {
   const allParams = getAllSingleSegmentParams();
@@ -211,6 +217,33 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
     };
   }
 
+  if (calc?.id === 'sec-slope-calc' || lower === 'slope-calculator' || lower === 'slope' || lower === 'gradient' || lower === 'slope-intercept-calculator') {
+    return {
+      title: {
+        absolute: SLOPE_SEO_META.title,
+      },
+      description: SLOPE_SEO_META.description,
+      keywords: [...SLOPE_SEO_META.keywords],
+      alternates: {
+        canonical: SLOPE_SEO_META.canonical,
+      },
+      openGraph: {
+        siteName: 'Numzyra',
+        type: 'website',
+        title: SLOPE_SEO_META.title,
+        description: SLOPE_SEO_META.description,
+        url: SLOPE_SEO_META.canonical,
+        images: ['/assets/numzyra-logo-full.jpg'],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: SLOPE_SEO_META.title,
+        description: SLOPE_SEO_META.description,
+        images: ['/assets/numzyra-logo-full.jpg'],
+      },
+    };
+  }
+
   if (calc) {
     const calcSeo = getCalculatorSeo(calc);
     const calcCanonical = calcSeo?.canonicalPath || (calc.cat === 'standard'
@@ -276,9 +309,10 @@ export default function CategoryPage({ params }) {
     : null
   );
   const isBf = lower === 'body-fat-calculator' || lower === 'body-fat' || lower === 'bf' || lower === 'body-fat-percentage';
+  const isSlope = singleCalc?.id === 'sec-slope-calc' || lower === 'slope-calculator' || lower === 'slope' || lower === 'gradient' || lower === 'slope-intercept-calculator';
   const isAbout = lower === 'about' || lower === 'about-us';
   const isMethodology = lower === 'methodology' || lower === 'formula-standards';
-  const singleCalcSchemas = singleCalc && !isBf ? buildCalculatorPageSchemas(singleCalc) : null;
+  const singleCalcSchemas = singleCalc && !isBf && !isSlope ? buildCalculatorPageSchemas(singleCalc) : null;
 
   const methodologySchema = isMethodology ? {
     "@context": "https://schema.org",
@@ -439,6 +473,22 @@ export default function CategoryPage({ params }) {
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(bfBreadcrumbSchema) }}
+          />
+        </>
+      )}
+      {isSlope && (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(SLOPE_SOFTWARE_SCHEMA) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(SLOPE_FAQ_SCHEMA) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(SLOPE_BREADCRUMB_SCHEMA) }}
           />
         </>
       )}

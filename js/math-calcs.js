@@ -1340,138 +1340,948 @@ const MathCalcs = {
     }
   },
 
-  // 23. Slope Calculator
+  // 23. Slope Calculator (Dual Mode, Interactive SVG Coordinate Plane & Step-by-Step)
+  _slopeMode: 'two-points',
+  _slope2InputType: 'slope',
+  _slopeCopyCache: {
+    m: '2 (2/1)',
+    eq: 'y = 2x',
+    std: '2x - y = 0',
+    angle: '63.43°',
+    grade: '200.00%',
+    perp: '-0.5 (-1/2)',
+    dist: 'd = 6.7082 | M(2.5, 5)',
+    p2fwd: '',
+    p2bwd: '',
+    steps: ''
+  },
+
+  fmtSlopeNum(val, maxDec = 4) {
+    if (!isFinite(val)) return '—';
+    const clean = Math.abs(val) < 1e-10 ? 0 : val;
+    const rounded = Number(clean.toFixed(maxDec));
+    if (Math.abs(rounded) < 1e-10) return '0';
+    return String(rounded);
+  },
+
+  gcdFloat(a, b) {
+    let x = Math.abs(Math.round(a));
+    let y = Math.abs(Math.round(b));
+    while (y) {
+      const t = y;
+      y = x % y;
+      x = t;
+    }
+    return x || 1;
+  },
+
+  toSimplifiedSlopeFraction(dy, dx) {
+    if (!isFinite(dy) || !isFinite(dx) || Math.abs(dx) < 1e-12) return null;
+    const ratio = dy / dx;
+    const scale = 10000;
+    const num = Math.round(dy * scale);
+    const den = Math.round(dx * scale);
+    if (den === 0) return null;
+    const g = this.gcdFloat(num, den);
+    let sn = Math.round(num / g);
+    let sd = Math.round(den / g);
+    if (sd < 0) {
+      sn = -sn;
+      sd = -sd;
+    }
+    if (sd > 10000 || Math.abs(sn / sd - ratio) > 1e-6) return null;
+    return sd === 1 ? `${sn}/1` : `${sn}/${sd}`;
+  },
+
+  formatSlopeInterceptEq(m, b) {
+    const cleanM = Math.abs(m) < 1e-10 ? 0 : m;
+    const cleanB = Math.abs(b) < 1e-10 ? 0 : b;
+    let mPart = '';
+    if (Math.abs(cleanM - 1) < 1e-9) mPart = 'x';
+    else if (Math.abs(cleanM + 1) < 1e-9) mPart = '-x';
+    else mPart = `${this.fmtSlopeNum(cleanM, 4)}x`;
+
+    if (Math.abs(cleanB) < 1e-7) return `y = ${mPart}`;
+    const bSign = cleanB > 0 ? '+' : '-';
+    return `y = ${mPart} ${bSign} ${this.fmtSlopeNum(Math.abs(cleanB), 4)}`;
+  },
+
+  formatStandardLineEq(x1, y1, dx, dy) {
+    const scale = 1000;
+    let A = Math.round(dy * scale);
+    let B = Math.round(-dx * scale);
+    let C = Math.round((dy * x1 - dx * y1) * scale);
+    const errA = Math.abs(A / scale - dy);
+    const errB = Math.abs(B / scale + dx);
+
+    if (errA < 1e-6 && errB < 1e-6 && (A !== 0 || B !== 0)) {
+      const g = this.gcdFloat(this.gcdFloat(A, B), C);
+      A = Math.round(A / g);
+      B = Math.round(B / g);
+      C = Math.round(C / g);
+    } else {
+      A = Number(dy.toFixed(3));
+      B = Number((-dx).toFixed(3));
+      C = Number((dy * x1 - dx * y1).toFixed(3));
+    }
+
+    if (A < 0 || (Math.abs(A) < 1e-10 && B < 0)) {
+      A = -A;
+      B = -B;
+      C = -C;
+    }
+    if (Math.abs(C) < 1e-10) C = 0;
+
+    const fmtCoef = (c, v) => {
+      if (Math.abs(c - 1) < 1e-9) return v;
+      if (Math.abs(c + 1) < 1e-9) return `-${v}`;
+      return `${this.fmtSlopeNum(c, 3)}${v}`;
+    };
+
+    if (Math.abs(A) < 1e-10) {
+      return `${fmtCoef(B, 'y')} = ${this.fmtSlopeNum(C, 3)}`;
+    }
+    if (Math.abs(B) < 1e-10) {
+      return `${fmtCoef(A, 'x')} = ${this.fmtSlopeNum(C, 3)}`;
+    }
+    const bAbs = Math.abs(B);
+    const bTerm = Math.abs(bAbs - 1) < 1e-9 ? 'y' : `${this.fmtSlopeNum(bAbs, 3)}y`;
+    const bSign = B >= 0 ? '+' : '-';
+    return `${fmtCoef(A, 'x')} ${bSign} ${bTerm} = ${this.fmtSlopeNum(C, 3)}`;
+  },
+
+  setSlopeMode(mode) {
+    this._slopeMode = mode === 'point-dist' ? 'point-dist' : 'two-points';
+    const isTwo = this._slopeMode === 'two-points';
+
+    const tab1 = document.getElementById('slope-tab-two-points');
+    const tab2 = document.getElementById('slope-tab-point-dist');
+    const panel1 = document.getElementById('slope-mode-two-points');
+    const panel2 = document.getElementById('slope-mode-point-dist');
+    const p2Card = document.getElementById('slope-point2-card');
+    const caption = document.getElementById('slope-input-mode-caption');
+
+    if (tab1) {
+      tab1.classList.toggle('active', isTwo);
+      tab1.setAttribute('aria-selected', isTwo ? 'true' : 'false');
+    }
+    if (tab2) {
+      tab2.classList.toggle('active', !isTwo);
+      tab2.setAttribute('aria-selected', !isTwo ? 'true' : 'false');
+    }
+    if (panel1) panel1.style.display = isTwo ? 'flex' : 'none';
+    if (panel2) panel2.style.display = isTwo ? 'none' : 'flex';
+    if (p2Card) p2Card.style.display = isTwo ? 'none' : 'block';
+    if (caption) {
+      caption.textContent = isTwo
+        ? 'Enter two coordinate pairs'
+        : 'Enter Point 1, distance & slope/angle';
+    }
+    this.calcSlope();
+  },
+
+  setSlope2InputType(type) {
+    this._slope2InputType = type === 'angle' ? 'angle' : 'slope';
+    const isAngle = this._slope2InputType === 'angle';
+    const btnM = document.getElementById('slope2-type-m');
+    const btnA = document.getElementById('slope2-type-angle');
+    const wrapM = document.getElementById('slope2-m-wrap');
+    const wrapA = document.getElementById('slope2-angle-wrap');
+    const hint = document.getElementById('slope2-formula-hint');
+
+    if (btnM) btnM.classList.toggle('active', !isAngle);
+    if (btnA) btnA.classList.toggle('active', isAngle);
+    if (wrapM) wrapM.style.display = isAngle ? 'none' : 'block';
+    if (wrapA) wrapA.style.display = isAngle ? 'block' : 'none';
+    if (hint) {
+      hint.innerHTML = isAngle
+        ? 'Uses <code>&Delta;x = d &middot; cos(&theta;)</code> and <code>&Delta;y = d &middot; sin(&theta;)</code>'
+        : 'Uses <code>&Delta;x = d / &radic;(1 + m&sup2;)</code> and <code>&Delta;y = m &middot; &Delta;x</code>';
+    }
+    this.calcSlope();
+  },
+
+  setSlopeExample(key, btnEl) {
+    const presets = {
+      standard: { x1: 1, y1: 2, x2: 4, y2: 8 },
+      ramp: { x1: 0, y1: 0, x2: 12, y2: 1 },
+      negative: { x1: -2, y1: 5, x2: 4, y2: -1 },
+      vertical: { x1: 3, y1: 1, x2: 3, y2: 7 }
+    };
+    const p = presets[key] || presets.standard;
+    const setVal = (id, v) => {
+      const el = document.getElementById(id);
+      if (el) el.value = String(v);
+    };
+    setVal('slope-x1', p.x1);
+    setVal('slope-y1', p.y1);
+    setVal('slope-x2', p.x2);
+    setVal('slope-y2', p.y2);
+
+    document.querySelectorAll('.slope-example-pill').forEach(pill => {
+      pill.classList.toggle('active', pill === btnEl || pill.dataset.example === key);
+    });
+
+    if (this._slopeMode !== 'two-points') {
+      this.setSlopeMode('two-points');
+    } else {
+      this.calcSlope();
+    }
+  },
+
+  resetSlopeCalc() {
+    if (this._slopeMode === 'two-points') {
+      this.setSlopeExample('standard', null);
+    } else {
+      const setVal = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.value = String(v);
+      };
+      setVal('slope2-x1', 1);
+      setVal('slope2-y1', 2);
+      setVal('slope2-d', 5);
+      setVal('slope2-m', 2);
+      setVal('slope2-theta', 63.4349);
+      this.calcSlope();
+    }
+  },
+
+  clearSlopeCalc() {
+    const ids = this._slopeMode === 'two-points'
+      ? ['slope-x1', 'slope-y1', 'slope-x2', 'slope-y2']
+      : ['slope2-x1', 'slope2-y1', 'slope2-d', 'slope2-m', 'slope2-theta'];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    document.querySelectorAll('.slope-example-pill').forEach(p => p.classList.remove('active'));
+    const first = document.getElementById(ids[0]);
+    if (first) first.focus();
+    this.calcSlope();
+  },
+
+  copySlopeField(key, btnEl) {
+    const text = this._slopeCopyCache[key] || '';
+    if (!text) {
+      if (typeof window.showToast === 'function') {
+        window.showToast('Enter valid inputs first to copy results.', 'ℹ️');
+      }
+      return;
+    }
+    const finish = () => {
+      if (btnEl) {
+        const span = btnEl.querySelector('span');
+        const orig = span ? span.textContent : '';
+        btnEl.classList.add('is-copied');
+        if (span) span.textContent = 'Copied!';
+        setTimeout(() => {
+          btnEl.classList.remove('is-copied');
+          if (span) span.textContent = orig || 'Copy';
+        }, 1400);
+      }
+      if (typeof window.showToast === 'function') {
+        window.showToast(`Copied: ${text}`, '📋');
+      }
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(finish).catch(() => finish());
+    } else {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (_) {}
+      finish();
+    }
+  },
+
+  setSlopeEmptyState(msg, isError = false) {
+    const setTxt = (id, txt) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    };
+    const banner = document.getElementById('slope-banner');
+    if (banner) {
+      banner.className = isError ? 'equation-preview-box error' : 'equation-preview-box';
+      banner.textContent = msg;
+    }
+    ['res-slope-m', 'res-slope-eq', 'res-slope-standard', 'res-slope-angle', 'res-slope-grade', 'res-slope-perp', 'res-slope-dist', 'res-slope-dy', 'res-slope-dx', 'res-slope-dir', 'res-slope2-fwd', 'res-slope2-bwd', 'res-slope2-delta'].forEach(id => setTxt(id, '—'));
+    setTxt('res-slope-type-note', msg);
+    const stepBox = document.getElementById('slope-step-box');
+    if (stepBox) stepBox.innerHTML = `<div class="slope-step-empty">${msg}</div>`;
+    this._slopeCopyCache = { m: '', eq: '', std: '', angle: '', grade: '', perp: '', dist: '', p2fwd: '', p2bwd: '', steps: '' };
+    this.renderSlopeGraphSvg(null);
+  },
+
+  renderSlopeGraphSvg(state) {
+    const wrap = document.getElementById('slope-graph-wrap');
+    const tooltip = document.getElementById('slope-graph-tooltip');
+    const readout = document.getElementById('slope-graph-readout');
+    if (!wrap) return;
+    if (tooltip) {
+      tooltip.classList.remove('is-visible');
+      tooltip.setAttribute('aria-hidden', 'true');
+    }
+
+    const svgW = 560;
+    const svgH = 360;
+    const pad = { top: 26, right: 26, bottom: 34, left: 42 };
+    const plotW = svgW - pad.left - pad.right;
+    const plotH = svgH - pad.top - pad.bottom;
+
+    const niceStep = (span, target = 6) => {
+      if (!isFinite(span) || span <= 0) return 1;
+      const rough = span / target;
+      const pow10 = Math.pow(10, Math.floor(Math.log10(rough)));
+      const frac = rough / pow10;
+      let nice = 1;
+      if (frac <= 1.5) nice = 1;
+      else if (frac <= 3) nice = 2;
+      else if (frac <= 7) nice = 5;
+      else nice = 10;
+      return nice * pow10;
+    };
+
+    const fmtTick = (v) => {
+      if (Math.abs(v) < 1e-10) return '0';
+      if (Math.abs(v) >= 10000 || (Math.abs(v) > 0 && Math.abs(v) < 0.001)) return v.toExponential(1);
+      return String(Number(v.toFixed(3)));
+    };
+
+    if (!state) {
+      const minX = -5, maxX = 5, minY = -5, maxY = 5;
+      const toSx = x => pad.left + ((x - minX) / (maxX - minX)) * plotW;
+      const toSy = y => pad.top + ((maxY - y) / (maxY - minY)) * plotH;
+      let grid = '';
+      for (let gx = -4; gx <= 4; gx += 2) {
+        const sx = toSx(gx);
+        grid += `<line x1="${sx}" y1="${pad.top}" x2="${sx}" y2="${pad.top + plotH}" stroke="#E2E8F0" stroke-width="1"/>`;
+      }
+      for (let gy = -4; gy <= 4; gy += 2) {
+        const sy = toSy(gy);
+        grid += `<line x1="${pad.left}" y1="${sy}" x2="${pad.left + plotW}" y2="${sy}" stroke="#E2E8F0" stroke-width="1"/>`;
+      }
+      wrap.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" role="img" aria-label="Empty Cartesian coordinate plane">
+        <rect x="0" y="0" width="${svgW}" height="${svgH}" rx="10" fill="#FFFFFF"/>
+        ${grid}
+        <line x1="${pad.left}" y1="${toSy(0)}" x2="${pad.left + plotW}" y2="${toSy(0)}" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="${toSx(0)}" y1="${pad.top}" x2="${toSx(0)}" y2="${pad.top + plotH}" stroke="#94A3B8" stroke-width="1.5"/>
+        <text x="${svgW / 2}" y="${svgH / 2 - 10}" text-anchor="middle" font-size="13" font-weight="600" fill="#64748B">Enter valid coordinates to plot line &amp; slope triangle</text>
+      </svg>`;
+      if (readout) readout.textContent = 'Enter valid inputs above to visualize the line on the coordinate plane.';
+      return;
+    }
+
+    const { x1, y1, x2, y2, x2b, y2b, isTwoPoints, isVertical, isHorizontal, isCoincident, dist, angleDeg } = state;
+
+    // Collect points to fit
+    const xs = [x1, x2];
+    const ys = [y1, y2];
+    if (!isTwoPoints && isFinite(x2b) && isFinite(y2b)) {
+      xs.push(x2b);
+      ys.push(y2b);
+    }
+
+    let rawMinX = Math.min(...xs);
+    let rawMaxX = Math.max(...xs);
+    let rawMinY = Math.min(...ys);
+    let rawMaxY = Math.max(...ys);
+
+    // Include origin (0,0) if reasonably close so axes remain prominent
+    const spanX0 = Math.max(rawMaxX - rawMinX, 1);
+    const spanY0 = Math.max(rawMaxY - rawMinY, 1);
+    if (rawMinX > 0 && rawMinX <= spanX0 * 1.4) rawMinX = 0;
+    if (rawMaxX < 0 && Math.abs(rawMaxX) <= spanX0 * 1.4) rawMaxX = 0;
+    if (rawMinY > 0 && rawMinY <= spanY0 * 1.4) rawMinY = 0;
+    if (rawMaxY < 0 && Math.abs(rawMaxY) <= spanY0 * 1.4) rawMaxY = 0;
+
+    let dxSpan = rawMaxX - rawMinX;
+    let dySpan = rawMaxY - rawMinY;
+    if (dxSpan < 1e-6) { rawMinX -= 3; rawMaxX += 3; dxSpan = 6; }
+    if (dySpan < 1e-6) { rawMinY -= 3; rawMaxY += 3; dySpan = 6; }
+
+    // Ensure extreme aspect ratios (like 1:12 wheelchair ramp) still give legible triangle height
+    if (dySpan < dxSpan * 0.34) {
+      const targetDy = dxSpan * 0.34;
+      const midY0 = (rawMinY + rawMaxY) / 2;
+      rawMinY = midY0 - targetDy / 2;
+      rawMaxY = midY0 + targetDy / 2;
+      dySpan = targetDy;
+    }
+    if (dxSpan < dySpan * 0.34) {
+      const targetDx = dySpan * 0.34;
+      const midX0 = (rawMinX + rawMaxX) / 2;
+      rawMinX = midX0 - targetDx / 2;
+      rawMaxX = midX0 + targetDx / 2;
+      dxSpan = targetDx;
+    }
+
+    const padFrac = 0.22;
+    const minX = rawMinX - dxSpan * padFrac;
+    const maxX = rawMaxX + dxSpan * padFrac;
+    const minY = rawMinY - dySpan * padFrac;
+    const maxY = rawMaxY + dySpan * padFrac;
+
+    const toSx = x => pad.left + ((x - minX) / (maxX - minX)) * plotW;
+    const toSy = y => pad.top + ((maxY - y) / (maxY - minY)) * plotH;
+
+    const stepX = niceStep(maxX - minX, 6);
+    const stepY = niceStep(maxY - minY, 5);
+
+    const hasXAxis = minY <= 0 && maxY >= 0;
+    const hasYAxis = minX <= 0 && maxX >= 0;
+    const axisY = hasXAxis ? toSy(0) : (minY > 0 ? pad.top + plotH : pad.top);
+    const axisX = hasYAxis ? toSx(0) : (minX > 0 ? pad.left : pad.left + plotW);
+
+    let gridSvg = '';
+    const firstTickX = Math.ceil(minX / stepX) * stepX;
+    for (let gx = firstTickX; gx <= maxX + stepX * 0.01; gx += stepX) {
+      const sx = toSx(gx);
+      if (sx < pad.left - 1 || sx > pad.left + plotW + 1) continue;
+      const isZero = Math.abs(gx) < stepX * 1e-6;
+      gridSvg += `<line x1="${sx.toFixed(1)}" y1="${pad.top}" x2="${sx.toFixed(1)}" y2="${pad.top + plotH}" stroke="${isZero ? '#CBD5E1' : '#EFF4FA'}" stroke-width="1"/>`;
+      if (!isZero || !hasYAxis) {
+        const lblY = Math.min(Math.max(axisY + 14, pad.top + 14), svgH - 8);
+        gridSvg += `<line x1="${sx.toFixed(1)}" y1="${(axisY - 3).toFixed(1)}" x2="${sx.toFixed(1)}" y2="${(axisY + 3).toFixed(1)}" stroke="#94A3B8" stroke-width="1.2"/>`;
+        gridSvg += `<text x="${sx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748B" style="paint-order:stroke; stroke:#ffffff; stroke-width:3px;">${fmtTick(gx)}</text>`;
+      }
+    }
+
+    const firstTickY = Math.ceil(minY / stepY) * stepY;
+    for (let gy = firstTickY; gy <= maxY + stepY * 0.01; gy += stepY) {
+      const sy = toSy(gy);
+      if (sy < pad.top - 1 || sy > pad.top + plotH + 1) continue;
+      const isZero = Math.abs(gy) < stepY * 1e-6;
+      gridSvg += `<line x1="${pad.left}" y1="${sy.toFixed(1)}" x2="${pad.left + plotW}" y2="${sy.toFixed(1)}" stroke="${isZero ? '#CBD5E1' : '#EFF4FA'}" stroke-width="1"/>`;
+      if (!isZero || !hasXAxis) {
+        const lblX = Math.max(axisX - 7, 36);
+        gridSvg += `<line x1="${(axisX - 3).toFixed(1)}" y1="${sy.toFixed(1)}" x2="${(axisX + 3).toFixed(1)}" y2="${sy.toFixed(1)}" stroke="#94A3B8" stroke-width="1.2"/>`;
+        gridSvg += `<text x="${lblX.toFixed(1)}" y="${(sy + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="600" fill="#64748B" style="paint-order:stroke; stroke:#ffffff; stroke-width:3px;">${fmtTick(gy)}</text>`;
+      }
+    }
+
+    // Axes lines + labels
+    let axesSvg = '';
+    if (hasXAxis) {
+      axesSvg += `<line x1="${pad.left}" y1="${axisY.toFixed(1)}" x2="${pad.left + plotW}" y2="${axisY.toFixed(1)}" stroke="#64748B" stroke-width="1.5"/>`;
+      axesSvg += `<text x="${pad.left + plotW - 4}" y="${Math.max(axisY - 7, pad.top + 11).toFixed(1)}" text-anchor="end" font-size="11" font-weight="800" fill="#475569">x</text>`;
+    }
+    if (hasYAxis) {
+      axesSvg += `<line x1="${axisX.toFixed(1)}" y1="${pad.top}" x2="${axisX.toFixed(1)}" y2="${pad.top + plotH}" stroke="#64748B" stroke-width="1.5"/>`;
+      axesSvg += `<text x="${Math.min(axisX + 9, pad.left + plotW - 10).toFixed(1)}" y="${pad.top + 12}" text-anchor="start" font-size="11" font-weight="800" fill="#475569">y</text>`;
+    }
+
+    const sx1 = toSx(x1);
+    const sy1 = toSy(y1);
+    const sx2 = toSx(x2);
+    const sy2 = toSy(y2);
+    const smx = (sx1 + sx2) / 2;
+    const smy = (sy1 + sy2) / 2;
+
+    // Extended line through P1 & P2 clipped to plot box
+    let extLineSvg = '';
+    if (!isCoincident) {
+      if (isVertical) {
+        extLineSvg = `<line x1="${sx1.toFixed(1)}" y1="${pad.top}" x2="${sx1.toFixed(1)}" y2="${pad.top + plotH}" stroke="#93C5FD" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+      } else {
+        const mReal = (y2 - y1) / (x2 - x1);
+        const yAtMinX = y1 + mReal * (minX - x1);
+        const yAtMaxX = y1 + mReal * (maxX - x1);
+        extLineSvg = `<line x1="${pad.left}" y1="${toSy(yAtMinX).toFixed(1)}" x2="${pad.left + plotW}" y2="${toSy(yAtMaxX).toFixed(1)}" stroke="#93C5FD" stroke-width="1.6" stroke-dasharray="4 4" clip-path="url(#slope-plot-clip)"/>`;
+      }
+    }
+
+    // Right triangle legs (Run & Rise) + Angle arc theta
+    let triSvg = '';
+    if (!isCoincident && !isVertical && !isHorizontal) {
+      const cornerX = sx2;
+      const cornerY = sy1;
+      const runDir = sx2 >= sx1 ? 1 : -1;
+      const riseDir = sy2 <= sy1 ? -1 : 1; // screen Y decreases upward
+
+      triSvg += `<line x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${cornerX.toFixed(1)}" y2="${cornerY.toFixed(1)}" stroke="#0284C7" stroke-width="2" stroke-dasharray="5 4"/>`;
+      triSvg += `<line x1="${cornerX.toFixed(1)}" y1="${cornerY.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 4"/>`;
+
+      // Right angle square marker
+      const sq = 9;
+      if (Math.abs(sx2 - sx1) > 18 && Math.abs(sy2 - sy1) > 18) {
+        const sqX = cornerX - runDir * sq;
+        const sqY = cornerY + riseDir * sq;
+        triSvg += `<path d="M ${sqX.toFixed(1)} ${cornerY.toFixed(1)} L ${sqX.toFixed(1)} ${sqY.toFixed(1)} L ${cornerX.toFixed(1)} ${sqY.toFixed(1)}" fill="none" stroke="#64748B" stroke-width="1.3"/>`;
+      }
+
+      // Run & Rise labels
+      const runLblY = sy2 < sy1 ? cornerY + 15 : cornerY - 7;
+      const runLblX = (sx1 + cornerX) / 2;
+      triSvg += `<text x="${runLblX.toFixed(1)}" y="${Math.min(Math.max(runLblY, pad.top + 14), pad.top + plotH - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#0369A1" style="paint-order:stroke; stroke:#ffffff; stroke-width:4px;">Run Δx = ${this.fmtSlopeNum(x2 - x1, 3)}</text>`;
+
+      const riseSide = sx2 >= sx1 ? 1 : -1;
+      const riseLblX = Math.min(Math.max(cornerX + riseSide * 8, pad.left + 8), pad.left + plotW - 8);
+      const riseAnchor = riseSide > 0 ? 'start' : 'end';
+      const riseLblY = (cornerY + sy2) / 2 + 4;
+      triSvg += `<text x="${riseLblX.toFixed(1)}" y="${riseLblY.toFixed(1)}" text-anchor="${riseAnchor}" font-size="11" font-weight="700" fill="#1D4ED8" style="paint-order:stroke; stroke:#ffffff; stroke-width:4px;">Rise Δy = ${this.fmtSlopeNum(y2 - y1, 3)}</text>`;
+
+      // Angle arc theta at P1
+      const segPx = Math.hypot(sx2 - sx1, sy2 - sy1);
+      if (segPx > 26) {
+        const rArc = Math.min(32, segPx * 0.34);
+        const startAng = sx2 >= sx1 ? 0 : Math.PI;
+        const endAng = Math.atan2(sy2 - sy1, sx2 - sx1);
+        let dAng = endAng - startAng;
+        while (dAng > Math.PI) dAng -= 2 * Math.PI;
+        while (dAng < -Math.PI) dAng += 2 * Math.PI;
+
+        const ax1 = sx1 + rArc * Math.cos(startAng);
+        const ay1 = sy1 + rArc * Math.sin(startAng);
+        const ax2 = sx1 + rArc * Math.cos(endAng);
+        const ay2 = sy1 + rArc * Math.sin(endAng);
+        const sweep = dAng >= 0 ? 1 : 0;
+        triSvg += `<path d="M ${ax1.toFixed(1)} ${ay1.toFixed(1)} A ${rArc.toFixed(1)} ${rArc.toFixed(1)} 0 0 ${sweep} ${ax2.toFixed(1)} ${ay2.toFixed(1)}" fill="none" stroke="#D97706" stroke-width="2"/>`;
+        const midAng = startAng + dAng * 0.52;
+        const tx = sx1 + (rArc + 13) * Math.cos(midAng);
+        const ty = sy1 + (rArc + 13) * Math.sin(midAng) + 3.5;
+        triSvg += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309" style="paint-order:stroke; stroke:#ffffff; stroke-width:3.5px;">θ=${Math.abs(angleDeg).toFixed(1)}°</text>`;
+      }
+    }
+
+    // Backward segment in Tab 2
+    let bwdSegSvg = '';
+    let bwdPtSvg = '';
+    if (!isTwoPoints && !isCoincident && isFinite(x2b) && isFinite(y2b)) {
+      const sx2b = toSx(x2b);
+      const sy2b = toSy(y2b);
+      bwdSegSvg = `<line x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${sx2b.toFixed(1)}" y2="${sy2b.toFixed(1)}" stroke="#6366F1" stroke-width="2.4" stroke-dasharray="6 3"/>`;
+      bwdPtSvg = `
+        <g class="slope-graph-pt" tabindex="0"
+           data-pt-title="Backward Point 2 (−d)"
+           data-pt-coords="(${this.fmtSlopeNum(x2b, 4)}, ${this.fmtSlopeNum(y2b, 4)})"
+           data-pt-sub="Distance −${this.fmtSlopeNum(dist, 3)} from P₁"
+           data-px="${sx2b.toFixed(1)}" data-py="${sy2b.toFixed(1)}">
+          <circle cx="${sx2b.toFixed(1)}" cy="${sy2b.toFixed(1)}" r="15" fill="transparent"/>
+          <circle cx="${sx2b.toFixed(1)}" cy="${sy2b.toFixed(1)}" r="6" fill="#6366F1" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="${sx2b.toFixed(1)}" y="${(sy2b - 11).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4338CA" style="paint-order:stroke; stroke:#ffffff; stroke-width:3.5px;">P₂′ (−d)</text>
+        </g>`;
+    }
+
+    // Primary line segment d
+    const mainSegSvg = !isCoincident
+      ? `<line x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>`
+      : '';
+
+    const p1Label = `P₁(${this.fmtSlopeNum(x1, 2)}, ${this.fmtSlopeNum(y1, 2)})`;
+    const p2Label = `P₂(${this.fmtSlopeNum(x2, 2)}, ${this.fmtSlopeNum(y2, 2)})`;
+    const p1OffY = sy1 <= sy2 ? -11 : 18;
+    const p2OffY = sy2 < sy1 ? -11 : 18;
+
+    const midPtSvg = !isCoincident ? `
+      <g class="slope-graph-pt" tabindex="0"
+         data-pt-title="Midpoint M"
+         data-pt-coords="(${this.fmtSlopeNum((x1 + x2) / 2, 4)}, ${this.fmtSlopeNum((y1 + y2) / 2, 4)})"
+         data-pt-sub="Segment length d = ${this.fmtSlopeNum(dist, 4)}"
+         data-px="${smx.toFixed(1)}" data-py="${smy.toFixed(1)}">
+        <circle cx="${smx.toFixed(1)}" cy="${smy.toFixed(1)}" r="14" fill="transparent"/>
+        <circle cx="${smx.toFixed(1)}" cy="${smy.toFixed(1)}" r="4.5" fill="#10B981" stroke="#FFFFFF" stroke-width="1.8"/>
+      </g>` : '';
+
+    const p2PtSvg = !isCoincident ? `
+      <g class="slope-graph-pt" tabindex="0"
+         data-pt-title="${isTwoPoints ? 'Point 2 (x₂, y₂)' : 'Forward Point 2 (+d)'}"
+         data-pt-coords="(${this.fmtSlopeNum(x2, 4)}, ${this.fmtSlopeNum(y2, 4)})"
+         data-pt-sub="d = ${this.fmtSlopeNum(dist, 4)} from P₁"
+         data-px="${sx2.toFixed(1)}" data-py="${sy2.toFixed(1)}">
+        <circle cx="${sx2.toFixed(1)}" cy="${sy2.toFixed(1)}" r="16" fill="transparent"/>
+        <circle cx="${sx2.toFixed(1)}" cy="${sy2.toFixed(1)}" r="6.5" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="2.2"/>
+        <text x="${Math.min(Math.max(sx2, pad.left + 32), pad.left + plotW - 32).toFixed(1)}" y="${Math.min(Math.max(sy2 + p2OffY, pad.top + 13), pad.top + plotH - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#0369A1" style="paint-order:stroke; stroke:#ffffff; stroke-width:4px;">${p2Label}</text>
+      </g>` : '';
+
+    const p1PtSvg = `
+      <g class="slope-graph-pt" tabindex="0"
+         data-pt-title="Point 1 (x₁, y₁)"
+         data-pt-coords="(${this.fmtSlopeNum(x1, 4)}, ${this.fmtSlopeNum(y1, 4)})"
+         data-pt-sub="${isCoincident ? 'Coincident point' : 'Starting coordinate'}"
+         data-px="${sx1.toFixed(1)}" data-py="${sy1.toFixed(1)}">
+        <circle cx="${sx1.toFixed(1)}" cy="${sy1.toFixed(1)}" r="16" fill="transparent"/>
+        <circle cx="${sx1.toFixed(1)}" cy="${sy1.toFixed(1)}" r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.2"/>
+        <text x="${Math.min(Math.max(sx1, pad.left + 32), pad.left + plotW - 32).toFixed(1)}" y="${Math.min(Math.max(sy1 + p1OffY, pad.top + 13), pad.top + plotH - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#1E3A8A" style="paint-order:stroke; stroke:#ffffff; stroke-width:4px;">${p1Label}</text>
+      </g>`;
+
+    wrap.innerHTML = `
+      <svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" role="img" aria-label="Interactive coordinate plane plotting P1 and P2 with rise and run triangle">
+        <defs>
+          <clipPath id="slope-plot-clip">
+            <rect x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}"/>
+          </clipPath>
+        </defs>
+        <rect x="0" y="0" width="${svgW}" height="${svgH}" rx="10" fill="#FFFFFF"/>
+        ${gridSvg}
+        ${axesSvg}
+        ${extLineSvg}
+        ${triSvg}
+        ${bwdSegSvg}
+        ${mainSegSvg}
+        ${bwdPtSvg}
+        ${midPtSvg}
+        ${p2PtSvg}
+        ${p1PtSvg}
+      </svg>`;
+
+    if (readout) {
+      readout.textContent = isCoincident
+        ? `Single point at (${this.fmtSlopeNum(x1, 3)}, ${this.fmtSlopeNum(y1, 3)}).`
+        : `Plotted P₁(${this.fmtSlopeNum(x1, 3)}, ${this.fmtSlopeNum(y1, 3)}) and P₂(${this.fmtSlopeNum(x2, 3)}, ${this.fmtSlopeNum(y2, 3)}) • Hover or tap any point to inspect.`;
+    }
+  },
+
+  bindSlopeGraphInteractions() {
+    const wrap = document.getElementById('slope-graph-wrap');
+    if (!wrap || wrap.dataset.slopeBound === 'true') return;
+    wrap.dataset.slopeBound = 'true';
+
+    const showTip = (ptEl) => {
+      const tooltip = document.getElementById('slope-graph-tooltip');
+      const readout = document.getElementById('slope-graph-readout');
+      if (!ptEl || !tooltip) return;
+      const title = ptEl.getAttribute('data-pt-title') || '';
+      const coords = ptEl.getAttribute('data-pt-coords') || '';
+      const sub = ptEl.getAttribute('data-pt-sub') || '';
+      const px = parseFloat(ptEl.getAttribute('data-px'));
+      const py = parseFloat(ptEl.getAttribute('data-py'));
+      if (!isFinite(px) || !isFinite(py)) return;
+
+      tooltip.innerHTML = `<div class="slope-tip-title">${title}</div><div class="slope-tip-coords">${coords}</div><div class="slope-tip-sub">${sub}</div>`;
+      const leftPct = Math.min(Math.max((px / 560) * 100, 14), 86);
+      const topPct = (py / 360) * 100;
+      const placeBelow = topPct < 24;
+      tooltip.style.left = `${leftPct}%`;
+      tooltip.style.top = `${placeBelow ? topPct + 7 : topPct - 4}%`;
+      tooltip.classList.toggle('is-below', placeBelow);
+      tooltip.classList.add('is-visible');
+      tooltip.setAttribute('aria-hidden', 'false');
+      if (readout) readout.textContent = `${title}: ${coords} — ${sub}`;
+    };
+
+    const hideTip = () => {
+      const tooltip = document.getElementById('slope-graph-tooltip');
+      if (tooltip) {
+        tooltip.classList.remove('is-visible');
+        tooltip.setAttribute('aria-hidden', 'true');
+      }
+    };
+
+    wrap.addEventListener('mouseover', (e) => {
+      const pt = e.target.closest('.slope-graph-pt');
+      if (pt) showTip(pt);
+    });
+    wrap.addEventListener('mouseout', (e) => {
+      const pt = e.target.closest('.slope-graph-pt');
+      if (pt && !pt.contains(e.relatedTarget)) hideTip();
+    });
+    wrap.addEventListener('focusin', (e) => {
+      const pt = e.target.closest('.slope-graph-pt');
+      if (pt) showTip(pt);
+    });
+    wrap.addEventListener('focusout', () => hideTip());
+    wrap.addEventListener('click', (e) => {
+      const pt = e.target.closest('.slope-graph-pt');
+      if (pt) showTip(pt);
+      else hideTip();
+    });
+  },
+
   calcSlope() {
-    const x1 = parseFloat(document.getElementById('slope-x1')?.value);
-    const y1 = parseFloat(document.getElementById('slope-y1')?.value);
-    const x2 = parseFloat(document.getElementById('slope-x2')?.value);
-    const y2 = parseFloat(document.getElementById('slope-y2')?.value);
+    this.bindSlopeGraphInteractions();
+    const isTwoPoints = this._slopeMode !== 'point-dist';
+    let x1, y1, x2, y2, x2b = NaN, y2b = NaN, dx, dy, dist;
+    let givenSlope = NaN;
+    let givenAngle = NaN;
+
+    if (isTwoPoints) {
+      x1 = parseFloat(document.getElementById('slope-x1')?.value);
+      y1 = parseFloat(document.getElementById('slope-y1')?.value);
+      x2 = parseFloat(document.getElementById('slope-x2')?.value);
+      y2 = parseFloat(document.getElementById('slope-y2')?.value);
+
+      if (isNaN(x1) || isNaN(y1) || isNaN(x2) || isNaN(y2)) {
+        this.setSlopeEmptyState('Enter valid numeric coordinates for Point 1 and Point 2.', false);
+        return;
+      }
+      dx = x2 - x1;
+      dy = y2 - y1;
+      dist = Math.hypot(dx, dy);
+    } else {
+      x1 = parseFloat(document.getElementById('slope2-x1')?.value);
+      y1 = parseFloat(document.getElementById('slope2-y1')?.value);
+      dist = parseFloat(document.getElementById('slope2-d')?.value);
+
+      if (isNaN(x1) || isNaN(y1) || isNaN(dist)) {
+        this.setSlopeEmptyState('Enter Point 1 (x₁, y₁), Distance (d), and Slope or Angle.', false);
+        return;
+      }
+      if (dist < 0) {
+        this.setSlopeEmptyState('Distance (d) must be 0 or greater. Both +d and −d directions are computed automatically.', true);
+        return;
+      }
+
+      if (this._slope2InputType === 'angle') {
+        givenAngle = parseFloat(document.getElementById('slope2-theta')?.value);
+        if (isNaN(givenAngle)) {
+          this.setSlopeEmptyState('Enter a valid Angle of Incline (θ in degrees).', false);
+          return;
+        }
+        const rad = (givenAngle * Math.PI) / 180;
+        dx = dist * Math.cos(rad);
+        dy = dist * Math.sin(rad);
+        if (Math.abs(dx) < 1e-12) dx = 0;
+        if (Math.abs(dy) < 1e-12) dy = 0;
+      } else {
+        givenSlope = parseFloat(document.getElementById('slope2-m')?.value);
+        if (isNaN(givenSlope)) {
+          this.setSlopeEmptyState('Enter a valid Slope (m).', false);
+          return;
+        }
+        dx = dist / Math.sqrt(1 + givenSlope * givenSlope);
+        dy = givenSlope * dx;
+        if (Math.abs(dx) < 1e-12) dx = 0;
+        if (Math.abs(dy) < 1e-12) dy = 0;
+      }
+
+      x2 = x1 + dx;
+      y2 = y1 + dy;
+      x2b = x1 - dx;
+      y2b = y1 - dy;
+
+      const elFwd = document.getElementById('res-slope2-fwd');
+      const elBwd = document.getElementById('res-slope2-bwd');
+      const elDel = document.getElementById('res-slope2-delta');
+      const fwdStr = `(${this.fmtSlopeNum(x2, 4)}, ${this.fmtSlopeNum(y2, 4)})`;
+      const bwdStr = `(${this.fmtSlopeNum(x2b, 4)}, ${this.fmtSlopeNum(y2b, 4)})`;
+      if (elFwd) elFwd.textContent = fwdStr;
+      if (elBwd) elBwd.textContent = bwdStr;
+      if (elDel) elDel.textContent = `Δx = ${this.fmtSlopeNum(dx, 4)}, Δy = ${this.fmtSlopeNum(dy, 4)}`;
+      this._slopeCopyCache.p2fwd = fwdStr;
+      this._slopeCopyCache.p2bwd = bwdStr;
+    }
 
     const banner = document.getElementById('slope-banner');
     const stepBox = document.getElementById('slope-step-box');
     const elSlope = document.getElementById('res-slope-m');
+    const elTypeNote = document.getElementById('res-slope-type-note');
     const elEq = document.getElementById('res-slope-eq');
     const elStd = document.getElementById('res-slope-standard');
     const elAngle = document.getElementById('res-slope-angle');
     const elGrade = document.getElementById('res-slope-grade');
     const elPerp = document.getElementById('res-slope-perp');
     const elDist = document.getElementById('res-slope-dist');
+    const elDy = document.getElementById('res-slope-dy');
+    const elDx = document.getElementById('res-slope-dx');
+    const elDir = document.getElementById('res-slope-dir');
 
-    if (isNaN(x1) || isNaN(y1) || isNaN(x2) || isNaN(y2)) {
-      if (banner) {
-        banner.className = 'equation-preview-box error';
-        banner.textContent = '⚠️ Please enter valid numeric coordinates for both points.';
-      }
-      return;
-    }
-
-    const dx = x2 - x1;
-    const dy = y2 - y1;
-    const dist = Math.sqrt(dx * dx + dy * dy);
     const midX = (x1 + x2) / 2;
     const midY = (y1 + y2) / 2;
+    if (elDy) elDy.textContent = this.fmtSlopeNum(dy, 4);
+    if (elDx) elDx.textContent = this.fmtSlopeNum(dx, 4);
 
-    // Coincident points
+    // Coincident points (d = 0)
     if (Math.abs(dx) < 1e-9 && Math.abs(dy) < 1e-9) {
+      if (elDir) elDir.textContent = 'Single Point';
       if (banner) {
         banner.className = 'equation-preview-box error';
-        banner.textContent = `⚠️ Coincident Points: (${x1}, ${y1}) and (${x2}, ${y2}) are the identical point. Infinite lines pass through a single point.`;
+        banner.textContent = `Coincident Points: (${this.fmtSlopeNum(x1, 4)}, ${this.fmtSlopeNum(y1, 4)}) — infinite lines pass through a single point.`;
       }
       if (elSlope) elSlope.textContent = 'Undefined (Single Point)';
-      if (elEq) elEq.textContent = `Point (${x1}, ${y1})`;
+      if (elTypeNote) elTypeNote.textContent = 'Distance between points is 0. Enter two distinct points (or d > 0) to define a unique line.';
+      if (elEq) elEq.textContent = `Point (${this.fmtSlopeNum(x1, 4)}, ${this.fmtSlopeNum(y1, 4)})`;
       if (elStd) elStd.textContent = '—';
       if (elAngle) elAngle.textContent = '—';
       if (elGrade) elGrade.textContent = '—';
       if (elPerp) elPerp.textContent = '—';
-      if (elDist) elDist.textContent = 'd = 0.0000';
-      if (stepBox) stepBox.textContent = 'Distance between points is zero. Please specify two distinct coordinates.';
+      if (elDist) elDist.textContent = 'd = 0';
+      if (stepBox) {
+        stepBox.innerHTML = `<div class="slope-step-list"><div class="slope-step-row"><span class="slope-step-badge">Note</span><div>Both coordinates are identical at <code>(${this.fmtSlopeNum(x1, 4)}, ${this.fmtSlopeNum(y1, 4)})</code>, so <code>Δx = 0</code> and <code>Δy = 0</code>. At least two distinct points are needed to determine a unique slope.</div></div></div>`;
+      }
+      this._slopeCopyCache = { ...this._slopeCopyCache, m: 'Undefined', eq: '', std: '', angle: '', grade: '', perp: '', dist: 'd = 0', steps: 'Coincident points — distance is 0.' };
+      this.renderSlopeGraphSvg({ x1, y1, x2, y2, x2b, y2b, isTwoPoints, isVertical: false, isHorizontal: false, isCoincident: true, dist: 0, angleDeg: 0 });
       return;
     }
 
-    // Vertical line
+    // Vertical line (dx = 0)
     if (Math.abs(dx) < 1e-9) {
+      const vertEq = `x = ${this.fmtSlopeNum(x1, 4)}`;
+      const distStr = `d = ${this.fmtSlopeNum(Math.abs(dy), 4)} | M(${this.fmtSlopeNum(midX, 3)}, ${this.fmtSlopeNum(midY, 3)})`;
+      if (elDir) elDir.textContent = 'Vertical (↕)';
       if (banner) {
         banner.className = 'equation-preview-box';
-        banner.innerHTML = `Vertical Line through x = ${x1} &nbsp;|&nbsp; Δx = 0, Δy = ${dy.toFixed(2)}`;
+        banner.innerHTML = `Vertical Line: <strong>${vertEq}</strong> &nbsp;|&nbsp; &Delta;x = 0, &Delta;y = ${this.fmtSlopeNum(dy, 4)}`;
       }
-      if (elSlope) elSlope.textContent = 'Undefined (Vertical, ∞)';
-      if (elEq) elEq.textContent = `x = ${x1}`;
-      if (elStd) elStd.textContent = `x = ${x1}`;
+      if (elSlope) elSlope.textContent = 'Undefined (Vertical Line)';
+      if (elTypeNote) elTypeNote.textContent = `Vertical line at ${vertEq} — run Δx is 0, and division by zero (Δy / 0) is undefined.`;
+      if (elEq) elEq.textContent = vertEq;
+      if (elStd) elStd.textContent = vertEq;
       if (elAngle) elAngle.textContent = '90.00° (π/2 rad)';
-      if (elGrade) elGrade.textContent = 'Undefined (Vertical)';
-      if (elPerp) elPerp.textContent = '0.0000 (Horizontal Line y = c)';
-      if (elDist) elDist.textContent = `d = ${Math.abs(dy).toFixed(4)} | M(${midX.toFixed(2)}, ${midY.toFixed(2)})`;
-      if (stepBox) stepBox.innerHTML = `Vertical line at x = ${x1}. Division by zero Δy/0 yields undefined slope. Perpendicular line is horizontal with slope 0.`;
+      if (elGrade) elGrade.textContent = 'Undefined (∞)';
+      if (elPerp) elPerp.textContent = '0 (Horizontal Line)';
+      if (elDist) elDist.textContent = distStr;
+
+      const stepsHtml = `
+        <div class="slope-step-list">
+          <div class="slope-step-row"><span class="slope-step-badge">Step 1</span><div><strong>Identify Coordinates:</strong> P₁ = <code>(${this.fmtSlopeNum(x1, 4)}, ${this.fmtSlopeNum(y1, 4)})</code> and P₂ = <code>(${this.fmtSlopeNum(x2, 4)}, ${this.fmtSlopeNum(y2, 4)})</code>.</div></div>
+          <div class="slope-step-row"><span class="slope-step-badge">Step 2</span><div><strong>Compute Rise &amp; Run:</strong> Rise <code>Δy = ${this.fmtSlopeNum(y2, 4)} − ${this.fmtSlopeNum(y1, 4)} = ${this.fmtSlopeNum(dy, 4)}</code>, Run <code>Δx = ${this.fmtSlopeNum(x2, 4)} − ${this.fmtSlopeNum(x1, 4)} = 0</code>.</div></div>
+          <div class="slope-step-row"><span class="slope-step-badge">Step 3</span><div><strong>Evaluate Slope:</strong> <code>m = Δy / Δx = ${this.fmtSlopeNum(dy, 4)} / 0</code> &rarr; <strong>Undefined (Vertical Line)</strong> because division by zero is undefined.</div></div>
+          <div class="slope-step-row"><span class="slope-step-badge">Step 4</span><div><strong>Line Equation &amp; Perpendicular:</strong> Every point shares <code>x = ${this.fmtSlopeNum(x1, 4)}</code>. Any perpendicular line is horizontal with slope <code>m⊥ = 0</code>.</div></div>
+        </div>`;
+      if (stepBox) stepBox.innerHTML = stepsHtml;
+      this._slopeCopyCache = {
+        ...this._slopeCopyCache,
+        m: 'Undefined (Vertical Line)',
+        eq: vertEq,
+        std: vertEq,
+        angle: '90.00°',
+        grade: 'Undefined',
+        perp: '0',
+        dist: distStr,
+        steps: `Vertical Line ${vertEq}: Δx = 0, Δy = ${this.fmtSlopeNum(dy, 4)}. Slope is undefined (division by zero).`
+      };
+      this.renderSlopeGraphSvg({ x1, y1, x2, y2, x2b, y2b, isTwoPoints, isVertical: true, isHorizontal: false, isCoincident: false, dist, angleDeg: 90 });
       return;
     }
 
-    // Horizontal line
+    // Horizontal line (dy = 0)
     if (Math.abs(dy) < 1e-9) {
+      const horizEq = `y = ${this.fmtSlopeNum(y1, 4)}`;
+      const distStr = `d = ${this.fmtSlopeNum(Math.abs(dx), 4)} | M(${this.fmtSlopeNum(midX, 3)}, ${this.fmtSlopeNum(midY, 3)})`;
+      if (elDir) elDir.textContent = 'Horizontal (↔)';
       if (banner) {
         banner.className = 'equation-preview-box';
-        banner.innerHTML = `Horizontal Line y = ${y1} &nbsp;|&nbsp; Slope m = 0.0000`;
+        banner.innerHTML = `Horizontal Line: <strong>${horizEq}</strong> &nbsp;|&nbsp; Slope m = <strong>0</strong>`;
       }
-      if (elSlope) elSlope.textContent = '0.0000 (Horizontal)';
-      if (elEq) elEq.textContent = `y = ${y1}`;
-      if (elStd) elStd.textContent = `y = ${y1}`;
+      if (elSlope) elSlope.textContent = '0 (Horizontal Line)';
+      if (elTypeNote) elTypeNote.textContent = `Horizontal line at ${horizEq} — rise Δy is 0, so slope m = 0 / Δx = 0.`;
+      if (elEq) elEq.textContent = horizEq;
+      if (elStd) elStd.textContent = horizEq;
       if (elAngle) elAngle.textContent = '0.00° (0 rad)';
       if (elGrade) elGrade.textContent = '0.00%';
-      if (elPerp) elPerp.textContent = 'Undefined (Vertical Line x = c)';
-      if (elDist) elDist.textContent = `d = ${Math.abs(dx).toFixed(4)} | M(${midX.toFixed(2)}, ${midY.toFixed(2)})`;
-      if (stepBox) stepBox.innerHTML = `Horizontal line at y = ${y1}. Rise Δy is zero, slope m = 0. Perpendicular line is vertical.`;
+      if (elPerp) elPerp.textContent = 'Undefined (Vertical Line)';
+      if (elDist) elDist.textContent = distStr;
+
+      const stepsHtml = `
+        <div class="slope-step-list">
+          <div class="slope-step-row"><span class="slope-step-badge">Step 1</span><div><strong>Identify Coordinates:</strong> P₁ = <code>(${this.fmtSlopeNum(x1, 4)}, ${this.fmtSlopeNum(y1, 4)})</code> and P₂ = <code>(${this.fmtSlopeNum(x2, 4)}, ${this.fmtSlopeNum(y2, 4)})</code>.</div></div>
+          <div class="slope-step-row"><span class="slope-step-badge">Step 2</span><div><strong>Compute Rise &amp; Run:</strong> Rise <code>Δy = ${this.fmtSlopeNum(y2, 4)} − ${this.fmtSlopeNum(y1, 4)} = 0</code>, Run <code>Δx = ${this.fmtSlopeNum(x2, 4)} − ${this.fmtSlopeNum(x1, 4)} = ${this.fmtSlopeNum(dx, 4)}</code>.</div></div>
+          <div class="slope-step-row"><span class="slope-step-badge">Step 3</span><div><strong>Evaluate Slope:</strong> <code>m = 0 / ${this.fmtSlopeNum(dx, 4)} = 0</code> (Horizontal Line).</div></div>
+          <div class="slope-step-row"><span class="slope-step-badge">Step 4</span><div><strong>Line Equation &amp; Perpendicular:</strong> Since <code>m = 0</code> and <code>b = ${this.fmtSlopeNum(y1, 4)}</code>, the equation is <code>${horizEq}</code>. Any perpendicular line is vertical (undefined slope).</div></div>
+        </div>`;
+      if (stepBox) stepBox.innerHTML = stepsHtml;
+      this._slopeCopyCache = {
+        ...this._slopeCopyCache,
+        m: '0 (Horizontal Line)',
+        eq: horizEq,
+        std: horizEq,
+        angle: '0.00°',
+        grade: '0.00%',
+        perp: 'Undefined (Vertical Line)',
+        dist: distStr,
+        steps: `Horizontal Line ${horizEq}: Δy = 0, Δx = ${this.fmtSlopeNum(dx, 4)}. Slope m = 0.`
+      };
+      this.renderSlopeGraphSvg({ x1, y1, x2, y2, x2b, y2b, isTwoPoints, isVertical: false, isHorizontal: true, isCoincident: false, dist, angleDeg: 0 });
       return;
     }
 
-    // General line
+    // General oblique line
     const m = dy / dx;
     const b = y1 - m * x1;
-    const angleDeg = Math.atan(m) * (180 / Math.PI);
+    const angleRad = Math.atan(m);
+    const angleDeg = angleRad * (180 / Math.PI);
     const gradePct = m * 100;
     const perpSlope = -1 / m;
 
-    // Helper for GCD to format exact fraction and standard form
-    const getGcd = (u, v) => {
-      u = Math.abs(Math.round(u));
-      v = Math.abs(Math.round(v));
-      while (v) { const t = v; v = u % v; u = t; }
-      return u || 1;
-    };
-    const fNum = Math.round(dy * 1000);
-    const fDen = Math.round(dx * 1000);
-    const fGcd = getGcd(fNum, fDen);
-    const simpNum = Math.round(fNum / fGcd);
-    const simpDen = Math.round(fDen / fGcd);
-    const fractionStr = Math.abs(simpDen) === 1 ? `${simpNum}` : `${simpNum}/${simpDen}`;
+    const fracStr = this.toSimplifiedSlopeFraction(dy, dx);
+    const perpFracStr = this.toSimplifiedSlopeFraction(-dx, dy);
+    const mDisplay = fracStr ? `${this.fmtSlopeNum(m, 4)} (${fracStr})` : `${this.fmtSlopeNum(m, 4)}`;
+    const perpDisplay = perpFracStr ? `${this.fmtSlopeNum(perpSlope, 4)} (${perpFracStr})` : `${this.fmtSlopeNum(perpSlope, 4)}`;
 
-    const bSign = b >= 0 ? `+ ${b.toFixed(4)}` : `- ${Math.abs(b).toFixed(4)}`;
-    const eq = `y = ${m.toFixed(4)}x ${Math.abs(b) > 1e-5 ? bSign : ''}`;
+    const eq = this.formatSlopeInterceptEq(m, b);
+    const stdForm = this.formatStandardLineEq(x1, y1, dx, dy);
+    const distStr = `d = ${this.fmtSlopeNum(dist, 4)} | M(${this.fmtSlopeNum(midX, 3)}, ${this.fmtSlopeNum(midY, 3)})`;
 
-    // Standard Form Ax + By = C
-    let A = Math.round(m * 1000);
-    let B = -1000;
-    let C = -Math.round(b * 1000);
-    const gStd = getGcd(getGcd(A, B), C);
-    A = Math.round(A / gStd);
-    B = Math.round(B / gStd);
-    C = Math.round(C / gStd);
-    if (A < 0 || (A === 0 && B < 0)) { A = -A; B = -B; C = -C; }
-    const stdBSign = B >= 0 ? `+ ${B === 1 ? '' : B}` : `- ${Math.abs(B) === 1 ? '' : Math.abs(B)}`;
-    const stdForm = `${A === 1 ? '' : (A === 0 ? '' : A)}x ${stdBSign}y = ${C}`;
-
+    if (elDir) elDir.textContent = m > 0 ? 'Positive (↗)' : 'Negative (↘)';
     if (banner) {
       banner.className = 'equation-preview-box';
-      banner.innerHTML = `m = (y₂ - y₁) / (x₂ - x₁) = (${y2} - ${y1}) / (${x2} - ${x1}) = <strong>${m.toFixed(4)}</strong>`;
+      banner.innerHTML = `m = (${this.fmtSlopeNum(y2, 3)} &minus; ${this.fmtSlopeNum(y1, 3)}) / (${this.fmtSlopeNum(x2, 3)} &minus; ${this.fmtSlopeNum(x1, 3)}) = <strong>${this.fmtSlopeNum(m, 4)}</strong> &nbsp;|&nbsp; ${eq}`;
     }
-    if (elSlope) elSlope.textContent = `${m.toFixed(4)} (${fractionStr})`;
+    if (elSlope) elSlope.textContent = mDisplay;
+    if (elTypeNote) {
+      elTypeNote.textContent = m > 0
+        ? 'Positive slope — line rises upward from left to right'
+        : 'Negative slope — line falls downward from left to right';
+    }
     if (elEq) elEq.textContent = eq;
     if (elStd) elStd.textContent = stdForm;
-    if (elAngle) elAngle.textContent = `${angleDeg.toFixed(2)}°`;
+    if (elAngle) elAngle.textContent = `${angleDeg.toFixed(2)}° (${angleRad.toFixed(4)} rad)`;
     if (elGrade) elGrade.textContent = `${gradePct.toFixed(2)}%`;
-    if (elPerp) elPerp.textContent = perpSlope.toFixed(4);
-    if (elDist) elDist.textContent = `d = ${dist.toFixed(4)} | M(${midX.toFixed(2)}, ${midY.toFixed(2)})`;
-    if (stepBox) {
-      stepBox.innerHTML = `<strong>Step-by-step:</strong> Rise Δy = ${dy.toFixed(2)}, Run Δx = ${dx.toFixed(2)}. Slope m = ${fractionStr} = ${m.toFixed(4)}. Y-intercept b = ${b.toFixed(4)}.`;
+    if (elPerp) elPerp.textContent = perpDisplay;
+    if (elDist) elDist.textContent = distStr;
+
+    const p1Txt = `(${this.fmtSlopeNum(x1, 4)}, ${this.fmtSlopeNum(y1, 4)})`;
+    const p2Txt = `(${this.fmtSlopeNum(x2, 4)}, ${this.fmtSlopeNum(y2, 4)})`;
+    const dxTxt = this.fmtSlopeNum(dx, 4);
+    const dyTxt = this.fmtSlopeNum(dy, 4);
+    const mTxt = this.fmtSlopeNum(m, 4);
+    const bTxt = this.fmtSlopeNum(b, 4);
+
+    let step1Html = '';
+    if (isTwoPoints) {
+      step1Html = `
+        <div class="slope-step-row"><span class="slope-step-badge">Step 1</span><div><strong>Find Rise (&Delta;y) &amp; Run (&Delta;x):</strong> From <code>P₁${p1Txt}</code> to <code>P₂${p2Txt}</code>:<br><code>&Delta;y = y₂ &minus; y₁ = ${this.fmtSlopeNum(y2, 4)} &minus; (${this.fmtSlopeNum(y1, 4)}) = ${dyTxt}</code> &nbsp;|&nbsp; <code>&Delta;x = x₂ &minus; x₁ = ${this.fmtSlopeNum(x2, 4)} &minus; (${this.fmtSlopeNum(x1, 4)}) = ${dxTxt}</code></div></div>
+        <div class="slope-step-row"><span class="slope-step-badge">Step 2</span><div><strong>Calculate Slope (m):</strong> <code>m = &Delta;y / &Delta;x = ${dyTxt} / ${dxTxt} = ${mDisplay}</code></div></div>`;
+    } else {
+      const dispFormula = this._slope2InputType === 'angle'
+        ? `<code>&Delta;x = ${this.fmtSlopeNum(dist, 4)} &middot; cos(${this.fmtSlopeNum(givenAngle, 4)}&deg;) = ${dxTxt}</code>, <code>&Delta;y = ${this.fmtSlopeNum(dist, 4)} &middot; sin(${this.fmtSlopeNum(givenAngle, 4)}&deg;) = ${dyTxt}</code>`
+        : `<code>&Delta;x = ${this.fmtSlopeNum(dist, 4)} / &radic;(1 + (${this.fmtSlopeNum(givenSlope, 4)})&sup2;) = ${dxTxt}</code>, <code>&Delta;y = ${this.fmtSlopeNum(givenSlope, 4)} &middot; ${dxTxt} = ${dyTxt}</code>`;
+      step1Html = `
+        <div class="slope-step-row"><span class="slope-step-badge">Step 1</span><div><strong>Compute Displacements (&Delta;x, &Delta;y):</strong> ${dispFormula}</div></div>
+        <div class="slope-step-row"><span class="slope-step-badge">Step 2</span><div><strong>Find Point 2 (+d and &minus;d):</strong> Forward <code>P₂ = (${this.fmtSlopeNum(x1, 4)} + ${dxTxt}, ${this.fmtSlopeNum(y1, 4)} + ${dyTxt}) = ${p2Txt}</code> &nbsp;|&nbsp; Backward <code>P₂&prime; = (${this.fmtSlopeNum(x2b, 4)}, ${this.fmtSlopeNum(y2b, 4)})</code></div></div>`;
     }
+
+    const stepsHtml = `
+      <div class="slope-step-list">
+        ${step1Html}
+        <div class="slope-step-row"><span class="slope-step-badge">Step 3</span><div><strong>Find y-Intercept (b) &amp; Equations:</strong> Substitute <code>P₁${p1Txt}</code> into <code>y = mx + b</code>:<br><code>b = y₁ &minus; m&middot;x₁ = ${this.fmtSlopeNum(y1, 4)} &minus; (${mTxt})(${this.fmtSlopeNum(x1, 4)}) = ${bTxt}</code> &rArr; Slope-Intercept: <code>${eq}</code> &nbsp;|&nbsp; Standard Form: <code>${stdForm}</code></div></div>
+        <div class="slope-step-row"><span class="slope-step-badge">Step 4</span><div><strong>Angle, Grade, Perpendicular &amp; Distance:</strong> <code>&theta; = arctan(${mTxt}) = ${angleDeg.toFixed(2)}&deg;</code>, <code>Grade = ${gradePct.toFixed(2)}%</code>, <code>m&perp; = &minus;1/m = ${perpDisplay}</code>, <code>d = &radic;((${dxTxt})&sup2; + (${dyTxt})&sup2;) = ${this.fmtSlopeNum(dist, 4)}</code>.</div></div>
+      </div>`;
+
+    if (stepBox) stepBox.innerHTML = stepsHtml;
+
+    this._slopeCopyCache = {
+      ...this._slopeCopyCache,
+      m: mDisplay,
+      eq,
+      std: stdForm,
+      angle: `${angleDeg.toFixed(2)}°`,
+      grade: `${gradePct.toFixed(2)}%`,
+      perp: perpDisplay,
+      dist: distStr,
+      steps: `P1${p1Txt}, P2${p2Txt} | Δy = ${dyTxt}, Δx = ${dxTxt} | m = ${mDisplay} | ${eq} | ${stdForm} | θ = ${angleDeg.toFixed(2)}° | Grade = ${gradePct.toFixed(2)}% | d = ${this.fmtSlopeNum(dist, 4)}`
+    };
+
+    this.renderSlopeGraphSvg({
+      x1,
+      y1,
+      x2,
+      y2,
+      x2b,
+      y2b,
+      isTwoPoints,
+      isVertical: false,
+      isHorizontal: false,
+      isCoincident: false,
+      dist,
+      angleDeg
+    });
   },
 
   // 24. Area Calculator
@@ -2279,6 +3089,12 @@ const MathCalcs = {
 
     // 24. Slope
     ['slope-x1', 'slope-y1', 'slope-x2', 'slope-y2'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', () => {
+        document.querySelectorAll('.slope-example-pill').forEach(p => p.classList.remove('active'));
+        this.calcSlope();
+      });
+    });
+    ['slope2-x1', 'slope2-y1', 'slope2-d', 'slope2-m', 'slope2-theta'].forEach(id => {
       document.getElementById(id)?.addEventListener('input', () => this.calcSlope());
     });
 

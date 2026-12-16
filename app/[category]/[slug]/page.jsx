@@ -2,6 +2,12 @@ import { getAppHtml } from '@/lib/template';
 import { getAllStaticCalcParams, getCalc } from '@/lib/registry';
 import OmniCalcClient from '@/components/OmniCalcClient';
 import { buildCalculatorPageSchemas, getCalculatorSeo } from '@/lib/calculator-seo';
+import {
+  SLOPE_SEO_META,
+  SLOPE_SOFTWARE_SCHEMA,
+  SLOPE_FAQ_SCHEMA,
+  SLOPE_BREADCRUMB_SCHEMA,
+} from '@/lib/slope-guide';
 
 export async function generateStaticParams() {
   return getAllStaticCalcParams();
@@ -259,6 +265,33 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
     };
   }
 
+  if (calc?.id === 'sec-slope-calc' || slug === 'slope-calculator' || slug === 'slope' || slug === 'gradient' || slug === 'slope-intercept-calculator') {
+    return {
+      title: {
+        absolute: SLOPE_SEO_META.title,
+      },
+      description: SLOPE_SEO_META.description,
+      keywords: [...SLOPE_SEO_META.keywords],
+      alternates: {
+        canonical: SLOPE_SEO_META.canonical,
+      },
+      openGraph: {
+        siteName: 'Numzyra',
+        type: 'website',
+        title: SLOPE_SEO_META.title,
+        description: SLOPE_SEO_META.description,
+        url: SLOPE_SEO_META.canonical,
+        images: ['/assets/numzyra-logo-full.jpg'],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: SLOPE_SEO_META.title,
+        description: SLOPE_SEO_META.description,
+        images: ['/assets/numzyra-logo-full.jpg'],
+      },
+    };
+  }
+
   if (calc) {
     const calcSeo = getCalculatorSeo(calc);
     const calcCanonical = calcSeo?.canonicalPath || `/${calc.cat}/${calc.slug}`;
@@ -295,7 +328,8 @@ export default function CalculatorPage({ params }) {
 
   const isBikeCalc = slug === 'bike-emi-calculator' || slug === 'loan-calculator' || calc?.id === 'sec-loan-calc';
   const isInflationCalc = slug === 'inflation-calculator' || slug === 'inflation' || calc?.id === 'sec-inflation-calc';
-    const isBfCalc = slug === 'body-fat-calculator' || slug === 'body-fat' || slug === 'bf' || calc?.id === 'sec-bf-calc';
+  const isBfCalc = slug === 'body-fat-calculator' || slug === 'body-fat' || slug === 'bf' || calc?.id === 'sec-bf-calc';
+  const isSlopeCalc = calc?.id === 'sec-slope-calc' || slug === 'slope-calculator' || slug === 'slope' || slug === 'gradient' || slug === 'slope-intercept-calculator';
 
   const bfSoftwareSchema = {
     "@context": "https://schema.org",
@@ -751,7 +785,7 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
     ]
   };
 
-  const hasCustomSchema = isInflationCalc || isBfCalc || isSalaryCalc || isHelocCalc || isBikeCalc;
+  const hasCustomSchema = isInflationCalc || isBfCalc || isSalaryCalc || isHelocCalc || isBikeCalc || isSlopeCalc;
   const genericCalcBundle = !hasCustomSchema && calc ? buildCalculatorPageSchemas(calc) : null;
   const genericCalcTitle = calc?.title || slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   const genericAppCat =
@@ -882,6 +916,22 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(bikeBreadcrumbSchema) }}
+          />
+        </>
+      )}
+      {isSlopeCalc && (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(SLOPE_SOFTWARE_SCHEMA) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(SLOPE_FAQ_SCHEMA) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(SLOPE_BREADCRUMB_SCHEMA) }}
           />
         </>
       )}

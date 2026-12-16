@@ -116,37 +116,45 @@
     },
     'sec-loan-calc': {
       id: 'sec-loan-calc',
-      title: 'Bike EMI Calculator – Two-Wheeler, Car & Loan EMI Calculator',
+      title: 'Bike EMI Calculator – Two-Wheeler Loan EMI & Interest Calculator',
       category: 'Financial Planning & Banking',
       badge: 'Banking Standard Amortization',
-      tagline: 'Calculate two-wheeler, car, and personal loan installments with real-time amortization modeling.',
-      overview: 'Calculate your monthly two-wheeler installments instantly with our free Bike EMI Calculator. You can also use this universal EMI Calculator to check interest, principal breakdown, and repayment schedules for car and personal loans.',
+      tagline: 'Calculate two-wheeler loan EMI, scooter loan EMI, car loan, and personal loan installments with reducing-balance precision.',
+      overview: 'Use Numzyra’s free Bike EMI Calculator and two-wheeler loan EMI calculator to compute exact monthly installments, down payment impact, and reducing-balance interest. Plan financing for commuter bikes, scooter loan EMI, electric two-wheelers, or car loans in seconds.',
       steps: [
-        { title: 'Select Bike, Car or General EMI Preset', desc: 'Choose Bike Loan (₹1,00,000 / 11.5% / 3 Yrs), Car Loan, or General EMI to auto-populate borrowing presets.' },
+        { title: 'Select Bike, Car or General EMI Preset', desc: 'Choose Bike Loan (₹1,00,000 / 11.5% / 3 Yrs), Car Loan (₹8,00,000 / 9.2% / 5 Yrs), or General EMI (₹2,00,000 / 12% / 2 Yrs) instantly.' },
         { title: 'Specify Principal Borrowing Amount', desc: 'Enter your vehicle on-road price minus down payment using the numeric input or interactive slider.' },
-        { title: 'Configure Annual Interest Rate (APR)', desc: 'Enter the annual percentage rate (e.g. 11.5%) charged by your financing bank or NBFC.' },
-        { title: 'Set Repayment Tenure (Years or Months)', desc: 'Adjust your loan term (e.g. 3 years for bikes, 5 years for cars) to see immediate monthly payments.' }
+        { title: 'Configure Annual Interest Rate (APR)', desc: 'Enter the annual percentage rate (e.g. 11.5% or 0% zero-interest scheme) charged by your bank or NBFC.' },
+        { title: 'Set Repayment Tenure (Years)', desc: 'Adjust your loan term (e.g. 3 years / 36 months for bikes, 5 years for cars) to compare monthly cash flow against cumulative interest.' }
       ],
       formulaName: 'Reducing Balance Loan Amortization Formula (Standard EMI)',
-      formulaExpr: 'EMI = P × r × (1 + r)ⁿ / ((1 + r)ⁿ − 1)',
-      formulaExplanation: 'Where P is the principal loan amount (₹1,00,000), r is the periodic monthly interest rate (annual rate divided by 12 and 100), and n is the total number of monthly repayment periods (tenure in years &times; 12).',
-      example: '<strong>Worked Example:</strong> Borrowing <strong>₹1,00,000</strong> for a two-wheeler bike loan at an annual interest rate of <strong>11.5%</strong> for <strong>3 years (36 months)</strong> yields a fixed monthly payment of <strong>₹3,298.05</strong>. Across the entire term, you will repay ₹1,00,000 in principal and <strong>₹18,729.85</strong> in cumulative interest, resulting in a total payment of ₹1,18,729.85.',
+      formulaExpr: 'EMI = P × R × (1 + R)^N / [(1 + R)^N − 1]',
+      formulaExplanation: 'Where P is Net Loan Principal (On-Road Bike Price minus Down Payment), R is Monthly Interest Rate (Annual Rate ÷ 12 ÷ 100), and N is Total Tenure in Months (Years × 12).',
+      example: '<strong>Worked Example (2026 Indian Commuter Bike):</strong> Buying a ₹1,20,000 bike with a ₹20,000 down payment gives a net loan of <strong>₹1,00,000</strong>. At <strong>11.5% p.a.</strong> for <strong>36 months (3 years)</strong>, the monthly EMI is <strong>₹3,298/month (exact: ₹3,297.60)</strong>, with <strong>₹18,713.62</strong> total interest and <strong>₹1,18,713.62</strong> total payable.',
       faqs: [
         {
-          q: 'How is bike EMI calculated?',
-          a: 'Bike EMI is calculated using the reducing-balance formula: EMI = P × r × (1 + r)^n / ((1 + r)^n - 1), where P is the principal loan amount, r is the monthly interest rate (annual rate divided by 12 and 100), and n is the tenure in months. In this structure, every payment covers accrued interest on the remaining balance with the rest paying down principal.'
+          q: 'How is bike loan EMI calculated in India?',
+          a: 'Bike loan EMI in India is calculated using the reducing-balance formula: EMI = [P × R × (1 + R)^N] / [(1 + R)^N - 1], where P is the net loan principal (On-Road Price minus Down Payment), R is the monthly interest rate (Annual Rate ÷ 12 ÷ 100), and N is the loan tenure in months.'
         },
         {
-          q: 'Can I use this tool as a car loan EMI calculator?',
-          a: 'Yes, absolutely. By clicking the Car Loan preset or adjusting the sliders to your vehicle\'s loan amount (e.g. ₹8,00,000) and tenure (e.g. 5 years), this universal EMI engine computes the exact monthly installment, interest liability, and amortization schedule for auto loans.'
+          q: 'What is the typical interest rate for a two-wheeler loan in 2026?',
+          a: 'Two-wheeler and scooter loan interest rates in India in 2026 typically range from 9.5% to 16.5% per annum (reducing balance) at leading banks and NBFCs, depending on your CIBIL score, down payment ratio, and whether you buy an electric or petrol two-wheeler.'
         },
         {
-          q: 'Does a longer loan tenure reduce my monthly EMI?',
-          a: 'Yes. Choosing a longer tenure spreads the principal repayment across more months, resulting in a lower monthly EMI. However, interest accrues over a longer period, which increases the total cumulative interest paid over the life of the loan.'
+          q: 'How does a higher down payment reduce my bike EMI?',
+          a: 'Paying a higher down payment (for example 20%–30% of the on-road bike price) directly reduces the loan principal P. Because interest accrues only on P, both your monthly EMI and cumulative interest outflow drop significantly.'
         },
         {
-          q: 'What is the typical interest rate for a two-wheeler loan in India?',
-          a: 'Two-wheeler and bike loan interest rates in India typically range from 9.5% to 18% per annum, depending on the lender, loan amount, your credit score (CIBIL), and whether the vehicle is new or pre-owned.'
+          q: 'Is two-wheeler loan interest calculated on a flat rate or reducing balance?',
+          a: 'Scheduled banks use the reducing-balance method where interest is charged only on the unpaid principal each month. Some dealers quote a flat interest rate on the original loan amount—a 10% flat rate is roughly equivalent to an 18%–19% reducing-balance rate.'
+        },
+        {
+          q: 'Can I use this calculator for electric scooters (EV) and superbikes?',
+          a: 'Yes. Whether you are financing a commuter scooter, an electric two-wheeler (such as Ather or Ola), or a 350cc+ cruiser or superbike up to ₹25,00,000, the reducing-balance EMI engine calculates exact monthly installments and schedules.'
+        },
+        {
+          q: 'Can I prepay or foreclose my bike loan early?',
+          a: 'Most banks and NBFCs allow partial prepayment or full foreclosure of two-wheeler loans after 6 to 12 EMIs, often with a nominal foreclosure charge of 2%–5% on the remaining principal. Prepaying early in the tenure maximizes interest savings.'
         }
       ]
     },
@@ -175,6 +183,76 @@
         {
           q: 'Why is body fat percentage more useful than BMI alone?',
           a: 'Body Mass Index (BMI) evaluates only gross weight relative to stature squared (kg/m²). It completely fails to differentiate between adipose tissue and lean skeletal muscle. For example, athletes and weightlifters with low body fat (10%) are routinely flagged as \'obese\' under BMI tables. Conversely, sedentary individuals with \'normal\' BMI may suffer from \'sarcopenic obesity\' (normal weight but excessive visceral fat and depleted muscle mass). Tracking body fat percentage ensures you are burning body fat rather than sacrificing precious metabolic muscle tissue during weight loss.'
+        }
+      ]
+    },
+    'sec-factor-calc': {
+      id: 'sec-factor-calc',
+      title: 'Factor Calculator – Find All Factors, Factor Pairs & Factor Tree',
+      category: 'Number Theory',
+      badge: 'Verified Number Theory Engine',
+      tagline: 'Universal factoring calculator to find all positive and negative factors, factor pairs, prime factorization, visual factor tree, and divisor formulas for any integer.',
+      keywords: 'factor calculator, factoring calculator, find all factors of a number, factor pairs calculator, prime factorization calculator, factor tree calculator, all divisors calculator, positive and negative factors, divisor count formula',
+      overview: 'Free online Factor Calculator to instantly find all positive and negative factors, factor pairs, prime factorization, visual factor tree, and divisor formulas for any integer.',
+      formulaName: 'Divisor Count τ(N) & Divisor Sum σ(N)',
+      formulaExpr: 'τ(N) = ∏(eᵢ + 1) | σ(N) = ∏((pᵢ^(eᵢ+1) − 1) / (pᵢ − 1))',
+      formulaExplanation: 'Trial division from 1 to ⌊√N⌋ enumerates every factor pair (a, N/a), while prime-power decomposition determines exact divisor counts and sums.',
+      example: 'For any composite integer N = p₁^e₁ × … × pₖ^eₖ, τ(N) = ∏(eᵢ + 1) counts all positive divisors.',
+      faqs: [
+        {
+          q: 'What is a factor of a number?',
+          a: 'A factor (also called a divisor) of an integer N is any whole number a that divides N evenly with zero remainder. Equivalently, a is a factor of N whenever there exists an integer b such that a × b = N.'
+        },
+        {
+          q: 'How do you find all factors and factor pairs of any integer?',
+          a: 'Use trial division from 1 up to ⌊√N⌋. Whenever N mod a = 0, both a and the quotient b = N ÷ a form a factor pair (a, b). Sorting all collected values lists all positive factors of a number without duplicates.'
+        },
+        {
+          q: 'What is the formula for the total number of factors?',
+          a: 'Write any integer N > 1 in prime-power form N = p₁^e₁ × p₂^e₂ × … × p_k^e_k. The divisor count formula gives the total number of positive factors as τ(N) = (e₁ + 1)(e₂ + 1)…(e_k + 1).'
+        },
+        {
+          q: 'How does a prime factor tree work?',
+          a: 'A prime factor tree starts with the integer N at the root and splits each composite node into two smaller factors—such as its smallest prime factor on one branch and the remaining quotient on the other—until every leaf node is a prime number. Multiplying all prime leaves equals N.'
+        },
+        {
+          q: 'What is the difference between factors, prime factors, and multiples?',
+          a: 'Factors are integers that divide N evenly and are bounded between 1 and |N|. Prime factors are the subset of factors that are prime numbers and form the building blocks of N. Multiples are infinite products formed by multiplying N by 1, 2, 3, ….'
+        },
+        {
+          q: 'How are negative factors calculated?',
+          a: 'Every positive divisor a of an integer N also has a negative counterpart −a. For a positive N, negative pairs (−a × −b) multiply to +N; for a negative N, signed pairs (−a × b) and (a × −b) multiply to N.'
+        }
+      ]
+    },
+    'sec-slope-calc': {
+      id: 'sec-slope-calc',
+      title: 'Slope Calculator – Find Gradient, Line Equations & Graph',
+      category: 'Coordinate Geometry',
+      badge: 'Exact Fractions & IEEE 754 Precision',
+      tagline: 'Calculate slope (m), slope-intercept form (y = mx + b), standard form, angle of incline, percentage grade, and an interactive coordinate graph.',
+      keywords: 'slope calculator, gradient calculator, slope intercept form, angle of incline, rise over run calculator, slope between two points, percentage grade calculator',
+      overview: 'Free online Slope Calculator & Gradient Calculator to find slope (m), slope-intercept form (y = mx + b), standard form, angle of incline, percentage grade, and an interactive coordinate graph.',
+      formulaName: 'Slope, Slope-Intercept & Displacement Equations',
+      formulaExpr: 'm = (y₂ − y₁) / (x₂ − x₁)  |  y = mx + b  |  Δx = d / √(1 + m²)',
+      formulaExplanation: 'Computes rise-over-run gradient m, line equations, angle of inclination θ = arctan(m), percentage grade, and forward/backward coordinates along a line.',
+      example: 'Between (2, 3) and (6, 11), m = (11 − 3)/(6 − 2) = 2, y = 2x − 1, θ ≈ 63.43°, and d ≈ 8.9443.',
+      faqs: [
+        {
+          q: 'How do you find the slope between two points?',
+          a: 'To find the slope (m) between two points (x₁, y₁) and (x₂, y₂), subtract the y-coordinates to get the vertical rise (Δy = y₂ − y₁) and subtract the x-coordinates to get the horizontal run (Δx = x₂ − x₁), then divide: m = (y₂ − y₁) / (x₂ − x₁). Once you have m, substitute one point into y = mx + b to solve for the y-intercept b = y₁ − m·x₁.'
+        },
+        {
+          q: 'What is the difference between slope and percentage grade?',
+          a: 'Slope (m) expresses steepness as a unitless ratio of vertical rise divided by horizontal run (rise / run), whereas percentage grade expresses that same ratio as a percentage: Grade (%) = m × 100%. For example, an ADA wheelchair ramp with a 1:12 ratio has a slope of m = 1/12 ≈ 0.0833 and a percentage grade of 8.33%.'
+        },
+        {
+          q: 'How do you find a second point if you know one point, slope, and distance?',
+          a: 'When you know a starting point (x₁, y₁), slope m, and straight-line distance d, compute the horizontal and vertical displacements using Δx = d / √(1 + m²) and Δy = m · Δx (or Δx = d · cos θ and Δy = d · sin θ if using angle θ). Adding (+Δx, +Δy) gives the forward Point 2, and subtracting (−Δx, −Δy) gives the backward Point 2 along the same line.'
+        },
+        {
+          q: 'Why is the slope of a vertical line undefined?',
+          a: 'A vertical line has identical x-coordinates at every point (x₁ = x₂), which makes the horizontal run Δx = x₂ − x₁ = 0. Because the slope formula m = Δy / Δx requires dividing by Δx, and division by zero is mathematically undefined, a vertical line has an undefined slope and is written simply as x = x₁.'
         }
       ]
     },
@@ -400,7 +478,7 @@
 
   function ensureEightFaqs(faqs, title, category) {
     if (title && (title.includes('Bike EMI') || title.includes('Loan & EMI') || title.includes('Two-Wheeler'))) {
-      return (faqs || []).slice(0, 4);
+      return (faqs || []).slice(0, 6);
     }
     if (title && (title.includes('Inflation') || title.includes('Purchasing Power'))) {
       return (faqs || []).slice(0, 7);
@@ -1013,10 +1091,24 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
           metaKw.setAttribute('content', 'inflation calculator, inflation calculator india, future value of money calculator, purchasing power calculator, CPI inflation calculator India, rupee value over time, inflation adjusted return calculator, historical inflation rate in India, CAGR inflation formula, consumer price index, rbi inflation target, cpi inflation, mospi cpi');
         }
       }
+      const isFactor = (data.id === 'sec-factor-calc');
+      if (isFactor) {
+        const metaKw = document.querySelector('meta[name="keywords"]');
+        if (metaKw) {
+          metaKw.setAttribute('content', 'factor calculator, factoring calculator, find all factors of a number, factor pairs calculator, prime factorization calculator, factor tree calculator, all divisors calculator, positive and negative factors, divisor count formula');
+        }
+      }
+      const isSlope = (data.id === 'sec-slope-calc');
+      if (isSlope) {
+        const metaKw = document.querySelector('meta[name="keywords"]');
+        if (metaKw) {
+          metaKw.setAttribute('content', 'slope calculator, gradient calculator, slope intercept form, angle of incline, rise over run calculator, slope between two points, percentage grade calculator');
+        }
+      }
       const appSchema = {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": isInflation ? "Inflation Calculator India" : (isHeloc ? "HELOC Calculator" : (isBike ? "Bike EMI Calculator" : (data.title || "Numzyra"))),
+        "@type": isFactor ? "WebApplication" : "SoftwareApplication",
+        "name": isInflation ? "Inflation Calculator India" : (isHeloc ? "HELOC Calculator" : (isBike ? "Bike EMI Calculator" : (isFactor ? "Factor Calculator" : (isSlope ? "Slope Calculator – Find Gradient, Line Equations & Graph" : (data.title || "Numzyra"))))),
         "operatingSystem": "Any",
         "applicationCategory": getAppCategoryForSchema(data.category),
         "description": isInflation
@@ -1025,11 +1117,15 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
           ? "Free HELOC Calculator to estimate your monthly payment during both the interest-only draw period and principal-and-interest repayment phase, plus max credit line."
           : isBike
           ? "Calculate your monthly installments instantly with our free Bike EMI Calculator. Check exact interest and repayment schedules for two-wheeler, car, and personal loans."
+          : isFactor
+          ? "Free online Factor Calculator to instantly find all positive and negative factors, factor pairs, prime factorization, visual factor tree, and divisor formulas for any integer."
+          : isSlope
+          ? "Free online Slope Calculator & Gradient Calculator to find slope (m), slope-intercept form (y = mx + b), standard form, angle of incline, percentage grade, and an interactive coordinate graph."
           : (data.overview ? data.overview.replace(/<[^>]+>/g, '').trim() : "Precision online calculator"),
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": isHeloc ? "USD" : "INR"
+          "priceCurrency": (isHeloc || isFactor || isSlope) ? "USD" : "INR"
         }
       };
       appScriptEl.textContent = JSON.stringify(appSchema);
@@ -1042,6 +1138,442 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
    * Builds the complete HTML string for the SEO & Informational Guide
    */
   function buildGuideHtml(data) {
+    if (data.id === 'sec-slope-calc') {
+      const slopeFaqsHtml = (data.faqs || []).map((faq, idx) => `
+          <details class="slope-faq-item"${idx === 0 ? ' open' : ''}>
+            <summary>
+              <span>${faq.q}</span>
+              <span class="slope-faq-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <div class="slope-faq-answer">
+              ${faq.a}
+            </div>
+          </details>`).join('');
+      return `
+    <section class="slope-guide-root" id="slope-seo-guide" aria-label="Slope Formulas, Types of Slope, Worked Example &amp; FAQ">
+      <div class="slope-guide-banner">
+        <div class="slope-guide-banner-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="slope-guide-banner-title">
+            <span>100% Client-Side Coordinate Geometry Engine</span>
+            <span class="slope-guide-badge">Exact Fractions &amp; IEEE 754 Precision</span>
+          </div>
+          <p class="slope-guide-banner-sub">
+            All coordinate plotting, rational fraction reduction, trigonometric angle conversions, and line equations execute instantaneously in your browser.
+          </p>
+        </div>
+      </div>
+
+      <article class="slope-guide-card">
+        <h2>How to Calculate Slope (Formulas &amp; Rules)</h2>
+        <p>
+          In coordinate geometry, the <strong>slope</strong> (also called the <strong>gradient</strong>, denoted by <code>m</code>) measures the steepness and direction of a straight line. Whether you are graphing linear equations in algebra, checking ADA wheelchair ramp compliance, or calculating roof pitch, five core formulas govern every line:
+        </p>
+
+        <div class="slope-formula-grid">
+          <div class="slope-formula-item">
+            <div class="slope-formula-tag">1. Rise Over Run Formula</div>
+            <div class="slope-formula-math">m = (y&#8322; &minus; y&#8321;) / (x&#8322; &minus; x&#8321;) = &Delta;y / &Delta;x</div>
+            <p>
+              <strong>Rise (&Delta;y)</strong> is the vertical change between two points, and <strong>Run (&Delta;x)</strong> is the horizontal change. Positive <code>m</code> slopes upward left-to-right; negative <code>m</code> slopes downward.
+            </p>
+          </div>
+
+          <div class="slope-formula-item">
+            <div class="slope-formula-tag">2. Slope-Intercept Form</div>
+            <div class="slope-formula-math">y = mx + b &nbsp;|&nbsp; b = y&#8321; &minus; m&middot;x&#8321;</div>
+            <p>
+              Here <code>m</code> is the slope and <code>b</code> is the y-intercept where the line crosses the vertical y-axis at <code>(0, b)</code>. Standard form rearranges this into <code>Ax + By = C</code>.
+            </p>
+          </div>
+
+          <div class="slope-formula-item">
+            <div class="slope-formula-tag">3. Angle of Incline (&theta;)</div>
+            <div class="slope-formula-math">&theta; = arctan(m) = atan((y&#8322; &minus; y&#8321;) / (x&#8322; &minus; x&#8321;))</div>
+            <p>
+              Converts the slope ratio into an angle relative to the horizontal axis. Multiply radians by <code>180 / &pi;</code> to obtain degrees (from <code>&minus;90&deg;</code> to <code>+90&deg;</code>).
+            </p>
+          </div>
+
+          <div class="slope-formula-item">
+            <div class="slope-formula-tag">4. Percentage Grade (%)</div>
+            <div class="slope-formula-math">Grade (%) = m &times; 100% = (&Delta;y / &Delta;x) &times; 100%</div>
+            <p>
+              Commonly used in road engineering, railways, and accessibility ramps. A 1:12 wheelchair ramp has <code>m = 1/12 &asymp; 0.0833</code>, which equals an <strong>8.33% grade</strong>.
+            </p>
+          </div>
+
+          <div class="slope-formula-item is-wide">
+            <div class="slope-formula-tag">5. Parallel &amp; Perpendicular Slope Rules</div>
+            <div class="slope-formula-math">Parallel: m&#8346; = m &nbsp;&nbsp;|&nbsp;&nbsp; Perpendicular: m&#8869; = &minus;1 / m &nbsp;(m &middot; m&#8869; = &minus;1)</div>
+            <p>
+              <strong>Parallel lines</strong> have identical slopes and never intersect. <strong>Perpendicular lines</strong> intersect at a 90&deg; right angle and have slopes that are negative reciprocals (flip the fraction and reverse the sign). For example, a line with slope <code>2/3</code> is perpendicular to a line with slope <code>&minus;3/2</code>. A horizontal line (<code>m = 0</code>) is perpendicular to a vertical line (<code>undefined</code>).
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="slope-guide-card">
+        <h2>The 4 Types of Slope (Visual Guide)</h2>
+        <p>
+          Reading a line from left to right immediately reveals which of the four slope categories it belongs to:
+        </p>
+
+        <div class="slope-types-grid">
+          <div class="slope-type-card">
+            <div class="slope-type-svg" aria-hidden="true">
+              <svg viewBox="0 0 140 90" width="140" height="90">
+                <line x1="16" y1="74" x2="128" y2="74" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="22" y1="12" x2="22" y2="80" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="30" y1="64" x2="114" y2="20" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+                <polygon points="114,20 103,21 108,29" fill="#2563EB"/>
+                <circle cx="46" cy="55.6" r="4" fill="#2563EB"/>
+                <circle cx="96" cy="29.4" r="4" fill="#0EA5E9"/>
+              </svg>
+            </div>
+            <span class="slope-type-pill is-pos">m &gt; 0</span>
+            <h3>Positive Slope</h3>
+            <p>Line rises upward from left to right. Both <code>x</code> and <code>y</code> increase together.</p>
+            <div class="slope-type-example"><strong>Real-world:</strong> Wheelchair ramp ascent, climbing stairs, pitched roof side.</div>
+          </div>
+
+          <div class="slope-type-card">
+            <div class="slope-type-svg" aria-hidden="true">
+              <svg viewBox="0 0 140 90" width="140" height="90">
+                <line x1="16" y1="74" x2="128" y2="74" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="22" y1="12" x2="22" y2="80" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="30" y1="22" x2="114" y2="66" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+                <polygon points="114,66 108,57 103,65" fill="#DC2626"/>
+                <circle cx="46" cy="30.4" r="4" fill="#DC2626"/>
+                <circle cx="96" cy="56.6" r="4" fill="#F97316"/>
+              </svg>
+            </div>
+            <span class="slope-type-pill is-neg">m &lt; 0</span>
+            <h3>Negative Slope</h3>
+            <p>Line falls downward from left to right. As <code>x</code> increases, <code>y</code> decreases.</p>
+            <div class="slope-type-example"><strong>Real-world:</strong> Ski slope descent, downhill mountain road, drainage pipe.</div>
+          </div>
+
+          <div class="slope-type-card">
+            <div class="slope-type-svg" aria-hidden="true">
+              <svg viewBox="0 0 140 90" width="140" height="90">
+                <line x1="16" y1="74" x2="128" y2="74" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="22" y1="12" x2="22" y2="80" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="30" y1="45" x2="116" y2="45" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="48" cy="45" r="4" fill="#059669"/>
+                <circle cx="98" cy="45" r="4" fill="#10B981"/>
+              </svg>
+            </div>
+            <span class="slope-type-pill is-zero">m = 0</span>
+            <h3>Zero Slope</h3>
+            <p>Perfectly flat horizontal line (<code>&Delta;y = 0</code>). Equation simplifies to <code>y = b</code>.</p>
+            <div class="slope-type-example"><strong>Real-world:</strong> Level house floor, flat bridge deck, calm water surface.</div>
+          </div>
+
+          <div class="slope-type-card">
+            <div class="slope-type-svg" aria-hidden="true">
+              <svg viewBox="0 0 140 90" width="140" height="90">
+                <line x1="16" y1="74" x2="128" y2="74" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="22" y1="12" x2="22" y2="80" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="76" y1="16" x2="76" y2="68" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="76" cy="28" r="4" fill="#7C3AED"/>
+                <circle cx="76" cy="56" r="4" fill="#A855F7"/>
+              </svg>
+            </div>
+            <span class="slope-type-pill is-undef">m = Undefined</span>
+            <h3>Undefined Slope</h3>
+            <p>Straight vertical line (<code>&Delta;x = 0</code>). Division by zero is undefined; equation is <code>x = a</code>.</p>
+            <div class="slope-type-example"><strong>Real-world:</strong> Vertical wall, elevator shaft, plumb line or cliff drop.</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="slope-guide-card">
+        <h2>Worked Example</h2>
+        <p>
+          Find the slope, slope-intercept equation, angle of incline, percentage grade, and distance between the points <strong>(2, 3)</strong> and <strong>(6, 11)</strong>:
+        </p>
+
+        <div class="slope-worked-box">
+          <ol class="slope-worked-steps">
+            <li>
+              <strong>Find Rise (&Delta;y) and Run (&Delta;x):</strong>
+              <div class="slope-worked-math">&Delta;y = y&#8322; &minus; y&#8321; = 11 &minus; 3 = <strong>8</strong> &nbsp;|&nbsp; &Delta;x = x&#8322; &minus; x&#8321; = 6 &minus; 2 = <strong>4</strong></div>
+            </li>
+            <li>
+              <strong>Calculate Slope (m):</strong>
+              <div class="slope-worked-math">m = &Delta;y / &Delta;x = 8 / 4 = <strong>2</strong> (simplified fraction: 2/1)</div>
+            </li>
+            <li>
+              <strong>Solve Slope-Intercept &amp; Standard Form:</strong>
+              <div class="slope-worked-math">b = y&#8321; &minus; m&middot;x&#8321; = 3 &minus; 2(2) = &minus;1 &nbsp;&rArr;&nbsp; Slope-Intercept: <strong>y = 2x &minus; 1</strong> &nbsp;|&nbsp; Standard Form: <strong>2x &minus; y = 1</strong></div>
+            </li>
+            <li>
+              <strong>Compute Angle of Incline, Grade &amp; Distance:</strong>
+              <div class="slope-worked-math">&theta; = arctan(2) &asymp; <strong>63.43&deg;</strong> &nbsp;|&nbsp; Grade = 2 &times; 100% = <strong>200%</strong> &nbsp;|&nbsp; d = &radic;(4&sup2; + 8&sup2;) = &radic;80 &asymp; <strong>8.9443</strong></div>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="slope-guide-card">
+        <h2>Frequently Asked Questions (FAQ)</h2>
+        <div class="slope-faq-list">
+          ${slopeFaqsHtml}
+        </div>
+      </article>
+
+      <article class="slope-guide-card">
+        <h2>Related Geometry &amp; Math Calculators</h2>
+        <div class="slope-related-grid">
+          <a class="slope-related-card" href="/math/distance-calculator" onclick="MathCalcs.openCalculator('sec-distance-calc'); return false;">
+            <span class="slope-related-title">Distance Calculator &rarr;</span>
+            <span class="slope-related-desc">Compute 2D &amp; 3D Euclidean distance, displacement, and Manhattan metrics.</span>
+          </a>
+          <a class="slope-related-card" href="/math/pythagorean-theorem-calculator" onclick="MathCalcs.openCalculator('sec-pythagorean-calc'); return false;">
+            <span class="slope-related-title">Pythagorean Theorem &rarr;</span>
+            <span class="slope-related-desc">Solve right triangle legs and hypotenuse using a&sup2; + b&sup2; = c&sup2;.</span>
+          </a>
+          <a class="slope-related-card" href="/math/right-triangle-calculator" onclick="MathCalcs.openCalculator('sec-right-triangle-calc'); return false;">
+            <span class="slope-related-title">Right Triangle Calculator &rarr;</span>
+            <span class="slope-related-desc">Find missing angles, sides, altitude, and area of any right triangle.</span>
+          </a>
+          <a class="slope-related-card" href="/math/area-calculator" onclick="MathCalcs.openCalculator('sec-area-calc'); return false;">
+            <span class="slope-related-title">Area Calculator &rarr;</span>
+            <span class="slope-related-desc">Calculate 2D planar areas and perimeters with instant unit conversions.</span>
+          </a>
+        </div>
+      </article>
+    </section>`;
+    }
+
+    if (data.id === 'sec-factor-calc') {
+      return `
+    <section class="factor-guide-root" id="factor-seo-guide" aria-label="Universal Factoring Guide, Worked Examples &amp; FAQ">
+      <div class="factor-guide-card">
+        <h2>Understanding Factors, Prime Factorization &amp; Number Classifications</h2>
+        <p>
+          This <strong>factoring calculator</strong> and <strong>all divisors calculator</strong> works for any non-zero whole number <em>N</em>. Use the classifications below to interpret the properties computed for your integer:
+        </p>
+        <div class="factor-class-grid">
+          <div class="factor-class-card">
+            <h3>Prime vs. Composite</h3>
+            <p style="margin:0;">
+              A <strong>prime number</strong> has exactly two positive divisors (<code>1</code> and itself). A <strong>composite number</strong> has three or more positive divisors and can be broken down into smaller prime factors. The integer <code>1</code> has only one divisor and is neither prime nor composite.
+            </p>
+          </div>
+          <div class="factor-class-card">
+            <h3>Aliquot Types (Perfect, Abundant, Deficient)</h3>
+            <p style="margin:0;">
+              Summing all proper divisors <code>s(N) = &sigma;(N) &minus; N</code> classifies an integer as <strong>Perfect</strong> when <code>s(N) = N</code>, <strong>Abundant</strong> when <code>s(N) &gt; N</code>, or <strong>Deficient</strong> when <code>s(N) &lt; N</code>.
+            </p>
+          </div>
+          <div class="factor-class-card">
+            <h3>Positive &amp; Negative Factors</h3>
+            <p style="margin:0;">
+              Every positive factor <em>a</em> has an additive opposite <em>&minus;a</em> that also divides <em>N</em> cleanly. Enabling <strong>positive and negative factors</strong> pairs negative divisors so every pair satisfies <code>a &times; b = N</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <article class="factor-guide-card">
+        <h2>Worked Factoring Examples</h2>
+        <p>
+          See how the &radic;<em>N</em> trial division method, factor pairs calculator, and <strong>divisor count formula</strong> work in practice, or click any row in the reference table to load that number into the calculator above.
+        </p>
+
+        <div class="factor-worked-examples-grid">
+          <div class="factor-example-card">
+            <h3>Example 1: Composite Number (120)</h3>
+            <p><strong>Trial Division Bound:</strong> Test <code>a = 1</code> up to <code>&lfloor;&radic;120&rfloor; = 10</code>.</p>
+            <p><strong>Factor Pairs:</strong> <code>(1 &times; 120)</code>, <code>(2 &times; 60)</code>, <code>(3 &times; 40)</code>, <code>(4 &times; 30)</code>, <code>(5 &times; 24)</code>, <code>(6 &times; 20)</code>, <code>(8 &times; 15)</code>, <code>(10 &times; 12)</code>.</p>
+            <p><strong>Prime Factorization &amp; Formula:</strong> <code>120 = 2&sup3; &times; 3&sup1; &times; 5&sup1;</code> &rArr; <code>&tau;(120) = (3+1)(1+1)(1+1) = 16 factors</code>.</p>
+          </div>
+
+          <div class="factor-example-card">
+            <h3>Example 2: Prime Number (29)</h3>
+            <p><strong>Trial Division Bound:</strong> Test <code>a = 1</code> up to <code>&lfloor;&radic;29&rfloor; = 5</code>.</p>
+            <p><strong>Factor Pairs:</strong> Dividing by <code>2, 3, 4, 5</code> leaves non-zero remainders, leaving only <code>(1 &times; 29)</code>.</p>
+            <p><strong>Prime Factorization &amp; Formula:</strong> <code>29 = 29&sup1;</code> &rArr; <code>&tau;(29) = (1 + 1) = 2 factors</code> (Prime).</p>
+          </div>
+        </div>
+
+        <div class="factor-table-wrap">
+          <table class="factor-examples-table">
+            <thead>
+              <tr>
+                <th>Number</th>
+                <th>All Positive Factors</th>
+                <th>Total Factors</th>
+                <th>Prime Factorization</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="factor-clickable-row" onclick="MathCalcs.loadFactorFromTable(12)">
+                <td><button type="button" class="factor-ref-num-btn" onclick="event.stopPropagation(); MathCalcs.loadFactorFromTable(12)">12</button></td>
+                <td>1, 2, 3, 4, 6, 12</td>
+                <td>6</td>
+                <td>2&sup2; &times; 3</td>
+                <td>Composite (Abundant)</td>
+              </tr>
+              <tr class="factor-clickable-row" onclick="MathCalcs.loadFactorFromTable(24)">
+                <td><button type="button" class="factor-ref-num-btn" onclick="event.stopPropagation(); MathCalcs.loadFactorFromTable(24)">24</button></td>
+                <td>1, 2, 3, 4, 6, 8, 12, 24</td>
+                <td>8</td>
+                <td>2&sup3; &times; 3</td>
+                <td>Composite (Abundant)</td>
+              </tr>
+              <tr class="factor-clickable-row" onclick="MathCalcs.loadFactorFromTable(36)">
+                <td><button type="button" class="factor-ref-num-btn" onclick="event.stopPropagation(); MathCalcs.loadFactorFromTable(36)">36</button></td>
+                <td>1, 2, 3, 4, 6, 9, 12, 18, 36</td>
+                <td>9</td>
+                <td>2&sup2; &times; 3&sup2;</td>
+                <td>Composite &bull; Perfect Square</td>
+              </tr>
+              <tr class="factor-clickable-row" onclick="MathCalcs.loadFactorFromTable(48)">
+                <td><button type="button" class="factor-ref-num-btn" onclick="event.stopPropagation(); MathCalcs.loadFactorFromTable(48)">48</button></td>
+                <td>1, 2, 3, 4, 6, 8, 12, 16, 24, 48</td>
+                <td>10</td>
+                <td>2&#8308; &times; 3</td>
+                <td>Composite (Abundant)</td>
+              </tr>
+              <tr class="factor-clickable-row" onclick="MathCalcs.loadFactorFromTable(60)">
+                <td><button type="button" class="factor-ref-num-btn" onclick="event.stopPropagation(); MathCalcs.loadFactorFromTable(60)">60</button></td>
+                <td>1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60</td>
+                <td>12</td>
+                <td>2&sup2; &times; 3 &times; 5</td>
+                <td>Composite (Abundant)</td>
+              </tr>
+              <tr class="factor-clickable-row" onclick="MathCalcs.loadFactorFromTable(72)">
+                <td><button type="button" class="factor-ref-num-btn" onclick="event.stopPropagation(); MathCalcs.loadFactorFromTable(72)">72</button></td>
+                <td>1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72</td>
+                <td>12</td>
+                <td>2&sup3; &times; 3&sup2;</td>
+                <td>Composite (Abundant)</td>
+              </tr>
+              <tr class="factor-clickable-row" onclick="MathCalcs.loadFactorFromTable(100)">
+                <td><button type="button" class="factor-ref-num-btn" onclick="event.stopPropagation(); MathCalcs.loadFactorFromTable(100)">100</button></td>
+                <td>1, 2, 4, 5, 10, 20, 25, 50, 100</td>
+                <td>9</td>
+                <td>2&sup2; &times; 5&sup2;</td>
+                <td>Composite &bull; Perfect Square</td>
+              </tr>
+              <tr class="factor-clickable-row" onclick="MathCalcs.loadFactorFromTable(120)">
+                <td><button type="button" class="factor-ref-num-btn" onclick="event.stopPropagation(); MathCalcs.loadFactorFromTable(120)">120</button></td>
+                <td>1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 60, 120</td>
+                <td>16</td>
+                <td>2&sup3; &times; 3 &times; 5</td>
+                <td>Composite (Abundant)</td>
+              </tr>
+              <tr class="factor-clickable-row" onclick="MathCalcs.loadFactorFromTable(360)">
+                <td><button type="button" class="factor-ref-num-btn" onclick="event.stopPropagation(); MathCalcs.loadFactorFromTable(360)">360</button></td>
+                <td>1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360</td>
+                <td>24</td>
+                <td>2&sup3; &times; 3&sup2; &times; 5</td>
+                <td>Composite (Highly Composite)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="factor-guide-card">
+        <h2>Related Math Calculators</h2>
+        <p style="margin:0;">Explore companion tools for common multiples, greatest common divisors, prime decompositions, and fraction reduction:</p>
+        <div class="factor-related-grid">
+          <a class="factor-related-card" href="/math/least-common-multiple-calculator" onclick="MathCalcs.openCalculator('sec-lcm-calc'); return false;">
+            <span class="factor-related-title">LCM Calculator &rarr;</span>
+            <span class="factor-related-desc">Find the Least Common Multiple across two or more integers.</span>
+          </a>
+          <a class="factor-related-card" href="/math/greatest-common-factor-calculator" onclick="MathCalcs.openCalculator('sec-gcf-calc'); return false;">
+            <span class="factor-related-title">GCF / HCF Calculator &rarr;</span>
+            <span class="factor-related-desc">Compute the Greatest Common Factor &amp; shared divisors.</span>
+          </a>
+          <a class="factor-related-card" href="/math/gcd-calculator" onclick="MathCalcs.openCalculator('sec-gcd-calc'); return false;">
+            <span class="factor-related-title">Prime Factorization Calculator &rarr;</span>
+            <span class="factor-related-desc">Compare prime factorizations alongside GCD and LCM.</span>
+          </a>
+          <a class="factor-related-card" href="/math/ratio-calculator" onclick="MathCalcs.openCalculator('sec-ratio-calc'); return false;">
+            <span class="factor-related-title">Fraction Simplifier &rarr;</span>
+            <span class="factor-related-desc">Reduce ratios and fractions to lowest terms using common factors.</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="factor-guide-card">
+        <h2>Frequently Asked Questions</h2>
+        <div class="factor-faq-list">
+          <details class="factor-faq-item" open>
+            <summary>
+              <span>What is a factor of a number?</span>
+              <span class="factor-faq-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <div class="factor-faq-answer">
+              A <strong>factor</strong> (also called a divisor) of an integer <em>N</em> is any whole number <em>a</em> that divides <em>N</em> evenly with zero remainder. Equivalently, <em>a</em> is a factor of <em>N</em> whenever there exists an integer <em>b</em> such that <em>a &times; b = N</em>.
+            </div>
+          </details>
+
+          <details class="factor-faq-item">
+            <summary>
+              <span>How do you find all factors and factor pairs of any integer?</span>
+              <span class="factor-faq-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <div class="factor-faq-answer">
+              Use trial division from 1 up to &lfloor;&radic;<em>N</em>&rfloor;. Whenever <em>N</em> mod <em>a</em> = 0, both <em>a</em> and the quotient <em>b = N &divide; a</em> form a factor pair (<em>a</em>, <em>b</em>). Sorting all collected values lists all positive factors of a number without duplicates.
+            </div>
+          </details>
+
+          <details class="factor-faq-item">
+            <summary>
+              <span>What is the formula for the total number of factors?</span>
+              <span class="factor-faq-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <div class="factor-faq-answer">
+              Write any integer <em>N &gt; 1</em> in prime-power form <em>N = p&#8321;<sup>e&#8321;</sup> &times; p&#8322;<sup>e&#8322;</sup> &times; &hellip; &times; p<sub>k</sub><sup>e<sub>k</sub></sup></em>. The divisor count formula gives the total number of positive factors as <strong>&tau;(N) = (e&#8321; + 1)(e&#8322; + 1)&hellip;(e<sub>k</sub> + 1)</strong>.
+            </div>
+          </details>
+
+          <details class="factor-faq-item">
+            <summary>
+              <span>How does a prime factor tree work?</span>
+              <span class="factor-faq-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <div class="factor-faq-answer">
+              A prime factor tree starts with the integer <em>N</em> at the root and splits each composite node into two smaller factors—such as its smallest prime factor on one branch and the remaining quotient on the other—until every leaf node is a prime number. Multiplying all prime leaves equals <em>N</em>.
+            </div>
+          </details>
+
+          <details class="factor-faq-item">
+            <summary>
+              <span>What is the difference between factors, prime factors, and multiples?</span>
+              <span class="factor-faq-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <div class="factor-faq-answer">
+              <strong>Factors</strong> are integers that divide <em>N</em> evenly and are bounded between 1 and |<em>N</em>|. <strong>Prime factors</strong> are the subset of factors that are prime numbers and form the building blocks of <em>N</em>. <strong>Multiples</strong> are infinite products formed by multiplying <em>N</em> by 1, 2, 3, &hellip;.
+            </div>
+          </details>
+
+          <details class="factor-faq-item">
+            <summary>
+              <span>How are negative factors calculated?</span>
+              <span class="factor-faq-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <div class="factor-faq-answer">
+              Every positive divisor <em>a</em> of an integer <em>N</em> also has a negative counterpart &minus;<em>a</em>. For a positive <em>N</em>, negative pairs (&minus;<em>a</em> &times; &minus;<em>b</em>) multiply to +<em>N</em>; for a negative <em>N</em>, signed pairs (&minus;<em>a</em> &times; <em>b</em>) and (<em>a</em> &times; &minus;<em>b</em>) multiply to <em>N</em>.
+            </div>
+          </details>
+        </div>
+      </article>
+    </section>
+      `;
+    }
                         if (data.id === 'sec-bf-calc' || (data.title && data.title.includes('Body Fat'))) {
           return `
         <section class="calc-seo-guide-wrap" aria-labelledby="fit-seo-guide-heading" style="margin-top:2rem;">
@@ -2477,7 +3009,7 @@ if (data.id === 'sec-heloc-calc') {
             </article>
           </div>
 
-          <!-- Formula & Mathematical Foundation -->
+          <!-- Formula & Worked Example -->
           <article class="seo-card seo-formula-card">
             <div class="seo-card-header">
               <div class="seo-card-icon-wrap">
@@ -2488,33 +3020,112 @@ if (data.id === 'sec-heloc-calc') {
                   <line x1="12" y1="12" x2="12" y2="12"></line>
                 </svg>
               </div>
-              <h2 class="seo-card-title" style="font-size:1.15rem; margin:0;">Loan EMI Calculator Formula &amp; Example</h2>
+              <h2 class="seo-card-title" style="font-size:1.15rem; margin:0;">How Two-Wheeler Loan EMI is Calculated (Formula &amp; Example)</h2>
             </div>
             <div class="seo-card-body">
               <div class="seo-formula-banner">
                 <span class="seo-formula-label">Reducing Balance Equated Monthly Installment Formula</span>
-                <code class="seo-formula-code">EMI = P &times; r &times; (1 + r)^n / ((1 + r)^n - 1)</code>
+                <code class="seo-formula-code">EMI = P &times; R &times; (1 + R)^N / [(1 + R)^N - 1]</code>
               </div>
               <p class="seo-formula-desc">
-                Where <strong>P</strong> is the principal loan amount, <strong>r</strong> is the periodic monthly interest rate (Annual Rate / 12 / 100), and <strong>n</strong> is the total tenure in months.<br><br>
-                <strong>Worked Example:</strong> For a ₹1,00,000 two-wheeler loan at 11.5% annual interest for 3 years (36 months):<br>
-                &bull; Monthly Rate (r) = 11.5 / 1200 &asymp; 0.0095833<br>
-                &bull; Calculated Monthly EMI = <strong>₹3,298.05</strong><br>
-                &bull; Total Repayment Over 3 Years = ₹3,298.05 &times; 36 = <strong>₹1,18,729.85</strong><br>
-                &bull; Total Interest Charge = ₹1,18,729.85 - ₹1,00,000 = <strong>₹18,729.85</strong> (84.2% Principal, 15.8% Interest)
+                Where <strong>P</strong> is Net Loan Principal (On-Road Price minus Down Payment), <strong>R</strong> is Monthly Interest Rate (Annual Rate &divide; 12 &divide; 100), and <strong>N</strong> is Loan Tenure in Months.<br><br>
+                <strong>2026 Commuter Bike Example:</strong> Buying a bike priced at <strong>₹1,20,000</strong> with a <strong>₹20,000</strong> down payment yields a net loan principal of <strong>₹1,00,000</strong>. At <strong>11.5% p.a.</strong> for <strong>36 months (3 years)</strong>:<br>
+                &bull; Monthly Rate (R) = 11.5 &divide; 1200 &asymp; 0.0095833<br>
+                &bull; Monthly EMI = <strong>₹3,298/month (exact: ₹3,297.60)</strong><br>
+                &bull; Total Interest Paid = <strong>₹18,713.62</strong> (15.8% of total outflow)<br>
+                &bull; Total Repayment = <strong>₹1,18,713.62</strong> (84.2% Principal, 15.8% Interest)
+              </p>
+            </div>
+          </article>
+
+          <!-- Bike Loan EMI Comparison Table -->
+          <article class="seo-card" style="margin-top:1.25rem;">
+            <div class="seo-card-header">
+              <div class="seo-card-icon-wrap">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                  <line x1="9" y1="21" x2="9" y2="9"></line>
+                </svg>
+              </div>
+              <h2 class="seo-card-title" style="font-size:1.15rem; margin:0;">Bike Loan EMI Comparison by Loan Amount &amp; Tenure (11.5% p.a.)</h2>
+            </div>
+            <div class="seo-card-body">
+              <div style="overflow-x:auto; border-radius:var(--radius-md); border:1px solid var(--card-border);">
+                <table class="breakdown-table" style="margin-top:0;">
+                  <thead>
+                    <tr>
+                      <th>Loan Amount</th>
+                      <th>12 Months</th>
+                      <th>24 Months</th>
+                      <th>36 Months</th>
+                      <th>48 Months</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>₹75,000</strong></td>
+                      <td>₹6,646/mo</td>
+                      <td>₹3,513/mo</td>
+                      <td>₹2,473/mo</td>
+                      <td>₹1,957/mo</td>
+                    </tr>
+                    <tr>
+                      <td><strong>₹1,00,000</strong></td>
+                      <td>₹8,862/mo</td>
+                      <td>₹4,684/mo</td>
+                      <td>₹3,298/mo</td>
+                      <td>₹2,609/mo</td>
+                    </tr>
+                    <tr>
+                      <td><strong>₹1,50,000</strong></td>
+                      <td>₹13,292/mo</td>
+                      <td>₹7,026/mo</td>
+                      <td>₹4,946/mo</td>
+                      <td>₹3,913/mo</td>
+                    </tr>
+                    <tr>
+                      <td><strong>₹2,00,000</strong></td>
+                      <td>₹17,723/mo</td>
+                      <td>₹9,368/mo</td>
+                      <td>₹6,595/mo</td>
+                      <td>₹5,218/mo</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <!-- Key Factors Card -->
+          <article class="seo-card" style="margin-top:1.25rem;">
+            <div class="seo-card-header">
+              <div class="seo-card-icon-wrap">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path>
+                </svg>
+              </div>
+              <h2 class="seo-card-title" style="font-size:1.15rem; margin:0;">Key Factors That Affect Your Bike &amp; Scooter Loan EMI</h2>
+            </div>
+            <div class="seo-card-body">
+              <p class="seo-paragraph">
+                &bull; <strong>Down Payment:</strong> Paying 20%–30% upfront lowers net loan principal directly and reduces interest.<br>
+                &bull; <strong>Interest Rate (Fixed vs. Reducing Balance):</strong> Scheduled banks charge reducing balance; a 10% flat dealer rate equals roughly an 18%–19% reducing-balance rate.<br>
+                &bull; <strong>Loan Tenure:</strong> Longer tenure cuts monthly EMI outflow but increases cumulative interest paid.<br>
+                &bull; <strong>Credit Score (CIBIL):</strong> Scores above 750 qualify for lower APRs and reduced processing charges.
               </p>
             </div>
           </article>
 
           <!-- Frequently Asked Questions -->
-          <article class="seo-card seo-faq-card">
+          <article class="seo-card seo-faq-card" style="margin-top:1.25rem;">
             <div class="seo-card-header">
               <div class="seo-card-icon-wrap">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                 </svg>
               </div>
-              <h2 class="seo-card-title" style="font-size:1.15rem; margin:0;">Frequently Asked Questions</h2>
+              <h2 class="seo-card-title" style="font-size:1.15rem; margin:0;">Frequently Asked Questions (Bike &amp; Two-Wheeler Loan EMI)</h2>
             </div>
             <div class="seo-faqs-container">
               ${loanFaqsHtml}
@@ -2708,8 +3319,10 @@ if (data.id === 'sec-heloc-calc') {
     const baseData = SEO_DATABASE[calcId] || generateFallbackGuide(calcId, category);
     const guideData = Object.assign({}, baseData, { id: baseData.id || calcId, catKey: category || baseData.catKey });
 
-    // Strict 8 FAQs enforcement
-    guideData.faqs = ensureEightFaqs(guideData.faqs || [], guideData.title, guideData.category);
+    // Strict 8 FAQs enforcement (preserve exact curated FAQs for Factor & Slope Calculators)
+    if (calcId !== 'sec-factor-calc' && calcId !== 'sec-slope-calc') {
+      guideData.faqs = ensureEightFaqs(guideData.faqs || [], guideData.title, guideData.category);
+    }
 
     // Update HTML
     container.innerHTML = buildGuideHtml(guideData);
@@ -2733,10 +3346,14 @@ if (data.id === 'sec-heloc-calc') {
 
   // Auto-init on DOMContentLoaded (or immediately if loaded after hydration) for the initial default calculators
   function initSeoGuides() {
-    updateGuide('sec-loan-calc', 'financial');
-    updateGuide('sec-bf-calc', 'fitness');
-    updateGuide('sec-sci-calc', 'math');
-    updateGuide('sec-gpa-calc', 'other');
+    const activeFin = document.querySelector('.fin-calc-unit[style*="display: block"], .fin-calc-unit[style*="display:block"]')?.id || 'sec-loan-calc';
+    const activeFit = document.querySelector('.fit-calc-unit[style*="display: block"], .fit-calc-unit[style*="display:block"]')?.id || 'sec-bf-calc';
+    const activeMath = document.querySelector('.math-calc-unit[style*="display: block"], .math-calc-unit[style*="display:block"]')?.id || 'sec-sci-calc';
+    const activeOther = document.querySelector('.other-calc-unit[style*="display: block"], .other-calc-unit[style*="display:block"]')?.id || 'sec-gpa-calc';
+    updateGuide(activeFin, 'financial');
+    updateGuide(activeFit, 'fitness');
+    updateGuide(activeMath, 'math');
+    updateGuide(activeOther, 'other');
     updateGuide('sec-sci-calc', 'standard');
   }
   if (document.readyState === 'loading') {

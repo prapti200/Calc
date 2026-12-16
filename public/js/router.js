@@ -49,7 +49,7 @@
 
     // --- 9 NEW GEOMETRY & TRIGONOMETRY CALCULATORS ---
     { id: 'sec-volume-calc', cat: 'math', slug: 'volume-calculator', aliases: ['volume', '3d-volume', 'volume-solver'], title: 'Volume Calculator' },
-    { id: 'sec-slope-calc', cat: 'math', slug: 'slope-calculator', aliases: ['slope', 'gradient', 'slope-intercept-calculator'], title: 'Slope Calculator' },
+    { id: 'sec-slope-calc', cat: 'math', slug: 'slope-calculator', aliases: ['slope', 'gradient', 'slope-intercept-calculator'], title: 'Slope Calculator – Find Gradient, Line Equations & Graph' },
     { id: 'sec-area-calc', cat: 'math', slug: 'area-calculator', aliases: ['area', '2d-area', 'surface-area-2d'], title: 'Area Calculator' },
     { id: 'sec-distance-calc', cat: 'math', slug: 'distance-calculator', aliases: ['distance', '2d-distance', '3d-distance', 'euclidean-distance'], title: 'Distance Calculator' },
     { id: 'sec-circle-calc', cat: 'math', slug: 'circle-calculator', aliases: ['circle', 'circumference', 'circle-solver'], title: 'Circle Calculator' },
@@ -422,6 +422,8 @@
                 metaDesc.setAttribute('content', 'Numzyra cookie policy explaining localStorage calculation history and favorites on your device versus Google AdSense advertising cookies and how to opt out.');
               } else if (newTitle && newTitle.includes('Interest Calculator From Date to Date')) {
                 metaDesc.setAttribute('content', 'Calculate exact simple and compound returns with our interest calculator from date to date. Use this free simple interest calculator from date to date, bank interest calculator, and compound interest calculator India to compute exact interest, APY, and maturity value for loans, fixed deposits, and investments.');
+              } else if (cleanPath === '/math/slope-calculator' || (newTitle && newTitle.includes('Slope Calculator'))) {
+                metaDesc.setAttribute('content', 'Free online Slope Calculator & Gradient Calculator to find slope (m), slope-intercept form (y = mx + b), standard form, angle of incline, percentage grade, and an interactive coordinate graph.');
               } else {
                 metaDesc.setAttribute('content', `Use the free, interactive ${newTitle} on Numzyra - 100% client-side precision calculations, instantaneous results, and comprehensive benchmarks.`);
               }
