@@ -4,9 +4,9 @@ export interface SlopeFaqItem {
 }
 
 export const SLOPE_SEO_META = {
-  title: 'Slope Calculator – Find Gradient, Line Equations & Graph | Numzyra',
+  title: 'Slope Calculator – Rise, Run, Angle & Graph | Numzyra',
   description:
-    'Free online Slope Calculator & Gradient Calculator to find slope (m), slope-intercept form (y = mx + b), standard form, angle of incline, percentage grade, and an interactive coordinate graph.',
+    'Calculate slope, line equations & angle of incline instantly with our free Slope Calculator. Includes 1-point + distance & SVG graph. No sign-up.',
   keywords: [
     'slope calculator',
     'gradient calculator',
@@ -45,7 +45,7 @@ export const SLOPE_SOFTWARE_SCHEMA = {
   '@type': 'SoftwareApplication',
   name: 'Slope Calculator – Find Gradient, Line Equations & Graph',
   url: SLOPE_SEO_META.canonical,
-  operatingSystem: 'Any',
+  operatingSystem: 'All',
   applicationCategory: 'EducationalApplication',
   description: SLOPE_SEO_META.description,
   keywords: SLOPE_SEO_META.keywords.join(', '),
