@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next';
 import { CALC_REGISTRY, STANDALONE_PAGES } from '@/lib/registry';
-import { getCalcSeoEntry } from '@/lib/seo-catalog';
 
 export const dynamic = 'force-static';
 
@@ -26,11 +25,14 @@ const CANONICAL_POLICY_PATHS: Record<string, string> = {
 };
 
 const MAIN_CATEGORY_HUBS = [
+  '/finance',
   '/financial',
+  '/health-fitness',
   '/fitness',
+  '/math-solvers',
   '/math',
+  '/daily-utilities',
   '/other',
-  '/utility',
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -59,28 +61,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 1. Homepage (/)
   pushEntry('/', 'weekly', 1.0);
 
-  // 2. Canonical category hub routes
+  // 2. Category hub routes
   for (const categoryPath of MAIN_CATEGORY_HUBS) {
     pushEntry(categoryPath, 'weekly', 0.8);
   }
 
-  // 3. All 45 canonical calculator routes from CALC_REGISTRY + CALC_SEO_CATALOG
+  // 3. All 45+ calculator routes scanned automatically from CALC_REGISTRY
   for (const item of CALC_REGISTRY) {
-    const seoEntry = getCalcSeoEntry(item.id);
-    if (seoEntry?.canonicalPath) {
-      pushEntry(seoEntry.canonicalPath, 'weekly', 0.9);
-    } else if (item.cat === 'standard') {
-      pushEntry(
-        item.id === 'box-sci-mode' ? '/scientific-calculator' : '/standard-calculator',
-        'weekly',
-        0.8
-      );
-    } else {
-      pushEntry(`/${item.cat}/${item.slug}`, 'weekly', 0.9);
+    if (item.cat === 'standard') {
+      if (item.id === 'box-sci-mode') {
+        pushEntry('/scientific', 'weekly', 0.8);
+      } else {
+        pushEntry('/standard-calculator', 'weekly', 0.8);
+      }
+      continue;
     }
+    pushEntry(`/${item.cat}/${item.slug}`, 'weekly', 0.8);
   }
 
-  // 4. All trust, legal, and policy pages
+  // 4. All trust, legal, and policy pages scanned automatically from STANDALONE_PAGES
   const seenPolicyKeys = new Set<string>();
   for (const page of Object.values(STANDALONE_PAGES)) {
     if (!page || seenPolicyKeys.has(page.key)) continue;

@@ -1,20 +1,13 @@
 import { getAppHtml } from '@/lib/template';
 import { getAllSingleSegmentParams, getCalc, STANDALONE_PAGES, normalizeSuiteKey } from '@/lib/registry';
 import OmniCalcClient from '@/components/OmniCalcClient';
-import CalculatorJsonLd from '@/components/CalculatorJsonLd';
-import { buildCalculatorPageSchemas } from '@/lib/calculator-seo';
-import { getCalcSeoEntry } from '@/lib/seo-catalog';
-
-function resolveSingleCalc(category) {
-  const lower = (category || '').toLowerCase();
-  if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculator' || lower === 'scientific-keypad') {
-    return getCalc('standard', 'scientific-calculator');
-  }
-  if (lower === 'standard' || lower === 'standard-calculator' || lower === 'standard-keypad') {
-    return getCalc('standard', 'standard-calculator');
-  }
-  return getCalc(lower);
-}
+import { buildCalculatorPageSchemas, getCalculatorSeo } from '@/lib/calculator-seo';
+import {
+  SLOPE_SEO_META,
+  SLOPE_SOFTWARE_SCHEMA,
+  SLOPE_FAQ_SCHEMA,
+  SLOPE_BREADCRUMB_SCHEMA,
+} from '@/lib/slope-guide';
 
 export async function generateStaticParams() {
   const allParams = getAllSingleSegmentParams();
@@ -25,166 +18,282 @@ export async function generateMetadata({ params }) {
   const { category } = params;
   const lower = (category || '').toLowerCase();
 
-  const singleMatch = resolveSingleCalc(category);
-  const singleEntry = getCalcSeoEntry(singleMatch?.id);
-  if (singleEntry && !STANDALONE_PAGES[category]) {
-    const canonicalUrl = `https://numzyra.com${singleEntry.canonicalPath}`;
+    if (lower === 'body-fat-calculator' || lower === 'body-fat' || lower === 'bf' || lower === 'body-fat-percentage') {
     return {
-      title: {
-        absolute: singleEntry.metaTitle,
-      },
-      description: singleEntry.metaDescription,
-      keywords: [...singleEntry.keywords],
+      title: 'Body Fat Calculator – Free US Navy & BMI Fat % Estimator',
+      description: 'Calculate your body fat percentage, fat mass, and lean body mass instantly with our free Body Fat Calculator using the U.S. Navy tape method and BMI formula.',
+      keywords: [
+        'body fat calculator',
+        'body fat percentage calculator',
+        'us navy body fat calculator',
+        'body fat calculator men',
+        'body fat calculator women',
+        'lean body mass calculator'
+      ],
       alternates: {
-        canonical: canonicalUrl,
+        canonical: 'https://numzyra.com/fitness/body-fat-calculator',
       },
       openGraph: {
         siteName: 'Numzyra',
+        title: 'Body Fat Calculator – Free US Navy & BMI Fat % Estimator',
+        description: 'Calculate your body fat percentage, fat mass, and lean body mass instantly with our free Body Fat Calculator using the U.S. Navy tape method and BMI formula.',
+        url: 'https://numzyra.com/fitness/body-fat-calculator',
         type: 'website',
-        title: singleEntry.metaTitle,
-        description: singleEntry.metaDescription,
-        url: canonicalUrl,
-        images: ['/assets/numzyra-logo-full.jpg'],
       },
       twitter: {
         card: 'summary_large_image',
-        title: singleEntry.metaTitle,
-        description: singleEntry.metaDescription,
-        images: ['/assets/numzyra-logo-full.jpg'],
+        title: 'Body Fat Calculator – Free US Navy & BMI Fat % Estimator',
+        description: 'Calculate your body fat percentage, fat mass, and lean body mass instantly with our free Body Fat Calculator using the U.S. Navy tape method and BMI formula.',
+        keywords: [
+          'body fat calculator',
+          'body fat percentage calculator',
+          'us navy body fat calculator',
+          'body fat calculator men',
+          'body fat calculator women',
+          'lean body mass calculator'
+        ],
+      },
+    };
+  }
+
+if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculator') {
+    const sciDesc = 'High-precision interactive scientific calculator with trigonometry, logarithms, powers, and full evaluation history.';
+    return {
+      title: 'Scientific Calculator',
+      description: sciDesc,
+      alternates: { canonical: 'https://numzyra.com/scientific' },
+      openGraph: {
+        siteName: 'Numzyra',
+        type: 'website',
+        title: 'Scientific Calculator | Numzyra',
+        description: sciDesc,
+        url: 'https://numzyra.com/scientific',
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: 'Scientific Calculator | Numzyra',
+        description: sciDesc,
+      },
+    };
+  }
+
+  if (lower === 'standard' || lower === 'standard-calculator') {
+    const stdDesc = 'Clean, responsive standard 4-function calculator with active memory registers.';
+    return {
+      title: 'Standard Calculator',
+      description: stdDesc,
+      alternates: { canonical: 'https://numzyra.com/standard-calculator' },
+      openGraph: {
+        siteName: 'Numzyra',
+        type: 'website',
+        title: 'Standard Calculator | Numzyra',
+        description: stdDesc,
+        url: 'https://numzyra.com/standard-calculator',
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: 'Standard Calculator | Numzyra',
+        description: stdDesc,
       },
     };
   }
 
   if (STANDALONE_PAGES[category]) {
     const p = STANDALONE_PAGES[category];
-    const standaloneMetaMap = {
-      about: {
-        title: 'About Numzyra – 45+ Free Client-Side Calculators | Numzyra',
-        description:
-          'Discover Numzyra, a privacy-first online calculator suite with 45+ audited finance, health, math, daily utility, and scientific tools. No sign-up.',
-      },
-      privacy: {
-        title: 'Privacy Policy – 100% Browser-Based Processing | Numzyra',
-        description:
-          'Read the Numzyra Privacy Policy covering 100% client-side computation, local browser history controls, analytics, and ad cookie choices.',
-      },
-      methodology: {
-        title: 'Formula & Accuracy Standards – Verified Math | Numzyra',
-        description:
-          'Explore verified formulas behind Numzyra: reducing-balance EMI, US Navy body fat, IOM targets, MoSPI CPI inflation & IEEE 754 precision.',
-      },
-      security: {
-        title: 'Security Architecture – Private Browser Sandbox | Numzyra',
-        description:
-          'Zero-server, zero-telemetry calculator architecture. Every financial, health, and math calculation on Numzyra stays strictly on your device.',
-      },
-      contact: {
-        title: 'Contact & Tool Requests – Numzyra Support | Numzyra',
-        description:
-          'Contact Numzyra support to request a new online calculator, report a formula bug, or share feedback with our engineering team.',
-      },
-      terms: {
-        title: 'Terms of Service – Free Online Calculator Usage | Numzyra',
-        description:
-          'Review Numzyra Terms of Service governing free client-side calculators, PDF exports, educational estimates, and intellectual property.',
-      },
-      disclaimer: {
-        title: 'Financial & Health Disclaimer – Educational Tools | Numzyra',
-        description:
-          'Read the Numzyra financial, loan EMI, and health body composition disclaimer. All calculators provide automated educational estimates only.',
-      },
-      cookie: {
-        title: 'Cookie Policy – Local Storage & Ad Preferences | Numzyra',
-        description:
-          'Learn how Numzyra uses localStorage for saved history and favorites versus third-party analytics and Google advertising cookies.',
-      },
-      editorial: {
-        title: 'Editorial Policy – Formula Verification Standards | Numzyra',
-        description:
-          'See how Numzyra verifies mathematical, financial, and health calculator formulas against clinical and statutory standards before release.',
-      },
-      affiliate: {
-        title: 'Affiliate & Advertising Disclosure – Transparency | Numzyra',
-        description:
-          'Read the Numzyra Affiliate and Advertising Disclosure explaining how free client-side calculators remain 100% free with zero paywalls.',
-      },
+    if (p.key === 'about') {
+      return {
+        title: { absolute: 'About Numzyra • Free Modern Online Calculator Suite (45+ Tools)' },
+        description: 'Numzyra is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools across finance, health, math, daily utilities, and scientific calculations.',
+        keywords: ['free online calculator suite', 'privacy-first calculator', 'modern online calculator', 'client-side calculator'],
+        alternates: { canonical: `https://numzyra.com/${p.slug}` },
+      };
+    }
+    if (p.key === 'privacy') {
+      return {
+        title: { absolute: 'Privacy Policy • Numzyra' },
+        description: 'Privacy Policy for Numzyra: 100% client-side browser processing, localStorage preferences disclosure, and Google AdSense & cookie compliance.',
+        alternates: { canonical: 'https://numzyra.com/privacy-policy' },
+      };
+    }
+    if (p.key === 'methodology') {
+      return {
+        title: { absolute: 'Formula & Accuracy Standards • Verified Calculator Math | Numzyra' },
+        description: 'Explore accurate online calculator formulas and verified financial calculator math on Numzyra, including US Navy body fat & EMI formula standards, IOM clinical targets, and IEEE 754 precision.',
+        keywords: ['accurate online calculator formulas', 'verified financial calculator math', 'US Navy body fat & EMI formula standards', 'IEEE 754 calculator precision'],
+        alternates: { canonical: 'https://numzyra.com/methodology' },
+      };
+    }
+    if (p.key === 'security') {
+      return {
+        title: { absolute: 'Security Architecture • Client-Side Browser Calculator | Numzyra' },
+        description: 'Zero-server, zero telemetry online calculator architecture. Numzyra is a client-side browser calculator and private financial calculator with no data stored on remote servers.',
+        keywords: ['client-side browser calculator', 'private financial calculator no data stored', 'zero telemetry online calculator', 'local browser sandbox calculator'],
+        alternates: { canonical: 'https://numzyra.com/security' },
+      };
+    }
+    if (p.key === 'contact') {
+      return {
+        title: { absolute: 'Contact & Tool Requests • Numzyra Support' },
+        description: 'Contact Numzyra support to request a custom calculator, report formula bugs, or share free online calculator feedback with our engineering studio.',
+        keywords: ['request a custom calculator', 'Numzyra support', 'free online calculator feedback', 'report calculator bug'],
+        alternates: { canonical: 'https://numzyra.com/contact' },
+      };
+    }
+    if (p.key === 'terms') {
+      return {
+        title: { absolute: 'Terms of Service • Numzyra' },
+        description: 'Review Numzyra terms of service and free online calculator usage terms governing client-side tools, PDF exports, disclaimers, intellectual property, and AdSense compliance.',
+        keywords: ['Numzyra terms of service', 'free online calculator usage terms', 'Numzyra legal compliance', 'client-side calculator terms'],
+        alternates: { canonical: 'https://numzyra.com/terms' },
+      };
+    }
+    if (p.key === 'disclaimer') {
+      return {
+        title: { absolute: 'Financial & Medical Disclaimer • Numzyra' },
+        description: 'Important financial calculator disclaimer, loan EMI estimate disclaimer, and BMI and body fat medical disclaimer. Numzyra provides automated educational mathematical estimates only.',
+        keywords: ['financial calculator disclaimer', 'BMI and body fat medical disclaimer', 'loan EMI estimate disclaimer', 'YMYL calculator disclaimer'],
+        alternates: { canonical: 'https://numzyra.com/disclaimer' },
+      };
+    }
+    if (p.key === 'cookie') {
+      return {
+        title: { absolute: 'Cookie Policy • Numzyra' },
+        description: 'Numzyra cookie policy explaining localStorage calculation history and favorites on your device versus Google AdSense advertising cookies and how to opt out.',
+        keywords: ['Numzyra cookie policy', 'localStorage calculation history', 'Google AdSense advertising cookies', 'DoubleClick DART opt out'],
+        alternates: { canonical: 'https://numzyra.com/cookie-policy' },
+      };
+    }
+    const descMap = {
+      methodology: 'Detailed breakdown of audited formulas used across Numzyra: reducing-balance amortization, US Navy body composition, IOM guidelines, MoSPI CPI, and IEEE 754 precision.',
+      contact: 'Contact Numzyra for support, bug reports, or custom calculator feature requests.',
+      terms: 'Terms of Service governing usage, intellectual property, and limitations of liability on Numzyra.',
+      disclaimer: 'Financial, tax, loan, and medical/health disclaimer for Numzyra calculators.',
+      cookie: 'Cookie Policy explaining client-side localStorage preferences versus third-party analytics and advertising cookies.',
     };
-    const metaInfo = standaloneMetaMap[p.key] || {
-      title: `${p.title} | Numzyra`,
-      description: `Read ${p.title} on Numzyra—free 100% client-side calculators for finance, health, math, and everyday utilities. No sign-up.`,
-    };
-    const canonicalUrl = `https://numzyra.com/${p.slug}`;
     return {
-      title: { absolute: metaInfo.title },
-      description: metaInfo.description,
-      alternates: { canonical: canonicalUrl },
+      title: p.title,
+      description: descMap[p.key] || `${p.title} for Numzyra.`,
+      alternates: { canonical: `https://numzyra.com/${p.slug}` },
+    };
+  }
+
+  const calc = getCalc(category);
+  if (calc?.id === 'sec-factor-calc' || lower === 'factor-calculator' || lower === 'factor' || lower === 'factors' || lower === 'prime-factors' || lower === 'divisors') {
+    const factorTitle = 'Factor Calculator – Find All Factors, Factor Pairs & Factor Tree | Numzyra';
+    const factorDesc = 'Free online Factor Calculator to instantly find all positive and negative factors, factor pairs, prime factorization, visual factor tree, and divisor formulas for any integer.';
+    return {
+      title: {
+        absolute: factorTitle,
+      },
+      description: factorDesc,
+      keywords: [
+        'factor calculator',
+        'factoring calculator',
+        'find all factors of a number',
+        'factor pairs calculator',
+        'prime factorization calculator',
+        'factor tree calculator',
+        'all divisors calculator',
+        'positive and negative factors',
+        'divisor count formula',
+      ],
+      alternates: {
+        canonical: 'https://numzyra.com/math/factor-calculator',
+      },
       openGraph: {
         siteName: 'Numzyra',
         type: 'website',
-        title: metaInfo.title,
-        description: metaInfo.description,
-        url: canonicalUrl,
+        title: factorTitle,
+        description: factorDesc,
+        url: 'https://numzyra.com/math/factor-calculator',
         images: ['/assets/numzyra-logo-full.jpg'],
       },
       twitter: {
         card: 'summary_large_image',
-        title: metaInfo.title,
-        description: metaInfo.description,
+        title: factorTitle,
+        description: factorDesc,
         images: ['/assets/numzyra-logo-full.jpg'],
       },
     };
   }
 
+  if (calc?.id === 'sec-slope-calc' || lower === 'slope-calculator' || lower === 'slope' || lower === 'gradient' || lower === 'slope-intercept-calculator') {
+    return {
+      title: {
+        absolute: SLOPE_SEO_META.title,
+      },
+      description: SLOPE_SEO_META.description,
+      keywords: [...SLOPE_SEO_META.keywords],
+      alternates: {
+        canonical: SLOPE_SEO_META.canonical,
+      },
+      openGraph: {
+        siteName: 'Numzyra',
+        type: 'website',
+        title: SLOPE_SEO_META.title,
+        description: SLOPE_SEO_META.description,
+        url: SLOPE_SEO_META.canonical,
+        images: ['/assets/numzyra-logo-full.jpg'],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: SLOPE_SEO_META.title,
+        description: SLOPE_SEO_META.description,
+        images: ['/assets/numzyra-logo-full.jpg'],
+      },
+    };
+  }
+
+  if (calc) {
+    const calcSeo = getCalculatorSeo(calc);
+    const calcCanonical = calcSeo?.canonicalPath || (calc.cat === 'standard'
+      ? (calc.id === 'box-sci-mode' ? '/scientific' : '/standard-calculator')
+      : `/${calc.cat}/${calc.slug}`);
+    const calcDesc = calcSeo?.description || `Use the free, interactive ${calc.title} on Numzyra - 100% client-side precision calculations and instant results.`;
+    return {
+      title: calc.title,
+      description: calcDesc,
+      ...(calc.keywords ? { keywords: calc.keywords } : {}),
+      alternates: { canonical: `https://numzyra.com${calcCanonical}` },
+      openGraph: {
+        siteName: 'Numzyra',
+        type: 'website',
+        title: `${calc.title} | Numzyra`,
+        description: calcDesc,
+        url: `https://numzyra.com${calcCanonical}`,
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: `${calc.title} | Numzyra`,
+        description: calcDesc,
+      },
+    };
+  }
+
   const normalized = normalizeSuiteKey(category);
-  const canonicalSuitePaths = {
-    financial: '/financial',
-    fitness: '/fitness',
-    math: '/math',
-    other: lower === 'utility' || lower === 'utilities' ? '/utility' : '/other',
-    standard: '/standard-calculator',
-  };
   const titles = {
-    financial: 'Financial Calculators – Free Loan, Tax & SIP | Numzyra',
-    fitness: 'Health & Fitness Calculators – Free Body Tools | Numzyra',
-    math: 'Math Calculators – Free Algebra & Geometry Tools | Numzyra',
-    other: 'Utility Calculators – GPA, Fuel, Grade & More | Numzyra',
-    standard: 'Standard & Scientific Calculators – Free Online | Numzyra',
+    financial: 'Financial Calculators Suite',
+    fitness: 'Health & Fitness Calculators Suite',
+    math: 'Math & Algebra Solvers',
+    other: 'Daily Utilities & Tools',
+    standard: 'Standard & Scientific Calculator',
   };
   const suiteDescs = {
-    financial:
-      'Calculate loan EMI, in-hand salary, inflation, HELOC, SIP & ROI instantly with free financial calculators. Step-by-step formulas & charts. No sign-up.',
-    fitness:
-      'Calculate body fat %, daily protein, BSA, ovulation & pregnancy weight targets instantly with free health calculators. Private & accurate. No sign-up.',
-    math:
-      'Calculate slope, factors, LCM, GCF, percentages, area, volume & triangles instantly with free math solvers. Step-by-step solutions & graphs. No sign-up.',
-    other:
-      'Calculate college GPA, final grades, fuel costs, mileage, stair dimensions & gravel instantly with free utility tools. Clear formulas & steps. No sign-up.',
-    standard:
-      'Use free online Standard and Scientific calculators with trig, logarithms, memory keys & calculation tape. Instant client-side precision. No sign-up.',
+    financial: 'Free client-side financial calculators for Loan EMI, In-Hand Salary, HELOC, Inflation, SIP, ROI, and Price Discounts.',
+    fitness: 'Free health and body composition calculators including US Navy Body Fat, Protein Intake, BSA, Ovulation, and Pregnancy Weight Gain.',
+    math: '22 interactive math and geometry solvers for percentages, statistics, logs, roots, GCD/LCM, volume, area, and triangles.',
+    other: 'Everyday utility calculators for GPA, Final Grade, Bra Size, Fuel Cost, Mileage, Staircases, Gravel, and Density.',
+    standard: 'Precision scientific and standard keypads with history tape, memory registers, and keyboard support.',
   };
 
-  const suiteTitle = titles[normalized] || 'Free Online Calculators – Math, Finance & Health | Numzyra';
-  const suiteDesc = suiteDescs[normalized] || 'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.';
-  const suitePath = canonicalSuitePaths[normalized] || `/${category}`;
-  const suiteUrl = `https://numzyra.com${suitePath}`;
-
   return {
-    title: { absolute: suiteTitle },
-    description: suiteDesc,
-    alternates: { canonical: suiteUrl },
+    title: titles[normalized] || { absolute: 'Numzyra — Free Online Financial, Health & Math Calculators' },
+    description: suiteDescs[normalized] || 'Free 100% client-side calculators on Numzyra.',
+    alternates: { canonical: `https://numzyra.com/${category}` },
     openGraph: {
       siteName: 'Numzyra',
       type: 'website',
-      title: suiteTitle,
-      description: suiteDesc,
-      url: suiteUrl,
-      images: ['/assets/numzyra-logo-full.jpg'],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: suiteTitle,
-      description: suiteDesc,
-      images: ['/assets/numzyra-logo-full.jpg'],
+      url: `https://numzyra.com/${category}`,
     },
   };
 }
@@ -192,12 +301,18 @@ export async function generateMetadata({ params }) {
 export default function CategoryPage({ params }) {
   const { category } = params;
   const html = getAppHtml(category);
-
+  
   const lower = (category || '').toLowerCase();
-  const singleCalc = resolveSingleCalc(category);
+  const singleCalc = getCalc(category) || (
+    (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculator') ? getCalc('standard', 'scientific-calculator')
+    : (lower === 'standard' || lower === 'standard-calculator') ? getCalc('standard', 'standard-calculator')
+    : null
+  );
+  const isBf = lower === 'body-fat-calculator' || lower === 'body-fat' || lower === 'bf' || lower === 'body-fat-percentage';
+  const isSlope = singleCalc?.id === 'sec-slope-calc' || lower === 'slope-calculator' || lower === 'slope' || lower === 'gradient' || lower === 'slope-intercept-calculator';
   const isAbout = lower === 'about' || lower === 'about-us';
   const isMethodology = lower === 'methodology' || lower === 'formula-standards';
-  const singleCalcSchemas = singleCalc ? buildCalculatorPageSchemas(singleCalc) : null;
+  const singleCalcSchemas = singleCalc && !isBf && !isSlope ? buildCalculatorPageSchemas(singleCalc) : null;
 
   const methodologySchema = isMethodology ? {
     "@context": "https://schema.org",
@@ -233,6 +348,86 @@ export default function CategoryPage({ params }) {
     }
   } : null;
 
+  const bfSoftwareSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Body Fat Calculator – US Navy & BMI Fat % Estimator",
+    "url": "https://numzyra.com/fitness/body-fat-calculator",
+    "operatingSystem": "Any",
+    "applicationCategory": "HealthApplication",
+    "description": "Calculate your body fat percentage, fat mass, and lean body mass instantly with our free Body Fat Calculator using the U.S. Navy tape method and BMI formula.",
+    "keywords": "body fat calculator, body fat percentage calculator, us navy body fat calculator, body fat calculator men, body fat calculator women, lean body mass calculator",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  };
+
+  const bfFaqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How accurate is the U.S. Navy body fat calculator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The U.S. Navy body fat calculator is clinically proven to have an error margin of approximately ±3% to ±4% compared to dual-energy X-ray absorptiometry (DEXA) scans and hydrostatic underwater weighing. Developed by researchers Hodgdon and Beckett at the Naval Health Research Center, it is widely utilized across military branches, police academies, and collegiate athletic programs due to its outstanding balance of high mathematical accuracy, low cost, and reproducibility without clinical equipment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a healthy body fat percentage for men and women?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "According to the American Council on Exercise (ACE), a healthy body fat range for adult men is 14% to 24% (with 6% to 13% for athletes, and 14% to 17% for general fitness enthusiasts). For adult women, the healthy range is 21% to 31% (with 14% to 20% for athletes, and 21% to 24% for fitness enthusiasts). Women require higher essential adipose levels (10% to 13%) than men (2% to 5%) to support hormonal equilibrium, menstrual regularity, and reproductive health."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I calculate lean body mass from body fat percentage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In this lean body mass calculator, lean body mass (LBM) is calculated by multiplying your total body weight by your body fat percentage to find fat mass, then subtracting that fat mass from total body weight: Fat Mass = Total Weight × (Body Fat % / 100) and Lean Body Mass = Total Weight − Fat Mass. Lean body mass accounts for skeletal muscle, bone density, organs, blood volume, and intracellular water."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is body fat percentage more useful than BMI alone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Body Mass Index (BMI) evaluates only gross weight relative to stature squared (kg/m²). It completely fails to differentiate between adipose tissue and lean skeletal muscle. For example, athletes and weightlifters with low body fat (10%) are routinely flagged as 'obese' under BMI tables. Conversely, sedentary individuals with 'normal' BMI may suffer from 'sarcopenic obesity' (normal weight but excessive visceral fat and depleted muscle mass). Tracking body fat percentage ensures you are burning body fat rather than sacrificing precious metabolic muscle tissue during weight loss."
+        }
+      }
+    ]
+  };
+
+  const bfBreadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://numzyra.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Health & Fitness Calculators",
+        "item": "https://numzyra.com/fitness"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Body Fat Calculator",
+        "item": "https://numzyra.com/fitness/body-fat-calculator"
+      }
+    ]
+  };
+
   return (
     <>
       {aboutPageSchema && (
@@ -248,11 +443,54 @@ export default function CategoryPage({ params }) {
         />
       )}
       {singleCalcSchemas && (
-        <CalculatorJsonLd
-          softwareSchema={singleCalcSchemas.softwareSchema}
-          breadcrumbSchema={singleCalcSchemas.breadcrumbSchema}
-          faqSchema={singleCalcSchemas.faqSchema}
-        />
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(singleCalcSchemas.softwareSchema) }}
+          />
+          {singleCalcSchemas.faqSchema && (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(singleCalcSchemas.faqSchema) }}
+            />
+          )}
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(singleCalcSchemas.breadcrumbSchema) }}
+          />
+        </>
+      )}
+      {isBf && (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(bfSoftwareSchema) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(bfFaqSchema) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(bfBreadcrumbSchema) }}
+          />
+        </>
+      )}
+      {isSlope && (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(SLOPE_SOFTWARE_SCHEMA) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(SLOPE_FAQ_SCHEMA) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(SLOPE_BREADCRUMB_SCHEMA) }}
+          />
+        </>
       )}
       <div id="omnicalc-app-root" dangerouslySetInnerHTML={{ __html: html }} suppressHydrationWarning />
       <OmniCalcClient />

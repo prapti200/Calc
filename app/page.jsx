@@ -3,27 +3,24 @@ import OmniCalcClient from '@/components/OmniCalcClient';
 
 export const metadata = {
   title: {
-    absolute: 'Free Online Calculators – Math, Finance & Health | Numzyra',
+    absolute: 'Numzyra — Free Online Financial, Health & Math Calculators',
   },
-  description:
-    'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.',
+  description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
   alternates: {
-    canonical: 'https://numzyra.com/',
+    canonical: 'https://numzyra.com',
   },
   openGraph: {
     siteName: 'Numzyra',
-    title: 'Free Online Calculators – Math, Finance & Health | Numzyra',
-    description:
-      'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.',
-    url: 'https://numzyra.com/',
+    title: 'Numzyra — Free Online Financial, Health & Math Calculators',
+    description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
+    url: 'https://numzyra.com',
     type: 'website',
     images: ['/assets/numzyra-logo-full.jpg'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Online Calculators – Math, Finance & Health | Numzyra',
-    description:
-      'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.',
+    title: 'Numzyra — Free Online Financial, Health & Math Calculators',
+    description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
     images: ['/assets/numzyra-logo-full.jpg'],
   },
 };
@@ -42,15 +39,32 @@ const homeOrganizationSchema = {
   image: 'https://numzyra.com/assets/numzyra-logo-512.png',
 };
 
+const homeWebSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Numzyra',
+  alternateName: 'numzyra.com',
+  url: 'https://numzyra.com',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Numzyra',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://numzyra.com/assets/numzyra-logo-512.png',
+      width: 512,
+      height: 512,
+    },
+  },
+};
+
 const homeWebAppSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   name: 'Numzyra',
   url: 'https://numzyra.com/',
   applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'All',
-  description:
-    'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.',
+  operatingSystem: 'Any',
+  description: '45 free, audited, 100% client-side calculators for finance, health, mathematics, and daily decisions with PDF export and local history.',
   offers: {
     '@type': 'Offer',
     price: '0',
@@ -112,6 +126,10 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeOrganizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeWebSiteSchema) }}
       />
       <script
         type="application/ld+json"

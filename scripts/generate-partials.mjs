@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import ts from 'typescript';
 
 const root = process.cwd();
 const indexPath = path.join(root, 'index.html');
@@ -55,31 +54,3 @@ for (let i = 0; i < offsets.length; i++) {
 }
 
 console.log(`Generated ${offsets.length} static partials in public/partials/`);
-
-// Sync CALC_SEO_CATALOG from lib/seo-catalog.ts into public/js/seo-guide.js & js/seo-guide.js
-const seoCatalogPath = path.join(root, 'lib', 'seo-catalog.ts');
-const seoGuidePubPath = path.join(root, 'public', 'js', 'seo-guide.js');
-const seoGuideRootPath = path.join(root, 'js', 'seo-guide.js');
-
-if (fs.existsSync(seoCatalogPath) && fs.existsSync(seoGuidePubPath)) {
-  const tsSrc = fs.readFileSync(seoCatalogPath, 'utf8');
-  const jsOut = ts.transpileModule(tsSrc, {
-    compilerOptions: { module: ts.ModuleKind.CommonJS },
-  }).outputText;
-  const mod = { exports: {} };
-  new Function('exports', 'module', jsOut)(mod.exports, mod);
-  const catalogJson = JSON.stringify(mod.exports.CALC_SEO_CATALOG || {});
-
-  const startMarker = '/* <SEO_CATALOG_START> */';
-  const endMarker = '/* <SEO_CATALOG_END> */';
-  let guideSrc = fs.readFileSync(seoGuidePubPath, 'utf8');
-  const sIdx = guideSrc.indexOf(startMarker);
-  const eIdx = guideSrc.indexOf(endMarker);
-  if (sIdx !== -1 && eIdx !== -1 && eIdx > sIdx) {
-    const replacement = `${startMarker}\n  const CALC_SEO_RUNTIME = ${catalogJson};\n  ${endMarker}`;
-    guideSrc = guideSrc.slice(0, sIdx) + replacement + guideSrc.slice(eIdx + endMarker.length);
-    fs.writeFileSync(seoGuidePubPath, guideSrc, 'utf8');
-    fs.writeFileSync(seoGuideRootPath, guideSrc, 'utf8');
-    console.log(`Synced ${Object.keys(mod.exports.CALC_SEO_CATALOG || {}).length} SEO entries to public/js/seo-guide.js & js/seo-guide.js`);
-  }
-}

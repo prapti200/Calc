@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
-const VER = '20261216_v25';
+const VER = '20261216_v24';
 
 const ESSENTIAL_SCRIPTS = [
   `/js/router.js?v=${VER}`,
@@ -147,12 +147,6 @@ export default function OmniCalcClient() {
         }
         if (window.stdCalc && typeof window.stdCalc.rebind === 'function') {
           window.stdCalc.rebind();
-        }
-        const searchQ = new URLSearchParams(window.location.search).get('q');
-        if (searchQ && window.SuiteSearchEngine) {
-          const inp = document.getElementById('global-search-input');
-          if (inp) inp.value = searchQ;
-          window.SuiteSearchEngine.search('hub', searchQ);
         }
       } catch (_) {}
     };

@@ -402,13 +402,9 @@
         document.title = resolvedTitle;
         try {
           if (typeof document !== 'undefined') {
-            const rtCatalog = window.SeoGuide && window.SeoGuide.CALC_SEO_RUNTIME ? window.SeoGuide.CALC_SEO_RUNTIME : null;
-            const rtMatch = rtCatalog ? Object.values(rtCatalog).find(it => it && it.canonicalPath === cleanPath) : null;
             const metaDesc = document.querySelector('meta[name="description"]');
             if (metaDesc) {
-              if (rtMatch && rtMatch.metaDescription) {
-                metaDesc.setAttribute('content', rtMatch.metaDescription);
-              } else if (cleanPath === '/about' || cleanPath === '/about-us') {
+              if (cleanPath === '/about' || cleanPath === '/about-us') {
                 metaDesc.setAttribute('content', 'Discover Numzyra, a privacy-first modern online calculator and free online calculator suite with 45+ audited finance, health, math, daily, and scientific tools.');
               } else if (cleanPath === '/privacy-policy' || cleanPath === '/privacy') {
                 metaDesc.setAttribute('content', 'Numzyra Privacy Policy: 100% client-side in-browser computation, localStorage controls, analytics transparency, and Google AdSense cookie disclosures.');
@@ -450,8 +446,7 @@
       const calc = byId.get(calcId);
       if (calc) {
         const canonicalPath = this.getUrlForCalc(calc);
-        const rtEntry = window.SeoGuide && window.SeoGuide.CALC_SEO_RUNTIME ? window.SeoGuide.CALC_SEO_RUNTIME[calc.id] : null;
-        this.setAddressUrl(canonicalPath, (rtEntry && rtEntry.metaTitle) || calc.title);
+        this.setAddressUrl(canonicalPath, calc.title);
       } else {
         const fallbackCat = category || 'financial';
         this.setAddressUrl(`/${fallbackCat}/${calcId}`, 'Calculator');
@@ -621,12 +616,7 @@
             item.classList.toggle('active', !!isMatch);
           });
 
-          const rtEntry = window.SeoGuide && window.SeoGuide.CALC_SEO_RUNTIME ? window.SeoGuide.CALC_SEO_RUNTIME[calcId] : null;
-          if (rtEntry && rtEntry.metaTitle) {
-            document.title = rtEntry.metaTitle;
-          } else {
-            document.title = `${route.title} | ${BASE_APP_TITLE}`;
-          }
+          document.title = `${route.title} | ${BASE_APP_TITLE}`;
           return;
         }
 
@@ -686,12 +676,7 @@
             }
           }
 
-          const rtEntry = window.SeoGuide && window.SeoGuide.CALC_SEO_RUNTIME ? window.SeoGuide.CALC_SEO_RUNTIME[calcId] : null;
-          if (rtEntry && rtEntry.metaTitle) {
-            document.title = rtEntry.metaTitle;
-          } else {
-            document.title = `${route.title} | ${BASE_APP_TITLE}`;
-          }
+          document.title = `${route.title} | ${BASE_APP_TITLE}`;
 
           // Scroll to top
           window.scrollTo({ top: 0, behavior: 'smooth' });
