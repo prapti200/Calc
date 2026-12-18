@@ -1041,24 +1041,26 @@ export const CALC_SEO_CATALOG: Record<string, CalcSeoEntry> = {
     cat: 'math',
     canonicalPath: '/math/factor-calculator',
     name: 'Factor Calculator',
-    metaTitle: 'Factor Calculator – Free, Instant & Factor Tree | Numzyra',
+    metaTitle: 'Factor Calculator – Factors, Pairs & Factor Tree | Numzyra',
     metaDescription:
-      'Find all factors, factor pairs & prime factor trees instantly with our free Factor Calculator. Step-by-step divisor formulas & ± factors. No sign-up.',
+      'Find all factors, factor pairs, common factors & prime factor trees instantly with our free Factor Calculator. Step-by-step math & ± divisors. No sign-up.',
     keywords: [
       'factor calculator',
       'factoring calculator',
+      'factors of a number',
       'factor pairs calculator',
       'prime factorization calculator',
       'factor tree calculator',
+      'common factors calculator',
     ],
     applicationCategory: 'EducationalApplication',
     categoryLabel: 'Number Theory',
     formulaName: '√N Trial Division & Divisor Count Formula τ(N)',
     formulaExpr: 'τ(N) = ∏(eᵢ + 1)  |  σ(N) = ∏[(pᵢ^(eᵢ+1) − 1) / (pᵢ − 1)]',
     formulaExplanation:
-      'Enumerates every positive and negative factor pair up to √N, builds an interactive SVG prime factor tree, and computes divisor counts.',
+      'Enumerates every positive and negative factor pair up to √N, builds an interactive SVG prime factor tree, and computes common factors and divisor counts.',
     example:
-      '72 = 2³ × 3² has (3+1)(2+1) = 12 positive divisors: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72.',
+      '12 = 2² × 3 has (2+1)(1+1) = 6 positive divisors: 1, 2, 3, 4, 6, 12.',
     faqs: [
       {
         q: 'How do you find all factors of a number?',
@@ -1069,12 +1071,12 @@ export const CALC_SEO_CATALOG: Record<string, CalcSeoEntry> = {
         a: 'From prime factorization N = p₁^e₁ × p₂^e₂ × … × p_k^e_k, the divisor count is τ(N) = (e₁ + 1)(e₂ + 1)…(e_k + 1).',
       },
       {
-        q: 'How does a prime factor tree work?',
-        a: 'A factor tree repeatedly splits each composite number into two smaller factors until every branch ends at a prime number.',
+        q: 'What is the difference between factors, prime factors, and multiples?',
+        a: 'Factors are finite whole numbers that divide N evenly (1 to |N|), prime factors are the prime building blocks of N, and multiples are infinite products formed by N × 1, 2, 3, ….',
       },
       {
-        q: 'What is the difference between factors and multiples?',
-        a: 'Factors are finite whole numbers that divide N evenly (1 to |N|), whereas multiples are infinite products formed by N × 1, 2, 3, ….',
+        q: 'How do you find common factors of two or more numbers?',
+        a: 'List the positive factors of each number and select every divisor that appears in all lists—the largest shared divisor is the Greatest Common Factor (GCF).',
       },
     ],
     relatedIds: ['sec-lcm-calc', 'sec-gcf-calc', 'sec-gcd-calc', 'sec-ratio-calc'],

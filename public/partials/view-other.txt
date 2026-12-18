@@ -9,7 +9,7 @@
           <div>
             <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.35rem;">
               <h2 class="section-heading" style="font-size:1.35rem; margin-bottom:0;">Utilities & Everyday Tools Suite</h2>
-              <span class="zenith-count-capsule" id="other-count-badge" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 2px 6px rgba(37,99,235,0.3);">8 Daily Utilities</span>
+              <span class="zenith-count-capsule" id="other-count-badge" style="background:#f4f8fd; color:#3b5984; border:1px solid #dbe6f4; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px;">8 Daily Utilities</span>
             </div>
             <p class="section-subtext">Comprehensive daily utilities: weather & climate, transportation & vehicles, dice & entertainment, calendar math, time tracking, global timezones, construction materials & home improvement calculators.</p>
           </div>
@@ -669,7 +669,7 @@
             <div class="panel-header">
               <div class="panel-title-group">
                 <h2 class="section-heading" style="font-size:1.65rem;">Density Calculator (ρ = m / V)</h2>
-                <span class="panel-badge-pill" style="background:rgba(37,99,235,0.15); color:#2563eb; font-weight:700; font-size:0.75rem; padding:2px 8px; border-radius:12px;">Specific Gravity</span>
+                <span class="panel-badge-pill" style="background:#f4f8fd; color:#3b5984; border:1px solid #e1eaf5; font-weight:700; font-size:0.75rem; padding:2px 8px; border-radius:12px;">Specific Gravity</span>
               </div>
               <select id="density-solve" class="form-select" style="max-width:200px;">
                 <option value="density" selected>Solve for Density (ρ)</option>

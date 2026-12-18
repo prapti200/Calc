@@ -78,8 +78,26 @@ if (fs.existsSync(seoCatalogPath) && fs.existsSync(seoGuidePubPath)) {
   if (sIdx !== -1 && eIdx !== -1 && eIdx > sIdx) {
     const replacement = `${startMarker}\n  const CALC_SEO_RUNTIME = ${catalogJson};\n  ${endMarker}`;
     guideSrc = guideSrc.slice(0, sIdx) + replacement + guideSrc.slice(eIdx + endMarker.length);
-    fs.writeFileSync(seoGuidePubPath, guideSrc, 'utf8');
-    fs.writeFileSync(seoGuideRootPath, guideSrc, 'utf8');
-    console.log(`Synced ${Object.keys(mod.exports.CALC_SEO_CATALOG || {}).length} SEO entries to public/js/seo-guide.js & js/seo-guide.js`);
   }
+
+  const factorGuidePath = path.join(root, 'lib', 'factor-guide.js');
+  if (fs.existsSync(factorGuidePath)) {
+    const fgSrc = fs.readFileSync(factorGuidePath, 'utf8');
+    const fgJs = ts.transpileModule(fgSrc, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+    const fgMod = { exports: {} };
+    new Function('exports', 'module', fgJs)(fgMod.exports, fgMod);
+    const fgHtml = fgMod.exports.getFactorGuideHtml ? fgMod.exports.getFactorGuideHtml() : '';
+    const fStart = '/* <FACTOR_GUIDE_START> */';
+    const fEnd = '/* <FACTOR_GUIDE_END> */';
+    const fsIdx = guideSrc.indexOf(fStart);
+    const feIdx = guideSrc.indexOf(fEnd);
+    if (fsIdx !== -1 && feIdx !== -1 && feIdx > fsIdx && fgHtml) {
+      const fgRep = `${fStart}\n      const factorGuideInner = ${JSON.stringify(fgHtml)};\n      ${fEnd}`;
+      guideSrc = guideSrc.slice(0, fsIdx) + fgRep + guideSrc.slice(feIdx + fEnd.length);
+    }
+  }
+
+  fs.writeFileSync(seoGuidePubPath, guideSrc, 'utf8');
+  fs.writeFileSync(seoGuideRootPath, guideSrc, 'utf8');
+  console.log(`Synced ${Object.keys(mod.exports.CALC_SEO_CATALOG || {}).length} SEO entries to public/js/seo-guide.js & js/seo-guide.js`);
 }

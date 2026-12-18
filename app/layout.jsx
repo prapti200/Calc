@@ -294,9 +294,9 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalWebsiteSchema) }}
         />
-        <link rel="preload" href="/js/router.js?v=20261216_v25" as="script" />
-        <link rel="preload" href="/js/standard-calc.js?v=20261216_v25" as="script" />
-        <link rel="preload" href="/js/app.js?v=20261216_v25" as="script" />
+        <link rel="preload" href="/js/router.js?v=20261217_v26" as="script" />
+        <link rel="preload" href="/js/standard-calc.js?v=20261217_v26" as="script" />
+        <link rel="preload" href="/js/app.js?v=20261217_v26" as="script" />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9049766896835830"

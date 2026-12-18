@@ -665,8 +665,10 @@ const MathCalcs = {
     all: '1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72',
     pairs: '(1 × 72), (2 × 36), (3 × 24), (4 × 18), (6 × 12), (8 × 9)',
     prime: '2³ × 3² (72 = 2 × 2 × 2 × 3 × 3)',
-    tree: '72 = 2 × 36 | 36 = 2 × 18 | 18 = 2 × 9 | 9 = 3 × 3'
+    tree: '72 = 2 × 36 | 36 = 2 × 18 | 18 = 2 × 9 | 9 = 3 × 3',
+    cf: '1, 2, 3, 4, 6, 12'
   },
+  _factorMode: 'single',
   _lastFactorTreeSteps: [
     { parent: 72, left: 2, right: 36, rightIsPrime: false },
     { parent: 36, left: 2, right: 18, rightIsPrime: false },
@@ -773,8 +775,8 @@ const MathCalcs = {
       const txt = String(val);
       const r = Math.max(20, Math.min(32, 14 + txt.length * 4));
       const fs = txt.length >= 6 ? 10.5 : (txt.length >= 4 ? 12 : 13);
-      const fill = isPrime ? '#ECFDF5' : '#EFF6FF';
-      const stroke = isPrime ? '#10B981' : '#2563EB';
+      const fill = isPrime ? '#F2FBF7' : '#F6F9FD';
+      const stroke = isPrime ? '#6EE7B7' : '#9BB5D6';
       const tfill = isPrime ? '#065F46' : '#0F172A';
       return `<g class="factor-tree-node" style="cursor:pointer" data-tree-note="${note}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2.1"/><text x="${cx}" y="${cy + 4.5}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${tfill}">${txt}</text></g>`;
     };
@@ -788,8 +790,8 @@ const MathCalcs = {
       const rx = curX + stepX;
       const ny = curY + stepY;
 
-      edges.push(`<line x1="${curX}" y1="${curY}" x2="${lx}" y2="${ny}" stroke="#93C5FD" stroke-width="2.2"/>`);
-      edges.push(`<line x1="${curX}" y1="${curY}" x2="${rx}" y2="${ny}" stroke="#93C5FD" stroke-width="2.2"/>`);
+      edges.push(`<line x1="${curX}" y1="${curY}" x2="${lx}" y2="${ny}" stroke="#CBD8E8" stroke-width="2"/>`);
+      edges.push(`<line x1="${curX}" y1="${curY}" x2="${rx}" y2="${ny}" stroke="#CBD8E8" stroke-width="2"/>`);
 
       if (idx === 0) {
         nodes.push(makeNode(curX, curY, st.parent, false, `${st.parent.toLocaleString()} = ${st.left} × ${st.right.toLocaleString()} (Composite Node)`));
@@ -864,7 +866,156 @@ const MathCalcs = {
     this.calcFactor();
   },
 
+  setFactorMode(mode) {
+    this._factorMode = mode === 'common' ? 'common' : 'single';
+    const isSingle = this._factorMode === 'single';
+    const tabS = document.getElementById('factor-tab-single');
+    const tabC = document.getElementById('factor-tab-common');
+    const wsS = document.getElementById('factor-single-workspace');
+    const wsC = document.getElementById('factor-common-workspace');
+    if (tabS) {
+      tabS.classList.toggle('active', isSingle);
+      tabS.setAttribute('aria-selected', isSingle ? 'true' : 'false');
+    }
+    if (tabC) {
+      tabC.classList.toggle('active', !isSingle);
+      tabC.setAttribute('aria-selected', !isSingle ? 'true' : 'false');
+    }
+    if (wsS) wsS.style.display = isSingle ? 'block' : 'none';
+    if (wsC) wsC.style.display = isSingle ? 'none' : 'block';
+    if (isSingle) this.calcFactor();
+    else this.calcCommonFactors();
+  },
+
+  setCommonFactorPreset(val, btnEl) {
+    const inp = document.getElementById('factor-common-input');
+    if (inp) inp.value = String(val);
+    document.querySelectorAll('.factor-cf-pill').forEach(p => {
+      p.classList.toggle('active', p === btnEl || p.dataset.cf === val);
+    });
+    this.calcCommonFactors();
+  },
+
+  clearCommonFactors() {
+    const inp = document.getElementById('factor-common-input');
+    if (inp) {
+      inp.value = '';
+      inp.focus();
+    }
+    document.querySelectorAll('.factor-cf-pill').forEach(p => p.classList.remove('active'));
+    this.calcCommonFactors();
+  },
+
+  calcCommonFactors() {
+    const inp = document.getElementById('factor-common-input');
+    const msgEl = document.getElementById('factor-common-msg');
+    const raw = (inp ? inp.value : '12, 18').trim();
+    const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+    document.querySelectorAll('.factor-cf-pill').forEach(p => {
+      p.classList.toggle('active', raw !== '' && p.dataset.cf === raw);
+    });
+
+    const tokens = raw.split(/[\s,]+/).filter(Boolean);
+    if (tokens.length < 2) {
+      if (msgEl) {
+        msgEl.textContent = 'Enter at least 2 positive integers separated by commas (e.g. 12, 18).';
+        msgEl.classList.remove('is-error');
+      }
+      setTxt('res-cf-gcf', '—');
+      setTxt('res-cf-lcm-pill', 'LCM: —');
+      setTxt('res-cf-count', 'Enter 2 or more integers to find shared factors.');
+      setTxt('res-cf-badge', '0 common');
+      setTxt('res-cf-list', '—');
+      const chips = document.getElementById('res-cf-chips');
+      if (chips) chips.innerHTML = '';
+      const bd = document.getElementById('res-cf-breakdown');
+      if (bd) bd.innerHTML = '';
+      this._factorCopyCache.cf = '';
+      return;
+    }
+
+    const nums = [];
+    for (const tk of tokens) {
+      if (!/^\d+$/.test(tk) || Number(tk) <= 0 || Number(tk) > 1e7) {
+        if (msgEl) {
+          msgEl.textContent = 'Please enter positive whole integers between 1 and 10,000,000.';
+          msgEl.classList.add('is-error');
+        }
+        return;
+      }
+      nums.push(Number(tk));
+    }
+
+    const uniqueNums = nums.slice(0, 6);
+    if (msgEl) {
+      msgEl.textContent = nums.length > 6
+        ? 'Showing common factors for the first 6 integers.'
+        : `Comparing ${uniqueNums.length} integers instantaneously.`;
+      msgEl.classList.remove('is-error');
+    }
+
+    let curGcd = uniqueNums[0];
+    let curLcm = uniqueNums[0];
+    for (let i = 1; i < uniqueNums.length; i++) {
+      curGcd = this.gcd(curGcd, uniqueNums[i]);
+      curLcm = this.lcm(curLcm, uniqueNums[i]);
+    }
+
+    const commonFactors = [];
+    for (let d = 1; d * d <= curGcd; d++) {
+      if (curGcd % d === 0) {
+        commonFactors.push(d);
+        if (d * d !== curGcd) commonFactors.push(curGcd / d);
+      }
+    }
+    commonFactors.sort((a, b) => a - b);
+
+    setTxt('res-cf-gcf', curGcd.toLocaleString());
+    setTxt('res-cf-lcm-pill', `LCM: ${curLcm <= 1e12 ? curLcm.toLocaleString() : curLcm.toExponential(3)}`);
+    setTxt('res-cf-count', `${commonFactors.length} shared positive common ${commonFactors.length === 1 ? 'factor' : 'factors'} for ${uniqueNums.join(', ')}`);
+    setTxt('res-cf-badge', `${commonFactors.length} common`);
+    const cfText = commonFactors.join(', ');
+    setTxt('res-cf-list', cfText);
+    this._factorCopyCache.cf = cfText;
+
+    const chipsEl = document.getElementById('res-cf-chips');
+    if (chipsEl) {
+      const cap = 60;
+      const sliced = commonFactors.slice(0, cap);
+      let html = sliced.map(f => {
+        const isGcf = f === curGcd;
+        return `<span class="factor-chip is-shared${isGcf ? ' is-gcf' : ''}">${f}${isGcf ? ' (GCF)' : ''}</span>`;
+      }).join('');
+      if (commonFactors.length > cap) {
+        html += `<span class="factor-chip">+${commonFactors.length - cap} more</span>`;
+      }
+      chipsEl.innerHTML = html;
+    }
+
+    const bdEl = document.getElementById('res-cf-breakdown');
+    if (bdEl) {
+      const cfSet = new Set(commonFactors);
+      bdEl.innerHTML = uniqueNums.map(val => {
+        const facs = [];
+        for (let i = 1; i * i <= val; i++) {
+          if (val % i === 0) {
+            facs.push(i);
+            if (i * i !== val) facs.push(val / i);
+          }
+        }
+        facs.sort((a, b) => a - b);
+        const { groups } = this.factorizePrimes(val);
+        const pStr = val === 1 ? '1 (Unit)' : groups.map(g => g.exp > 1 ? `${g.prime}${this.toSuperscript(g.exp)}` : `${g.prime}`).join(' × ');
+        const facHtml = facs.slice(0, 36).map(f => cfSet.has(f) ? `<strong class="factor-cf-hit">${f}</strong>` : `${f}`).join(', ')
+          + (facs.length > 36 ? `, … (${facs.length} total)` : '');
+        return `<div class="factor-cf-row"><div class="factor-cf-num"><strong>${val.toLocaleString()}</strong> <span>(${pStr})</span></div><div class="factor-cf-vals">${facHtml}</div></div>`;
+      }).join('');
+    }
+  },
+
   loadFactorFromTable(val) {
+    this.setFactorMode('single');
     this.setFactorPreset(val, null);
     const panel = document.getElementById('sec-factor-calc');
     if (panel) {
@@ -903,6 +1054,12 @@ const MathCalcs = {
     setTxt('res-factor-count', '—');
     setTxt('res-factor-count-badge', '0 divisors');
     setTxt('res-factor-main', msg);
+    const chipsEl = document.getElementById('res-factor-chips');
+    if (chipsEl) chipsEl.innerHTML = '';
+    const divEl = document.getElementById('factor-div-checks');
+    if (divEl) {
+      divEl.innerHTML = [2, 3, 4, 5, 6, 9, 10].map(d => `<span class="factor-div-pill">&divide;${d}</span>`).join('');
+    }
     const pairsEl = document.getElementById('res-factor-pairs');
     if (pairsEl) pairsEl.innerHTML = '<span class="factor-pair-pill">—</span>';
     setTxt('res-factor-prime', '—');
@@ -966,7 +1123,7 @@ const MathCalcs = {
     const inp = document.getElementById('factor-n');
     const errEl = document.getElementById('factor-error-msg');
     const negToggle = document.getElementById('factor-include-neg');
-    const raw = (inp ? inp.value : '72').trim();
+    const raw = (inp ? inp.value : '12').trim();
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
     document.querySelectorAll('.factor-sample-pill').forEach(p => {
@@ -1138,7 +1295,33 @@ const MathCalcs = {
     // Live Formulas & Step-by-Step Working
     this.updateFactorFormulas(n, posFactors, groups, sumPos);
 
+    // Visual Divisibility Quick-Check Pills
+    const divWrap = document.getElementById('factor-div-checks');
+    if (divWrap) {
+      divWrap.innerHTML = [2, 3, 4, 5, 6, 9, 10].map(d => {
+        const ok = n % d === 0;
+        return `<span class="factor-div-pill ${ok ? 'is-yes' : 'is-no'}" title="${n} ${ok ? 'is evenly divisible' : 'is not divisible'} by ${d}">${ok ? '&#10003;' : '&times;'} &divide;${d}</span>`;
+      }).join('');
+    }
+
+    // Visual Factor Chips (Prime factors highlighted)
+    const chipsWrap = document.getElementById('res-factor-chips');
+    if (chipsWrap) {
+      const primeSet = new Set(groups.map(g => g.prime));
+      const cap = 90;
+      const shown = allFactorsList.slice(0, cap);
+      let chipsHtml = shown.map(f => {
+        const isP = f > 1 && primeSet.has(f);
+        return `<span class="factor-chip${isP ? ' is-prime' : ''}" title="${isP ? `${f} is a prime factor` : `${f} divides ${n}`}">${f}</span>`;
+      }).join('');
+      if (allFactorsList.length > cap) {
+        chipsHtml += `<span class="factor-chip">+${allFactorsList.length - cap} more</span>`;
+      }
+      chipsWrap.innerHTML = chipsHtml;
+    }
+
     this._factorCopyCache = {
+      ...this._factorCopyCache,
       all: allFactorsText,
       pairs: pairItems.join(', '),
       prime: `${expStr} (${expandedStr})`,
@@ -1787,12 +1970,12 @@ const MathCalcs = {
     let extLineSvg = '';
     if (!isCoincident) {
       if (isVertical) {
-        extLineSvg = `<line x1="${sx1.toFixed(1)}" y1="${pad.top}" x2="${sx1.toFixed(1)}" y2="${pad.top + plotH}" stroke="#93C5FD" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+        extLineSvg = `<line x1="${sx1.toFixed(1)}" y1="${pad.top}" x2="${sx1.toFixed(1)}" y2="${pad.top + plotH}" stroke="#CBD8E8" stroke-width="1.6" stroke-dasharray="4 4"/>`;
       } else {
         const mReal = (y2 - y1) / (x2 - x1);
         const yAtMinX = y1 + mReal * (minX - x1);
         const yAtMaxX = y1 + mReal * (maxX - x1);
-        extLineSvg = `<line x1="${pad.left}" y1="${toSy(yAtMinX).toFixed(1)}" x2="${pad.left + plotW}" y2="${toSy(yAtMaxX).toFixed(1)}" stroke="#93C5FD" stroke-width="1.6" stroke-dasharray="4 4" clip-path="url(#slope-plot-clip)"/>`;
+        extLineSvg = `<line x1="${pad.left}" y1="${toSy(yAtMinX).toFixed(1)}" x2="${pad.left + plotW}" y2="${toSy(yAtMaxX).toFixed(1)}" stroke="#CBD8E8" stroke-width="1.6" stroke-dasharray="4 4" clip-path="url(#slope-plot-clip)"/>`;
       }
     }
 
@@ -1804,8 +1987,8 @@ const MathCalcs = {
       const runDir = sx2 >= sx1 ? 1 : -1;
       const riseDir = sy2 <= sy1 ? -1 : 1; // screen Y decreases upward
 
-      triSvg += `<line x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${cornerX.toFixed(1)}" y2="${cornerY.toFixed(1)}" stroke="#0284C7" stroke-width="2" stroke-dasharray="5 4"/>`;
-      triSvg += `<line x1="${cornerX.toFixed(1)}" y1="${cornerY.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 4"/>`;
+      triSvg += `<line x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${cornerX.toFixed(1)}" y2="${cornerY.toFixed(1)}" stroke="#5E85AE" stroke-width="2" stroke-dasharray="5 4"/>`;
+      triSvg += `<line x1="${cornerX.toFixed(1)}" y1="${cornerY.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="#3B6291" stroke-width="2" stroke-dasharray="5 4"/>`;
 
       // Right angle square marker
       const sq = 9;
@@ -1818,13 +2001,13 @@ const MathCalcs = {
       // Run & Rise labels
       const runLblY = sy2 < sy1 ? cornerY + 15 : cornerY - 7;
       const runLblX = (sx1 + cornerX) / 2;
-      triSvg += `<text x="${runLblX.toFixed(1)}" y="${Math.min(Math.max(runLblY, pad.top + 14), pad.top + plotH - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#0369A1" style="paint-order:stroke; stroke:#ffffff; stroke-width:4px;">Run Δx = ${this.fmtSlopeNum(x2 - x1, 3)}</text>`;
+      triSvg += `<text x="${runLblX.toFixed(1)}" y="${Math.min(Math.max(runLblY, pad.top + 14), pad.top + plotH - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#475569" style="paint-order:stroke; stroke:#ffffff; stroke-width:4px;">Run Δx = ${this.fmtSlopeNum(x2 - x1, 3)}</text>`;
 
       const riseSide = sx2 >= sx1 ? 1 : -1;
       const riseLblX = Math.min(Math.max(cornerX + riseSide * 8, pad.left + 8), pad.left + plotW - 8);
       const riseAnchor = riseSide > 0 ? 'start' : 'end';
       const riseLblY = (cornerY + sy2) / 2 + 4;
-      triSvg += `<text x="${riseLblX.toFixed(1)}" y="${riseLblY.toFixed(1)}" text-anchor="${riseAnchor}" font-size="11" font-weight="700" fill="#1D4ED8" style="paint-order:stroke; stroke:#ffffff; stroke-width:4px;">Rise Δy = ${this.fmtSlopeNum(y2 - y1, 3)}</text>`;
+      triSvg += `<text x="${riseLblX.toFixed(1)}" y="${riseLblY.toFixed(1)}" text-anchor="${riseAnchor}" font-size="11" font-weight="700" fill="#2C5282" style="paint-order:stroke; stroke:#ffffff; stroke-width:4px;">Rise Δy = ${this.fmtSlopeNum(y2 - y1, 3)}</text>`;
 
       // Angle arc theta at P1
       const segPx = Math.hypot(sx2 - sx1, sy2 - sy1);
@@ -1870,7 +2053,7 @@ const MathCalcs = {
 
     // Primary line segment d
     const mainSegSvg = !isCoincident
-      ? `<line x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>`
+      ? `<line x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="#3B6291" stroke-width="2.6" stroke-linecap="round"/>`
       : '';
 
     const p1Label = `P₁(${this.fmtSlopeNum(x1, 2)}, ${this.fmtSlopeNum(y1, 2)})`;
@@ -1895,8 +2078,8 @@ const MathCalcs = {
          data-pt-sub="d = ${this.fmtSlopeNum(dist, 4)} from P₁"
          data-px="${sx2.toFixed(1)}" data-py="${sy2.toFixed(1)}">
         <circle cx="${sx2.toFixed(1)}" cy="${sy2.toFixed(1)}" r="16" fill="transparent"/>
-        <circle cx="${sx2.toFixed(1)}" cy="${sy2.toFixed(1)}" r="6.5" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="2.2"/>
-        <text x="${Math.min(Math.max(sx2, pad.left + 32), pad.left + plotW - 32).toFixed(1)}" y="${Math.min(Math.max(sy2 + p2OffY, pad.top + 13), pad.top + plotH - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#0369A1" style="paint-order:stroke; stroke:#ffffff; stroke-width:4px;">${p2Label}</text>
+        <circle cx="${sx2.toFixed(1)}" cy="${sy2.toFixed(1)}" r="6" fill="#5E85AE" stroke="#FFFFFF" stroke-width="2.2"/>
+        <text x="${Math.min(Math.max(sx2, pad.left + 32), pad.left + plotW - 32).toFixed(1)}" y="${Math.min(Math.max(sy2 + p2OffY, pad.top + 13), pad.top + plotH - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#334155" style="paint-order:stroke; stroke:#ffffff; stroke-width:4px;">${p2Label}</text>
       </g>` : '';
 
     const p1PtSvg = `
@@ -1906,8 +2089,8 @@ const MathCalcs = {
          data-pt-sub="${isCoincident ? 'Coincident point' : 'Starting coordinate'}"
          data-px="${sx1.toFixed(1)}" data-py="${sy1.toFixed(1)}">
         <circle cx="${sx1.toFixed(1)}" cy="${sy1.toFixed(1)}" r="16" fill="transparent"/>
-        <circle cx="${sx1.toFixed(1)}" cy="${sy1.toFixed(1)}" r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.2"/>
-        <text x="${Math.min(Math.max(sx1, pad.left + 32), pad.left + plotW - 32).toFixed(1)}" y="${Math.min(Math.max(sy1 + p1OffY, pad.top + 13), pad.top + plotH - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#1E3A8A" style="paint-order:stroke; stroke:#ffffff; stroke-width:4px;">${p1Label}</text>
+        <circle cx="${sx1.toFixed(1)}" cy="${sy1.toFixed(1)}" r="6" fill="#3B6291" stroke="#FFFFFF" stroke-width="2.2"/>
+        <text x="${Math.min(Math.max(sx1, pad.left + 32), pad.left + plotW - 32).toFixed(1)}" y="${Math.min(Math.max(sy1 + p1OffY, pad.top + 13), pad.top + plotH - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B" style="paint-order:stroke; stroke:#ffffff; stroke-width:4px;">${p1Label}</text>
       </g>`;
 
     wrap.innerHTML = `
@@ -3066,6 +3249,16 @@ const MathCalcs = {
         }
       });
     }
+    const factorCommonInput = document.getElementById('factor-common-input');
+    if (factorCommonInput) {
+      factorCommonInput.addEventListener('input', () => this.calcCommonFactors());
+      factorCommonInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          this.calcCommonFactors();
+        }
+      });
+    }
     const factorTreeWrap = document.getElementById('factor-tree-svg-wrap');
     if (factorTreeWrap) {
       factorTreeWrap.addEventListener('click', (e) => {
@@ -3161,6 +3354,7 @@ const MathCalcs = {
     this.calcLCM();
     this.calcGCF();
     this.calcFactor();
+    this.calcCommonFactors();
     this.calcSciNotation();
 
     // Initial calls for 9 Geometry tools

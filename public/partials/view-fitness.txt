@@ -559,12 +559,12 @@
       </div>
     </div>
 
-    <!-- RIGHT CARD: RESULTS (Light Theme: Soft ice-blue background, dark readable slate text) -->
-    <div class="bf-card-results" style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:14px; padding:1.75rem; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+    <!-- RIGHT CARD: RESULTS (Light Theme: Ultra-light neutral surface) -->
+    <div class="bf-card-results" style="background:#fafcfe; border:1px solid #e6ecf4; border-radius:14px; padding:1.75rem; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
       
       <!-- Primary Readout Header -->
-      <div style="text-align:center; padding-bottom:1.25rem; border-bottom:1px solid #e0f2fe;">
-        <span style="font-size:0.825rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#0369a1; display:block; margin-bottom:0.35rem;">
+      <div style="text-align:center; padding-bottom:1.25rem; border-bottom:1px solid #e8eef5;">
+        <span style="font-size:0.825rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#47658c; display:block; margin-bottom:0.35rem;">
           Estimated Body Fat Percentage
         </span>
         <div id="res-bf-val" style="font-size:3rem; font-weight:900; color:#0f172a; line-height:1.1; margin-bottom:0.4rem;">
@@ -613,7 +613,7 @@
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-top:0.5rem;">
         
         <!-- 1. Body Fat Mass -->
-        <div style="background:#ffffff; border:1px solid #e0f2fe; border-radius:10px; padding:0.85rem; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.02);">
+        <div style="background:#ffffff; border:1px solid #e5ebf3; border-radius:10px; padding:0.85rem; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.02);">
           <div style="font-size:0.72rem; font-weight:700; color:#64748b; text-transform:uppercase;">Total Fat Mass</div>
           <div id="res-bf-fatmass" style="font-size:1.15rem; font-weight:800; color:#0f172a; margin-top:0.25rem;">
             12.3 kg
@@ -624,7 +624,7 @@
         </div>
 
         <!-- 2. Lean Body Mass -->
-        <div style="background:#ffffff; border:1px solid #e0f2fe; border-radius:10px; padding:0.85rem; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.02);">
+        <div style="background:#ffffff; border:1px solid #e5ebf3; border-radius:10px; padding:0.85rem; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.02);">
           <div style="font-size:0.72rem; font-weight:700; color:#64748b; text-transform:uppercase;">Lean Body Mass</div>
           <div id="res-bf-leanmass" style="font-size:1.15rem; font-weight:800; color:#15803d; margin-top:0.25rem;">
             62.7 kg
@@ -635,9 +635,9 @@
         </div>
 
         <!-- 3. Secondary Formula Estimate (BMI / Navy) -->
-        <div style="background:#ffffff; border:1px solid #e0f2fe; border-radius:10px; padding:0.85rem; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.02);">
+        <div style="background:#ffffff; border:1px solid #e5ebf3; border-radius:10px; padding:0.85rem; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.02);">
           <div id="res-bf-secondary-label" style="font-size:0.72rem; font-weight:700; color:#64748b; text-transform:uppercase;">BMI-Based Estimate</div>
-          <div id="res-bf-secondary-val" style="font-size:1.15rem; font-weight:800; color:#2563eb; margin-top:0.25rem;">
+          <div id="res-bf-secondary-val" style="font-size:1.15rem; font-weight:800; color:#3b5984; margin-top:0.25rem;">
             21.5%
           </div>
           <div id="res-bf-secondary-sub" style="font-size:0.725rem; color:#64748b;">
@@ -646,7 +646,7 @@
         </div>
 
         <!-- 4. Ideal Body Fat Range -->
-        <div style="background:#ffffff; border:1px solid #e0f2fe; border-radius:10px; padding:0.85rem; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.02);">
+        <div style="background:#ffffff; border:1px solid #e5ebf3; border-radius:10px; padding:0.85rem; text-align:center; box-shadow:0 1px 2px rgba(0,0,0,0.02);">
           <div style="font-size:0.72rem; font-weight:700; color:#64748b; text-transform:uppercase;">Ideal Range (Age &amp; Sex)</div>
           <div id="res-bf-ideal-range" style="font-size:1.15rem; font-weight:800; color:#0f172a; margin-top:0.25rem;">
             8% – 19%
