@@ -170,20 +170,20 @@ const FinancialCalcs = {
     const tenureYears = isNaN(rawY) ? 0 : Math.max(0, rawY);
 
     if (principal <= 0 || tenureYears <= 0) {
-      this.updateLoanOutputs(0, 0, 0, 100, 0);
+      this.updateLoanOutputs(0, 0, 0);
       return;
     }
 
     const totalMonths = tenureYears * 12;
     if (totalMonths <= 0) {
-      this.updateLoanOutputs(0, 0, 0, 100, 0);
+      this.updateLoanOutputs(0, 0, 0);
       return;
     }
 
     // Handle 0% interest rate without dividing by zero
     if (annualRate <= 0) {
       const emi = principal / totalMonths;
-      this.updateLoanOutputs(emi, 0, principal, 100, 0);
+      this.updateLoanOutputs(emi, 0, principal);
       return;
     }
 
@@ -193,29 +193,28 @@ const FinancialCalcs = {
     const totalPayment = emi * totalMonths;
     const totalInterest = totalPayment - principal;
 
-    const principalPct = totalPayment > 0 ? Math.round((principal / totalPayment) * 100) : 100;
-    const interestPct = 100 - principalPct;
-
-    this.updateLoanOutputs(emi, totalInterest, totalPayment, principalPct, interestPct);
+    this.updateLoanOutputs(emi, totalInterest, totalPayment);
   },
 
-  updateLoanOutputs(emi, interest, total, principalPct, interestPct) {
-    const emiEl = document.getElementById('res-loan-emi');
-    const interestEl = document.getElementById('res-loan-interest');
-    const totalEl = document.getElementById('res-loan-total');
-    const barPrincipal = document.getElementById('loan-bar-principal');
-    const barInterest = document.getElementById('loan-bar-interest');
-    const pctPrincipal = document.getElementById('loan-pct-principal');
-    const pctInterest = document.getElementById('loan-pct-interest');
+  updateLoanOutputs(emi, interest, total) {
+    const principal = Math.max(0, total - interest);
+    this.renderBreakdown('loan', principal, interest, {
+      'res-loan-emi': emi, 'res-loan-principal': principal,
+      'res-loan-interest': interest, 'res-loan-total': total
+    });
+  },
 
-    if (emiEl) emiEl.textContent = this.formatCurrency(emi);
-    if (interestEl) interestEl.textContent = this.formatCurrency(interest);
-    if (totalEl) totalEl.textContent = this.formatCurrency(total);
-
-    if (barPrincipal) barPrincipal.style.width = `${principalPct}%`;
-    if (barInterest) barInterest.style.width = `${interestPct}%`;
-    if (pctPrincipal) pctPrincipal.textContent = `${principalPct}%`;
-    if (pctInterest) pctInterest.textContent = `${interestPct}%`;
+  renderBreakdown(key, base, portion, amounts) {
+    const figure = document.getElementById(key + '-breakdown');
+    if (!figure) return;
+    const total = base + portion;
+    const percentage = total > 0 ? (portion / total) * 100 : 0;
+    figure.style.setProperty('--share', percentage + '%');
+    figure.querySelector('strong').textContent = Number(percentage.toFixed(1)) + '%';
+    for (const [id, amount] of Object.entries(amounts)) {
+      const output = document.getElementById(id);
+      if (output) output.textContent = this.formatCurrency(amount);
+    }
   },
 
   // ------------------------------------------------------------------------
@@ -718,18 +717,8 @@ const FinancialCalcs = {
     const annualRate = isNaN(rawRate) ? 0 : Math.max(0, rawRate);
     const years = isNaN(rawYears) ? 0 : Math.max(0, rawYears);
 
-    const resMaturity = document.getElementById('res-sip-maturity');
-    const resInvested = document.getElementById('res-sip-invested');
-    const resReturns = document.getElementById('res-sip-returns');
-    const barInvested = document.getElementById('sip-bar-invested');
-    const barReturns = document.getElementById('sip-bar-returns');
-
     if (monthlyAmt <= 0 || years <= 0) {
-      if (resMaturity) resMaturity.textContent = this.formatCurrency(0);
-      if (resInvested) resInvested.textContent = this.formatCurrency(0);
-      if (resReturns) resReturns.textContent = this.formatCurrency(0);
-      if (barInvested) barInvested.style.width = '100%';
-      if (barReturns) barReturns.style.width = '0%';
+      this.renderBreakdown('sip', 0, 0, { 'res-sip-maturity': 0, 'res-sip-invested': 0, 'res-sip-returns': 0 });
       return;
     }
 
@@ -744,20 +733,11 @@ const FinancialCalcs = {
     }
     const estReturns = Math.max(0, maturityValue - investedAmount);
 
-    const investedPct = maturityValue > 0 ? Math.round((investedAmount / maturityValue) * 100) : 100;
-    const returnPct = 100 - investedPct;
-
-    if (resMaturity) resMaturity.textContent = this.formatCurrency(maturityValue);
-    if (resInvested) resInvested.textContent = this.formatCurrency(investedAmount);
-    if (resReturns) resReturns.textContent = this.formatCurrency(estReturns);
-
-    if (barInvested) barInvested.style.width = `${investedPct}%`;
-    if (barReturns) barReturns.style.width = `${returnPct}%`;
+    this.renderBreakdown('sip', investedAmount, estReturns, {
+      'res-sip-maturity': maturityValue, 'res-sip-invested': investedAmount, 'res-sip-returns': estReturns
+    });
   },
 
-  // ------------------------------------------------------------------------
-  // 6. DISCOUNT & SALES TAX (With US State Tax Presets)
-  // ------------------------------------------------------------------------
   calcDiscountTax() {
     const rawPrice = parseFloat(document.getElementById('disc-price')?.value);
     const rawDisc = parseFloat(document.getElementById('disc-percent')?.value);
@@ -775,13 +755,11 @@ const FinancialCalcs = {
     const finalPrice = priceAfterCoupon + taxAmount;
     const totalSavings = Math.max(0, origPrice - priceAfterCoupon);
 
-    const resFinal = document.getElementById('res-disc-final');
-    const resSavings = document.getElementById('res-disc-savings');
-    const resTax = document.getElementById('res-disc-tax');
-
-    if (resFinal) resFinal.textContent = this.formatCurrency(finalPrice);
-    if (resSavings) resSavings.textContent = this.formatCurrency(totalSavings);
-    if (resTax) resTax.textContent = this.formatCurrency(taxAmount);
+    this.renderBreakdown('disc', priceAfterCoupon, totalSavings, {
+      'res-disc-final': finalPrice, 'res-disc-subtotal': priceAfterCoupon,
+      'res-disc-savings': totalSavings, 'res-disc-tax': taxAmount,
+      'res-disc-first': origPrice - priceAfterDisc, 'res-disc-extra': priceAfterDisc - priceAfterCoupon
+    });
   },
 
   setUSTaxState(rate) {
@@ -2527,25 +2505,7 @@ const FinancialCalcs = {
       btn.classList.toggle('active', !!match);
     });
 
-    const boxes = document.querySelectorAll('#fin-catalog-view .feature-big-box');
-    let visibleCount = 0;
-    boxes.forEach(box => {
-      const groups = (box.dataset.finGroup || '').split(' ');
-      const match = filterKey === 'all' || groups.includes(filterKey);
-      box.style.display = match ? 'flex' : 'none';
-      if (match) visibleCount++;
-    });
-
-    // Toggle topic sections so empty ones are hidden
-    document.querySelectorAll('#fin-catalog-view .calc-topic-section').forEach(sec => {
-      if (sec.id === 'fin-search-results-section') return;
-      if (filterKey === 'all') {
-        sec.style.display = '';
-      } else {
-        const hasVisible = Array.from(sec.querySelectorAll('.feature-big-box')).some(b => b.style.display !== 'none');
-        sec.style.display = hasVisible ? '' : 'none';
-      }
-    });
+    const visibleCount = window.SuiteSearchEngine.filterTopics('financial', filterKey);
 
     const noResults = document.getElementById('fin-no-results');
     if (noResults) {
@@ -2732,7 +2692,11 @@ const FinancialCalcs = {
 
     // 6. Discount Inputs & US State Presets
     ['disc-price', 'disc-percent', 'disc-coupon', 'disc-tax'].forEach(id => {
-      document.getElementById(id)?.addEventListener('input', () => this.calcDiscountTax());
+      document.getElementById(id)?.addEventListener('input', () => {
+        const preset = document.getElementById('us-state-tax-preset');
+        if (id === 'disc-tax' && preset) preset.value = 'custom';
+        this.calcDiscountTax();
+      });
     });
     document.getElementById('us-state-tax-preset')?.addEventListener('change', (e) => {
       if (e.target.value !== 'custom') {

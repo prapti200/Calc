@@ -15,21 +15,16 @@ export function getRelatedStripHtml(calcId: string, category: string): string {
   const cardsHtml = related
     .map(
       (item) => `
-      <a class="numzyra-rel-card" href="${item.canonicalPath}" onclick="if(window.AppRouter){window.AppRouter.navigate('${item.canonicalPath}');return false;}">
-        <div class="numzyra-rel-top">
-          <span class="numzyra-rel-cat">${escHtml(item.categoryLabel)}</span>
-          <span class="numzyra-rel-arrow" aria-hidden="true">&rarr;</span>
-        </div>
+      <a class="numzyra-rel-card" href="${item.canonicalPath}">
         <div class="numzyra-rel-title">${escHtml(item.name)}</div>
       </a>`
     )
     .join('');
 
   return `
-    <section class="numzyra-related-strip" aria-label="Related Calculators">
+    <section class="numzyra-related-strip" aria-label="Related calculators">
       <div class="numzyra-related-head">
-        <h2 class="numzyra-related-heading">Related Calculators</h2>
-        <span class="numzyra-related-sub">Explore companion tools on Numzyra</span>
+        <h2 class="numzyra-related-heading">Related calculators</h2>
       </div>
       <div class="numzyra-related-grid">
         ${cardsHtml}
@@ -45,8 +40,8 @@ export function getUniversalCalcGuideHtml(calcId: string): string {
   const relatedStrip = getRelatedStripHtml(entry.id, entry.cat);
   const faqsHtml = entry.faqs
     .map(
-      (faq, idx) => `
-      <details class="numzyra-faq-item"${idx === 0 ? ' open' : ''}>
+      faq => `
+      <details class="numzyra-faq-item">
         <summary>
           <span>${escHtml(faq.q)}</span>
           <span class="numzyra-faq-chevron" aria-hidden="true">&#9662;</span>
@@ -62,28 +57,24 @@ export function getUniversalCalcGuideHtml(calcId: string): string {
     ${relatedStrip}
     <section class="numzyra-universal-guide" aria-label="${escHtml(entry.name)} Formulas, Worked Example and FAQ">
       <article class="numzyra-guide-card">
-        <h2>${escHtml(entry.name)} Formula &amp; Worked Example</h2>
+        <h2>How it works</h2>
         <p>${escHtml(entry.formulaExplanation)}</p>
         <div class="numzyra-formula-box">
           <div class="numzyra-formula-name">${escHtml(entry.formulaName)}</div>
           <code class="numzyra-formula-code">${escHtml(entry.formulaExpr)}</code>
         </div>
         <div class="numzyra-example-box">
-          <strong>Worked Example:</strong> ${escHtml(entry.example)}
+          <h3>Example</h3> ${escHtml(entry.example)}
         </div>
       </article>
 
       <article class="numzyra-guide-card">
-        <h2>Frequently Asked Questions (FAQ)</h2>
+        <h2>Frequently asked questions</h2>
         <div class="numzyra-faq-list">
           ${faqsHtml}
         </div>
       </article>
 
-      <div class="numzyra-privacy-strip">
-        <span class="numzyra-privacy-badge">100% Client-Side</span>
-        <span>All calculations execute instantaneously inside your browser with zero server uploads.</span>
-      </div>
     </section>
   `;
 }

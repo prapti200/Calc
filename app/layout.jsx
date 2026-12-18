@@ -1,34 +1,25 @@
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/inter/latin-800.css';
+import { home, pages, pageMetadata } from '@/lib/site-meta';
+import { ESSENTIAL_SCRIPTS } from '@/lib/runtime-assets';
 import Script from 'next/script';
 import './globals.css';
 import '../public/css/style.css';
 import '../public/css/calculators.css';
 import '../public/css/pawora-theme.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jetbrains',
-  display: 'swap',
-  preload: false,
-});
+import '../public/css/numzyra.css';
+import '../public/css/interior.css';
+import '../public/css/keypad.css';
+import '../public/css/fields.css';
+import '../public/css/report.css';
 
 export const metadata = {
   metadataBase: new URL('https://numzyra.com'),
-  title: {
-    default: 'Free Online Calculators – Math, Finance & Health | Numzyra',
-    template: '%s | Numzyra',
-  },
-  description:
-    'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.',
-  keywords: 'numzyra, calculator, modern calculator, scientific calculator, loan emi, mortgage calculator, 401k planner, compound interest, sip calculator, bmi gauge, unit converter, age calculator, gpa calculator',
+  ...pageMetadata(home),
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -45,22 +36,6 @@ export const metadata = {
     ],
   },
   manifest: '/site.webmanifest',
-  openGraph: {
-    siteName: 'Numzyra',
-    title: 'Free Online Calculators – Math, Finance & Health | Numzyra',
-    description:
-      'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.',
-    url: 'https://numzyra.com/',
-    type: 'website',
-    images: ['/assets/numzyra-logo-full.jpg'],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Free Online Calculators – Math, Finance & Health | Numzyra',
-    description:
-      'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.',
-    images: ['/assets/numzyra-logo-full.jpg'],
-  },
 };
 
 const globalWebsiteSchema = {
@@ -87,6 +62,20 @@ export const viewport = {
 
 const earlyBootstrapScript = `
   (function() {
+    // The server-rendered keys can be visible before the calculator engine loads.
+    var pendingKeys = [];
+    function rememberKey(event) {
+      var key = event.target.closest?.('#calc-keypad button, #calc-machine [data-angle], #calc-machine [data-mem]');
+      if (key) pendingKeys.push(key);
+    }
+    document.addEventListener('click', rememberKey, true);
+    document.addEventListener('numzyra:keypad-ready', function() {
+      document.removeEventListener('click', rememberKey, true);
+      pendingKeys.forEach(function(key) {
+        if (key.closest('.view-section.active') && key.isConnected) key.click();
+      });
+    }, { once: true });
+
     function syncThemeAttrs(theme) {
       var t = (theme === 'dark') ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', t);
@@ -288,15 +277,9 @@ const earlyBootstrapScript = `
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="light" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalWebsiteSchema) }}
-        />
-        <link rel="preload" href="/js/router.js?v=20261216_v25" as="script" />
-        <link rel="preload" href="/js/standard-calc.js?v=20261216_v25" as="script" />
-        <link rel="preload" href="/js/app.js?v=20261216_v25" as="script" />
+        {ESSENTIAL_SCRIPTS.map(src => <link key={src} rel="preload" href={src} as="script" />)}
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9049766896835830"
@@ -304,6 +287,11 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body suppressHydrationWarning>
+        <script id="numzyra-pages" type="application/json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pages).replace(/</g, '\\u003c') }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalWebsiteSchema) }}
+        />
         <script dangerouslySetInnerHTML={{ __html: earlyBootstrapScript }} />
         {children}
         <Script

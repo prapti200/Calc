@@ -59,8 +59,7 @@ const MathCalcs = {
         const pctDiff = (diff / Math.abs(x3)) * 100;
         const rounded = Math.round(pctDiff * 100) / 100;
         const sign = rounded > 0 ? '+' : '';
-        const direction = rounded > 0 ? 'Increase ↗' : rounded < 0 ? 'Decrease ↘' : 'No Change';
-        res3.textContent = `${sign}${rounded}% (${direction})`;
+        res3.textContent = `${sign}${rounded}%`;
       } else {
         res3.textContent = '-';
       }
@@ -3205,25 +3204,7 @@ const MathCalcs = {
       if (catalogView) catalogView.style.display = 'block';
     }
 
-    const boxes = document.querySelectorAll('#math-catalog-view .feature-big-box');
-    let visibleCount = 0;
-    boxes.forEach(box => {
-      const groups = (box.dataset.mathGroup || 'math algebra').split(' ');
-      const match = filterKey === 'all' || groups.includes(filterKey);
-      box.style.display = match ? 'flex' : 'none';
-      if (match) visibleCount++;
-    });
-
-    // Toggle topic sections so empty ones are hidden
-    document.querySelectorAll('#math-catalog-view .calc-topic-section').forEach(sec => {
-      if (sec.id === 'math-search-results-section') return;
-      if (filterKey === 'all') {
-        sec.style.display = '';
-      } else {
-        const hasVisible = Array.from(sec.querySelectorAll('.feature-big-box')).some(b => b.style.display !== 'none');
-        sec.style.display = hasVisible ? '' : 'none';
-      }
-    });
+    const visibleCount = window.SuiteSearchEngine.filterTopics('math', filterKey);
 
     const badge = document.getElementById('math-count-badge');
     if (badge) {
@@ -3264,7 +3245,7 @@ const MathCalcs = {
     if (searchInput && searchInput.value) {
       this.searchCatalog(searchInput.value);
     } else {
-      document.querySelectorAll('#math-catalog-view .feature-big-box').forEach(b => b.style.display = 'flex');
+      window.SuiteSearchEngine.filterTopics('math', this.currentFilter || 'all');
       const noResults = document.getElementById('math-no-results');
       if (noResults) noResults.style.display = 'none';
     }

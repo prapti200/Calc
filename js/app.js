@@ -308,6 +308,12 @@
     document.addEventListener('DOMContentLoaded', bindSettingsControls);
   }
 
+  // Make the unit part of the input's click target, including after route changes.
+  document.addEventListener('click', (event) => {
+    const unit = event.target.closest('.input-with-affix > .affix, .input-with-symbol > .symbol-prefix');
+    if (unit) unit.parentElement.querySelector('input')?.focus();
+  });
+
   // Close Settings on clicking outside
   document.addEventListener('click', (e) => {
     const settingsPopover = document.getElementById('settings-popover');
@@ -674,7 +680,7 @@
 
     // Enrich with keywords from DOM cards if available
     try {
-      document.querySelectorAll('.zenith-card, .feature-big-box, .compact-calc-link').forEach(el => {
+      document.querySelectorAll('.nz-card, .feature-big-box, .compact-calc-link').forEach(el => {
         let targetId = el.getAttribute('data-calc-id');
         if (!targetId) {
           const oc = el.getAttribute('onclick') || '';
@@ -1005,31 +1011,9 @@
     const titleEl = document.getElementById(`${suitePrefix}-active-calc-title`);
     if (!titleEl) return;
 
-    let title = '';
+    const page = window.AppRouter?.pages?.[calcId];
     const panel = document.getElementById(calcId);
-    if (panel) {
-      const heading = panel.querySelector('.panel-title-group h1, .panel-title-group h2, .section-heading, .panel-title, h1, h2');
-      if (heading) {
-        title = heading.textContent.trim();
-      }
-    }
-
-    if (!title) {
-      const pill = document.querySelector(`#${suitePrefix}-detail-view .switcher-pill[data-target="${calcId}"]`);
-      if (pill) {
-        title = pill.textContent.trim();
-      }
-    }
-
-    if (!title && window.ZenithTitles && window.ZenithTitles[calcId]) {
-      title = window.ZenithTitles[calcId];
-    }
-
-    if (!title) {
-      title = calcId.replace(/^sec-/, '').replace(/-calc$/, '').replace(/-/g, ' ').replace(/\w/g, c => c.toUpperCase());
-    }
-
-    titleEl.textContent = title;
+    titleEl.textContent = page?.name || panel?.querySelector('.section-heading')?.textContent.trim() || 'Calculator';
   };
 
   // --- FILEZENITH MOBILE-FRIENDLY SMOOTH SCROLL HELPER ---
@@ -1037,7 +1021,7 @@
     setTimeout(function () {
       var detailView = document.getElementById(suitePrefix + '-detail-view');
       if (detailView && detailView.style.display !== 'none') {
-        var headerCard = detailView.querySelector('.calc-detail-header-card') || detailView;
+        var headerCard = detailView.querySelector('.nz-crumbs') || detailView;
         var headerEl = document.querySelector('.app-header');
         var headerHeight = headerEl ? headerEl.offsetHeight : 64;
         var rect = headerCard.getBoundingClientRect();
@@ -1058,7 +1042,7 @@
     const cat = sectionId.startsWith('view-') ? sectionId.slice(5) : null;
 
     const existingEl = document.getElementById(sectionId);
-    const scriptReadyPromise = (cat && typeof window.__ensureCategoryScripts === 'function' && (cat === 'financial' || cat === 'fitness' || cat === 'math' || cat === 'other'))
+    const scriptReadyPromise = (cat && typeof window.__ensureCategoryScripts === 'function' && (cat === 'financial' || cat === 'fitness' || cat === 'math' || cat === 'other' || cat === 'standard'))
       ? window.__ensureCategoryScripts(cat)
       : Promise.resolve();
 
@@ -1080,8 +1064,10 @@
           }
         }
         if (typeof window.initSubEngines === 'function') window.initSubEngines();
+        window.CalcPdfReport?.injectResultButtons?.();
         if (window.stdCalc && typeof window.stdCalc.rebind === 'function') window.stdCalc.rebind();
         if (typeof window.setupAllGlassSearches === 'function') window.setupAllGlassSearches();
+        if (window.setCatalogViewMode) window.setCatalogViewMode(document.documentElement.dataset.catalogMode);
         if (typeof window.syncFavoriteUI === 'function') window.syncFavoriteUI();
       }).catch((err) => {
         console.error('Partial load error:', err);
@@ -1090,11 +1076,20 @@
     return __partialPromises[partialKey];
   };
 
-  // Deferred PDF lazy stub until /js/pdf-report.js finishes idle load
+  // Load export libraries only when someone wants a report.
   if (!window.CalcPdfReport) {
+    const loadReport = async method => {
+      const stub = window.CalcPdfReport;
+      await window.__ensureReportScripts?.();
+      if (window.CalcPdfReport === stub) {
+        window.showToast('Could not load the PDF tools. Please try again.');
+        return;
+      }
+      return window.CalcPdfReport[method]();
+    };
     window.CalcPdfReport = {
-      downloadCurrentPdf: () => window.__ensureLegacyScript?.('/js/pdf-report.js?v=20261211_v18').then(() => window.CalcPdfReport?.downloadCurrentPdf?.()),
-      openReportModal: () => window.__ensureLegacyScript?.('/js/pdf-report.js?v=20261211_v18').then(() => window.CalcPdfReport?.openReportModal?.())
+      downloadCurrentPdf: () => loadReport('downloadCurrentPdf'),
+      openReportModal: () => loadReport('openReportModal')
     };
   }
 
@@ -1246,7 +1241,7 @@
         window.stdCalc.setScientificMode(true);
       }
       if (window.AppRouter && !window.AppRouter.isDispatching) {
-        window.AppRouter.onCatalogOpened(navKey);
+        if (navKey !== 'standard') window.AppRouter.onCatalogOpened(navKey);
       }
     }
     // Sync mobile hamburger menu active highlights
@@ -1313,45 +1308,7 @@
       try {
         window.AppRouter.setAddressUrl(info.slug, info.title);
       } catch (e) {}
-    } else {
-      document.title = (pageKey === 'about' || pageKey === 'privacy' || pageKey === 'methodology' || pageKey === 'security' || pageKey === 'contact' || pageKey === 'terms' || pageKey === 'disclaimer' || pageKey === 'cookie')
-        ? info.title
-        : `${info.title} | Numzyra`;
     }
-    if (pageKey === 'about') {
-      let aboutLd = document.getElementById('calc-about-schema-ld');
-      if (!aboutLd) {
-        aboutLd = document.createElement('script');
-        aboutLd.id = 'calc-about-schema-ld';
-        aboutLd.type = 'application/ld+json';
-        document.head.appendChild(aboutLd);
-      }
-      aboutLd.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "AboutPage",
-        "name": "About Numzyra • Free Modern Online Calculator Suite (45+ Tools)",
-        "url": "https://numzyra.com/about",
-        "description": "Numzyra is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools."
-      });
-    } else if (pageKey === 'methodology') {
-      let methLd = document.getElementById('calc-methodology-schema-ld');
-      if (!methLd) {
-        methLd = document.createElement('script');
-        methLd.id = 'calc-methodology-schema-ld';
-        methLd.type = 'application/ld+json';
-        document.head.appendChild(methLd);
-      }
-      methLd.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "headline": "Formula & Accuracy Standards — Verified Financial, Clinical & IEEE 754 Calculator Math",
-        "name": "Formula & Accuracy Standards • Verified Calculator Math | Numzyra",
-        "url": "https://numzyra.com/methodology",
-        "description": "Technical verification standards for accurate online calculator formulas, verified financial calculator math, and US Navy body fat & EMI formula standards.",
-        "dateModified": "2026-12-01"
-      });
-    }
-
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1698,7 +1655,7 @@
           calcId,
           title: rawTitle,
           titleLower,
-          cleanTitle: titleLower.replace(/\s+calculators?/g, '').replace(/\s+solvers?/g, '').trim(),
+          cleanTitle: titleLower.replace(/\s+calculators?\b/g, '').replace(/\s+solvers?\b/g, '').trim(),
           descLower,
           tagsLower,
           kwLower,
@@ -1718,6 +1675,30 @@
       };
       this._indices[key] = index;
       return index;
+    },
+
+    // Filter the original cards and their list links together. Search results are clones.
+    filterTopics(suiteKey, filter = 'all') {
+      const index = this.initSuite(suiteKey);
+      if (!index) return 0;
+      const { cfg, cards, standardSections } = index;
+      let count = 0;
+      cards.forEach(({ element, compactLink }) => {
+        const groups = element.dataset[cfg.prefix + 'Group'] || '';
+        const show = filter === 'all' || groups.split(' ').includes(filter);
+        element.style.display = show ? 'flex' : 'none';
+        if (compactLink) compactLink.style.display = element.style.display;
+        if (show) count++;
+      });
+      standardSections.forEach(section => {
+        const visible = Array.from(section.querySelectorAll(cfg.cardSelector))
+          .filter(card => card.style.display !== 'none').length;
+        section.classList.remove('calc-search-hidden');
+        section.style.display = visible ? '' : 'none';
+        const badge = section.querySelector('.topic-count-pill');
+        if (badge) badge.textContent = visible + (visible === 1 ? ' Calculator' : ' Calculators');
+      });
+      return count;
     },
 
     scoreCard(card, query, rawWords, coreWords) {
@@ -1846,6 +1827,11 @@
           c.element.classList.remove('calc-search-hidden');
           c.element.style.display = '';
         });
+
+        if (key !== 'hub') {
+          const active = container.querySelector('.' + cfg.prefix + '-filter-pill.active');
+          this.filterTopics(key, active?.dataset.filter);
+        }
 
         if (cfg.sidebarListId) {
           document.querySelectorAll(`#${cfg.sidebarListId} .sidebar-calc-item`).forEach(item => {
@@ -2047,15 +2033,22 @@
   };
 
   // --- 8. COPY-TO-CLIPBOARD FOR ALL RESULT VALUES ---
-  document.addEventListener('click', (e) => {
-    const copyTarget = e.target.closest('[data-copyable="true"]');
-    if (copyTarget) {
-      const textToCopy = copyTarget.textContent.replace(/[$,\s]/g, '').trim() || copyTarget.textContent.trim();
-      navigator.clipboard.writeText(textToCopy).then(() => {
-        showToast(`Copied "${textToCopy}" to clipboard!`, '📋');
-      }).catch(() => {
-        showToast('Copied to clipboard!', '📋');
-      });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-copyable="true"][role="button"]')) {
+      e.preventDefault();
+      e.target.click();
+    }
+  });
+
+  document.addEventListener('click', async e => {
+    const target = e.target.closest('[data-copyable="true"]');
+    if (!target || !target.textContent.trim()) return;
+    const value = target.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(value);
+      showToast('Result copied');
+    } catch {
+      window.prompt('Copy this result', value);
     }
   });
 
@@ -2103,6 +2096,11 @@
     // 2. Synchronize all view-mode toggle buttons across Zenith Hub & all Suite views
     document.querySelectorAll('.view-mode-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.mode === validMode);
+      b.setAttribute('aria-pressed', String(b.dataset.mode === validMode));
+    });
+
+    document.querySelectorAll('.nz-views button').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.mode === validMode));
     });
 
     // 3. Explicitly toggle card grids across the entire application
@@ -2189,17 +2187,18 @@
 
   // --- 10. INITIALIZE SUB-ENGINES ---
   function initSubEngines() {
-    const bindSec = (id, fn) => {
+    const bindSec = (id, getEngine) => {
       const el = document.getElementById(id);
-      if (el && el.dataset.engineBound !== '1' && typeof fn === 'function') {
+      const engine = typeof getEngine === 'function' ? getEngine() : null;
+      if (el && el.dataset.engineBound !== '1' && engine && typeof engine.init === 'function') {
         el.dataset.engineBound = '1';
-        try { fn(); } catch (e) { console.error(id + ' init error:', e); }
+        try { engine.init(); } catch (e) { console.error(id + ' init error:', e); }
       }
     };
-    bindSec('view-financial', () => window.FinancialCalcs?.init?.());
-    bindSec('view-fitness', () => window.FitnessCalcs?.init?.());
-    bindSec('view-math', () => window.MathCalcs?.init?.());
-    bindSec('view-other', () => window.OtherCalcs?.init?.());
+    bindSec('view-financial', () => window.FinancialCalcs);
+    bindSec('view-fitness', () => window.FitnessCalcs);
+    bindSec('view-math', () => window.MathCalcs);
+    bindSec('view-other', () => window.OtherCalcs);
 
     const root = document.getElementById('omnicalc-app-root');
     if (root && root.dataset.omniRouterBound !== '1') {
@@ -2314,13 +2313,13 @@
       mailtoEl.setAttribute('href', `mailto:support@calcstudio.app?subject=${subject}&body=${encodeURIComponent(bodyLines)}`);
     }
     if (summaryEl) {
-      summaryEl.textContent = `Logged locally for "${reqType}" from ${name} (${email}). Use the button below if you also want to send a direct copy via your mail app.`;
+      summaryEl.textContent = 'Open your email app to review and send your message. It has not been sent yet.';
     }
     if (form) form.style.display = 'none';
     if (confirmBox) confirmBox.style.display = 'block';
 
     if (window.showToast) {
-      window.showToast('✓ Request logged! Thank you for your feedback.', '✉️');
+      window.showToast('Email draft ready');
     }
     return false;
   };
@@ -2423,8 +2422,8 @@
       registry.forEach(item => {
         const id = item.id || item.slug;
         const cat = item.cat || 'other';
-        const targetUrl = item.cat ? `/${item.cat}/${item.slug}` : `/${item.slug}`;
-        const cleanTitle = getCleanTitle(item.title);
+        const targetUrl = window.AppRouter.getUrlForCalc(item);
+        const cleanTitle = window.AppRouter?.pages?.[id]?.name || getCleanTitle(item.title);
         map.set(id, {
           id,
           cat,
@@ -2437,10 +2436,10 @@
       });
 
       // Enrich with all 45 DOM cards so every hub tool & keyword is searchable
-      document.querySelectorAll('#paw-hub-products-grid .pawora-calc-card').forEach(card => {
+      document.querySelectorAll('#paw-hub-products-grid .nz-card').forEach(card => {
         const cid = card.getAttribute('data-calc-id') || '';
         const cat = (card.getAttribute('data-category') || 'other').toLowerCase();
-        const nameEl = card.querySelector('.paw-logo-card-name');
+        const nameEl = card.querySelector('.nz-open h3');
         const domTitle = (nameEl?.textContent || '').trim();
         const domKw = (card.getAttribute('data-keywords') || '').trim();
         if (!cid) return;
@@ -2524,22 +2523,15 @@
     };
 
     window.applySearchToCatalog = function (query) {
-      document.querySelectorAll('.zenith-nav-search-dropdown, .paw-search-dropdown').forEach(d => {
-        d.style.display = 'none';
-      });
-      const q = (query || '').trim();
-      const hubInput = document.getElementById('paw-hub-search');
-      if (hubInput) hubInput.value = q;
-      if (typeof window.filterPaworaCatalog === 'function') {
-        const allBtn = document.querySelector('.paw-filter-pill[data-filter="all"]');
-        window.filterPaworaCatalog('all', allBtn);
+      const input = document.getElementById('paw-hub-search');
+      if (!input || !document.querySelector('#view-zenith-hub.active')) {
+        window.location.assign('/?q=' + encodeURIComponent(query));
+        return;
       }
-      if (typeof window.searchPaworaCatalog === 'function') {
-        window.searchPaworaCatalog(q);
-      }
-      if (typeof window.scrollToHubSection === 'function') {
-        window.scrollToHubSection('paw-hub-catalog-section');
-      }
+      input.value = query;
+      window.filterPaworaCatalog('all');
+      window.searchPaworaCatalog(query);
+      window.scrollToHubSection('paw-hub-catalog-section');
     };
 
     function attachGlassSearchPopup({ inputId, wrapId, clearId, dropdownId, isHubInline = false }) {
@@ -2585,7 +2577,7 @@
           dropdownEl.innerHTML = `
             <div class="zenith-nav-search-empty">
               No calculators found for "<strong>${escapeHtml(q)}</strong>".<br>
-              <span style="font-size:0.74rem; opacity:0.8; margin-top:4px; display:inline-block;">Try: EMI, SIP, BMI, Tax, GPA, Slope, Area</span>
+              <span style="font-size:0.74rem; opacity:0.8; margin-top:4px; display:inline-block;">Try EMI, SIP, GPA, slope or area</span>
             </div>
           `;
           dropdownEl.style.display = 'block';
@@ -2746,13 +2738,6 @@
         dropdownId: 'nav-search-dropdown',
         isHubInline: false
       });
-      attachGlassSearchPopup({
-        inputId: 'paw-hub-search',
-        wrapId: 'paw-inline-search-wrap',
-        clearId: 'paw-hub-search-clear',
-        dropdownId: 'paw-hub-search-dropdown',
-        isHubInline: true
-      });
     }
 
     window.setupAllGlassSearches = setupAllGlassSearches;
@@ -2802,6 +2787,8 @@
         const active = favs.has(cid);
         btn.classList.toggle('favorited', active);
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        const name = btn.closest('.nz-card')?.querySelector('h3')?.textContent;
+        if (name) btn.setAttribute('aria-label', active ? 'Remove ' + name + ' from saved' : 'Save ' + name);
         const svg = btn.querySelector('svg');
         if (svg) svg.setAttribute('fill', active ? 'currentColor' : 'none');
       });
@@ -2810,63 +2797,32 @@
     window.syncFavoriteUI = syncFavoriteUI;
 
     function applyHubFilters() {
-      const cards = document.querySelectorAll('#paw-hub-products-grid .pawora-calc-card');
-      const compactLinks = document.querySelectorAll('#paw-hub-compact-list .compact-calc-link');
+      const grid = document.getElementById('paw-hub-products-grid');
+      if (!grid) return;
       const favs = new Set(getFavorites());
-      const q = (currentQuery || '').trim().toLowerCase();
+      const words = currentQuery.toLowerCase().replace(/%/g, ' percentage ').split(/[\s-]+/).filter(Boolean);
       let visible = 0;
-
-      cards.forEach(card => {
-        const cat = (card.getAttribute('data-category') || '').toLowerCase();
-        const isPopular = card.getAttribute('data-popular') === 'true';
-        const cid = card.getAttribute('data-calc-id') || '';
-        const text = (card.textContent || '').toLowerCase() + ' ' + (card.getAttribute('data-keywords') || '').toLowerCase();
-
-        let catMatch = true;
-        if (currentFilter === 'popular') catMatch = isPopular;
-        else if (currentFilter === 'saved') catMatch = favs.has(cid);
-        else if (currentFilter !== 'all') catMatch = (cat === currentFilter);
-
-        const searchMatch = !q || text.includes(q);
-        const show = catMatch && searchMatch;
-        card.style.setProperty('display', show ? 'flex' : 'none', 'important');
-        if (show) visible++;
+      grid.querySelectorAll('.nz-card').forEach(card => {
+        const {category, calcId, keywords} = card.dataset;
+        const categoryMatch = currentFilter === 'all' || currentFilter === category ||
+          (currentFilter === 'saved' && favs.has(calcId));
+        const categoryNames = {financial:'finance',fitness:'health',other:'everyday utility',standard:'keypad'};
+        const text = [card.textContent, keywords, category, categoryNames[category],
+          window.AppRouter?.getCalcById(calcId)?.aliases?.join(' ')].join(' ').toLowerCase();
+        card.hidden = !categoryMatch || !words.every(word => text.includes(word));
+        if (!card.hidden) visible++;
       });
-
-      compactLinks.forEach(link => {
-        const cat = (link.getAttribute('data-category') || '').toLowerCase();
-        const isPopular = link.getAttribute('data-popular') === 'true';
-        const cid = link.getAttribute('data-calc-id') || '';
-        const text = (link.textContent || '').toLowerCase() + ' ' + (link.getAttribute('data-keywords') || '').toLowerCase();
-
-        let catMatch = true;
-        if (currentFilter === 'popular') catMatch = isPopular;
-        else if (currentFilter === 'saved') catMatch = favs.has(cid);
-        else if (currentFilter !== 'all') catMatch = (cat === currentFilter);
-
-        const searchMatch = !q || text.includes(q);
-        link.style.setProperty('display', (catMatch && searchMatch) ? 'flex' : 'none', 'important');
-      });
-
-      const noRes = document.getElementById('paw-hub-no-results');
-      if (noRes) {
-        if (visible === 0) {
-          noRes.style.display = 'block';
-          const msg = document.getElementById('paw-hub-no-results-msg');
-          if (msg) {
-            msg.textContent = currentFilter === 'saved' && !q
-              ? 'No saved calculators yet. Click the heart icon on any calculator to save it here.'
-              : 'No matching calculators found. Try another keyword or switch back to All (45).';
-          }
-        } else {
-          noRes.style.display = 'none';
-        }
-      }
-
-      const countPill = document.getElementById('paw-active-count-label');
-      if (countPill) {
-        countPill.textContent = `Showing ${visible} of 45 tools`;
-      }
+      const all = currentFilter === 'all' && !words.length;
+      const title = document.getElementById('nz-group-title');
+      title.querySelector('svg').toggleAttribute('hidden', !all);
+      const labels = { financial: 'Finance', fitness: 'Health', math: 'Math', other: 'Everyday', standard: 'Keypad', saved: 'Saved' };
+      const label = words.length ? 'Search results' : labels[currentFilter] + ' calculators';
+      title.querySelector('span').textContent = all ? 'Featured calculators' : label + ' (' + visible + ')';
+      document.getElementById('nz-more').hidden = !all;
+      document.getElementById('paw-hub-no-results').hidden = visible > 0;
+      document.getElementById('paw-hub-no-results-msg').textContent = currentFilter === 'saved' && !words.length
+        ? 'Tap the heart on a calculator to save it here.'
+        : 'No matches. Try a shorter search or choose another category.';
     }
 
     window.toggleFavoriteCalc = function (calcId, btnEl, e) {
@@ -2891,9 +2847,10 @@
 
     window.filterPaworaCatalog = function (filterKey, btnEl) {
       currentFilter = filterKey || 'all';
-      document.querySelectorAll('.paw-filter-pill').forEach(p => {
+      document.querySelectorAll('.nz-filter').forEach(p => {
         const match = (btnEl && p === btnEl) || (!btnEl && p.getAttribute('data-filter') === currentFilter);
         p.classList.toggle('active', !!match);
+        p.setAttribute('aria-pressed', String(!!match));
       });
       applyHubFilters();
     };
@@ -2911,14 +2868,7 @@
       window.searchPaworaCatalog('');
     };
 
-    window.setPawHubViewMode = function (mode, btnEl) {
-      const isList = mode === 'list';
-      document.querySelectorAll('.paw-view-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === (isList ? 'list' : 'grid')));
-      const grid = document.getElementById('paw-hub-products-grid');
-      const list = document.getElementById('paw-hub-compact-list');
-      if (grid) grid.style.setProperty('display', isList ? 'none' : 'grid', 'important');
-      if (list) list.style.setProperty('display', isList ? 'grid' : 'none', 'important');
-    };
+    window.setPawHubViewMode = window.setCatalogViewMode;
 
     window.scrollToHubSection = function (sectionId) {
       const hub = document.getElementById('view-zenith-hub');
@@ -2932,24 +2882,36 @@
     };
 
     window.openSavedCalculators = function () {
+      if (!document.querySelector('#view-zenith-hub.active')) {
+        window.location.assign('/#saved');
+        return;
+      }
+      window.clearPaworaSearch();
+      window.filterPaworaCatalog('saved');
       window.scrollToHubSection('paw-hub-catalog-section');
-      const btn = document.querySelector('.paw-filter-pill[data-filter="saved"]');
-      window.filterPaworaCatalog('saved', btn);
     };
 
-    window.handleNewsletterSubmit = function (e) {
-      if (e && e.preventDefault) e.preventDefault();
-      const form = e ? e.target : null;
-      const input = form ? form.querySelector('input[type="email"]') : null;
-      const email = input ? input.value.trim() : '';
-      if (!email || !email.includes('@')) {
-        if (window.showToast) window.showToast('Please enter a valid email address', '!');
-        return false;
+    document.addEventListener('input', e => {
+      if (e.target.id === 'paw-hub-search') window.searchPaworaCatalog(e.target.value);
+    });
+    document.addEventListener('submit', e => {
+      if (e.target.id !== 'paw-inline-search-wrap') return;
+      e.preventDefault();
+      const results = document.querySelectorAll('.nz-card:not([hidden]) .nz-open');
+      if (results.length === 1) results[0].click();
+      else window.scrollToHubSection('paw-hub-catalog-section');
+    });
+    document.addEventListener('click', e => {
+      const menu = document.getElementById('nz-menu');
+      if (menu && !menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', e => {
+      const menu = document.getElementById('nz-menu');
+      if (e.key === 'Escape' && menu?.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
       }
-      if (window.showToast) window.showToast('Subscribed! Thank you for joining Numzyra updates.');
-      if (form && typeof form.reset === 'function') form.reset();
-      return false;
-    };
+    });
 
     function initPaworaHubReady() {
       syncFavoriteUI();

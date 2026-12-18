@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  // Master definition of all 104+ calculators with canonical slugs, aliases, and titles
+  // Calculator paths and legacy aliases
   const CALC_REGISTRY = [
     // --- FINANCIAL CALCULATORS (73 Tools) ---
     { id: 'sec-loan-calc', cat: 'financial', slug: 'bike-emi-calculator', aliases: ['bike-loan', 'bike-loan-calculator', 'bike-emi', 'two-wheeler-loan', 'loan-calculator', 'loan', 'emi', 'loan-calc', 'emi-calculator', 'gold-loan', 'gold-loan-calculator', 'gold-loan-calc'], title: 'Bike EMI Calculator – Two-Wheeler, Car & Loan EMI Calculator' },
@@ -112,6 +112,51 @@
   });
 
   const BASE_APP_TITLE = 'Numzyra';
+  // The same page records are used for Next's static head and in-app navigation.
+  const pages = JSON.parse(document.getElementById('numzyra-pages')?.textContent || '{}');
+  const originalUrl = document.querySelector('link[rel="canonical"]')?.href;
+  function syncMetadata(route) {
+    const key = route.type === 'hub' ? 'home' : route.id || route.pageKey || route.category;
+    const tool = window.SeoGuide?.CALC_SEO_RUNTIME?.[key];
+    const entry = pages[key] || (tool && {
+      name: tool.name, title: tool.metaTitle, path: tool.canonicalPath, description: tool.metaDescription, instruction: tool.instruction
+    });
+    if (!entry) {
+      document.title = route.title?.includes(BASE_APP_TITLE) ? route.title : `${route.title} | ${BASE_APP_TITLE}`;
+      return;
+    }
+    const url = 'https://numzyra.com' + entry.path;
+    document.title = entry.title;
+    // Keep the visible title as the main heading when switching between a topic and a tool.
+    const activeView = document.querySelector('.view-section.active');
+    activeView?.querySelectorAll('.nz-category-title, .calc-active-main-title').forEach(heading => {
+      const main = heading.classList.contains('calc-active-main-title') === (route.type === 'calc');
+      const tag = main ? 'h1' : 'h2';
+      if (heading.localName === tag) return;
+      const replacement = document.createElement(tag);
+      for (const attr of heading.attributes) replacement.setAttribute(attr.name, attr.value);
+      replacement.textContent = heading.textContent;
+      heading.replaceWith(replacement);
+    });
+    if (route.type === 'calc') {
+      const header = document.querySelector('.view-section.active .calc-detail-header-left');
+      const title = header?.querySelector('.calc-active-main-title');
+      const intro = header?.querySelector('.nz-tool-intro');
+      if (title) title.textContent = entry.name;
+      if (intro) intro.textContent = entry.instruction || '';
+    }
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+    document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(el => el.content = entry.title);
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')
+      .forEach(el => el.content = entry.description);
+    // Never attribute the original page's structured data to a different tool.
+    document.querySelectorAll('body > script[type="application/ld+json"], body > script[data-page-schema]').forEach(el => {
+      el.dataset.pageSchema = '';
+      el.type = url === originalUrl ? 'application/ld+json' : 'application/json';
+    });
+  }
+
 
   // Master definition of standalone pages (Privacy Policy, About Us, Methodology, Contact, Terms, Disclaimer, Cookie Policy)
   const STANDALONE_PAGES = {
@@ -142,6 +187,7 @@
   // HTML5 History API Browser Router Engine
   const AppRouter = {
     registry: CALC_REGISTRY,
+    pages,
     isDispatching: false,
     getCalcById(id) {
       return byId.get(id);
@@ -179,7 +225,7 @@
       }
 
       // Root, hub, all, or index.html -> Zenith Hub
-      if (!pathStr || pathStr === 'hub' || pathStr === 'all' || pathStr === 'index.html' || pathStr === 'view-zenith-hub') {
+      if (!pathStr || pathStr === 'calculator' || pathStr === 'calculators' || pathStr === 'hub' || pathStr === 'all' || pathStr === 'index.html' || pathStr === 'view-zenith-hub') {
         return { type: 'hub', path: '/', title: 'All-in-One Calculator Suite' };
       }
 
@@ -223,7 +269,7 @@
             category: found.cat,
             id: found.id,
             slug: found.slug,
-            path: `/${found.cat}/${found.slug}`,
+            path: this.getUrlForCalc(found),
             title: found.title,
             calc: found
           };
@@ -233,14 +279,14 @@
       // 3. /<category>/<slug> (e.g. /fitness/pregnancy, /financial/auto-loan)
       if (segments.length >= 2) {
         const combined = `${segments[0].toLowerCase()}/${segments[1].toLowerCase()}`;
-        const found = bySlug.get(combined) || byAlias.get(combined);
+        const found = bySlug.get(combined) || byAlias.get(combined) || bySlug.get(lastSegment) || byAlias.get(lastSegment);
         if (found) {
           return {
             type: 'calc',
             category: found.cat,
             id: found.id,
             slug: found.slug,
-            path: `/${found.cat}/${found.slug}`,
+            path: this.getUrlForCalc(found),
             title: found.title,
             calc: found
           };
@@ -279,19 +325,19 @@
             catTarget = 'math';
           } else if (single === 'internet') {
             catTarget = 'other';
-            filter = 'internet';
+            filter = 'all';
           } else if (single === 'utility' || single === 'utilities' || single === 'everyday' || single === 'daily-utilities') {
             catTarget = 'other';
-            filter = 'everyday';
+            filter = single === 'daily-utilities' ? 'all' : 'everyday';
           } else if (single === 'weather') {
             catTarget = 'other';
-            filter = 'weather';
+            filter = 'all';
           } else if (single === 'transportation') {
             catTarget = 'other';
             filter = 'transportation';
           } else if (single === 'entertainment') {
             catTarget = 'other';
-            filter = 'entertainment';
+            filter = 'all';
           } else {
             catTarget = 'other';
           }
@@ -316,7 +362,7 @@
             category: found.cat,
             id: found.id,
             slug: found.slug,
-            path: `/${found.cat}/${found.slug}`,
+            path: this.getUrlForCalc(found),
             title: found.title,
             calc: found
           };
@@ -396,49 +442,7 @@
         }
       }
 
-      if (newTitle) {
-        const isFullBrandTitle = newTitle.includes('Numzyra') || newTitle.includes('Free Modern Online Calculator Suite') || newTitle.includes('Verified Calculator Math | Numzyra') || newTitle.includes('Client-Side Browser Calculator | Numzyra') || newTitle.includes('Numzyra Support');
-        const resolvedTitle = isFullBrandTitle ? newTitle : `${newTitle} | ${BASE_APP_TITLE}`;
-        document.title = resolvedTitle;
-        try {
-          if (typeof document !== 'undefined') {
-            const rtCatalog = window.SeoGuide && window.SeoGuide.CALC_SEO_RUNTIME ? window.SeoGuide.CALC_SEO_RUNTIME : null;
-            const rtMatch = rtCatalog ? Object.values(rtCatalog).find(it => it && it.canonicalPath === cleanPath) : null;
-            const metaDesc = document.querySelector('meta[name="description"]');
-            if (metaDesc) {
-              if (rtMatch && rtMatch.metaDescription) {
-                metaDesc.setAttribute('content', rtMatch.metaDescription);
-              } else if (cleanPath === '/about' || cleanPath === '/about-us') {
-                metaDesc.setAttribute('content', 'Discover Numzyra, a privacy-first modern online calculator and free online calculator suite with 45+ audited finance, health, math, daily, and scientific tools.');
-              } else if (cleanPath === '/privacy-policy' || cleanPath === '/privacy') {
-                metaDesc.setAttribute('content', 'Numzyra Privacy Policy: 100% client-side in-browser computation, localStorage controls, analytics transparency, and Google AdSense cookie disclosures.');
-              } else if (cleanPath === '/methodology' || cleanPath === '/formula-standards') {
-                metaDesc.setAttribute('content', 'Explore accurate online calculator formulas and verified financial calculator math on Numzyra, including US Navy body fat & EMI formula standards, IOM clinical targets, and IEEE 754 precision.');
-              } else if (cleanPath === '/security' || cleanPath === '/security-architecture' || cleanPath === '/sandbox') {
-                metaDesc.setAttribute('content', 'Zero-server, zero telemetry online calculator architecture. Numzyra is a client-side browser calculator and private financial calculator with no data stored on remote servers.');
-              } else if (cleanPath === '/contact' || cleanPath === '/contact-us' || cleanPath === '/support') {
-                metaDesc.setAttribute('content', 'Contact Numzyra support to request a custom calculator, report formula bugs, or share free online calculator feedback with our engineering studio.');
-              } else if (cleanPath === '/terms' || cleanPath === '/terms-of-service' || cleanPath === '/tos') {
-                metaDesc.setAttribute('content', 'Review Numzyra terms of service and free online calculator usage terms governing client-side tools, PDF exports, disclaimers, intellectual property, and AdSense compliance.');
-              } else if (cleanPath === '/disclaimer') {
-                metaDesc.setAttribute('content', 'Important financial calculator disclaimer, loan EMI estimate disclaimer, and BMI and body fat medical disclaimer. Numzyra provides automated educational mathematical estimates only.');
-              } else if (cleanPath === '/cookie-policy' || cleanPath === '/cookies') {
-                metaDesc.setAttribute('content', 'Numzyra cookie policy explaining localStorage calculation history and favorites on your device versus Google AdSense advertising cookies and how to opt out.');
-              } else if (newTitle && newTitle.includes('Interest Calculator From Date to Date')) {
-                metaDesc.setAttribute('content', 'Calculate exact simple and compound returns with our interest calculator from date to date. Use this free simple interest calculator from date to date, bank interest calculator, and compound interest calculator India to compute exact interest, APY, and maturity value for loans, fixed deposits, and investments.');
-              } else if (cleanPath === '/math/slope-calculator' || (newTitle && newTitle.includes('Slope Calculator'))) {
-                metaDesc.setAttribute('content', 'Free online Slope Calculator & Gradient Calculator to find slope (m), slope-intercept form (y = mx + b), standard form, angle of incline, percentage grade, and an interactive coordinate graph.');
-              } else {
-                metaDesc.setAttribute('content', `Use the free, interactive ${newTitle} on Numzyra - 100% client-side precision calculations, instantaneous results, and comprehensive benchmarks.`);
-              }
-            }
-            const ogTitle = document.querySelector('meta[property="og:title"]');
-            if (ogTitle) {
-              ogTitle.setAttribute('content', resolvedTitle);
-            }
-          }
-        } catch (e) {}
-      }
+      syncMetadata(this.resolve(cleanPath.split('?')[0]));
     },
 
     /**
@@ -477,7 +481,7 @@
     onHubOpened() {
       if (this.isDispatching) return;
       this.setAddressUrl('/', 'All Calculators');
-      document.title = `${BASE_APP_TITLE} - All-in-One Calculator Suite`;
+
     },
 
     /**
@@ -511,42 +515,6 @@
               el.classList.remove('active');
             });
           }
-          document.title = (route.pageKey === 'about' || route.pageKey === 'privacy' || route.pageKey === 'methodology' || route.pageKey === 'security' || route.pageKey === 'contact' || route.pageKey === 'terms' || route.pageKey === 'disclaimer' || route.pageKey === 'cookie')
-            ? route.title
-            : `${route.title} | ${BASE_APP_TITLE}`;
-          if (route.pageKey === 'about') {
-            let aboutLd = document.getElementById('calc-about-schema-ld');
-            if (!aboutLd) {
-              aboutLd = document.createElement('script');
-              aboutLd.id = 'calc-about-schema-ld';
-              aboutLd.type = 'application/ld+json';
-              document.head.appendChild(aboutLd);
-            }
-            aboutLd.textContent = JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "AboutPage",
-              "name": "About Numzyra • Free Modern Online Calculator Suite (45+ Tools)",
-              "url": "https://numzyra.com/about",
-              "description": "Numzyra is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools."
-            });
-          } else if (route.pageKey === 'methodology') {
-            let methLd = document.getElementById('calc-methodology-schema-ld');
-            if (!methLd) {
-              methLd = document.createElement('script');
-              methLd.id = 'calc-methodology-schema-ld';
-              methLd.type = 'application/ld+json';
-              document.head.appendChild(methLd);
-            }
-            methLd.textContent = JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "TechArticle",
-              "headline": "Formula & Accuracy Standards — Verified Financial, Clinical & IEEE 754 Calculator Math",
-              "name": "Formula & Accuracy Standards • Verified Calculator Math | Numzyra",
-              "url": "https://numzyra.com/methodology",
-              "description": "Technical verification standards for accurate online calculator formulas, verified financial calculator math, and US Navy body fat & EMI formula standards.",
-              "dateModified": "2026-12-01"
-            });
-          }
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
@@ -571,7 +539,6 @@
             const itemTab = item.getAttribute('data-tab');
             item.classList.toggle('active', itemTab === 'zenith-hub' || itemTab === 'all');
           });
-          document.title = `${BASE_APP_TITLE} - All-in-One Calculator Suite`;
           return;
         }
 
@@ -605,6 +572,7 @@
             if (route.filter) window.FitnessCalcs.filterCatalog(route.filter);
           } else if (route.category === 'math' && window.MathCalcs) {
             window.MathCalcs.showCatalog();
+            if (route.filter) window.MathCalcs.filterCatalog(route.filter);
           } else if (route.category === 'other' && window.OtherCalcs) {
             window.OtherCalcs.showCatalog();
             if (route.filter) window.OtherCalcs.filterCatalog(route.filter);
@@ -621,12 +589,6 @@
             item.classList.toggle('active', !!isMatch);
           });
 
-          const rtEntry = window.SeoGuide && window.SeoGuide.CALC_SEO_RUNTIME ? window.SeoGuide.CALC_SEO_RUNTIME[calcId] : null;
-          if (rtEntry && rtEntry.metaTitle) {
-            document.title = rtEntry.metaTitle;
-          } else {
-            document.title = `${route.title} | ${BASE_APP_TITLE}`;
-          }
           return;
         }
 
@@ -686,18 +648,12 @@
             }
           }
 
-          const rtEntry = window.SeoGuide && window.SeoGuide.CALC_SEO_RUNTIME ? window.SeoGuide.CALC_SEO_RUNTIME[calcId] : null;
-          if (rtEntry && rtEntry.metaTitle) {
-            document.title = rtEntry.metaTitle;
-          } else {
-            document.title = `${route.title} | ${BASE_APP_TITLE}`;
-          }
-
           // Scroll to top
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       } finally {
         this.isDispatching = false;
+        syncMetadata(route);
       }
     },
 
@@ -712,17 +668,13 @@
       }
     },
 
-    copyCurrentUrl() {
-      const fullUrl = window.location.href;
-      navigator.clipboard.writeText(fullUrl).then(() => {
-        if (typeof window.showToast === 'function') {
-          window.showToast(`Clean URL copied: ${fullUrl} 🔗`, '🔗');
-        }
-      }).catch(() => {
-        if (typeof window.showToast === 'function') {
-          window.showToast(`URL copied!`, '🔗');
-        }
-      });
+    async copyCurrentUrl() {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        window.showToast?.('Link copied');
+      } catch {
+        window.prompt('Copy this link', window.location.href);
+      }
     },
 
     /**
@@ -730,7 +682,7 @@
      */
     dispatch() {
       // Legacy hash migration: If user arrives with a hash like /#/fitness/pregnancy, convert it to browser router
-      if (window.location.hash && window.location.hash.length > 1) {
+      if (window.location.hash.startsWith('#/')) {
         const hashContent = window.location.hash.replace(/^#\/?/, '');
         const resolvedFromHash = this.resolve(hashContent);
         if (resolvedFromHash && resolvedFromHash.path) {

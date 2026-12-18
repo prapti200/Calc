@@ -1,0 +1,455 @@
+/* Inner pages share a page width, text scale and control sizing. The existing
+   engines set inline colors and use display to switch panels and unit systems.
+   Keep those visibility rules intact when styling the controls. */
+#omnicalc-app-root :is(.nz-workspace, .page-view-section) {
+  --ink: #192331;
+  --muted: #556477;
+  --line: #dde2e8;
+  --field: #b5c0ce;
+  --surface: #fff;
+  --sheet: #f6f8fa;
+  --link: #174ec3;
+  --selection: #eaf1ff;
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --text-muted: var(--muted);
+  --card-border: var(--line);
+  --bg-secondary: var(--surface);
+  --bg-tertiary: var(--sheet);
+  --accent-primary: var(--link);
+  --gutter: clamp(20px, 2.3vw, 30px);
+  --measure: 1060px;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--ink);
+}
+[data-theme="dark"] #omnicalc-app-root :is(.nz-workspace, .page-view-section) {
+  --ink: #eef1f6;
+  --muted: #acb8c8;
+  --line: #354157;
+  --field: #54657c;
+  --surface: #151e2d;
+  --sheet: #1c283a;
+  --link: #98bbff;
+  --selection: #243c61;
+}
+#omnicalc-app-root .main-wrapper :is(#view-financial, #view-fitness, #view-math, #view-other, #view-standard, .page-view-section) {
+  padding: 0 0 56px !important;
+  background: var(--nz-card) !important;
+  border: 0 !important;
+}
+[data-theme="dark"] #omnicalc-app-root .main-wrapper .view-section:not(#view-zenith-hub) { background: #151e2d !important; }
+#omnicalc-app-root .main-wrapper .view-section .nz-workspace {
+  width: min(calc(100% - 64px), var(--measure)) !important;
+  max-width: none !important; min-width: 0;
+  margin: auto !important; padding: 0 !important; gap: 0 !important;
+}
+#omnicalc-app-root .nz-crumbs {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  padding: 23px 0 16px; color: var(--muted); font-size: 13px; line-height: 1.5;
+}
+#omnicalc-app-root .nz-crumbs [aria-hidden] { opacity: .55; }
+#omnicalc-app-root .nz-crumbs a { color: inherit; text-decoration: none; }
+#omnicalc-app-root .nz-crumbs a:hover { color: var(--link); text-decoration: underline; }
+#omnicalc-app-root .nz-workspace :is(.calc-detail-header-card, .financial-selector-header) {
+  display: flex !important; flex-direction: row !important; align-items: center !important;
+  justify-content: space-between !important; gap: 20px !important;
+  width: 100% !important; max-width: none !important; margin: 0 0 24px !important;
+  background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important;
+  overflow: visible !important; border-radius: 0 !important;
+}
+#omnicalc-app-root .nz-workspace .calc-detail-header-left {
+  display: block !important; flex: 1 1 auto !important; min-width: 0; text-align: left !important;
+}
+#omnicalc-app-root .nz-workspace :is(.calc-active-main-title, .nz-category-title),
+#omnicalc-app-root .page-view-section .page-title {
+  color: var(--ink) !important; background: none !important; -webkit-text-fill-color: currentColor !important;
+  font-weight: 700 !important; font-size: clamp(26px, 2.6vw, 33px) !important; line-height: 1.22 !important;
+  letter-spacing: -.034em !important; text-align: left !important; margin: 0 !important;
+  padding: 0 !important; white-space: normal !important; overflow: visible !important;
+}
+#omnicalc-app-root .nz-workspace :is(.nz-tool-intro, .section-subtext) {
+  color: var(--muted) !important; font-size: 15px !important; line-height: 1.55 !important;
+  font-weight: 400 !important; max-width: 680px; margin: 7px 0 0 !important; text-align: left;
+}
+#omnicalc-app-root .nz-workspace .calc-detail-header-right { flex: none !important; width: auto !important; margin: 0 !important; }
+#omnicalc-app-root .nz-workspace .calc-header-action-group {
+  display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 8px !important; overflow: visible !important;
+  background: none !important; padding: 0 !important; border: 0 !important;
+}
+#omnicalc-app-root .nz-workspace :is(.calc-nav-action-btn, .currency-select) {
+  border: 1px solid var(--field) !important; border-radius: 6px !important;
+  font-size: 13px !important; font-weight: 500 !important; color: var(--ink) !important;
+  background: var(--surface) !important; padding: 0 12px !important; height: 38px !important;
+  box-shadow: none !important; transform: none !important; min-width: 0 !important;
+}
+#omnicalc-app-root .nz-workspace .calc-nav-action-btn {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  gap: 7px !important; width: auto !important; white-space: nowrap;
+}
+#omnicalc-app-root .nz-workspace .calc-nav-action-btn span { display: inline !important; }
+#omnicalc-app-root .nz-workspace .calc-nav-action-btn:hover { background: var(--sheet) !important; border-color: var(--muted) !important; }
+#omnicalc-app-root .nz-workspace .currency-select { appearance: auto !important; padding-inline: 9px !important; max-width: 100% !important; }
+#omnicalc-app-root .nz-workspace :is(.detail-currency-wrap, .currency-picker-wrap) {
+  background: transparent !important; border: none !important; padding: 0 !important; box-shadow: none !important;
+  order: -1; color: var(--muted); font-size: 13px; max-width: 100%; min-width: 0;
+}
+#omnicalc-app-root .nz-workspace .currency-picker-wrap { order: 0; }
+
+#omnicalc-app-root .nz-workspace .calc-header-action-group .detail-currency-wrap { flex: 0 0 auto; }
+#omnicalc-app-root .nz-workspace .calc-panel [data-copyable="true"] { cursor: copy; }
+#omnicalc-app-root .nz-workspace .calc-panel [data-copyable="true"]:hover { color: var(--link) !important; text-decoration: none; }
+/* Topic directories. Filters stay on one scrollable line with the view switch fixed beside it. */
+#omnicalc-app-root .nz-workspace .fin-catalog-controls {
+  display: flex; flex-flow: row nowrap !important; align-items: center; gap: 16px; margin: 0 0 26px !important; padding: 0 !important;
+  border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important;
+  background: transparent !important; box-shadow: none !important; min-width: 0;
+}
+#omnicalc-app-root .nz-workspace .fin-category-filter-bar {
+  display: flex !important; gap: 20px !important; flex: 1 1 auto; flex-wrap: nowrap !important;
+  overflow-x: auto; scrollbar-width: thin; min-width: 0; padding: 0 !important; margin: 0 !important;
+  justify-content: flex-start !important; background: none !important; border: none !important;
+}
+#omnicalc-app-root .nz-workspace .fin-category-filter-bar button {
+  background: none !important; border: none !important; border-bottom: 2px solid transparent !important;
+  padding: 14px 0 !important; color: var(--muted) !important; font-size: 14px !important; font-weight: 500 !important;
+  white-space: nowrap !important; flex: none !important; border-radius: 0 !important;
+  box-shadow: none !important; transform: none !important; outline-offset: -3px;
+}
+#omnicalc-app-root .nz-workspace .fin-category-filter-bar button:is(:hover, .active) { color: var(--link) !important; }
+#omnicalc-app-root .nz-workspace .fin-category-filter-bar button.active { border-bottom-color: var(--link) !important; }
+#omnicalc-app-root .nz-workspace :is(.view-mode-toolbar, .view-mode-pill-group) {
+  display: flex !important; flex: 0 0 auto !important; padding: 0 !important; gap: 3px !important; border: none !important;
+  background: transparent !important; box-shadow: none !important; margin: 0 !important; width: auto !important;
+}
+#omnicalc-app-root .nz-workspace .view-mode-toolbar .view-mode-btn {
+  width: 36px !important; height: 36px !important; min-width: 0 !important; padding: 0 !important;
+  display: grid !important; place-items: center; background: transparent !important; border: none !important;
+  border-radius: 5px !important; box-shadow: none !important; color: var(--muted) !important;
+}
+#omnicalc-app-root .nz-workspace .view-mode-toolbar .view-mode-btn:is(:hover,.active) {
+  background: var(--selection) !important; color: var(--link) !important;
+}
+#omnicalc-app-root .nz-workspace :is(.calc-page-layout, .calc-directory-main, .calc-topics-container) {
+  margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: none !important; gap: 0 !important;
+}
+#omnicalc-app-root .nz-workspace .calc-topic-section {
+  padding: 0 !important; margin: 0 0 30px !important; border: 0 !important; box-shadow: none !important; background: transparent !important;
+}
+#omnicalc-app-root .nz-workspace .topic-header-row { padding: 0 !important; border: none !important; margin: 0 0 12px !important; }
+#omnicalc-app-root .nz-workspace .topic-heading {
+  font-size: 18px !important; line-height: 1.4; font-weight: 600 !important; letter-spacing: -.02em; color: var(--ink) !important;
+}
+#omnicalc-app-root .nz-workspace .topic-count-pill:not([id]) { display: none !important; }
+#omnicalc-app-root .nz-workspace .topic-cards-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px 16px !important;
+}
+#omnicalc-app-root .nz-workspace .feature-big-box.nz-topic-card {
+  position: relative; display: flex; flex-direction: column !important; align-items: flex-start !important;
+  justify-content: center !important; padding: 16px 48px 16px 18px !important; margin: 0 !important;
+  text-align: left !important; min-height: 0 !important; height: auto !important; gap: 4px !important;
+  text-decoration: none !important; background: var(--surface) !important; border-radius: 8px !important;
+  border: 1px solid var(--line) !important; box-shadow: none !important; transform: none !important;
+}
+#omnicalc-app-root .nz-workspace .nz-topic-card::before { display: none !important; }
+#omnicalc-app-root .nz-workspace .nz-topic-card::after {
+  content: ''; position: absolute; right: 21px; top: calc(50% - 4px);
+  width: 8px; height: 8px; border: solid var(--muted); border-width: 1.5px 1.5px 0 0;
+  background: none; transform: rotate(45deg);
+}
+#omnicalc-app-root .nz-workspace .nz-topic-card .box-title {
+  font-weight: 600 !important; font-size: 16px !important; line-height: 1.4; color: var(--ink) !important; margin: 0 !important;
+}
+#omnicalc-app-root .nz-workspace .nz-topic-card .box-description {
+  font-size: 14px !important; line-height: 1.45 !important; color: var(--muted) !important; margin: 0 !important;
+}
+#omnicalc-app-root .nz-workspace .nz-topic-card:is(:hover,:focus-visible) { border-color: var(--link) !important; }
+#omnicalc-app-root .nz-workspace .nz-topic-card:is(:hover,:focus-visible) .box-title { color: var(--link) !important; }
+#omnicalc-app-root .nz-workspace .topic-compact-list { grid-template-columns: minmax(0,1fr) !important; gap: 0 !important; }
+#omnicalc-app-root .nz-workspace .compact-calc-link {
+  border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important;
+  padding: 13px 0 !important; background: none !important; box-shadow: none !important; color: var(--link) !important;
+}
+#omnicalc-app-root .nz-workspace .compact-calc-link:hover { text-decoration: underline; }
+#omnicalc-app-root .nz-workspace .compact-calc-bullet { display: none; }
+
+/* One border around the workspace. Fields, output and supporting rows use one vertical rhythm. */
+#omnicalc-app-root .nz-workspace :is(.calc-detail-body-layout, .calc-detail-main-content) {
+  width: 100% !important; max-width: none !important; margin: 0 !important; gap: 0 !important; min-width: 0;
+}
+#omnicalc-app-root .nz-workspace .calc-detail-main-content .calc-panel,
+#omnicalc-app-root #view-standard .nz-workspace .calc-panel {
+  margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: none !important;
+  background: var(--surface) !important; border: 1px solid var(--line) !important;
+  border-radius: 10px !important; box-shadow: none !important; overflow: hidden !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel > .panel-header :is(.panel-title-group,.section-heading,.panel-subtitle),
+#omnicalc-app-root .nz-workspace .calc-panel > .panel-header:not(:has(button,select,input)) { display: none !important; }
+#omnicalc-app-root .nz-workspace .calc-panel > .panel-header:has(button,select,input),
+#omnicalc-app-root .nz-workspace :is(.heloc-mode-tabs-container,.inf-controls,.slope-examples-bar) {
+  padding: 14px var(--gutter) !important; justify-content: flex-start !important;
+  background: transparent !important; margin: 0 !important; border: 0 !important;
+  border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; box-shadow: none !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel > .panel-header .panel-title-group:has(button,select,input) {
+  display: flex !important; width: 100%; min-width: 0;
+}
+#omnicalc-app-root .nz-workspace .calc-panel :is(.calc-split-layout,.bf-grid-layout) {
+  display: grid !important; grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  align-items: stretch !important; gap: 0 !important; padding: 0 !important; margin: 0 !important;
+  background: transparent !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel :is(.calc-inputs-side,.calc-results-side,.bf-card-inputs,.bf-card-results) {
+  margin: 0 !important; padding: var(--gutter) !important; gap: 20px !important; border: 0 !important;
+  border-radius: 0 !important; box-shadow: none !important; min-width: 0; max-width: 100%;
+  background: var(--surface) !important; color: var(--ink); align-self: stretch !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel :is(.calc-inputs-side, .calc-results-side:not(.result-stat-grid)) {
+  display: flex !important; flex-direction: column !important; justify-content: flex-start !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel :is(.calc-results-side, .bf-card-results) {
+  background: var(--sheet) !important; border-left: 1px solid var(--line) !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel .form-group { min-width: 0; gap: 7px !important; }
+#omnicalc-app-root .nz-workspace .calc-panel .form-label-row { margin: 0 !important; gap: 5px; flex-wrap: wrap; }
+#omnicalc-app-root .nz-workspace .calc-panel :is(.form-label-row label,.form-group > label,.bf-card-inputs label) {
+  color: var(--ink) !important; font-weight: 500 !important; font-size: 14px !important; line-height: 1.45 !important;
+  letter-spacing: normal !important; text-transform: none !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel :is(.unit-hint,.affix) {
+  color: var(--muted) !important; font-size: 13px !important; font-weight: 400 !important;
+  background: transparent !important; text-transform: none !important; letter-spacing: normal !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel input[type="range"] { accent-color: var(--link); cursor: pointer; }
+#omnicalc-app-root .nz-workspace .calc-panel :is(.radio-pill-group, .sal-mode-tabs-bar,.slope-mode-tabs,.bf-card-inputs div:has(> .bf-toggle-pill, > .bf-gender-pill)) {
+  margin: 0 !important; background: none !important; border: none !important; padding: 0 !important;
+  box-shadow: none !important; gap: 6px !important; max-width: 100%; flex-wrap: wrap !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel :is(.radio-pill-btn,.sal-mode-tab,.bf-toggle-pill,.bf-gender-pill,.slope-mode-tab,.slope-sub-btn,.btn-subtle,.sal-mode-view button[class*="-pill"]) {
+  border: 1px solid var(--line) !important; background: var(--surface) !important;
+  color: var(--muted) !important; box-shadow: none !important; border-radius: 6px !important; transform: none !important;
+  font-size: 13px !important; font-weight: 500 !important; line-height: 1.4 !important;
+  padding: 8px 12px !important; min-height: 38px; white-space: normal !important; letter-spacing: normal !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel :is(.radio-pill-btn,.sal-mode-tab,.bf-toggle-pill,.bf-gender-pill,.slope-mode-tab,.slope-sub-btn,.sal-mode-view button[class*="-pill"]):is(.active,[aria-selected="true"]) {
+  background: var(--selection) !important; color: var(--link) !important; border-color: var(--link) !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel :is(.radio-pill-btn,.sal-mode-tab,.bf-toggle-pill,.bf-gender-pill,.slope-mode-tab,.btn-subtle):hover {
+  border-color: var(--link) !important; color: var(--link) !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel :is(.btn-primary,.factor-btn-primary,.slope-action-btn:not(.is-clear)) {
+  color: white !important; border-radius: 6px !important; box-shadow: none !important;
+  background: #1955c8 !important; border-color: #1955c8 !important; font-weight: 600 !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel :is(.result-card-primary,.result-highlight-card) {
+  position: relative; padding: 0 !important; margin: 0 !important; text-align: left !important;
+  color: var(--ink) !important; border-radius: 0 !important; background: transparent !important;
+  border: 0 !important; box-shadow: none !important; overflow-wrap: anywhere;
+}
+#omnicalc-app-root .nz-workspace .calc-panel :is(.result-card-primary,.stat-box,.step-box)::before,
+#omnicalc-app-root .nz-workspace .calc-panel :is(.result-card-primary,.stat-box)::after { display: none !important; }
+#omnicalc-app-root .nz-workspace .calc-panel :is(.result-label,.result-subtext,.stat-box-label) {
+  font-size: 14px !important; line-height: 1.45 !important; letter-spacing: normal !important; text-transform: none !important;
+  color: var(--muted) !important; font-weight: 400 !important; margin: 0 !important; text-align: left !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel :is(.result-value-huge, .result-value-large, #res-bf-val) {
+  color: var(--ink) !important; -webkit-text-fill-color: currentColor !important; background: transparent !important;
+  font-weight: 600 !important; font-size: clamp(26px, 2.7vw, 36px) !important; line-height: 1.25 !important;
+  text-shadow: none !important; text-align: left !important; font-variant-numeric: tabular-nums !important; letter-spacing: -.032em !important;
+  margin: 5px 0 !important; white-space: normal !important; overflow-wrap: anywhere !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel .result-stat-grid {
+  display: flex !important; flex-direction: column !important; align-items: stretch !important;
+  justify-content: flex-start !important; gap: 0 !important; min-width: 0; margin: 0 !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel .stat-box {
+  border-radius: 0 !important; border: none !important; background: transparent !important;
+  box-shadow: none !important; margin: 0 !important; padding: 0 !important; transform: none !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel .result-stat-grid > .stat-box {
+  display: flex; flex-flow: row wrap !important; align-items: baseline !important;
+  gap: 6px 14px !important; justify-content: space-between !important; padding: 13px 0 !important;
+  border-top: 1px solid var(--line) !important; min-width: 0 !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel .result-stat-grid > .stat-box:first-child { border-top: 0 !important; }
+#omnicalc-app-root .nz-workspace .calc-panel .stat-box > .stat-box-val + div { flex-basis: 100%; }
+#omnicalc-app-root .nz-workspace .calc-panel .stat-box-val {
+  font: 600 15px/1.45 'Inter', system-ui, sans-serif !important; letter-spacing: -.01em !important;
+  font-variant-numeric: tabular-nums !important; color: var(--ink) !important; overflow-wrap: anywhere;
+  min-width: 0; max-width: 100%; margin: 0 !important;
+}
+#omnicalc-app-root .nz-workspace .calc-panel .result-stat-grid .stat-box-val { margin-left: auto !important; text-align: right; }
+#omnicalc-app-root .nz-workspace .calc-panel .stat-box[style*="span 2"] .stat-box-val { width: 100%; text-align: left; }
+#omnicalc-app-root .nz-workspace .calc-panel :is(.step-box,.equation-preview-box,.slope-delta-card,.factor-props-card,.slope-point2-card) {
+  color: var(--ink) !important; border-radius: 6px !important; border: 1px solid var(--line) !important;
+  background: var(--surface) !important; box-shadow: none !important; padding: 14px !important; margin: 0 !important;
+  overflow-wrap: anywhere;
+}
+#omnicalc-app-root .nz-workspace .calc-panel :is(.factor-tree-card,.slope-graph-card,.input-card,.sal-mode-view .calc-results-side > div:not(.result-highlight-card)) {
+  border-radius: 0 !important; background: none !important; border: none !important; padding: 0 !important;
+  margin: 0 !important; box-shadow: none !important; min-width: 0;
+}
+#omnicalc-app-root .nz-workspace .calc-panel :is(.slope-steps-card,.factor-formulas-section,.heloc-chart-section,.heloc-schedule-section,.inf-visual-section,.inf-table-section) {
+  margin: 0 !important; background: var(--surface) !important; border: none !important; padding: var(--gutter) !important;
+  border-top: 1px solid var(--line) !important; border-radius: 0 !important; box-shadow: none !important;
+}
+#omnicalc-app-root .nz-workspace .nz-percent-row {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2,minmax(0,1fr)) minmax(0,.9fr);
+  padding: 22px var(--gutter); align-items: center; gap: 20px; border-bottom: 1px solid var(--line);
+}
+#omnicalc-app-root .nz-workspace .nz-percent-row:last-child { border-bottom: 0; }
+#omnicalc-app-root .nz-workspace .nz-percent-row h3 { font-size: 16px; line-height: 1.45; font-weight: 600; }
+#omnicalc-app-root .nz-workspace .nz-percent-row .stat-box { display: flex; flex-direction: column; gap: 7px; text-align: left; }
+#omnicalc-app-root .nz-workspace .nz-percent-row .stat-box output {
+  display: flex; min-height: 44px; align-items: center; font-size: 22px !important; color: var(--link) !important;
+}
+
+/* Special layouts retain their own graph, table, keyboard and measurement controls. */
+#omnicalc-app-root .nz-workspace .bf-card-inputs div:has(> .bf-toggle-pill, > .bf-gender-pill) { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+#omnicalc-app-root .nz-workspace .bf-card-results > div:first-child { text-align: left !important; border-color: var(--line) !important; }
+#omnicalc-app-root .nz-workspace .bf-card-results > div:first-child > div { justify-content: flex-start !important; flex-wrap: wrap; }
+#omnicalc-app-root .nz-workspace .bf-card-results > div:first-child > span {
+  color: var(--muted) !important; text-transform: none !important; font-weight: 500 !important; letter-spacing: normal !important;
+}
+#omnicalc-app-root .nz-workspace .bf-card-results div[style*="grid-template-columns"] > div {
+  padding: 12px 0 !important; background: transparent !important; border: 0 !important; border-radius: 0 !important;
+}
+#omnicalc-app-root .nz-workspace .bf-card-results div[style*="grid-template-columns"] > div > div {
+  text-transform: none !important; letter-spacing: normal !important; color: var(--muted) !important;
+}
+#omnicalc-app-root .nz-workspace .bf-card-results div[style*="grid-template-columns"] > div > div:nth-child(2) { color: var(--ink) !important; }
+/* Reading column with related links beside the worked example. */
+#omnicalc-app-root .nz-workspace .calc-seo-guide-container {
+  margin-top: 36px !important; padding: 0 !important; width: 100% !important; color: var(--ink);
+}
+#omnicalc-app-root .nz-workspace .calc-seo-guide-container:has(.numzyra-universal-guide) {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) 26%; column-gap: 7%; align-items: start;
+}
+#omnicalc-app-root .nz-workspace .numzyra-universal-guide { grid-area: 1 / 1; min-width: 0; gap: 32px; margin: 0; color: var(--ink); }
+#omnicalc-app-root .nz-workspace .numzyra-related-strip {
+  grid-area: 1 / 2; margin: 0; padding: 0; background: none; border: none; border-radius: 0; box-shadow: none;
+}
+#omnicalc-app-root .nz-workspace .numzyra-related-grid { display: flex; flex-direction: column; gap: 0; }
+#omnicalc-app-root .nz-workspace .numzyra-related-head { margin: 0 0 6px; }
+#omnicalc-app-root .nz-workspace .numzyra-related-heading {
+  color: var(--ink) !important; font-size: 16px !important; font-weight: 600 !important; margin: 0 !important;
+}
+#omnicalc-app-root .nz-workspace .numzyra-rel-card {
+  display: block; padding: 11px 0; min-height: auto; background: none; border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0; transform: none; box-shadow: none; color: var(--link); text-decoration: none;
+}
+#omnicalc-app-root .nz-workspace .numzyra-rel-title { color: var(--link); font-size: 14px; font-weight: 500; line-height: 1.5; }
+#omnicalc-app-root .nz-workspace .numzyra-rel-card:hover { text-decoration: underline; }
+#omnicalc-app-root .nz-workspace .calc-seo-guide-container:not(:has(.numzyra-universal-guide)) .numzyra-related-strip { margin: 0 0 30px; }
+#omnicalc-app-root .nz-workspace .calc-seo-guide-container:not(:has(.numzyra-universal-guide)) .numzyra-related-grid {
+  flex-flow: row wrap; gap: 4px 24px;
+}
+#omnicalc-app-root .nz-workspace .calc-seo-guide-container:not(:has(.numzyra-universal-guide)) .numzyra-rel-card { border: 0; padding: 5px 0; }
+#omnicalc-app-root .nz-workspace :is(.numzyra-guide-card,.numzyra-example-box,.calc-seo-guide-wrap,.slope-guide-card,.factor-guide-card,.seo-card,.seo-card-body,.seo-card-header) {
+  background: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important;
+  margin: 0 !important; box-shadow: none !important; color: var(--ink) !important; min-width: 0;
+}
+#omnicalc-app-root .nz-workspace :is(.numzyra-guide-card h2,.seo-card-title,.seo-main-heading,.factor-guide-card h2,.slope-guide-card h2),
+#omnicalc-app-root .page-view-section .page-content-card h2 {
+  font-size: 21px !important; line-height: 1.35 !important; font-weight: 600 !important;
+  color: var(--ink) !important; margin: 0 0 12px !important; letter-spacing: -.024em !important;
+}
+#omnicalc-app-root .nz-workspace :is(.numzyra-guide-card p,.numzyra-example-box,.numzyra-faq-answer,.seo-paragraph,.seo-faq-answer,.slope-guide-card p,.factor-guide-card p),
+#omnicalc-app-root .page-view-section :is(.page-content-card > p,.meth-hero-sub,.meth-body-copy,.meth-sec-lead) {
+  color: var(--muted) !important; font-weight: 400 !important; font-size: 15px !important; line-height: 1.7 !important;
+}
+#omnicalc-app-root .nz-workspace .numzyra-example-box h3 { color: var(--ink); font-size: 16px; font-weight: 600; margin: 0 0 5px; }
+#omnicalc-app-root .nz-workspace .numzyra-formula-box {
+  background: var(--sheet); padding: 14px 18px; border: 0; border-left: 3px solid var(--field); border-radius: 0;
+  margin: 16px 0 20px;
+}
+#omnicalc-app-root .nz-workspace .numzyra-formula-name { color: var(--muted); font-size: 13px; font-weight: 500; text-transform: none; letter-spacing: 0; }
+#omnicalc-app-root .nz-workspace .numzyra-formula-code { color: var(--ink); font-weight: 500; white-space: normal; overflow-wrap: anywhere; }
+#omnicalc-app-root .nz-workspace .numzyra-faq-list { gap: 0; }
+#omnicalc-app-root .nz-workspace :is(.numzyra-faq-item,.seo-faq-item,.factor-faq-item) {
+  background: transparent !important; box-shadow: none !important; border: none !important;
+  border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; margin: 0 !important;
+}
+#omnicalc-app-root .nz-workspace :is(.numzyra-faq-item,.seo-faq-item,.factor-faq-item) summary {
+  color: var(--ink) !important; padding: 15px 0 !important; background: none !important; font-size: 15px !important;
+  line-height: 1.5 !important; font-weight: 500 !important;
+}
+#omnicalc-app-root .nz-workspace .numzyra-faq-answer { padding: 0 0 16px; }
+#omnicalc-app-root .nz-workspace :is(.seo-privacy-banner,.seo-card-icon-wrap,.seo-verified-badge,.seo-category-badge,.slope-guide-banner,.slope-guide-badge,.seo-keyword-tags,.seo-keyword-pill) { display: none !important; }
+#omnicalc-app-root .nz-workspace .seo-guide-grid { gap: 28px !important; }
+#omnicalc-app-root .nz-workspace .seo-header-row { background: none !important; padding: 0 !important; border: none !important; box-shadow: none !important; }
+#omnicalc-app-root .nz-workspace :is(.factor-related-card,.slope-related-card,.related-link-card,.factor-example-card,.slope-type-card,.factor-formula-card,.slope-formula-item) {
+  background: var(--surface) !important; border: 1px solid var(--line) !important; border-radius: 6px !important; box-shadow: none !important;
+}
+#omnicalc-app-root .nz-workspace :is(.factor-related-title,.slope-related-title) { color: var(--link) !important; }
+#omnicalc-app-root .nz-workspace :is(.factor-related-desc,.slope-related-desc) { color: var(--muted) !important; }
+#omnicalc-app-root .nz-workspace .calc-panel :is(.slope-stat-head,.factor-stat-head) { width: auto !important; margin-bottom: 0 !important; }
+#omnicalc-app-root .nz-workspace .calc-panel :is(.slope-copy-btn,.factor-copy-btn) { color: var(--link) !important; background: transparent !important; box-shadow: none !important; }
+
+
+/* Long-form pages */
+#omnicalc-app-root .page-view-section .page-content-card {
+  width: min(calc(100% - 64px), 1000px) !important; max-width: none !important;
+  margin: 0 auto !important; padding: 24px 0 !important; border: 0 !important;
+  background: transparent !important; box-shadow: none !important; color: var(--ink) !important;
+}
+#omnicalc-app-root .page-view-section .page-content-card:not(.meth-shell-card) { max-width: 760px !important; }
+#omnicalc-app-root .page-view-section .page-content-card > h2 { margin-top: 28px !important; }
+#omnicalc-app-root .page-view-section .page-content-card > p { margin: 10px 0 !important; }
+#omnicalc-app-root .page-view-section .page-content-card > p a { color: var(--link); }
+#omnicalc-app-root .page-view-section :is(.meth-hero,.meth-section-card,.contact-form-panel,.contact-info-box,.meth-toc-card,.privacy-toc-card) {
+  padding: 0 !important; border: none !important; background: none !important;
+  box-shadow: none !important; text-align: left !important; color: var(--ink) !important;
+}
+#omnicalc-app-root .page-view-section .meth-hero { margin: 20px 0 32px !important; }
+#omnicalc-app-root .page-view-section .meth-hero-sub { margin: 10px 0 0 !important; }
+#omnicalc-app-root .page-view-section .meth-hero::before,
+#omnicalc-app-root .page-view-section :is(.meth-hero-badges .meth-eyebrow-pill,.contact-info-eyebrow,.meth-back-home-btn,.meth-sec-index) { display: none !important; }
+#omnicalc-app-root .page-view-section :is(.meth-section-card,.contact-info-box) { padding-bottom: 24px !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; }
+#omnicalc-app-root .page-view-section .contact-input { background: var(--surface) !important; border: 1px solid var(--field) !important; border-radius: 6px !important; color: var(--ink) !important; }
+#omnicalc-app-root .page-view-section .contact-submit-btn { background: #1955c8 !important; color: white !important; border-radius: 6px !important; box-shadow: none !important; }
+
+@media (max-width: 960px) {
+  #omnicalc-app-root .nz-workspace :is(.calc-detail-header-card,.financial-selector-header) {
+    flex-direction: column !important; align-items: flex-start !important; gap: 14px !important;
+  }
+  #omnicalc-app-root .nz-workspace .calc-detail-header-right { max-width: 100%; }
+}
+@media (max-width: 800px) {
+  #omnicalc-app-root .main-wrapper .view-section .nz-workspace,
+  #omnicalc-app-root .page-view-section .page-content-card {
+    width: min(calc(100% - 32px), var(--measure, 1000px)) !important; --gutter: 18px;
+  }
+  #omnicalc-app-root .nz-crumbs { padding: 16px 0 12px; }
+  #omnicalc-app-root .nz-workspace .calc-panel :is(.calc-split-layout,.bf-grid-layout) { grid-template-columns: minmax(0, 1fr) !important; }
+  #omnicalc-app-root .nz-workspace .calc-panel :is(.calc-results-side,.bf-card-results) {
+    border-left: none !important; border-top: 1px solid var(--line) !important;
+  }
+  #omnicalc-app-root .nz-workspace .nz-percent-row { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  #omnicalc-app-root .nz-workspace .nz-percent-row :is(h3,.stat-box) { grid-column: 1 / -1; }
+  #omnicalc-app-root .nz-workspace .nz-percent-row .stat-box { flex-direction: row !important; align-items: center; justify-content: space-between; }
+  #omnicalc-app-root .nz-workspace .nz-percent-row .stat-box output { min-height: 32px; }
+  #omnicalc-app-root .nz-workspace .calc-seo-guide-container:has(.numzyra-universal-guide) { grid-template-columns: minmax(0,1fr); row-gap: 26px; }
+  #omnicalc-app-root .nz-workspace .numzyra-related-strip { grid-area: 2 / 1; }
+  #omnicalc-app-root .nz-workspace .numzyra-related-grid { flex-flow: row wrap; gap: 4px 18px; }
+  #omnicalc-app-root .nz-workspace .numzyra-rel-card { border: none; padding: 6px 0; }
+}
+@media (max-width: 620px) {
+  #omnicalc-app-root .nz-workspace .topic-cards-grid { grid-template-columns: minmax(0,1fr) !important; }
+  #omnicalc-app-root .nz-workspace .fin-catalog-controls { gap: 8px; }
+  #omnicalc-app-root .nz-workspace .fin-category-filter-bar { gap: 16px !important; }
+  #omnicalc-app-root .nz-workspace .calc-header-action-group { gap: 6px !important; justify-content: flex-start !important; }
+  #omnicalc-app-root .nz-workspace :is(.calc-nav-action-btn,.currency-select) { padding-inline: 9px !important; min-height: 40px !important; }
+  #omnicalc-app-root .nz-workspace .calc-panel :is(.radio-pill-btn,.sal-mode-tab,.bf-toggle-pill,.bf-gender-pill,.slope-mode-tab) {
+    padding: 9px 8px !important; min-height: 40px; font-size: 13px !important; flex: 1 1 auto;
+  }
+  #omnicalc-app-root .nz-workspace .calc-panel :is(.sal-mode-tabs-bar,.radio-pill-group,.slope-mode-tabs) { overflow: visible !important; flex-wrap: wrap !important; }
+  #omnicalc-app-root .nz-workspace .calc-panel .result-stat-grid .stat-box { gap: 4px 12px !important; }
+  #omnicalc-app-root .nz-workspace .calc-panel .stat-box-label { overflow-wrap: anywhere; }
+  #omnicalc-app-root .nz-workspace :is(.nz-tool-intro,.section-subtext) { font-size: 14px !important; }
+  #omnicalc-app-root .nz-workspace .calc-seo-guide-container { margin-top: 26px !important; }
+}
+@media (max-width: 375px) {
+  #omnicalc-app-root .nz-workspace .calc-nav-action-btn svg { display: none !important; }
+  #omnicalc-app-root .nz-workspace .calc-panel .bf-card-inputs div:has(> .bf-toggle-pill, > .bf-gender-pill) { grid-template-columns: minmax(0,1fr) !important; }
+  #omnicalc-app-root .nz-workspace .calc-panel .form-label-row label { overflow-wrap: anywhere; }
+}

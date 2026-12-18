@@ -445,12 +445,11 @@
     initElements() {
       this.screenExpr = document.getElementById('calc-expression');
       this.screenCurrent = document.getElementById('calc-current-input');
-      this.modeIndicator = document.getElementById('calc-mode-indicator');
+      this.angleButtons = document.querySelectorAll('#calc-machine [data-angle]');
       this.memIndicator = document.getElementById('calc-memory-indicator');
       this.historyList = document.getElementById('history-list');
       this.keypad = document.getElementById('calc-keypad');
       this.machine = document.getElementById('calc-machine');
-      this.sciBlock = document.getElementById('keypad-sci-block');
     }
 
     rebind() {
@@ -467,6 +466,8 @@
         this.keypad.addEventListener('click', (e) => {
           const btn = e.target.closest('button');
           if (!btn) return;
+          // Keep Enter available for equals after pointer entry, and native for Tab navigation.
+          if (e.detail > 0) btn.blur();
           const action = btn.dataset.action;
           const val = btn.dataset.val;
 
@@ -504,7 +505,13 @@
         globalScope.addEventListener('keydown', (e) => {
           const viewStd = document.getElementById('view-standard');
           if (!viewStd || !viewStd.classList.contains('active')) return;
-          if (e.ctrlKey || e.metaKey || e.altKey) return;
+          if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+          if (document.querySelector('dialog[open], #history-drawer-backdrop.open')) return;
+          // A dialog returns focus to its launcher. As soon as someone types
+          // a calculation, Enter should evaluate it instead of reopening the dialog.
+          const control = document.activeElement?.closest('button, a, [role="button"]');
+          if (control && e.key === 'Enter') return;
+          if (control && /^[0-9.+*/^%()!-]$/.test(e.key)) control.blur();
 
           const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
           if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') return;
@@ -562,30 +569,15 @@
         });
       });
 
-      // Angle mode button
-      const angleBtn = document.getElementById('calc-angle-btn');
-      if (angleBtn && !angleBtn.dataset.stdAngleBound) {
-        angleBtn.dataset.stdAngleBound = '1';
-        angleBtn.addEventListener('click', () => {
-          this.angleMode = this.angleMode === 'DEG' ? 'RAD' : 'DEG';
-          angleBtn.textContent = this.angleMode;
-          if (this.modeIndicator) {
-            this.modeIndicator.textContent = `${this.isScientific ? 'SCI' : 'STD'} • ${this.angleMode}`;
-          }
-          globalScope.showToast?.(`Angle Mode: ${this.angleMode}`);
-        });
+      for (const button of this.angleButtons) {
+        button.onclick = () => {
+          this.angleMode = button.dataset.angle;
+          this.updateAngle();
+        };
       }
+      this.updateAngle();
+      this.updateMemory();
 
-      // Scientific / Standard mode toggler
-      const toggleSciBtn = document.getElementById('toggle-sci-mode-btn');
-      if (toggleSciBtn && !toggleSciBtn.dataset.stdToggleBound) {
-        toggleSciBtn.dataset.stdToggleBound = '1';
-        toggleSciBtn.addEventListener('click', () => {
-          this.setScientificMode(!this.isScientific);
-        });
-      }
-
-      // Standard Workspace Mode Selector Cards Click
       const boxStd = document.getElementById('box-std-mode');
       const boxSci = document.getElementById('box-sci-mode');
       const boxMem = document.getElementById('box-mem-mode');
@@ -603,50 +595,32 @@
           document.getElementById('history-toggle-btn')?.click();
         });
       }
+    }
 
-      // Clear history button
-      const clearHistBtn = document.getElementById('clear-history-btn');
-      if (clearHistBtn && !clearHistBtn.dataset.stdHistBound) {
-        clearHistBtn.dataset.stdHistBound = '1';
-        clearHistBtn.addEventListener('click', () => {
-          this.clearHistory();
-        });
+    updateAngle() {
+      for (const button of this.angleButtons) {
+        button.setAttribute('aria-pressed', String(button.dataset.angle === this.angleMode));
       }
     }
 
-    clearHistory() {
-      this.history = [];
-      try { localStorage.removeItem('omnicalc_history'); } catch (_) {}
-      this.renderHistory();
-      globalScope.showToast?.('Calculation history cleared');
+    updateMemory() {
+      if (!this.memIndicator) return;
+      this.memIndicator.hidden = this.memory === 0;
+      this.memIndicator.textContent = 'M  ' + formatCalcNumber(this.memory);
     }
 
     setScientificMode(isSci) {
       this.isScientific = isSci;
-      const toggleSciBtn = document.getElementById('toggle-sci-mode-btn');
-      if (toggleSciBtn) {
-        toggleSciBtn.classList.toggle('active', this.isScientific);
-        toggleSciBtn.textContent = this.isScientific ? 'Hide Sci' : 'Sci Keys';
+      this.machine?.classList.toggle('scientific-mode', this.isScientific);
+      for (const [id, active] of [['box-std-mode', !isSci], ['box-sci-mode', isSci]]) {
+        const button = document.getElementById(id);
+        button?.classList.toggle('active', active);
+        button?.setAttribute('aria-pressed', String(active));
       }
-      if (this.keypad) this.keypad.classList.toggle('scientific-active', this.isScientific);
-      if (!this.machine) this.machine = document.getElementById('calc-machine');
-      if (this.machine) this.machine.classList.toggle('scientific-mode', this.isScientific);
-      if (!this.sciBlock) this.sciBlock = document.getElementById('keypad-sci-block');
-      if (this.sciBlock) {
-        this.sciBlock.style.display = this.isScientific ? 'grid' : 'none';
-      }
-      document.querySelectorAll('.sci-key').forEach((el) => {
-        el.style.display = this.isScientific ? 'flex' : 'none';
-      });
-      if (this.modeIndicator) {
-        this.modeIndicator.textContent = `${this.isScientific ? 'SCI' : 'STD'} • ${this.angleMode}`;
-      }
-      document.getElementById('box-std-mode')?.classList.toggle('active', !this.isScientific);
-      document.getElementById('box-sci-mode')?.classList.toggle('active', this.isScientific);
 
       const titleEl = document.getElementById('std-active-calc-title');
       if (titleEl) {
-        titleEl.textContent = this.isScientific ? 'Scientific Calculator' : 'Standard 4-Function Calculator';
+        titleEl.textContent = this.isScientific ? 'Scientific Calculator' : 'Standard Calculator';
       }
 
       if (globalScope.AppRouter && !globalScope.AppRouter.isDispatching) {
@@ -1020,6 +994,7 @@
           globalScope.showToast?.('Memory Cleared (MC)');
           break;
         case 'MR':
+          this.expression = '';
           this.currentInput = formatCalcNumber(this.memory);
           this.justEvaluated = false;
           this.hasError = false;
@@ -1039,9 +1014,7 @@
           globalScope.showToast?.(`Stored in Memory (MS): ${formatCalcNumber(this.memory)}`);
           break;
       }
-      if (this.memIndicator) {
-        this.memIndicator.classList.toggle('active', this.memory !== 0);
-      }
+      this.updateMemory();
     }
 
     calculate() {
@@ -1058,6 +1031,7 @@
         const formatted = formatCalcNumber(rawResult);
         if (formatted === 'Error') throw new Error('Math Error');
 
+        this.resultAngle = this.angleMode;
         this.expression = `${displayExpr} =`;
         this.addToHistory(this.expression, formatted);
         this.currentInput = formatted;
@@ -1135,6 +1109,7 @@
     }
 
     restoreFromHistory(val) {
+      this.expression = '';
       this.currentInput = String(val);
       this.hasError = false;
       this.justEvaluated = false;
@@ -1145,8 +1120,10 @@
 
     updateDisplay() {
       if (this.screenExpr) {
-        this.screenExpr.textContent = this.expression || '\u00A0';
+        const displayExpression = this.expression.replace(/sqrt\(/g, '√(');
+        this.screenExpr.textContent = displayExpression || '\u00A0';
         this.screenExpr.scrollLeft = this.screenExpr.scrollWidth;
+        this.screenExpr.title = displayExpression;
       }
       if (this.screenCurrent) {
         this.screenCurrent.textContent = this.currentInput;
@@ -1170,6 +1147,7 @@
   function initStandardCalc() {
     if (!globalScope.stdCalc) {
       globalScope.stdCalc = new StandardCalculator();
+      document.dispatchEvent(new Event('numzyra:keypad-ready'));
     } else if (typeof globalScope.stdCalc.rebind === 'function') {
       globalScope.stdCalc.rebind();
     }

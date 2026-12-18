@@ -1,17 +1,18 @@
 <section class="view-section" id="view-financial">
-      <div class="calc-workspace-container">
+      <div class="calc-workspace-container nz-workspace">
 
         <!-- 1. FINANCIAL FEATURE BIG BOX CATALOG GRID (Shown initially) -->
-        <div id="fin-catalog-view">
+        <div id="fin-catalog-view" data-nosnippet>
+          <nav class="nz-crumbs" aria-label="Breadcrumb" data-nosnippet><a href="/">All calculators</a><span aria-hidden="true">/</span><span aria-current="page">Finance</span></nav>
 
           <!-- Top Header & Global Currency Selector -->
         <div class="financial-selector-header">
           <div>
             <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.35rem;">
-              <h2 class="section-heading" style="font-size:1.35rem; margin-bottom:0;">Financial Calculators Suite</h2>
-              <span class="zenith-count-capsule" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 0 0 2px rgba(37,99,235,0.25), 0 2px 6px rgba(37,99,235,0.3);">7 Precision Financial Tools</span>
+              <h2 class="section-heading nz-category-title">Financial Calculators</h2>
+
             </div>
-            <p class="section-subtext">Institutional financial suite: Loan & EMI, HELOC, Salary & Wage conversion, Inflation, ROI & Profit Margin, SIP Investment, and Sale Price Discount.</p>
+            <p class="section-subtext">Compare loan costs, take-home pay, investment returns and everyday prices.</p>
           </div>
           <div class="currency-picker-wrap">
             <label for="fin-currency-select">Currency:</label>
@@ -57,11 +58,19 @@
         <!-- Financial Filter Bar -->
         <div class="fin-catalog-controls">
           <div class="fin-category-filter-bar">
-            <button class="fin-filter-pill active" data-filter="all" onclick="FinancialCalcs.filterCatalog('all', this)">All (7 Tools)</button>
-            <button class="fin-filter-pill" data-filter="loans" onclick="FinancialCalcs.filterCatalog('loans', this)">Loans & Credit (3)</button>
-            <button class="fin-filter-pill" data-filter="investments" onclick="FinancialCalcs.filterCatalog('investments', this)">Investment & Wealth (1)</button>
+            <button class="fin-filter-pill active" data-filter="all" onclick="FinancialCalcs.filterCatalog('all', this)">All (7)</button>
+            <button class="fin-filter-pill" data-filter="loans" onclick="FinancialCalcs.filterCatalog('loans', this)">Loans & Credit (2)</button>
+            <button class="fin-filter-pill" data-filter="investments" onclick="FinancialCalcs.filterCatalog('investments', this)">Investments (3)</button>
             <button class="fin-filter-pill" data-filter="real-estate" onclick="FinancialCalcs.filterCatalog('real-estate', this)">Real Estate (1)</button>
-            <button class="fin-filter-pill" data-filter="tax-sales" onclick="FinancialCalcs.filterCatalog('tax-sales', this)">Tax & Salary (1)</button>
+            <button class="fin-filter-pill" data-filter="tax-sales" onclick="FinancialCalcs.filterCatalog('tax-sales', this)">Salary &amp; discounts (2)</button>
+          </div>
+          <div class="view-mode-toolbar">
+            <div class="view-mode-pill-group">
+              <button class="view-mode-btn active" data-mode="grid" onclick="setCatalogViewMode('grid', this)" title="Grid view" aria-label="Grid view">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></button>
+              <button class="view-mode-btn" data-mode="list" onclick="setCatalogViewMode('list', this)" title="List view" aria-label="List view">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
+            </div>
           </div>
         </div>
 
@@ -69,23 +78,6 @@
 
         <!-- Right Column: Main Content Area -->
         <div class="calc-directory-main">
-          
-          <!-- View Mode Toolbar -->
-          <div class="view-mode-toolbar">
-            <div class="view-mode-info">
-              <span class="view-mode-hint">Organized by topics &bull; 7 calculators</span>
-            </div>
-            <div class="view-mode-pill-group">
-              <button class="view-mode-btn active" data-mode="grid" onclick="setCatalogViewMode('grid', this)" title="Rich card boxes">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                Card Grid
-              </button>
-              <button class="view-mode-btn" data-mode="list" onclick="setCatalogViewMode('list', this)" title="Compact alphabetical / topic list">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-                Compact List
-              </button>
-            </div>
-          </div>
 
           <!-- Topics Container -->
           <div class="calc-topics-container">
@@ -93,12 +85,6 @@
           <div class="calc-topic-section suite-search-results-section" id="fin-search-results-section" style="display:none;">
             <div class="topic-header-row">
               <div class="topic-title-wrap">
-                <div class="topic-logo-box topic-logo-search" aria-hidden="true" style="background: rgba(37, 99, 235, 0.12); color: #2563eb;">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                  </svg>
-                </div>
                 <h3 class="topic-heading" id="fin-search-results-title">Search Results</h3>
               </div>
               <span class="topic-count-pill" id="fin-search-results-count">0 Calculators</span>
@@ -114,55 +100,41 @@
             </div>
           </div>
 
-        <!-- Topic Section: Taxes & Salary Calculators -->
+        <!-- Topic Section: Salary &amp; Discounts -->
         <div class="calc-topic-section" id="topic-financial-tax-salary">
           <div class="topic-header-row">
             <div class="topic-title-wrap">
-              <div class="topic-logo-box topic-logo-finance" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                  <line x1="8" y1="21" x2="16" y2="21"></line>
-                  <line x1="12" y1="17" x2="12" y2="21"></line>
-                  <path d="M7 8h10M7 12h5"></path>
-                </svg>
-              </div>
               <h3 class="topic-heading">Taxes & Salary Calculators</h3>
             </div>
-            <span class="topic-count-pill">1 Calculator</span>
+            <span class="topic-count-pill">2 Calculators</span>
           </div>
 
           <!-- Card Grid View -->
           <div class="feature-big-box-grid topic-cards-grid">
-                        <div class="feature-big-box" data-fin-group="new tax-salary tax-sales loans" onclick="FinancialCalcs.openCalculator('sec-salary-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                </div>
-                <div style="display:flex; align-items:center; gap:0.4rem;">
-                  <span class="box-new-badge">NEW</span>
-                  <span class="box-region-badge">Hourly & Annual</span>
-                </div>
-              </div>
+            <a class="feature-big-box nz-topic-card" href="/financial/salary-calculator" data-calc-id="sec-salary-calc" data-fin-group="new tax-salary tax-sales" data-keywords="salary ctc in hand adp paycheck 8th pay commission salary calculator">
               <h3 class="box-title">Salary Calculator</h3>
-              <p class="box-description">Convert seamlessly between annual, monthly, bi-weekly, weekly, daily, and hourly wages factoring in paid PTO, overtime, and 1099 equivalents.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">7 Pay Frequencies</span>
-                <span class="box-tag">Overtime & Bonus</span>
-                <span class="box-tag">1099 Contractor Rate</span>
-              </div>
-              <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
-              </div>
-            </div>
+              <p class="box-description">Take-home pay and deductions</p>
+            </a>
+            <a class="feature-big-box nz-topic-card" href="/financial/price-discount-calculator" data-calc-id="sec-disc-calc" data-fin-group="tax-sales" data-keywords="discount sale price coupon tax percent off sale price discount calculator">
+              <h3 class="box-title">Discount Calculator</h3>
+              <p class="box-description">Sale price, tax and savings</p>
+            </a>
 
             </div>
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-salary-calc" data-fin-group="new tax-salary tax-sales loans"  onclick="FinancialCalcs.openCalculator('sec-salary-calc')" title="Salary Calculator">
+            <a class="compact-calc-link" data-calc-id="sec-salary-calc" data-fin-group="new tax-salary tax-sales" href="/financial/salary-calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Salary Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-disc-calc" data-fin-group="tax-sales" href="/financial/price-discount-calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Discount Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
@@ -173,12 +145,6 @@
         <div class="calc-topic-section" id="topic-financial-mortgage-real-estate">
           <div class="topic-header-row">
             <div class="topic-title-wrap">
-              <div class="topic-logo-box topic-logo-finance" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                </svg>
-              </div>
               <h3 class="topic-heading">Mortgage & Real Estate Calculators</h3>
             </div>
             <span class="topic-count-pill">1 Calculator</span>
@@ -186,37 +152,20 @@
 
           <!-- Card Grid View -->
           <div class="feature-big-box-grid topic-cards-grid">
-            
 
-            
 
-                                                                                                            <div class="feature-big-box" data-fin-group="new loans real-estate" onclick="FinancialCalcs.openCalculator('sec-heloc-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-                </div>
-                <div style="display:flex; align-items:center; gap:0.4rem;">
-                  <span class="box-new-badge">NEW</span>
-                  <span class="box-region-badge">Draw vs Repay</span>
-                </div>
-              </div>
+
+
+            <a class="feature-big-box nz-topic-card" href="/financial/heloc-calculator" data-calc-id="sec-heloc-calc" data-fin-group="new loans real-estate" data-keywords="heloc home equity line of credit cltv draw repayment heloc calculator">
               <h3 class="box-title">HELOC Calculator</h3>
-              <p class="box-description">Compare interest-only payments in the draw period against amortized principal & interest in repayment with payment shock gap.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Interest-Only Draw</span>
-                <span class="box-tag">Repayment Shock</span>
-                <span class="box-tag">Line of Credit</span>
-              </div>
-              <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
-              </div>
-            </div>
+              <p class="box-description">Draw and repayment estimates</p>
+            </a>
 
                                               </div>
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-heloc-calc" href="/financial/heloc-calculator" data-fin-group="new loans real-estate"  onclick="FinancialCalcs.openCalculator('sec-heloc-calc')" title="HELOC Calculator – Monthly Draw &amp; Repayment Payment Estimator">
+            <a class="compact-calc-link" data-calc-id="sec-heloc-calc" data-fin-group="new loans real-estate" href="/financial/heloc-calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">HELOC Calculator</span>
@@ -230,12 +179,6 @@
         <div class="calc-topic-section" id="topic-financial-loans-debt">
           <div class="topic-header-row">
             <div class="topic-title-wrap">
-              <div class="topic-logo-box topic-logo-finance" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
-                  <line x1="1" y1="10" x2="23" y2="10"></line>
-                </svg>
-              </div>
               <h3 class="topic-heading">Loan & Debt Payoff Calculators</h3>
             </div>
             <span class="topic-count-pill">1 Calculator</span>
@@ -243,156 +186,84 @@
 
           <!-- Card Grid View -->
           <div class="feature-big-box-grid topic-cards-grid">
-            <div class="feature-big-box" data-fin-group="loans other" onclick="FinancialCalcs.openCalculator('sec-loan-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="21" x2="21" y2="21"></line><line x1="3" y1="10" x2="21" y2="10"></line><polyline points="5 6 12 3 19 6"></polyline><line x1="4" y1="10" x2="4" y2="21"></line><line x1="20" y1="10" x2="20" y2="21"></line><line x1="8" y1="14" x2="8" y2="17"></line><line x1="12" y1="14" x2="12" y2="17"></line><line x1="16" y1="14" x2="16" y2="17"></line></svg>
-                </div>
-                <span class="box-region-badge">Personal & Bank</span>
-              </div>
+            <a class="feature-big-box nz-topic-card" href="/financial/bike-emi-calculator" data-calc-id="sec-loan-calc" data-fin-group="loans other" data-keywords="bike emi loan car personal gold loan amortization bike emi & loan calculator">
               <h3 class="box-title">Bike EMI Calculator</h3>
-              <p class="box-description">Calculate two-wheeler, car, and personal loan installments with real-time amortization modeling, interactive tenure sliders, and interest liability.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">EMI Amortization</span>
-                <span class="box-tag">Interactive Sliders</span>
-                <span class="box-tag">Interest Liability</span>
-              </div>
-              <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
-              </div>
-            </div>
+              <p class="box-description">Monthly payments and interest</p>
+            </a>
 
-            
+
 
                                                                                                                                                           </div>
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-loan-calc" data-fin-group="loans other"  onclick="FinancialCalcs.openCalculator('sec-loan-calc')" title="Loan Calculator">
+            <a class="compact-calc-link" data-calc-id="sec-loan-calc" data-fin-group="loans other" href="/financial/bike-emi-calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Loan Calculator</span>
+                <span class="compact-calc-title">Bike EMI Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
           </div>
         </div>
 
-        <!-- Topic Section: Investment, Interest & Savings Calculators -->
+        <!-- Topic Section: Investments &amp; Inflation -->
         <div class="calc-topic-section" id="topic-financial-investments-wealth">
           <div class="topic-header-row">
             <div class="topic-title-wrap">
-              <div class="topic-logo-box topic-logo-finance" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                  <polyline points="17 6 23 6 23 12"></polyline>
-                </svg>
-              </div>
               <h3 class="topic-heading">Investment, Interest & Savings Calculators</h3>
             </div>
-            <span class="topic-count-pill">2 Calculators</span>
+            <span class="topic-count-pill">3 Calculators</span>
           </div>
 
           <!-- Card Grid View -->
           <div class="feature-big-box-grid topic-cards-grid">
-            
 
-            
 
-            <div class="feature-big-box" data-fin-group="currency other" onclick="FinancialCalcs.openCalculator('sec-inflation-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline><polyline points="16 17 22 17 22 11"></polyline></svg>
-                </div>
-                <span class="box-region-badge">Macroeconomics</span>
-              </div>
-              <h3 class="box-title">Inflation Calculator</h3>
-              <p class="box-description">Model the impact of inflation on money over time, calculate real purchasing power loss, and forecast future equivalent costs of living.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Purchasing Power</span>
-                <span class="box-tag">Future Equivalent</span>
-                <span class="box-tag">Loss Percentage</span>
-              </div>
-              <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
-              </div>
-            </div>
 
-            
 
-                        <div class="feature-big-box" data-fin-group="investments" onclick="FinancialCalcs.openCalculator('sec-roi-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
-                </div>
-                <div style="display:flex; align-items:center; gap:0.4rem;">
-                  <span class="box-region-badge">Capital Gain</span>
-                </div>
-              </div>
+            <a class="feature-big-box nz-topic-card" href="/financial/inflation-calculator" data-calc-id="sec-inflation-calc" data-fin-group="currency investments other" data-keywords="inflation cpi purchasing power india future value inflation calculator">
+              <h3 class="box-title">Inflation Calculator India</h3>
+              <p class="box-description">Rupee value and purchasing power</p>
+            </a>
+
+
+
+            <a class="feature-big-box nz-topic-card" href="/financial/roi-calculator" data-calc-id="sec-roi-calc" data-fin-group="investments" data-keywords="roi return on investment profit margin gain roi & profit margin calculator">
               <h3 class="box-title">ROI Calculator</h3>
-              <p class="box-description">Evaluate Return on Investment percentage, net profit or dollar gain, and operating profit margins across capital allocations.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">ROI % Gain</span>
-                <span class="box-tag">Net Profit</span>
-                <span class="box-tag">Profit Margin</span>
-              </div>
-              <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
-              </div>
-            </div>
-            <div class="feature-big-box" data-fin-group="investments" onclick="FinancialCalcs.openCalculator('sec-sip-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18"/><path d="M5 16l4-4 4 2 6-8"/></svg>
-                </div>
-                <span class="box-region-badge">Mutual Funds</span>
-              </div>
-              <h3 class="box-title">SIP Investment Calculator</h3>
-              <p class="box-description">Forecast systematic monthly investment maturity value, total invested capital, and long-term compounding returns.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Monthly SIP</span>
-                <span class="box-tag">Compounding</span>
-              </div>
-              <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
-              </div>
-            </div>
+              <p class="box-description">Profit, return and margin</p>
+            </a>
+            <a class="feature-big-box nz-topic-card" href="/financial/sip-calculator" data-calc-id="sec-sip-calc" data-fin-group="investments" data-keywords="sip systematic investment mutual fund compounding sip investment calculator">
+              <h3 class="box-title">SIP Calculator</h3>
+              <p class="box-description">Monthly savings and future value</p>
+            </a>
 
-            <div class="feature-big-box" data-fin-group="tax-sales" onclick="FinancialCalcs.openCalculator('sec-disc-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg>
-                </div>
-                <span class="box-region-badge">Retail &amp; Tax</span>
-              </div>
-              <h3 class="box-title">Sale Price Discount Calculator</h3>
-              <p class="box-description">Stack store markdowns, extra promo coupons, and US state sales tax presets to compute exact final checkout totals.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Stacked Coupons</span>
-                <span class="box-tag">State Sales Tax</span>
-              </div>
-              <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
-              </div>
-            </div>
 
-                        
+
+
 
                                                                                                           </div>
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-inflation-calc" data-fin-group="currency other" href="/financial/inflation-calculator" data-keywords="inflation calculator, inflation calculator india, future value of money calculator, purchasing power calculator, CPI inflation calculator India, rupee value over time, inflation adjusted return calculator, historical inflation rate in India, CAGR inflation formula, consumer price index, rbi inflation target, cpi inflation, mospi cpi" onclick="FinancialCalcs.openCalculator('sec-inflation-calc')" title="Inflation Calculator India – Future Value &amp; Purchasing Power">
+            <a class="compact-calc-link" data-calc-id="sec-inflation-calc" data-fin-group="currency investments other" href="/financial/inflation-calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Inflation Calculator</span>
+                <span class="compact-calc-title">Inflation Calculator India</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-roi-calc" data-fin-group="investments"  onclick="FinancialCalcs.openCalculator('sec-roi-calc')" title="ROI Calculator">
+            <a class="compact-calc-link" data-calc-id="sec-roi-calc" data-fin-group="investments" href="/financial/roi-calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">ROI Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" data-calc-id="sec-sip-calc" data-fin-group="investments" href="/financial/sip-calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">SIP Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
@@ -412,40 +283,29 @@
 
         <!-- 2. DETAIL CALCULATOR VIEW (Opened when user selects any Big Box) -->
         <div id="fin-detail-view" style="display:none;">
+          <nav class="nz-crumbs" aria-label="Breadcrumb" data-nosnippet><a href="/">All calculators</a><span aria-hidden="true">/</span><a href="/financial">Finance</a></nav>
           <div class="calc-detail-header-card">
             <div class="calc-detail-header-left">
-              <div class="calc-badge-row">
-                <span class="calc-category-badge">Finance Suite</span>
-                <span class="calc-status-dot"></span>
-                <span class="calc-instant-badge">Live Calculator</span>
-              </div>
-              <h1 class="calc-active-main-title" id="fin-active-calc-title">US Mortgage Calculator</h1>
+              <h1 class="calc-active-main-title" id="fin-active-calc-title">Bike EMI Calculator</h1>
+              <p class="nz-tool-intro"></p>
             </div>
-            <div class="calc-detail-header-right">
+            <div class="calc-detail-header-right" data-nosnippet>
               <div class="calc-header-action-group">
-                <button class="calc-nav-action-btn back-btn" onclick="FinancialCalcs.closeCalculator()" type="button" title="Back to Finance Catalog">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                  <span>Finance Catalog</span>
+                <button class="calc-nav-action-btn copy-btn" onclick="AppRouter.copyCurrentUrl()" type="button" title="Copy a link to this calculator">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                  <span>Copy link</span>
                 </button>
-                <button class="calc-nav-action-btn directory-btn" onclick="backToZenithHub()" type="button" title="Back to All Calculators Directory">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                  <span>All Directory</span>
-                </button>
-                <button class="calc-nav-action-btn pdf-btn" onclick="CalcPdfReport.downloadCurrentPdf()" type="button" title="Download official calculation report as PDF">
+                <button class="calc-nav-action-btn pdf-btn" onclick="CalcPdfReport.downloadCurrentPdf()" type="button" title="Download a PDF of this calculation">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                     <polyline points="14 2 14 8 20 8"></polyline>
                     <line x1="12" y1="18" x2="12" y2="12"></line>
                     <polyline points="9 15 12 18 15 15"></polyline>
                   </svg>
-                  <span>PDF</span>
-                </button>
-                <button class="calc-nav-action-btn copy-btn" onclick="AppRouter.copyCurrentUrl()" type="button" title="Copy direct link for this calculator">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-                  <span>Share</span>
+                  <span>Download PDF</span>
                 </button>
                 <div class="detail-currency-wrap">
-                  <select class="currency-select detail-currency-select" title="Change Currency" onchange="FinancialCalcs.setCurrency(this.value)">
+                  <select class="currency-select detail-currency-select" aria-label="Currency" title="Change currency" onchange="FinancialCalcs.setCurrency(this.value)">
                     <option value="$" selected>$ USD</option>
                     <option value="€">€ EUR</option>
                     <option value="£">£ GBP</option>
@@ -460,19 +320,19 @@
           </div>
           <!-- Detail Body Layout: Left Sidebar (Desktop) / Top Switcher (Mobile) + Main Calculator Content -->
           <div class="calc-detail-body-layout">
-            
 
-            <main class="calc-detail-main-content">
+
+            <div class="calc-detail-main-content">
 
 
           <!-- CALCULATOR 1: US MORTGAGE CALCULATOR -->
-          
+
 
         <!-- 2. Loan / EMI -->
         <div class="calc-panel fin-calc-unit" id="sec-loan-calc" style="display:none;">
-          <div class="panel-header">
+          <div class="panel-header" data-nosnippet>
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
-              <h1 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Bike EMI Calculator</h1>
+              <h2 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Bike EMI Calculator</h2>
               <p class="panel-subtitle" style="font-size:0.88rem; line-height:1.55; color:var(--text-secondary); margin:0.25rem 0 0 0;">
                 Calculate your monthly two-wheeler installments instantly with our free Bike EMI Calculator and two-wheeler loan EMI calculator. Estimate scooter loan EMI, interest breakdown, and total repayment across car and personal loans in seconds.
               </p>
@@ -481,85 +341,64 @@
           <div class="calc-split-layout">
             <div class="calc-inputs-side">
               <div class="radio-pill-group loan-preset-group" style="margin-bottom: 1.25rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                <button type="button" class="radio-pill-btn loan-preset-btn active" data-amt="100000" data-rate="11.5" data-years="3">Bike Loan</button>
-                <button type="button" class="radio-pill-btn loan-preset-btn" data-amt="800000" data-rate="9.2" data-years="5">Car Loan</button>
-                <button type="button" class="radio-pill-btn loan-preset-btn" data-amt="200000" data-rate="12" data-years="2">General EMI</button>
+                <button type="button" class="radio-pill-btn loan-preset-btn active" data-amt="100000" data-rate="11.5" data-years="3">Bike loan</button>
+                <button type="button" class="radio-pill-btn loan-preset-btn" data-amt="800000" data-rate="9.2" data-years="5">Car loan</button>
+                <button type="button" class="radio-pill-btn loan-preset-btn" data-amt="200000" data-rate="12" data-years="2">Other loan</button>
               </div>
 
               <div class="form-group">
                 <div class="form-label-row">
-                  <label for="loan-amount">Loan Amount</label>
-                  <span class="unit-hint">Principal (<span class="curr-symbol">₹</span>)</span>
+                  <label for="loan-amount">Loan amount</label>
                 </div>
                 <div class="input-with-affix">
                   <span class="affix curr-symbol">₹</span>
                   <input type="number" id="loan-amount" class="form-input" inputmode="decimal" value="100000" min="5000" step="1000">
                 </div>
                 <div class="slider-wrap">
-                  <input type="range" id="loan-amount-range" class="custom-range" min="5000" max="2500000" step="5000" value="100000">
+                  <input type="range" id="loan-amount-range" aria-label="Loan amount" class="custom-range" min="5000" max="2500000" step="5000" value="100000">
                 </div>
               </div>
 
               <div class="form-group">
                 <div class="form-label-row">
-                  <label for="loan-rate">Annual Interest Rate</label>
-                  <span class="unit-hint">Percentage (%)</span>
+                  <label for="loan-rate">Annual interest rate</label>
                 </div>
                 <div class="input-with-affix">
                   <input type="number" id="loan-rate" class="form-input" inputmode="decimal" value="11.5" min="0" max="30" step="0.1">
                   <span class="affix">%</span>
                 </div>
                 <div class="slider-wrap">
-                  <input type="range" id="loan-rate-range" class="custom-range" min="1" max="25" step="0.1" value="11.5">
+                  <input type="range" id="loan-rate-range" aria-label="Annual interest rate" class="custom-range" min="1" max="25" step="0.1" value="11.5">
                 </div>
               </div>
 
               <div class="form-group">
                 <div class="form-label-row">
-                  <label for="loan-years">Loan Tenure</label>
-                  <span class="unit-hint">Duration (Years)</span>
+                  <label for="loan-years">Loan term</label>
                 </div>
                 <div class="input-with-affix">
                   <input type="number" id="loan-years" class="form-input" inputmode="decimal" value="3" min="0.5" max="40" step="0.5">
-                  <span class="affix">Yrs</span>
+                  <span class="affix">years</span>
                 </div>
                 <div class="slider-wrap">
-                  <input type="range" id="loan-years-range" class="custom-range" min="0.5" max="35" step="0.5" value="3">
+                  <input type="range" id="loan-years-range" aria-label="Loan term" class="custom-range" min="0.5" max="35" step="0.5" value="3">
                 </div>
               </div>
             </div>
 
             <div class="calc-results-side">
               <div class="result-card-primary">
-                <div class="result-label">Monthly EMI Payment</div>
-                <div class="result-value-huge" id="res-loan-emi" data-copyable="true" title="Click to copy">₹3,297.60</div>
+                <div class="result-label">Monthly EMI</div>
+                <div class="result-value-huge" aria-live="polite" aria-atomic="true" id="res-loan-emi" data-copyable="true" tabindex="0" role="button" aria-description="Copy this result">₹3,297.60</div>
               </div>
-
-              <!-- Principal vs Interest ratio bar -->
-              <div>
-                <div class="form-label-row">
-                  <span>Breakdown of Total Payment</span>
-                </div>
-                <div class="ratio-progress-bar">
-                  <div class="ratio-seg-principal" id="loan-bar-principal" style="width: 84%;"></div>
-                  <div class="ratio-seg-interest" id="loan-bar-interest" style="width: 16%;"></div>
-                </div>
-                <div class="donut-legend" style="justify-content: space-between;">
-                  <div class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> Principal (<span id="loan-pct-principal">84%</span>)</div>
-                  <div class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> Interest (<span id="loan-pct-interest">16%</span>)</div>
-                </div>
-              </div>
-
-              <div class="result-stat-grid">
-                <div class="stat-box">
-                  <div class="stat-box-label">Total Interest Payable</div>
-                  <div class="stat-box-val" id="res-loan-interest" data-copyable="true">₹18,713.62</div>
-                </div>
-                <div class="stat-box">
-                  <div class="stat-box-label">Total Payment (P + I)</div>
-                  <div class="stat-box-val" id="res-loan-total" data-copyable="true">₹1,18,713.62</div>
-                </div>
-              </div>
+              <figure class="nz-split-chart" id="loan-breakdown" style="--share:16%">
+                <div class="nz-ring"><strong>16%</strong><span>interest</span></div>
+                <figcaption>
+                  <div class="stat-box"><span class="stat-box-label">Principal</span><span class="stat-box-val" id="res-loan-principal" data-copyable="true">₹1,00,000.00</span></div>
+                  <div class="stat-box"><span class="stat-box-label">Total interest</span><span class="stat-box-val" id="res-loan-interest" data-copyable="true">₹18,713.62</span></div>
+                </figcaption>
+              </figure>
+              <div class="result-stat-grid"><div class="stat-box"><span class="stat-box-label">Total repayment</span><span class="stat-box-val" id="res-loan-total" data-copyable="true">₹1,18,713.62</span></div></div>
             </div>
           </div>
         </div>
@@ -570,87 +409,81 @@
                 <!-- 4. Compound Interest -->
                 <!-- 5. SIP (Systematic Investment Plan) -->
         <div class="calc-panel fin-calc-unit" id="sec-sip-calc" style="display:none;">
-          <div class="panel-header">
+          <div class="panel-header" data-nosnippet>
             <h2 class="section-heading" style="font-size:1.65rem;">SIP Wealth Calculator (Mutual Funds & Equities)</h2>
           </div>
           <div class="calc-split-layout">
             <div class="calc-inputs-side">
               <div class="form-group">
-                <label>Monthly SIP Contribution</label>
+                <label for="sip-amount">Monthly investment</label>
                 <div class="input-with-affix">
                   <span class="affix curr-symbol">$</span>
                   <input type="number" id="sip-amount" class="form-input" value="500" min="50" step="50">
                 </div>
               </div>
               <div class="form-group">
-                <label>Expected Annual Return Rate (%)</label>
+                <label for="sip-rate">Expected annual return</label>
                 <div class="input-with-affix">
                   <input type="number" id="sip-rate" class="form-input" value="12" min="1" max="40" step="0.5">
                   <span class="affix">%</span>
                 </div>
               </div>
               <div class="form-group">
-                <label>Time Period (Years)</label>
+                <label for="sip-years">Investment period</label>
                 <div class="input-with-affix">
                   <input type="number" id="sip-years" class="form-input" value="15" min="1" max="40">
-                  <span class="affix">Yrs</span>
+                  <span class="affix">years</span>
                 </div>
               </div>
             </div>
 
             <div class="calc-results-side">
               <div class="result-card-primary">
-                <div class="result-label">Total Maturity Value</div>
-                <div class="result-value-huge" id="res-sip-maturity" data-copyable="true">$252,288</div>
+                <div class="result-label">Estimated maturity value</div>
+                <div class="result-value-huge" aria-live="polite" aria-atomic="true" id="res-sip-maturity" data-copyable="true" tabindex="0" role="button" aria-description="Copy this result">₹2,52,288.00</div>
               </div>
-              <div class="ratio-progress-bar">
-                <div class="ratio-seg-principal" id="sip-bar-invested" style="width: 36%;"></div>
-                <div class="ratio-seg-interest" id="sip-bar-returns" style="width: 64%;"></div>
-              </div>
-              <div class="result-stat-grid">
-                <div class="stat-box">
-                  <div class="stat-box-label">Invested Amount</div>
-                  <div class="stat-box-val" id="res-sip-invested" data-copyable="true">$90,000</div>
-                </div>
-                <div class="stat-box">
-                  <div class="stat-box-label">Estimated Wealth Gain</div>
-                  <div class="stat-box-val" id="res-sip-returns" style="color:var(--accent-green);" data-copyable="true">$162,288</div>
-                </div>
-              </div>
+              <figure class="nz-split-chart" id="sip-breakdown" style="--share:64%">
+                <div class="nz-ring"><strong>64%</strong><span>growth</span></div>
+                <figcaption>
+                  <div class="stat-box"><span class="stat-box-label">Amount invested</span><span class="stat-box-val" id="res-sip-invested" data-copyable="true">₹90,000.00</span></div>
+                  <div class="stat-box"><span class="stat-box-label">Estimated gain</span><span class="stat-box-val" id="res-sip-returns" data-copyable="true">₹1,62,288.00</span></div>
+                </figcaption>
+              </figure>
+
             </div>
           </div>
         </div>
 
         <!-- 6. Discount & Sales Tax -->
         <div class="calc-panel fin-calc-unit" id="sec-disc-calc" style="display:none;">
-          <div class="panel-header">
+          <div class="panel-header" data-nosnippet>
             <h2 class="section-heading" style="font-size:1.65rem;">Discount & US State Sales Tax Calculator</h2>
           </div>
           <div class="calc-split-layout">
             <div class="calc-inputs-side">
               <div class="form-group">
-                <label>Original Item Price</label>
+                <label for="disc-price">Original price</label>
                 <div class="input-with-affix">
                   <span class="affix curr-symbol">$</span>
-                  <input type="number" id="disc-price" class="form-input" value="150" min="0" step="5">
+                  <input type="number" id="disc-price" class="form-input" inputmode="decimal" step="any" value="150" min="0">
                 </div>
               </div>
               <div class="form-group">
-                <label>Primary Discount (%)</label>
+                <label for="disc-percent">Discount</label>
                 <div class="input-with-affix">
-                  <input type="number" id="disc-percent" class="form-input" value="20" min="0" max="100">
+                  <input type="number" id="disc-percent" class="form-input" inputmode="decimal" step="any" value="20" min="0" max="100">
                   <span class="affix">%</span>
                 </div>
               </div>
               <div class="form-group">
-                <label>Additional Promo / Coupon (%)</label>
+                <label for="disc-coupon">Additional coupon</label>
                 <div class="input-with-affix">
-                  <input type="number" id="disc-coupon" class="form-input" value="10" min="0" max="100">
+                  <input type="number" id="disc-coupon" class="form-input" inputmode="decimal" step="any" value="10" min="0" max="100">
                   <span class="affix">%</span>
                 </div>
               </div>
               <div class="form-group">
-                <label>US State Sales Tax Presets</label>
+                <label for="us-state-tax-preset">US sales tax preset</label>
                 <select id="us-state-tax-preset" class="form-select">
                   <option value="custom">Custom Tax Rate</option>
                   <option value="7.25" selected>California (7.25%)</option>
@@ -664,9 +497,9 @@
                 </select>
               </div>
               <div class="form-group">
-                <label>Sales Tax Rate (%)</label>
+                <label for="disc-tax">Sales tax rate</label>
                 <div class="input-with-affix">
-                  <input type="number" id="disc-tax" class="form-input" value="7.25" min="0" max="40" step="0.05">
+                  <input type="number" id="disc-tax" class="form-input" inputmode="decimal" step="any" value="7.25" min="0" max="40">
                   <span class="affix">%</span>
                 </div>
               </div>
@@ -674,42 +507,40 @@
 
             <div class="calc-results-side">
               <div class="result-card-primary">
-                <div class="result-label">Final Checkout Price</div>
-                <div class="result-value-huge" id="res-disc-final" data-copyable="true">$115.83</div>
+                <div class="result-label">Final price</div>
+                <div class="result-value-huge" aria-live="polite" aria-atomic="true" id="res-disc-final" data-copyable="true" tabindex="0" role="button" aria-description="Copy this result">₹115.83</div>
               </div>
-              <div class="result-stat-grid">
-                <div class="stat-box">
-                  <div class="stat-box-label">Total Amount Saved</div>
-                  <div class="stat-box-val" id="res-disc-savings" style="color:var(--accent-green);" data-copyable="true">$42.00</div>
-                </div>
-                <div class="stat-box">
-                  <div class="stat-box-label">Sales Tax Paid</div>
-                  <div class="stat-box-val" id="res-disc-tax" data-copyable="true">$7.83</div>
-                </div>
-              </div>
+              <figure class="nz-split-chart" id="disc-breakdown" style="--share:28%">
+                <div class="nz-ring"><strong>28%</strong><span>saved</span></div>
+                <figcaption>
+                  <div class="stat-box"><span class="stat-box-label">Sale price before tax</span><span class="stat-box-val" id="res-disc-subtotal" data-copyable="true">₹108.00</span></div>
+                  <div class="stat-box"><span class="stat-box-label">Total savings</span><span class="stat-box-val" id="res-disc-savings" data-copyable="true">₹42.00</span></div>
+                </figcaption>
+              </figure>
+              <div class="result-stat-grid"><div class="stat-box"><span class="stat-box-label">First discount</span><span class="stat-box-val" id="res-disc-first" data-copyable="true">₹30.00</span></div><div class="stat-box"><span class="stat-box-label">Extra discount</span><span class="stat-box-val" id="res-disc-extra" data-copyable="true">₹12.00</span></div><div class="stat-box"><span class="stat-box-label">Sales tax</span><span class="stat-box-val" id="res-disc-tax" data-copyable="true">₹7.83</span></div></div>
             </div>
           </div>
         </div>
 
         <!-- 7. Tip & Split Bill -->
-        
+
 
         <!-- 8. ROI & Profit Margin -->
         <div class="calc-panel fin-calc-unit" id="sec-roi-calc" style="display:none;">
-          <div class="panel-header">
+          <div class="panel-header" data-nosnippet>
             <h2 class="section-heading" style="font-size:1.65rem;">Return on Investment (ROI) & Profit Margin</h2>
           </div>
           <div class="calc-split-layout">
             <div class="calc-inputs-side">
               <div class="form-group">
-                <label>Initial Amount Invested</label>
+                <label for="roi-invested">Initial investment</label>
                 <div class="input-with-affix">
                   <span class="affix curr-symbol">$</span>
                   <input type="number" id="roi-invested" class="form-input" value="50000" min="100" step="1000">
                 </div>
               </div>
               <div class="form-group">
-                <label>Total Return / Revenue Generated</label>
+                <label for="roi-returned">Total amount received</label>
                 <div class="input-with-affix">
                   <span class="affix curr-symbol">$</span>
                   <input type="number" id="roi-returned" class="form-input" value="75000" min="0" step="1000">
@@ -719,8 +550,8 @@
 
             <div class="calc-results-side">
               <div class="result-card-primary">
-                <div class="result-label">Net Profit / Gain</div>
-                <div class="result-value-huge" id="res-roi-net-profit" style="color:var(--accent-green);" data-copyable="true">$25,000.00</div>
+                <div class="result-label">Net profit</div>
+                <div class="result-value-huge" aria-live="polite" aria-atomic="true" id="res-roi-net-profit" style="color:var(--accent-green);" data-copyable="true" tabindex="0" role="button" aria-description="Copy this result">$25,000.00</div>
               </div>
               <div class="result-stat-grid">
                 <div class="stat-box">
@@ -738,28 +569,28 @@
 
         <!-- 9. Auto Loan Calculator (Enhanced) -->
                 <!-- 10. Interest Calculator -->
-        
+
 
         <!-- 11. Payment Calculator -->
-        
+
 
         <!-- 12. Retirement Calculator -->
-        
+
 
         <!-- 13. Amortization Calculator -->
-        
+
 
         <!-- 14. Investment Calculator -->
-        
+
 
         <!-- 15. Currency Calculator -->
-        
+
 
         <!-- 16. Inflation Calculator -->
                 <div class="calc-panel fin-calc-unit" id="sec-inflation-calc" style="display:none;">
-          <div class="panel-header">
+          <div class="panel-header" data-nosnippet>
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
-              <h1 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Inflation Calculator India – Calculate Future Value &amp; Purchasing Power</h1>
+              <h2 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Inflation Calculator India – Calculate Future Value &amp; Purchasing Power</h2>
               <p class="panel-subtitle" style="font-size:0.88rem; line-height:1.55; color:var(--text-secondary); margin:0.25rem 0 0 0;">
                 Calculate how rising consumer prices erode your rupee purchasing power over time. Use this free inflation calculator for India and global planning to project future living costs, estimate real investment returns, and protect long-term financial goals against CPI inflation.
               </p>
@@ -767,10 +598,10 @@
           </div>
 
           <!-- Mode Selector & Currency Toggle Row -->
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem; padding-bottom:1rem; border-bottom:1px solid var(--card-border);">
+          <div class="inf-controls" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem; padding-bottom:1rem; border-bottom:1px solid var(--card-border);">
             <div class="radio-pill-group inf-mode-group" style="display:inline-flex; gap:0.5rem; flex-wrap:wrap;">
-              <button type="button" class="radio-pill-btn inf-mode-btn active" data-mode="forward">Future Cost (Forward Inflation)</button>
-              <button type="button" class="radio-pill-btn inf-mode-btn" data-mode="backward">Past Value (Purchasing Power)</button>
+              <button type="button" class="radio-pill-btn inf-mode-btn active" data-mode="forward">Future cost</button>
+              <button type="button" class="radio-pill-btn inf-mode-btn" data-mode="backward">Past value</button>
             </div>
             <div class="radio-pill-group inf-curr-group" style="display:inline-flex; gap:0.35rem;">
               <button type="button" class="radio-pill-btn inf-curr-btn active" data-curr="₹">₹ INR</button>
@@ -783,20 +614,20 @@
               <!-- Initial Amount Input & Slider -->
               <div class="form-group" style="margin-bottom:1.15rem;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
-                  <label for="inf-amount" id="lbl-inf-amount" style="font-weight:600;">Current Amount Today</label>
+                  <label for="inf-amount" id="lbl-inf-amount" style="font-weight:600;">Current amount</label>
                   <span id="inf-amount-display" style="font-size:0.85rem; font-weight:700; color:var(--primary-color);">₹1,00,000</span>
                 </div>
                 <div class="input-with-affix" style="margin-bottom:0.5rem;">
                   <span class="affix inf-curr-symbol">₹</span>
                   <input type="number" id="inf-amount" class="form-input" value="100000" min="1000" step="5000">
                 </div>
-                <input type="range" id="inf-amount-slider" class="range-slider" min="10000" max="5000000" step="10000" value="100000" style="width:100%;">
+                <input type="range" id="inf-amount-slider" aria-label="Current amount" class="range-slider" min="10000" max="5000000" step="10000" value="100000" style="width:100%;">
               </div>
 
               <!-- Annual Inflation Rate Input & Slider -->
               <div class="form-group" style="margin-bottom:1.15rem;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
-                  <label for="inf-rate" style="font-weight:600;">Annual Inflation Rate (%)</label>
+                  <label for="inf-rate" style="font-weight:600;">Annual inflation rate</label>
                   <span id="inf-rate-display" style="font-size:0.85rem; font-weight:700; color:var(--primary-color);">6.0%</span>
                 </div>
                 <!-- Rate Preset Pills -->
@@ -811,13 +642,13 @@
                   <input type="number" id="inf-rate" class="form-input" value="6.0" min="0.1" max="25" step="0.1">
                   <span class="affix">%</span>
                 </div>
-                <input type="range" id="inf-rate-slider" class="range-slider" min="1.0" max="20.0" step="0.1" value="6.0" style="width:100%;">
+                <input type="range" id="inf-rate-slider" aria-label="Annual inflation rate" class="range-slider" min="1.0" max="20.0" step="0.1" value="6.0" style="width:100%;">
               </div>
 
               <!-- Time Horizon Input & Slider -->
               <div class="form-group" style="margin-bottom:0.5rem;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
-                  <label for="inf-years" style="font-weight:600;">Time Period (Years)</label>
+                  <label for="inf-years" style="font-weight:600;">Time period</label>
                   <span id="inf-years-display" style="font-size:0.85rem; font-weight:700; color:var(--primary-color);">10 Years</span>
                 </div>
                 <!-- Duration Preset Pills -->
@@ -830,9 +661,9 @@
                 </div>
                 <div class="input-with-affix" style="margin-bottom:0.5rem;">
                   <input type="number" id="inf-years" class="form-input" value="10" min="1" max="50" step="1">
-                  <span class="affix">Yrs</span>
+                  <span class="affix">years</span>
                 </div>
-                <input type="range" id="inf-years-slider" class="range-slider" min="1" max="40" step="1" value="10" style="width:100%;">
+                <input type="range" id="inf-years-slider" aria-label="Time period in years" class="range-slider" min="1" max="40" step="1" value="10" style="width:100%;">
               </div>
             </div>
 
@@ -840,7 +671,7 @@
               <!-- Primary Result Hero Card -->
               <div class="result-card-primary" style="padding:1.25rem 1.5rem; position:relative; overflow:hidden;">
                 <div class="result-label" id="lbl-res-inf-cost" style="font-size:0.85rem; letter-spacing:0.05em; text-transform:uppercase;">Future Inflation-Adjusted Cost</div>
-                <div class="result-value-huge" id="res-inf-cost" data-copyable="true" style="font-size:2.35rem; font-weight:800; margin:0.35rem 0;">₹1,79,085</div>
+                <div class="result-value-huge" aria-live="polite" aria-atomic="true" id="res-inf-cost" data-copyable="true" tabindex="0" role="button" aria-description="Copy this result" style="font-size:2.35rem; font-weight:800; margin:0.35rem 0;">₹1,79,085</div>
                 <div id="res-inf-cost-sub" style="font-size:0.82rem; color:var(--text-secondary); line-height:1.4;">Required in 10 years to purchase what ₹1,00,000 buys today.</div>
               </div>
 
@@ -923,7 +754,7 @@
         </div>
 
         <!-- 17. Finance Calculator (TVM Solver) -->
-        
+
 
         <!-- 18. Mortgage Payoff Calculator -->
                 <!-- ==================================================================
@@ -981,9 +812,9 @@
              CALCULATOR 31: HELOC CALCULATOR
              ================================================================== -->
                 <div class="calc-panel fin-calc-unit" id="sec-heloc-calc" style="display:none;">
-          <div class="panel-header" style="margin-bottom:1.5rem;">
+          <div class="panel-header" style="margin-bottom:1.5rem;" data-nosnippet>
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.4rem;">
-              <h1 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">HELOC Calculator – Estimate Your Monthly Draw &amp; Repayment Payments</h1>
+              <h2 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">HELOC Calculator – Estimate Your Monthly Draw &amp; Repayment Payments</h2>
               <p class="panel-subtitle" style="font-size:0.925rem; line-height:1.6; color:var(--text-secondary); max-width:880px; margin:0.25rem 0 0 0;">
                 Estimate your exact monthly payments across both the interest-only draw period and principal-and-interest repayment phase with our free HELOC calculator. Compare variable APR scenarios indexed to the U.S. Prime Rate, evaluate combined loan-to-value (CLTV) limits on your home equity, calculate payment shock jump, and model early principal payoff savings.
               </p>
@@ -994,17 +825,17 @@
           <div class="heloc-mode-tabs-container" style="display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:0.6rem; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--card-border);">
             <div class="radio-pill-group heloc-mode-group" style="display:inline-flex; gap:0.35rem; padding:0.3rem; background:var(--bg-tertiary); border:1px solid var(--card-border); border-radius:10px;">
               <button type="button" class="radio-pill-btn heloc-tab-btn active" id="tab-btn-heloc-payment" onclick="FinancialCalcs.setHelocMode('payment')" style="padding:0.65rem 1.25rem; font-size:0.875rem; font-weight:600; border-radius:8px; cursor:pointer; background:var(--btn-active-bg, #eff6ff); color:var(--btn-active-text, #2563eb); border:1px solid var(--btn-active-border, #bfdbfe); box-shadow:0 1px 3px rgba(37,99,235,0.12); transition:all 0.15s ease;">
-                1. HELOC Payment Estimator (Draw + Repayment)
+                Monthly payments
               </button>
               <button type="button" class="radio-pill-btn heloc-tab-btn" id="tab-btn-heloc-equity" onclick="FinancialCalcs.setHelocMode('equity')" style="padding:0.65rem 1.25rem; font-size:0.875rem; font-weight:600; border-radius:8px; cursor:pointer; background:var(--bg-secondary, #ffffff); color:var(--text-secondary, #64748b); border:1px solid var(--card-border, #e2e8f0); transition:all 0.15s ease;">
-                2. Max HELOC Credit Line (Equity / CLTV)
+                Credit limit
               </button>
             </div>
           </div>
 
           <div class="calc-split-layout">
             <div class="calc-inputs-side">
-              
+
               <!-- TAB 1: Payment Estimator Inputs -->
               <div id="heloc-inputs-payment">
                 <!-- HELOC Borrowed / Drawn Amount -->
@@ -1014,10 +845,10 @@
                     <span class="slider-val-preview" id="heloc-draw-amount-val" style="font-size:0.9rem; font-weight:700; color:var(--primary-color);">$50,000</span>
                   </div>
                   <div class="input-with-affix" style="margin-bottom:0.5rem;">
-                    <span class="affix curr-symbol">$</span>
+                    <span class="affix">$</span>
                     <input type="number" id="heloc-draw-amount" class="form-input" value="50000" min="5000" max="1000000" step="1000">
                   </div>
-                  <input type="range" id="heloc-draw-amount-range" class="form-range" min="5000" max="500000" step="5000" value="50000" style="width:100%;">
+                  <input type="range" id="heloc-draw-amount-range" aria-label="HELOC Draw / Borrowed Amount" class="form-range" min="5000" max="500000" step="5000" value="50000" style="width:100%;">
                 </div>
 
                 <!-- Annual Interest Rate / APR -->
@@ -1030,7 +861,7 @@
                     <input type="number" id="heloc-rate" class="form-input" value="7.5" min="1" max="20" step="0.05">
                     <span class="affix">%</span>
                   </div>
-                  <input type="range" id="heloc-rate-range" class="form-range" min="3" max="15" step="0.05" value="7.5" style="width:100%;">
+                  <input type="range" id="heloc-rate-range" aria-label="Annual Interest Rate (APR)" class="form-range" min="3" max="15" step="0.05" value="7.5" style="width:100%;">
 
                   <!-- APR Quick Benchmark Pills -->
                   <div class="radio-pill-group heloc-pill-group" style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.6rem; padding:0.25rem; background:var(--bg-tertiary); border:1px solid var(--card-border); border-radius:8px;">
@@ -1077,10 +908,10 @@
                     <span class="slider-val-preview" id="heloc-extra-payment-val" style="font-size:0.9rem; font-weight:700; color:var(--accent-green, #10b981);">$0 / mo</span>
                   </div>
                   <div class="input-with-affix" style="margin-bottom:0.5rem;">
-                    <span class="affix curr-symbol">$</span>
+                    <span class="affix">$</span>
                     <input type="number" id="heloc-extra-payment" class="form-input" value="0" min="0" max="2500" step="25">
                   </div>
-                  <input type="range" id="heloc-extra-payment-range" class="form-range" min="0" max="1000" step="25" value="0" style="width:100%;">
+                  <input type="range" id="heloc-extra-payment-range" aria-label="Optional Extra Principal Payment (Draw Phase)" class="form-range" min="0" max="1000" step="25" value="0" style="width:100%;">
                   <span style="font-size:0.8rem; color:var(--text-secondary); display:block; margin-top:0.35rem; line-height:1.45;">Accelerate principal payoff during the draw period to soften payment shock and save thousands in interest.</span>
                 </div>
               </div>
@@ -1093,10 +924,10 @@
                     <span class="slider-val-preview" id="heloc-home-value-val" style="font-size:0.9rem; font-weight:700; color:var(--primary-color);">$400,000</span>
                   </div>
                   <div class="input-with-affix" style="margin-bottom:0.5rem;">
-                    <span class="affix curr-symbol">$</span>
+                    <span class="affix">$</span>
                     <input type="number" id="heloc-home-value" class="form-input" value="400000" min="50000" max="2500000" step="10000">
                   </div>
-                  <input type="range" id="heloc-home-value-range" class="form-range" min="100000" max="1500000" step="10000" value="400000" style="width:100%;">
+                  <input type="range" id="heloc-home-value-range" aria-label="Current Appraised Home Value" class="form-range" min="100000" max="1500000" step="10000" value="400000" style="width:100%;">
                 </div>
 
                 <div class="form-group" style="margin-bottom:1.2rem;">
@@ -1105,10 +936,10 @@
                     <span class="slider-val-preview" id="heloc-mortgage-val" style="font-size:0.9rem; font-weight:700; color:var(--primary-color);">$250,000</span>
                   </div>
                   <div class="input-with-affix" style="margin-bottom:0.5rem;">
-                    <span class="affix curr-symbol">$</span>
+                    <span class="affix">$</span>
                     <input type="number" id="heloc-mortgage" class="form-input" value="250000" min="0" max="2000000" step="5000">
                   </div>
-                  <input type="range" id="heloc-mortgage-range" class="form-range" min="0" max="1000000" step="5000" value="250000" style="width:100%;">
+                  <input type="range" id="heloc-mortgage-range" aria-label="Current 1st Mortgage Balance" class="form-range" min="0" max="1000000" step="5000" value="250000" style="width:100%;">
                 </div>
 
                 <div class="form-group" style="margin-bottom:1.2rem;">
@@ -1138,13 +969,13 @@
 
             <!-- Results Side -->
             <div class="calc-results-side">
-              
+
               <!-- Payment Shock Jump Callout -->
               <div class="result-card-primary" style="background:linear-gradient(135deg, rgba(225,29,72,0.06), rgba(244,63,94,0.03)); border:1px solid rgba(225,29,72,0.22); padding:1.25rem 1.5rem; border-radius:16px; margin-bottom:1rem; box-shadow:0 4px 14px -2px rgba(225,29,72,0.08);">
                 <div class="result-label" style="font-size:0.82rem; text-transform:uppercase; letter-spacing:0.04em; color:#e11d48; font-weight:700;">
-                  Repayment Payment Shock (Jump at Year 10)
+                  Monthly payment change after the draw period
                 </div>
-                <div class="result-value-huge" id="res-heloc-shock" style="color:#e11d48; font-size:2.1rem; font-weight:800; margin:0.25rem 0;" data-copyable="true">
+                <div class="result-value-huge" aria-live="polite" aria-atomic="true" id="res-heloc-shock" style="color:#e11d48; font-size:2.1rem; font-weight:800; margin:0.25rem 0;" data-copyable="true" tabindex="0" role="button" aria-description="Copy this result">
                   +$90.30 Jump / mo
                 </div>
                 <div id="res-heloc-shock-sub" style="font-size:0.85rem; color:var(--text-secondary); font-weight:500; line-height:1.45;">
@@ -1264,43 +1095,25 @@
              CALCULATOR 35: SALARY & WAGE CONVERSION CALCULATOR
              ================================================================== -->
         <div class="calc-panel fin-calc-unit" id="sec-salary-calc" style="display:none;">
-  <div class="panel-header" style="margin-bottom:1.5rem;">
+  <div class="panel-header" style="margin-bottom:1.5rem;" data-nosnippet>
     <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.4rem;">
-      <h1 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">
+      <h2 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">
         Salary Calculator: In Hand, Payroll &amp; 8th Pay Commission Estimator
-      </h1>
+      </h2>
       <p class="panel-subtitle" style="font-size:0.925rem; line-height:1.6; color:var(--text-secondary); max-width:880px; margin:0.25rem 0 0 0;">
         Calculate your exact monthly take-home pay using our free Salary Calculator with dedicated modes for CTC breakdown, payroll deductions, and central government pay revision.
       </p>
 
-      <!-- Prominently Visible Target Keywords & LSI Semantic Tags Bar -->
-      <div class="sal-keyword-tags-bar" style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:0.75rem; align-items:center;">
-        <span style="font-size:0.72rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.05em; margin-right:0.2rem;">Target Keywords:</span>
-        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; box-shadow:0 1px 2px rgba(37,99,235,0.06);">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          salary calculator
-        </span>
-        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; box-shadow:0 1px 2px rgba(37,99,235,0.06);">
-          in hand salary calculator
-        </span>
-        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; box-shadow:0 1px 2px rgba(37,99,235,0.06);">
-          adp salary calculator
-        </span>
-        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; box-shadow:0 1px 2px rgba(37,99,235,0.06);">
-          8th pay commission salary calculator
-        </span>
-      </div>
-
       <!-- Unified 3-Mode Tab Bar -->
       <div class="sal-mode-tabs-bar" style="display:flex; gap:0.5rem; margin-top:1.25rem; width:100%; border-bottom:2px solid var(--card-border, #e2e8f0); padding-bottom:0.25rem;">
         <button type="button" class="sal-mode-tab active" id="tab-btn-inhand" onclick="FinancialCalcs.switchSalaryTab('inhand', this)" style="padding:0.65rem 1.15rem; font-weight:700; font-size:0.9rem; border-radius:6px 6px 0 0; border:1px solid var(--btn-active-border, #bfdbfe); border-bottom:2px solid #2563eb; background:var(--btn-active-bg, #eff6ff); color:var(--btn-active-text, #2563eb); cursor:pointer; transition:all 0.15s ease;">
-          In Hand Salary Calculator
+          Take-home pay
         </button>
         <button type="button" class="sal-mode-tab" id="tab-btn-adp" onclick="FinancialCalcs.switchSalaryTab('adp', this)" style="padding:0.65rem 1.15rem; font-weight:600; font-size:0.9rem; border-radius:6px 6px 0 0; border:1px solid transparent; border-bottom:2px solid transparent; background:transparent; color:var(--text-secondary); cursor:pointer; transition:all 0.15s ease;">
-          ADP Salary Calculator
+          US paycheck
         </button>
         <button type="button" class="sal-mode-tab" id="tab-btn-cpc" onclick="FinancialCalcs.switchSalaryTab('cpc', this)" style="padding:0.65rem 1.15rem; font-weight:600; font-size:0.9rem; border-radius:6px 6px 0 0; border:1px solid transparent; border-bottom:2px solid transparent; background:transparent; color:var(--text-secondary); cursor:pointer; transition:all 0.15s ease;">
-          8th Pay Commission Salary Calculator
+          8th Pay Commission
         </button>
       </div>
     </div>
@@ -1341,14 +1154,14 @@
               <label for="sal-basic-pct-range" class="input-label" style="font-weight:700; margin:0; color:var(--text-primary); font-size:0.85rem;">Basic Pay (% of CTC)</label>
               <span id="sal-basic-pct-display" style="font-size:0.85rem; font-weight:700; color:var(--text-primary);">50% (₹6,00,000/yr)</span>
             </div>
-            <input type="range" id="sal-basic-pct-range" min="30" max="60" step="5" value="50" oninput="FinancialCalcs.onSalBasicRange(this.value)" style="width:100%; accent-color:var(--primary-color, #2563eb);">
+            <input type="range" id="sal-basic-pct-range" aria-label="Basic pay as a percentage of CTC" min="30" max="60" step="5" value="50" oninput="FinancialCalcs.onSalBasicRange(this.value)" style="width:100%; accent-color:var(--primary-color, #2563eb);">
           </div>
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
               <label for="sal-variable-range" class="input-label" style="font-weight:700; margin:0; color:var(--text-primary); font-size:0.85rem;">Annual Variable Pay / Bonus (%)</label>
               <span id="sal-variable-display" style="font-size:0.85rem; font-weight:700; color:var(--text-primary);">0% (₹0)</span>
             </div>
-            <input type="range" id="sal-variable-range" min="0" max="50" step="5" value="0" oninput="FinancialCalcs.onSalVariableChange(this.value)" style="width:100%; accent-color:var(--primary-color, #2563eb);">
+            <input type="range" id="sal-variable-range" aria-label="Annual variable pay" min="0" max="50" step="5" value="0" oninput="FinancialCalcs.onSalVariableChange(this.value)" style="width:100%; accent-color:var(--primary-color, #2563eb);">
           </div>
         </div>
 
@@ -1413,7 +1226,7 @@
         <!-- Highlight Card -->
         <div class="result-highlight-card" style="background:var(--bg-secondary, #ffffff); border:1px solid var(--card-border, #e2e8f0); border-radius:10px; padding:1.5rem; margin-bottom:1.25rem; box-shadow:0 1px 3px rgba(0,0,0,0.05); text-align:center;">
           <span class="result-label" style="font-size:0.85rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:0.35rem;">
-            Estimated Net Monthly In-Hand Salary
+            Monthly take-home pay
           </span>
           <div class="result-value-large" id="res-sal-inhand-monthly" style="font-size:2.35rem; font-weight:900; color:#059669; line-height:1.2; margin-bottom:0.4rem;">
             ₹86,400 / mo
@@ -1536,7 +1349,7 @@
               <span style="font-size:0.85rem; font-weight:600; color:var(--text-primary);">Pre-Tax 401(k) / NPS Contribution</span>
               <span id="adp-401k-display" style="font-size:0.85rem; font-weight:700; color:var(--text-primary);">5%</span>
             </div>
-            <input type="range" id="adp-401k-range" min="0" max="30" step="1" value="5" oninput="FinancialCalcs.onAdp401kRange(this.value)" style="width:100%; accent-color:var(--primary-color, #2563eb);">
+            <input type="range" id="adp-401k-range" aria-label="401(k) contribution" min="0" max="30" step="1" value="5" oninput="FinancialCalcs.onAdp401kRange(this.value)" style="width:100%; accent-color:var(--primary-color, #2563eb);">
           </div>
 
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:0.85rem;">
@@ -1690,7 +1503,7 @@
               2.86<br><span style="font-size:0.65rem; opacity:0.8;">Proposed</span>
             </button>
           </div>
-          <input type="range" id="cpc-fitment-range" min="1.80" max="3.50" step="0.01" value="2.57" oninput="FinancialCalcs.onCpcFitmentRange(this.value)" style="width:100%; accent-color:var(--primary-color, #2563eb);">
+          <input type="range" id="cpc-fitment-range" aria-label="Fitment factor" min="1.80" max="3.50" step="0.01" value="2.57" oninput="FinancialCalcs.onCpcFitmentRange(this.value)" style="width:100%; accent-color:var(--primary-color, #2563eb);">
         </div>
 
         <!-- City Category for HRA -->
@@ -1791,7 +1604,7 @@
                 <!-- ======================================================================
              CALCULATOR 45: SIMPLE INTEREST CALCULATOR
              ====================================================================== -->
-        
+
 
         <!-- ======================================================================
              CALCULATOR 46: CD CALCULATOR (CERTIFICATE OF DEPOSIT)
@@ -1912,7 +1725,7 @@
                   <h2 class="seo-card-title" style="font-size:1.15rem; margin:0;">How to Use the Bike EMI Calculator</h2>
                 </div>
                 <div class="seo-card-body">
-                  <p class="seo-paragraph">Select the <strong>Bike Loan</strong> preset tab or customize your borrowing terms using the three interactive sliders above. Adjust the <strong>Loan Amount</strong> to match the on-road price minus your initial down payment, set the <strong>Annual Interest Rate (%)</strong> offered by your financer, and choose your preferred <strong>Loan Tenure</strong> in years. Your monthly installment (EMI), total interest liability, and overall payment schedule update instantaneously in real time without reloading the page.</p>
+                  <p class="seo-paragraph">Select the <strong>Bike Loan</strong> preset tab or customize your borrowing terms using the three interactive sliders above. Adjust the <strong>Loan amount</strong> to match the on-road price minus your initial down payment, set the <strong>Annual Interest Rate (%)</strong> offered by your financer, and choose your preferred <strong>Loan term</strong> in years. Your monthly installment (EMI), total interest liability, and overall payment schedule update instantaneously in real time without reloading the page.</p>
                 </div>
               </article>
 
@@ -2017,7 +1830,7 @@
             </article>
           </section>
         </div>
-        </main>
+        </div>
           </div> <!-- /.calc-detail-body-layout -->
         </div> <!-- /#fin-detail-view -->
       </div> <!-- /.calc-workspace-container -->

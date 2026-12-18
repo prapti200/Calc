@@ -1059,25 +1059,7 @@ const FitnessCalcs = {
       if (catalogView) catalogView.style.display = 'block';
     }
 
-    const boxes = document.querySelectorAll('#fit-catalog-view .feature-big-box');
-    let visibleCount = 0;
-    boxes.forEach(box => {
-      const groups = (box.dataset.fitGroup || '').split(' ');
-      const match = filterKey === 'all' || groups.includes(filterKey);
-      box.style.display = match ? 'flex' : 'none';
-      if (match) visibleCount++;
-    });
-
-    // Toggle topic sections so empty ones are hidden
-    document.querySelectorAll('#fit-catalog-view .calc-topic-section').forEach(sec => {
-      if (sec.id === 'fit-search-results-section') return;
-      if (filterKey === 'all') {
-        sec.style.display = '';
-      } else {
-        const hasVisible = Array.from(sec.querySelectorAll('.feature-big-box')).some(b => b.style.display !== 'none');
-        sec.style.display = hasVisible ? '' : 'none';
-      }
-    });
+    const visibleCount = window.SuiteSearchEngine.filterTopics('fitness', filterKey);
 
     const badge = document.getElementById('fit-count-badge');
     if (badge) {

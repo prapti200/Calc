@@ -1,0 +1,186 @@
+/* Both keypad routes share a display, memory and arithmetic controls. */
+#view-standard .nz-workspace {
+  --key-gap: clamp(7px, 1vw, 10px);
+  --key-height: clamp(48px, 6.6vh, 60px);
+  --pad-edge: clamp(12px, 1.5vw, 18px);
+  --function: #f0f3f8;
+  --operator: #e5efff;
+  --op-text: #194fbc;
+  --clear: #ad332a;
+  --clear-bg: #fff0ec;
+}
+#omnicalc-app-root #view-standard .nz-workspace { --measure: 812px; }
+#omnicalc-app-root #view-standard .nz-workspace:has(.nz-keyboard:not(.scientific-mode)) { --measure: 660px; }
+[data-theme="dark"] #view-standard .nz-workspace {
+  --function: #243145;
+  --operator: #213d66;
+  --op-text: #a8cbff;
+  --clear: #ffb0a9;
+  --clear-bg: #4a2a31;
+}
+#view-standard #standard-active-header {
+  display: flex !important; align-items: center !important; flex-direction: row !important;
+  justify-content: space-between !important; gap: 14px !important; margin-bottom: 19px !important;
+}
+#view-standard :is(.nz-keyboard,.nz-modes) button {
+  cursor: pointer; touch-action: manipulation; border: none; padding: 0; margin: 0;
+  font-family: 'Inter', system-ui, sans-serif; letter-spacing: normal; text-transform: none;
+  -webkit-tap-highlight-color: transparent; user-select: none;
+  transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s !important;
+}
+#view-standard :is(.nz-keyboard,.nz-modes) button:focus-visible {
+  outline: 2px solid var(--link,#1857cb) !important; outline-offset: 2px;
+}
+#view-standard #standard-active-header .nz-modes {
+  display: flex; padding: 3px; gap: 2px; flex: none; border-radius: 9px;
+  border: 1px solid var(--line,#dce2ea); background: var(--sheet,#f6f8fb);
+}
+#view-standard #standard-active-header .switcher-pill {
+  color: var(--muted,#516075) !important; font: 550 14px/1.25 'Inter',system-ui,sans-serif !important;
+  border: 1px solid transparent !important; border-radius: 6px !important; padding: 8px 16px !important;
+  background: none !important; box-shadow: none !important; transform: none !important; min-height: 36px;
+}
+#view-standard #standard-active-header .switcher-pill:hover { color: var(--link,#154ebb) !important; }
+#view-standard #standard-active-header .switcher-pill.active {
+  color: var(--link,#154ebb) !important; border-color: var(--line,#dce2ea) !important;
+  background: var(--surface,#fff) !important; box-shadow: 0 1px 3px #132c5712 !important;
+}
+#omnicalc-app-root #view-standard .nz-workspace .calc-panel {
+  border-radius: 14px !important; box-shadow: 0 3px 9px #132c5708, 0 1px 2px #132c5708 !important;
+}
+#view-standard .nz-keyboard { width: 100%; min-width: 0; background: var(--surface,#fff); }
+#view-standard .nz-screen {
+  display: grid; gap: 5px; grid-template-columns: minmax(0, 1fr); padding: 16px 22px 14px;
+  font-variant-numeric: tabular-nums; background: #14233c; color: white;
+}
+[data-theme="dark"] #view-standard .nz-screen { background: #0b1424; }
+#view-standard .nz-screen-top { display: flex; align-items: center; gap: 14px; min-width: 0; min-height: 28px; }
+#view-standard .nz-angle {
+  padding: 2px; flex: none; display: flex; gap: 2px; border-radius: 7px;
+  background: #0b182d; border: 1px solid #35455f;
+}
+#view-standard #calc-machine:not(.scientific-mode) :is(.nz-angle,#keypad-sci-block) { display: none !important; }
+#view-standard #calc-machine .nz-angle button {
+  min-height: 30px !important; min-width: 50px; padding: 0 8px !important; background: transparent;
+  font: 600 12px/1 'Inter',system-ui,sans-serif !important; letter-spacing: .02em; color: #bac9df; border-radius: 4px;
+}
+#view-standard #calc-machine .nz-angle button:hover { background: #273751; color: white; }
+#view-standard #calc-machine .nz-angle [aria-pressed="true"] { background: #35537c; color: white; }
+#view-standard #calc-memory-indicator {
+  color: #b8d8ff; font-size: 13px; font-weight: 500; max-width: 30%; white-space: pre; overflow: hidden; text-overflow: ellipsis;
+}
+#view-standard #calc-expression, #view-standard #calc-current-input {
+  text-align: right; min-width: 0; overflow-x: auto; overflow-y: hidden; white-space: nowrap;
+  scrollbar-width: none; font-variant-numeric: tabular-nums;
+}
+#view-standard :is(#calc-expression,#calc-current-input)::-webkit-scrollbar { display: none; }
+#view-standard #calc-expression { flex: 1; font: 400 18px/1.4 'Inter',system-ui,sans-serif; color: #c4d0e2; }
+#view-standard #calc-machine .nz-readout {
+  display: flex; align-items: center; gap: 16px; width: 100%; min-width: 0; cursor: copy;
+  color: #fff !important; background: none; border-radius: 6px; height: 64px; padding: 0 !important;
+  text-decoration: none !important;
+}
+#view-standard #calc-current-input {
+  flex: 1; font: 500 50px/1.25 'Inter',system-ui,sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums;
+}
+#view-standard #calc-current-input.len-lg { font-size: 40px; }
+#view-standard #calc-current-input.len-xl { font-size: 30px; }
+#view-standard .nz-readout svg { flex: none; color: #abbdd8; }
+#view-standard .nz-readout:hover svg { color: white; }
+#view-standard .nz-screen button:focus-visible { outline-color: #9dcfff !important; }
+#view-standard .nz-key-tools {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px calc(var(--pad-edge) - 5px); border-bottom: 1px solid var(--line,#dce2ea);
+}
+#view-standard .nz-key-tools > div { display: flex; align-items: center; gap: 3px; }
+#view-standard #calc-machine .nz-key-tools button {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 7px;
+  font: 550 14px/1 'Inter',system-ui,sans-serif !important; text-decoration: none;
+  padding: 0 11px !important; height: 38px !important; min-height: 38px !important; min-width: 46px;
+  color: var(--muted,#526278) !important; background: none !important; border: none !important;
+  box-shadow: none !important; border-radius: 6px !important; transform: none !important;
+}
+#view-standard #calc-machine .nz-key-tools button:hover {
+  background: var(--selection,#e5efff) !important; color: var(--link,#154ebb) !important;
+}
+#view-standard #calc-machine .nz-key-tools .download-pdf-btn { color: var(--link,#154ebb) !important; }
+#view-standard #calc-machine .nz-key-tools button svg { width: 17px; height: 17px; }
+
+/* Two synchronized grids become a three-row function strip on phones. */
+#view-standard .nz-keypad {
+  display: grid; gap: calc(var(--key-gap) * 1.7); padding: var(--pad-edge); grid-template-columns: minmax(0,1fr);
+}
+#view-standard .scientific-mode .nz-keypad { grid-template-columns: minmax(0,3fr) minmax(0,4fr); }
+#view-standard .nz-keypad > div { display: grid; gap: var(--key-gap); grid-auto-rows: var(--key-height); }
+#view-standard #keypad-sci-block { grid-template-columns: repeat(3, minmax(0,1fr)); }
+#view-standard #keypad-std-block { grid-template-columns: repeat(4, minmax(0,1fr)); }
+#view-standard #calc-keypad .key-btn {
+  display: flex !important; align-items: center; justify-content: center; height: 100% !important; width: 100%;
+  min-height: 0 !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important;
+  font: 500 23px/1 'Inter',system-ui,sans-serif !important; text-shadow: none !important;
+  color: var(--ink,#182439) !important; background: var(--function) !important;
+  border: 1px solid transparent !important; border-radius: 9px !important;
+  box-shadow: none !important; transform: none !important;
+}
+#view-standard #calc-keypad .key-btn::before, #view-standard #calc-keypad .key-btn::after { content: none !important; }
+#view-standard #calc-keypad .key-btn.sci { font-size: 17px !important; }
+#view-standard #calc-keypad .key-btn sup { font-size: .7em; align-self: center; margin-top: -.7em; }
+#view-standard #calc-keypad .num-key {
+  background: var(--surface,#fff) !important; border-color: var(--line,#dce2ea) !important;
+  box-shadow: 0 1px 2px #162d4b0d !important;
+}
+#view-standard #calc-keypad .operator { background: var(--operator) !important; color: var(--op-text) !important; font-size: 25px !important; }
+#view-standard #calc-keypad :is(.operator-subtle,.action) { font-size: 18px !important; font-weight: 550 !important; }
+#view-standard #calc-keypad .operator-subtle { color: var(--ink,#182439) !important; background: var(--function) !important; }
+#view-standard #calc-keypad .action-clear { background: var(--clear-bg) !important; color: var(--clear) !important; }
+#view-standard #calc-keypad .equals { background: #1c56cd !important; color: #fff !important; font-size: 26px !important; }
+@media (hover:hover) {
+  #view-standard #calc-keypad .key-btn:hover { border-color: var(--link,#194fbc) !important; filter: brightness(.97); }
+}
+#view-standard #calc-keypad .key-btn:active { filter: brightness(.91); transform: translateY(1px) !important; }
+
+@media (min-width: 681px) and (max-height: 760px) {
+  #view-standard .nz-workspace { --key-gap: 8px; --pad-edge: 14px; }
+  #view-standard .nz-crumbs { padding-block: 16px 12px; }
+  #view-standard .nz-screen { padding-block: 12px 10px; }
+  #view-standard .nz-key-tools { padding-block: 5px; }
+}
+@media (max-width: 680px) {
+  #view-standard #standard-active-header { flex-direction: column !important; align-items: start !important; gap: 10px !important; margin-bottom: 13px !important; }
+  #view-standard #standard-active-header .nz-modes { width: 100%; }
+  #view-standard #standard-active-header .switcher-pill { flex: 1; min-width: 0; }
+  #view-standard #standard-active-header .nz-tool-intro { display: none !important; }
+  #view-standard .nz-key-tools { padding-block: 5px; }
+  #view-standard .nz-key-tools > div { gap: 0; }
+  #view-standard #calc-machine .nz-key-tools button { min-width: 40px; padding: 0 7px !important; font-size: 13px !important; }
+  #view-standard .nz-screen { padding: 11px 14px; gap: 4px; }
+  #view-standard .nz-screen-top { gap: 9px; }
+  #view-standard #calc-machine .nz-readout { gap: 10px; height: 50px; }
+  #view-standard #calc-current-input { font-size: 38px; }
+  #view-standard #calc-current-input.len-md { font-size: clamp(21px, 6vw, 34px); }
+  #view-standard #calc-current-input.len-lg { font-size: clamp(19px, 5vw, 30px); }
+  #view-standard #calc-current-input.len-xl { font-size: 18px; }
+  #view-standard #calc-expression { font-size: 15px; }
+}
+@media (max-width: 510px) {
+  #view-standard .nz-workspace { --pad-edge: 10px; --key-gap: 6px; --key-height: clamp(44px, 5.25svh, 52px); }
+  #view-standard .nz-crumbs { padding-block: 11px 8px; }
+  #view-standard .nz-screen { padding-block: 9px; }
+  #view-standard .scientific-mode .nz-keypad { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  #view-standard #keypad-sci-block { grid-template-columns: repeat(5, minmax(0,1fr)); grid-auto-rows: 44px; }
+  #view-standard #calc-keypad .key-btn.sci { font-size: 15px !important; }
+  #view-standard #calc-keypad .key-btn { border-radius: 7px !important; }
+  #view-standard .nz-key-tools button span { display: none; }
+  #view-standard #calc-machine .nz-key-tools button { min-width: 44px; height: 42px !important; }
+  #view-standard #calc-machine .nz-key-tools button svg { width: 19px; height: 19px; }
+  #view-standard #calc-machine .nz-angle button { min-height: 34px !important; min-width: 46px; }
+  #view-standard .nz-key-tools { padding-block: 2px; }
+}
+@media (max-width: 360px) {
+  #view-standard #calc-machine .nz-key-tools button { min-width: 37px; padding: 0 4px !important; }
+  #view-standard .nz-workspace { --key-gap: 5px; --pad-edge: 8px; }
+  #view-standard #calc-current-input { font-size: 33px; }
+  #view-standard #calc-current-input.len-md { font-size: 21px; }
+  #view-standard #calc-current-input.len-lg { font-size: 19px; }
+  #view-standard #calc-current-input.len-xl { font-size: 17px; }
+}
