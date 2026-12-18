@@ -5618,32 +5618,32 @@ html[data-theme="dark"] .cookie-history-tip {
 }
 
 /* ==========================================================================
-   23. ULTRA-LIGHT WHISPER PALETTE (Day / Default Theme)
+   23. CALM VERY-LIGHTEST BLUE BACKGROUND & ZERO-BLUE BUTTONS (Day Theme)
    ========================================================================== */
 html:not([data-theme="dark"]),
 html[data-theme="light"],
 html[data-theme="light"] body,
 html:not([data-theme="dark"]) body {
-  background: #FCFDFE !important;
-  background-color: #FCFDFE !important;
+  background: #F7FAFF !important;
+  background-color: #F7FAFF !important;
 }
 
 html:not([data-theme="dark"]) .paw-navbar,
 [data-theme="light"] .paw-navbar {
   background: rgba(255, 255, 255, 0.94) !important;
-  border-bottom-color: #EAEEF5 !important;
+  border-bottom-color: #E6EDF5 !important;
 }
 
 html:not([data-theme="dark"]) .paw-hero,
 [data-theme="light"] .paw-hero {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%) !important;
-  border-bottom-color: #EAEEF5 !important;
+  background: linear-gradient(180deg, #F5F9FF 0%, #F9FCFF 100%) !important;
+  border-bottom-color: #E6EDF5 !important;
 }
 
 html:not([data-theme="dark"]) .paw-hero-ledge,
 [data-theme="light"] .paw-hero-ledge {
-  background: #FCFDFE !important;
-  border-top-color: #EAEEF5 !important;
+  background: #F7FAFF !important;
+  border-top-color: #E6EDF5 !important;
 }
 
 html:not([data-theme="dark"]) #view-zenith-hub,
@@ -5658,7 +5658,7 @@ html:not([data-theme="dark"]) #view-standard,
 [data-theme="light"] #view-math,
 [data-theme="light"] #view-other,
 [data-theme="light"] #view-standard {
-  background: linear-gradient(180deg, #FAFBFD 0%, #FCFDFE 260px, #FFFFFF 100%) !important;
+  background: linear-gradient(180deg, #F5F9FF 0%, #F8FBFF 320px, #FAFCFF 100%) !important;
 }
 
 html:not([data-theme="dark"]) .paw-section,
@@ -5679,8 +5679,8 @@ html:not([data-theme="dark"]) #view-other .financial-selector-header,
 html:not([data-theme="dark"]) .meth-hero,
 html:not([data-theme="dark"]) .about-hero-block,
 html:not([data-theme="dark"]) .calc-panel .panel-header {
-  background: linear-gradient(180deg, #FAFCFF 0%, #FFFFFF 100%) !important;
-  border-color: #E8EEF6 !important;
+  background: #FFFFFF !important;
+  border-color: #E5ECF4 !important;
 }
 
 html:not([data-theme="dark"]) .pawora-calc-card,
@@ -5702,7 +5702,7 @@ html:not([data-theme="dark"]) .calc-panel,
 html:not([data-theme="dark"]) .seo-card,
 [data-theme="light"] .calc-panel .calc-inputs-side {
   background: #FFFFFF !important;
-  border-color: #E6ECF4 !important;
+  border-color: #E5ECF4 !important;
 }
 
 html:not([data-theme="dark"]) .calc-panel .calc-results-side,
@@ -5721,80 +5721,132 @@ html:not([data-theme="dark"]) .sec-pillar-card,
 html:not([data-theme="dark"]) .contact-form-panel,
 html:not([data-theme="dark"]) .contact-info-box {
   background: #FAFBFD !important;
-  border-color: #E6ECF4 !important;
+  border-color: #E5ECF4 !important;
 }
 
 html:not([data-theme="dark"]) .feature-big-box:hover,
 html:not([data-theme="dark"]) .compact-calc-link:hover,
 html:not([data-theme="dark"]) .pawora-calc-card:hover,
 html:not([data-theme="dark"]) .paw-trending-card:hover {
-  background: #F8FBFF !important;
+  background: #FFFFFF !important;
   border-color: #CBD5E1 !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05) !important;
 }
 
-html:not([data-theme="dark"]) .zenith-nav-dropdown.active,
+/* Remove All Bluish Shades from Every Button & Filter Pill */
+html:not([data-theme="dark"]) .zenith-nav-dropdown,
 html:not([data-theme="dark"]) .paw-filter-pill,
 html:not([data-theme="dark"]) .fin-filter-pill,
 html:not([data-theme="dark"]) .fit-filter-pill,
 html:not([data-theme="dark"]) .math-filter-pill,
 html:not([data-theme="dark"]) .other-filter-pill,
+html:not([data-theme="dark"]) .cat-tab-btn,
+html:not([data-theme="dark"]) .zenith-pill,
+html:not([data-theme="dark"]) .zenith-hub-btn,
 html:not([data-theme="dark"]) .page-view-section .page-meta-badge,
 html:not([data-theme="dark"]) .meth-back-home-btn,
 html:not([data-theme="dark"]) .legal-pill-link,
 html:not([data-theme="dark"]) .paw-trending-badge,
 html:not([data-theme="dark"]) .zenith-count-capsule,
 html:not([data-theme="dark"]) .topic-count-pill {
-  background: #F8FAFC !important;
+  background: #FFFFFF !important;
   border-color: #E2E8F0 !important;
   color: #334155 !important;
+  box-shadow: none !important;
 }
 
+html:not([data-theme="dark"]) .zenith-nav-dropdown:hover,
+html:not([data-theme="dark"]) .paw-filter-pill:hover,
+html:not([data-theme="dark"]) .fin-filter-pill:hover,
+html:not([data-theme="dark"]) .fit-filter-pill:hover,
+html:not([data-theme="dark"]) .math-filter-pill:hover,
+html:not([data-theme="dark"]) .other-filter-pill:hover,
+html:not([data-theme="dark"]) .cat-tab-btn:hover,
+html:not([data-theme="dark"]) .zenith-pill:hover,
+html:not([data-theme="dark"]) .zenith-hub-btn:hover,
+html:not([data-theme="dark"]) .view-mode-btn:hover {
+  background: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+  color: #0F172A !important;
+  box-shadow: none !important;
+}
+
+html:not([data-theme="dark"]) .zenith-nav-dropdown.active,
 html:not([data-theme="dark"]) .paw-filter-pill.active,
 html:not([data-theme="dark"]) .fin-filter-pill.active,
 html:not([data-theme="dark"]) .fit-filter-pill.active,
 html:not([data-theme="dark"]) .math-filter-pill.active,
 html:not([data-theme="dark"]) .other-filter-pill.active,
+html:not([data-theme="dark"]) .cat-tab-btn.active,
+html:not([data-theme="dark"]) .zenith-pill.active,
+html:not([data-theme="dark"]) .zenith-hub-btn.active,
 html:not([data-theme="dark"]) .view-mode-btn.active {
-  background: #F5F9FE !important;
-  border-color: #DCE7F5 !important;
-  color: #2C4A73 !important;
+  background: #1E293B !important;
+  border-color: #1E293B !important;
+  color: #FFFFFF !important;
   font-weight: 700 !important;
+  box-shadow: none !important;
 }
 
+/* Crisp High-Contrast Solution Visibility Across Every Calculator */
 html:not([data-theme="dark"]) .calc-panel .result-card-primary {
-  background: #FAFBFD !important;
-  border-color: #E6ECF4 !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #DFE7F0 !important;
   color: #0F172A !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
 }
 
 html:not([data-theme="dark"]) .calc-panel .result-card-primary::before {
   display: none !important;
 }
 
-html:not([data-theme="dark"]) .calc-panel .equation-preview-box {
-  background: #FAFBFD !important;
-  border-color: #E6ECF4 !important;
-  color: #1E293B !important;
+html:not([data-theme="dark"]) .calc-panel .result-label,
+html:not([data-theme="dark"]) .calc-panel .stat-box-label {
+  color: #475569 !important;
+  font-weight: 700 !important;
+}
+
+html:not([data-theme="dark"]) .calc-panel .result-value-huge {
+  color: #0F172A !important;
+  font-weight: 800 !important;
+}
+
+html:not([data-theme="dark"]) .calc-panel .stat-box {
+  background: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+}
+
+html:not([data-theme="dark"]) .calc-panel .stat-box-val {
+  color: #0F172A !important;
+  font-weight: 750 !important;
+}
+
+html:not([data-theme="dark"]) .calc-panel .equation-preview-box,
+html:not([data-theme="dark"]) .calc-panel .step-box {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-left: 3px solid #94A3B8 !important;
+  color: #0F172A !important;
 }
 
 html:not([data-theme="dark"]) .calc-panel .btn-primary,
 html:not([data-theme="dark"]) .btn-primary {
-  background: #EFF5FC !important;
-  border-color: #D4E2F3 !important;
-  color: #1E3A5F !important;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  background: #1E293B !important;
+  border-color: #1E293B !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
 }
 
 html:not([data-theme="dark"]) .calc-panel .btn-primary:hover,
 html:not([data-theme="dark"]) .btn-primary:hover {
-  background: #E5EFFB !important;
-  border-color: #BFD3EC !important;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+  background: #0F172A !important;
+  border-color: #0F172A !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1) !important;
 }
 
 html:not([data-theme="dark"]) .app-footer.paw-footer {
-  background: #FAFBFD !important;
-  border-top-color: #EAEEF5 !important;
+  background: #F7FAFF !important;
+  border-top-color: #E6EDF5 !important;
 }
 
 /* ==========================================================================
@@ -6994,9 +7046,9 @@ html[data-theme="dark"] .factor-guide-root {
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  background: #f2f7fd;
-  color: #1e3a5f;
-  border: 1px solid #d4e2f3;
+  background: #1e293b;
+  color: #ffffff;
+  border: 1px solid #1e293b;
   border-radius: 10px;
   padding: 0.65rem 1.05rem;
   font-size: 0.9rem;
@@ -7007,8 +7059,8 @@ html[data-theme="dark"] .factor-guide-root {
 }
 
 .factor-btn-primary:hover {
-  background: #e7f0fb;
-  border-color: #bfd3ec;
+  background: #0f172a;
+  border-color: #0f172a;
   transform: translateY(-1px);
 }
 
@@ -7341,9 +7393,9 @@ html[data-theme="dark"] .factor-guide-root {
 }
 
 .factor-copy-btn:hover {
-  background: #f5f9ff;
-  color: #2563eb;
-  border-color: #c7dafa;
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
 }
 
 .factor-copy-btn.copied {
@@ -7945,16 +7997,16 @@ html[data-theme="dark"] .slope-guide-root {
 }
 
 .slope-example-pill:hover {
-  background: #f6f9fe;
-  border-color: #dce6f2;
-  color: #2c4a73;
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
 }
 
 .slope-example-pill.active {
-  background: #eef4fc;
-  border-color: #cdddf0;
-  color: #1e3a5f;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  background: #1e293b;
+  border-color: #1e293b;
+  color: #ffffff;
+  box-shadow: none;
 }
 
 #sec-slope-calc .calc-split-layout {
@@ -8011,14 +8063,14 @@ html[data-theme="dark"] .slope-guide-root {
 }
 
 .slope-mode-tab:hover {
-  color: #1e3a5f;
+  color: #0f172a;
 }
 
 .slope-mode-tab.active {
   background: #ffffff;
-  color: #1e3a5f;
-  border-color: #dce6f2;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  color: #0f172a;
+  border-color: #cbd5e1;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
 .slope-input-toolbar {
@@ -8054,9 +8106,9 @@ html[data-theme="dark"] .slope-guide-root {
 }
 
 .slope-action-btn:hover {
-  background: #f5f9ff;
-  border-color: #c7dafa;
-  color: #2563eb;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
 }
 
 .slope-action-btn.is-clear:hover {
@@ -8138,9 +8190,9 @@ html[data-theme="dark"] .slope-guide-root {
 }
 
 .slope-sub-btn.active {
-  background: #f2f7ff;
-  color: #2563eb;
-  box-shadow: inset 0 0 0 1px #cfe0fa;
+  background: #f1f5f9;
+  color: #0f172a;
+  box-shadow: inset 0 0 0 1px #cbd5e1;
 }
 
 .slope2-formula-hint {
@@ -8355,21 +8407,21 @@ html[data-theme="dark"] .slope-guide-root {
 }
 
 .slope-copy-btn:hover {
-  background: #f5f9ff;
-  border-color: #c7dafa;
-  color: #2563eb;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
 }
 
 .slope-copy-btn.is-light {
   background: #ffffff;
-  border-color: #dce5f2;
+  border-color: #e2e8f0;
   color: #334155;
 }
 
 .slope-copy-btn.is-light:hover {
-  background: #f5f9ff;
-  border-color: #c7dafa;
-  color: #2563eb;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
 }
 
 .slope-copy-btn.is-copied {
@@ -9243,14 +9295,14 @@ html[data-theme="dark"] .slope-guide-root {
 }
 
 .factor-mode-tab:hover {
-  color: #1e3a5f;
+  color: #0f172a;
 }
 
 .factor-mode-tab.active {
   background: #ffffff;
-  color: #1e3a5f;
-  border-color: #dce6f2;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  color: #0f172a;
+  border-color: #cbd5e1;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
 #sec-factor-calc #factor-common-input {
