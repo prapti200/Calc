@@ -1,0 +1,358 @@
+/*!********************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[7].use[3]!./app/not-found.module.css ***!
+  \********************************************************************************************************************************************************************************************************************************************************************/
+.not-found_nfShell__5sZoK {
+  min-height: 100vh;
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.not-found_nfHeader__l4lAE {
+  background-color: #ffffff;
+  border-bottom: 1px solid #dbeafe;
+  padding: 0 1.25rem;
+}
+
+.not-found_nfHeaderInner__lSm9f {
+  max-width: 1120px;
+  margin: 0 auto;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.not-found_nfBrand__VcHpx {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  border-radius: 0;
+}
+
+.not-found_nfBrandBadge__24fBU {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 0.9rem;
+  font-weight: 800;
+  border-radius: 0;
+}
+
+.not-found_nfBrandDot__Z0wyg {
+  color: #2563eb;
+}
+
+.not-found_nfHeaderLink__u4YuQ {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.9rem;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transform: none !important;
+}
+
+.not-found_nfHeaderLink__u4YuQ:hover {
+  background-color: #dbeafe;
+  border-color: #93c5fd;
+  transform: none !important;
+}
+
+.not-found_nfMain__MJx08 {
+  flex: 1 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3.5rem;
+  box-sizing: border-box;
+}
+
+.not-found_nfHeroCard__9ea92 {
+  background-color: #ffffff;
+  border: 1px solid #bfdbfe;
+  border-top: 4px solid #2563eb;
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+.not-found_nfStatusTag__GNsvo {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  border-radius: 0;
+}
+
+.not-found_nfTitle__vGp_P {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+}
+
+.not-found_nfMessage__6m0Gh {
+  margin: 0 0 1.75rem;
+  max-width: 640px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #475569;
+}
+
+.not-found_nfActions__mAQcR {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.not-found_nfPrimaryBtn__JkrfG {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.5rem;
+  background-color: #2563eb;
+  border: 1px solid #1d4ed8;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: 0.96rem;
+  font-weight: 700;
+  border-radius: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transform: none !important;
+}
+
+.not-found_nfPrimaryBtn__JkrfG:hover {
+  background-color: #1d4ed8;
+  border-color: #1e40af;
+  transform: none !important;
+}
+
+.not-found_nfSecondaryBtn__fIZKF {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.4rem;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8 !important;
+  text-decoration: none;
+  font-size: 0.96rem;
+  font-weight: 600;
+  border-radius: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transform: none !important;
+}
+
+.not-found_nfSecondaryBtn__fIZKF:hover {
+  background-color: #dbeafe;
+  border-color: #93c5fd;
+  transform: none !important;
+}
+
+.not-found_nfSection__lPGp1 {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+.not-found_nfSectionHeader__DEsyO {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.not-found_nfSectionTitle__qdkE3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.not-found_nfSectionBadge__rNTn7 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  background-color: #eff6ff;
+  border: 1px solid #dbeafe;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0;
+}
+
+.not-found_nfGridCategories__GJ_qz {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-gap: 0.85rem;
+  gap: 0.85rem;
+}
+
+.not-found_nfGridPopular__RvlLj {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-gap: 0.85rem;
+  gap: 0.85rem;
+}
+
+.not-found_nfCardLink__dW5wM {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 1rem 1.05rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+  color: #0f172a;
+  border-radius: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transform: none !important;
+  box-sizing: border-box;
+}
+
+.not-found_nfCardLink__dW5wM:hover {
+  background-color: #eff6ff;
+  border-color: #93c5fd;
+  transform: none !important;
+}
+
+.not-found_nfCardKicker__bC_Lf {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #2563eb;
+}
+
+.not-found_nfCardTitle__o9oMe {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.not-found_nfCardDesc__cx8EQ {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.not-found_nfFooter__Ultvb {
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: 1.25rem;
+}
+
+.not-found_nfFooterInner__hLLVV {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+.not-found_nfFooterLinks__jmSDl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.not-found_nfFooterLink__pUiJ_ {
+  color: #1d4ed8;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 0;
+}
+
+.not-found_nfFooterLink__pUiJ_:hover {
+  text-decoration: underline;
+  transform: none !important;
+}
+
+@media (max-width: 960px) {
+  .not-found_nfGridCategories__GJ_qz {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .not-found_nfGridPopular__RvlLj {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .not-found_nfHeaderInner__lSm9f {
+    height: 58px;
+  }
+
+  .not-found_nfMain__MJx08 {
+    padding: 1.25rem 0.75rem 2.25rem;
+  }
+
+  .not-found_nfHeroCard__9ea92 {
+    padding: 1.5rem 1.15rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .not-found_nfSection__lPGp1 {
+    padding: 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  .not-found_nfActions__mAQcR {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .not-found_nfPrimaryBtn__JkrfG,
+  .not-found_nfSecondaryBtn__fIZKF {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .not-found_nfGridCategories__GJ_qz,
+  .not-found_nfGridPopular__RvlLj {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+}
+
