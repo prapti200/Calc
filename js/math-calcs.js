@@ -1051,17 +1051,16 @@ const MathCalcs = {
       pill.textContent = 'Awaiting valid integer';
       pill.className = 'factor-sub-pill';
     }
+    setTxt('lbl-factor-main', 'Factors');
+    setTxt('factor-lbl-pairs', 'Factor Pairs');
     setTxt('res-factor-count', '—');
-    setTxt('res-factor-count-badge', '0 divisors');
+    setTxt('res-factor-count-badge', '0 factors');
     setTxt('res-factor-main', msg);
     const chipsEl = document.getElementById('res-factor-chips');
     if (chipsEl) chipsEl.innerHTML = '';
-    const divEl = document.getElementById('factor-div-checks');
-    if (divEl) {
-      divEl.innerHTML = [2, 3, 4, 5, 6, 9, 10].map(d => `<span class="factor-div-pill">&divide;${d}</span>`).join('');
-    }
     const pairsEl = document.getElementById('res-factor-pairs');
     if (pairsEl) pairsEl.innerHTML = '<span class="factor-pair-pill">—</span>';
+    setTxt('res-factor-prime-list', 'Prime factors: —');
     setTxt('res-factor-prime', '—');
     setTxt('res-factor-prime-expanded', '—');
     setTxt('res-factor-sum', '—');
@@ -1241,14 +1240,23 @@ const MathCalcs = {
       ? [...posFactors.slice().reverse().map(f => -f), ...posFactors]
       : posFactors;
     const allFactorsText = allFactorsList.join(', ');
-    setTxt('lbl-factor-main', includeNeg ? 'All Factors (Positive & Negative)' : 'All Positive Divisors');
+    const nLabel = isNegativeInput ? `-${n.toLocaleString()}` : n.toLocaleString();
+    const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+
+    setTxt('lbl-factor-main', includeNeg ? `Factors of ${nLabel} (±)` : `Factors of ${nLabel}`);
+    setTxt('factor-lbl-pairs', `Factor Pairs of ${nLabel}`);
+    setHtml('factor-desc-factors', `What are factors? Whole numbers that divide <strong>${nLabel}</strong> evenly with zero remainder:`);
+    setHtml('factor-desc-pairs', `What are factor pairs? Two whole numbers that multiply together to equal <strong>${nLabel}</strong>:`);
+    setHtml('factor-desc-prime', `What are prime factors? Prime numbers that multiply together to make <strong>${nLabel}</strong>:`);
+    setHtml('factor-desc-sum', `Total when all positive factors of <strong>${nLabel}</strong> are added together:`);
+
     setTxt('res-factor-main', allFactorsText);
-    setTxt('res-factor-count-badge', `${allFactorsList.length} ${allFactorsList.length === 1 ? 'divisor' : 'divisors'}`);
+    setTxt('res-factor-count-badge', `${allFactorsList.length} ${allFactorsList.length === 1 ? 'factor' : 'factors'}`);
     setTxt(
       'res-factor-count',
       includeNeg
-        ? `${allFactorsList.length} total divisors (${posFactors.length} positive + ${posFactors.length} negative)`
-        : `${posFactors.length} total positive ${posFactors.length === 1 ? 'divisor' : 'divisors'}`
+        ? `${allFactorsList.length} total (${posFactors.length} + ${posFactors.length} negative)`
+        : `${posFactors.length} positive ${posFactors.length === 1 ? 'divisor' : 'divisors'}`
     );
 
     // Factor Multiplication Pairs block
@@ -1285,6 +1293,8 @@ const MathCalcs = {
       const expCore = groups.map(g => g.exp > 1 ? `${g.prime}${this.toSuperscript(g.exp)}` : `${g.prime}`).join(' × ');
       expStr = isNegativeInput ? `-1 × ${expCore}` : expCore;
     }
+    const primeListStr = isUnit ? 'None (1 is not prime)' : groups.map(g => g.prime).join(', ');
+    setHtml('res-factor-prime-list', `Prime factors: <strong>${primeListStr}</strong>`);
     setTxt('res-factor-prime', expStr);
     setTxt('res-factor-prime-expanded', expandedStr);
     setTxt('res-factor-sum', sumPos.toLocaleString());

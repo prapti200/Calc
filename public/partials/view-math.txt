@@ -1511,22 +1511,13 @@
                 </div>
               </div>
 
-              <!-- STEP 2: Main Factor Results (All Factors, Factor Pairs, Prime Factorization, Sum of Divisors & Prime Tree) -->
+              <!-- STEP 2: Main Factor Results FIRST (Factors, Factor Pairs, Prime Factors, Sum of Divisors & Prime Tree) -->
               <div class="calc-results-side">
-                <div class="result-card-primary">
-                  <div class="result-label">Number Classification</div>
-                  <div class="factor-class-head-row">
-                    <div class="result-value-huge" id="res-factor-type">Composite Number</div>
-                    <span class="factor-sub-pill" id="res-factor-class-pill">Abundant Number</span>
-                  </div>
-                  <div id="res-factor-count">6 total positive divisors</div>
-                </div>
-
                 <div class="result-stat-grid">
                   <div class="stat-box" style="grid-column:span 2;">
                     <div class="factor-stat-head">
                       <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
-                        <div class="stat-box-label" id="lbl-factor-main">All Positive Factors</div>
+                        <div class="stat-box-label" id="lbl-factor-main">Factors of 12</div>
                         <span class="factor-badge" id="res-factor-count-badge">6 factors</span>
                       </div>
                       <button type="button" class="factor-copy-btn" onclick="MathCalcs.copyFactorBlock('all', this)">
@@ -1534,6 +1525,7 @@
                         <span>Copy</span>
                       </button>
                     </div>
+                    <div class="factor-card-explain" id="factor-desc-factors">What are factors? Whole numbers that divide <strong>12</strong> evenly with zero remainder:</div>
                     <span id="res-factor-main" style="display:none;">1, 2, 3, 4, 6, 12</span>
                     <div class="factor-chips-wrap" id="res-factor-chips" aria-label="Visual Factor Chips">
                       <span class="factor-chip">1</span>
@@ -1547,12 +1539,13 @@
 
                   <div class="stat-box" style="grid-column:span 2;">
                     <div class="factor-stat-head">
-                      <div class="stat-box-label">Factor Multiplication Pairs</div>
+                      <div class="stat-box-label" id="factor-lbl-pairs">Factor Pairs of 12</div>
                       <button type="button" class="factor-copy-btn" onclick="MathCalcs.copyFactorBlock('pairs', this)">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                         <span>Copy</span>
                       </button>
                     </div>
+                    <div class="factor-card-explain" id="factor-desc-pairs">What are factor pairs? Two whole numbers that multiply together to equal <strong>12</strong>:</div>
                     <div class="stat-box-val factor-pairs-grid" id="res-factor-pairs" style="font-size:0.84rem;">
                       <span class="factor-pair-pill">(1 &times; 12)</span>
                       <span class="factor-pair-pill">(2 &times; 6)</span>
@@ -1562,21 +1555,24 @@
 
                   <div class="stat-box">
                     <div class="factor-stat-head">
-                      <div class="stat-box-label">Prime Factorization</div>
+                      <div class="stat-box-label">Prime Factors &amp; Factorization</div>
                       <button type="button" class="factor-copy-btn" onclick="MathCalcs.copyFactorBlock('prime', this)">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                         <span>Copy</span>
                       </button>
                     </div>
+                    <div class="factor-card-explain" id="factor-desc-prime">What are prime factors? Prime numbers that multiply together to make <strong>12</strong>:</div>
+                    <div class="factor-prime-list-line" id="res-factor-prime-list">Prime factors: <strong>2, 3</strong></div>
                     <div class="stat-box-val" id="res-factor-prime">2² × 3</div>
                     <div class="factor-prime-expanded-note" id="res-factor-prime-expanded">12 = 2 &times; 2 &times; 3</div>
                   </div>
 
                   <div class="stat-box">
                     <div class="factor-stat-head">
-                      <div class="stat-box-label">Sum of Divisors</div>
+                      <div class="stat-box-label">Sum of Factors (Divisors)</div>
                     </div>
-                    <div class="stat-box-val" id="res-factor-sum" style="font-size:1.25rem;">28</div>
+                    <div class="factor-card-explain" id="factor-desc-sum">Total when all positive factors of <strong>12</strong> are added together:</div>
+                    <div class="stat-box-val" id="res-factor-sum" style="font-size:1.35rem; margin-top:0.2rem;">28</div>
                     <div class="factor-prime-expanded-note" id="res-factor-sum-note">Sum of all positive factors</div>
                   </div>
                 </div>
@@ -1584,7 +1580,10 @@
                 <!-- Dynamic SVG Prime Factor Tree Diagram -->
                 <div class="factor-tree-card">
                   <div class="factor-tree-header">
-                    <h3 class="factor-tree-title">Prime Factor Tree Diagram</h3>
+                    <div>
+                      <h3 class="factor-tree-title">Prime Factor Tree Diagram</h3>
+                      <div class="factor-card-explain" style="margin:0.15rem 0 0 0;">Step-by-step visual split breaking your number down into prime factors:</div>
+                    </div>
                     <button type="button" class="factor-copy-btn" onclick="MathCalcs.copyFactorBlock('tree', this)">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                       <span>Copy Tree</span>
@@ -1613,25 +1612,30 @@
                 </div>
               </div>
 
-              <!-- STEP 3: Number Properties Placed Cleanly Below the Factor Results & Tree -->
+              <!-- STEP 3: Number Properties & Classification Placed Cleanly AT THE BOTTOM -->
               <div class="factor-props-card" aria-label="Number Properties">
-                <h3 class="factor-props-title">Number Properties</h3>
+                <div class="factor-props-header">
+                  <h3 class="factor-props-title">Number Properties</h3>
+                  <span class="factor-sub-pill" id="res-factor-class-pill">Abundant Number</span>
+                </div>
+                <p class="factor-card-explain" style="margin-bottom:0.75rem;">Classification and key mathematical properties of your number:</p>
                 <div class="factor-props-grid">
                   <div class="factor-prop-cell">
-                    <div class="factor-prop-label">Type</div>
-                    <div class="factor-prop-val" id="prop-factor-prime">Composite</div>
+                    <div class="factor-prop-label">Classification</div>
+                    <div class="factor-prop-val" id="res-factor-type">Composite Number</div>
+                    <span id="prop-factor-prime" style="display:none;">Composite</span>
+                  </div>
+                  <div class="factor-prop-cell">
+                    <div class="factor-prop-label">Total Factors</div>
+                    <div class="factor-prop-val" id="res-factor-count">6 positive divisors</div>
                   </div>
                   <div class="factor-prop-cell">
                     <div class="factor-prop-label">Perfect Square</div>
                     <div class="factor-prop-val" id="prop-factor-square">No</div>
                   </div>
                   <div class="factor-prop-cell">
-                    <div class="factor-prop-label">Proper Divisors Sum</div>
-                    <div class="factor-prop-val" id="prop-factor-proper-sum">16</div>
-                  </div>
-                  <div class="factor-prop-cell">
-                    <div class="factor-prop-label">Aliquot Type</div>
-                    <div class="factor-prop-val" id="prop-factor-aliquot">Abundant</div>
+                    <div class="factor-prop-label">Proper Divisors &amp; Aliquot</div>
+                    <div class="factor-prop-val"><span id="prop-factor-proper-sum">16</span> (<span id="prop-factor-aliquot">Abundant</span>)</div>
                   </div>
                 </div>
               </div>
