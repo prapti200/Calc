@@ -12,8 +12,6 @@ const ROOT = __dirname;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=UTF-8',
-  '.webp': 'image/webp',
-  '.txt': 'text/plain; charset=UTF-8',
   '.css': 'text/css; charset=UTF-8',
   '.js': 'application/javascript; charset=UTF-8',
   '.json': 'application/json; charset=UTF-8',
@@ -39,9 +37,7 @@ const server = http.createServer((req, res) => {
       pathname = '/index.html';
     }
 
-    // The standalone server shares the current assets with the Next.js build.
-    const assetRoot = /^\/(assets|css|js|partials|fonts)\//.test(pathname) ? path.join(ROOT, 'public') : ROOT;
-    const safePath = path.normalize(path.join(assetRoot, pathname));
+    const safePath = path.normalize(path.join(ROOT, pathname));
 
     // Security check: prevent directory traversal
     if (!safePath.startsWith(ROOT)) {

@@ -31,173 +31,89 @@ const OtherCalcs = {
     return `${y}-${m}-${day}`;
   },
 
-  // GPA uses one credit weight per course. The two scales store separate
-  // marks because a letter grade has no universal ten-point equivalent.
-  gpaScale: 4,
-  gpaModes: { 4: 'select', 10: 'manual' },
-  nextCourseId: 5,
+  // 3. COLLEGE / SCHOOL GPA CALCULATOR
   courses: [
-    { id: 1, name: 'Computer Science 101', credits: '4', marks: { 4: 'A', 10: '10' } },
-    { id: 2, name: 'Calculus I', credits: '4', marks: { 4: 'A-', 10: '9' } },
-    { id: 3, name: 'Physics & Lab', credits: '4', marks: { 4: 'B+', 10: '8' } },
-    { id: 4, name: 'Academic Writing', credits: '3', marks: { 4: 'A', 10: '10' } }
+    { id: 1, name: 'Computer Science 101', credits: 4, grade: 'A' },
+    { id: 2, name: 'Calculus I', credits: 4, grade: 'A-' },
+    { id: 3, name: 'Physics & Lab', credits: 4, grade: 'B+' },
+    { id: 4, name: 'Academic Writing', credits: 3, grade: 'A' }
   ],
+
   gradePoints: {
-    'A+': 4, A: 4, 'A-': 3.7, 'B+': 3.3, B: 3, 'B-': 2.7,
-    'C+': 2.3, C: 2, 'C-': 1.7, 'D+': 1.3, D: 1, 'D-': 0.7, F: 0
-  },
-
-  initGPA() {
-    const panel = document.getElementById('sec-gpa-calc');
-    if (!panel) return;
-    panel.querySelectorAll('.gpa-options input').forEach(radio => {
-      radio.onchange = () => {
-        if (radio.name === 'gpa-scale') this.gpaScale = Number(radio.value);
-        else this.gpaModes[this.gpaScale] = radio.value;
-        this.renderCourses();
-      };
-    });
-    panel.querySelector('#add-course-btn').onclick = () => this.addCourse();
-    panel.querySelector('#clear-courses-btn').onclick = () => {
-      this.courses = [];
-      this.addCourse();
-    };
-    this.renderCourses();
-  },
-
-  coursePoints(course) {
-    const mark = course.marks[this.gpaScale];
-    if (mark === '') return NaN;
-    return this.gradePoints[mark] ?? Number(mark);
+    'A+': 4.0, 'A': 4.0, 'A-': 3.7,
+    'B+': 3.3, 'B': 3.0, 'B-': 2.7,
+    'C+': 2.3, 'C': 2.0, 'C-': 1.7,
+    'D': 1.0, 'F': 0.0
   },
 
   renderCourses() {
     const list = document.getElementById('gpa-course-list');
     if (!list) return;
-    const scale = this.gpaScale;
-    const manual = this.gpaModes[scale] === 'manual';
-    const panel = list.closest('.calc-panel');
-    panel.querySelector(`[name="gpa-scale"][value="${scale}"]`).checked = true;
-    panel.querySelector(`[name="gpa-mode"][value="${this.gpaModes[scale]}"]`).checked = true;
-    panel.querySelector('#gpa-preset-label').textContent = scale === 4 ? 'Letter grades' : 'Whole points';
-    panel.querySelector('#gpa-column').textContent = manual ? 'Points' : 'Grade';
-    panel.querySelector('#gpa-out-of').textContent = '/ ' + scale.toFixed(1);
-    const hint = manual ? `Enter points from 0 to ${scale}, including decimals.`
-      : scale === 4 ? 'Select a letter grade or enter points manually.' : 'Use Manual for decimal points.';
-    panel.querySelector('#gpa-hint').textContent = hint + ' Each scale keeps its own grades.';
-    const choices = scale === 4
-      ? Object.entries(this.gradePoints).map(([letter, points]) => [letter, `${letter} (${points.toFixed(1)})`])
-      : Array.from({ length: 11 }, (_, i) => [String(10 - i), String(10 - i)]);
-    list.replaceChildren(...this.courses.map((course, index) => {
-      const number = index + 1;
-      const row = document.createElement('div');
-      row.className = 'course-row';
-      row.dataset.id = course.id;
-      // Assign user-entered names and marks as values, never as HTML.
-      row.innerHTML = `<label><span>Course name</span><input type="text" class="form-input course-name" placeholder="Course ${number}" aria-label="Course ${number} name"></label>
-        <label><span>Credits</span><input type="number" inputmode="decimal" class="form-input course-credits" min="0" step="any" placeholder="Credits" aria-label="Course ${number} credits"></label>
-        <label><span>${manual ? 'Points' : 'Grade'}</span>${manual
-          ? `<input type="number" class="form-input course-grade" inputmode="decimal" step="any" min="0" max="${scale}" placeholder="0–${scale}" aria-label="Course ${number} points" aria-describedby="gpa-hint">`
-          : `<select class="form-select course-grade" aria-label="Course ${number} grade"></select>`}</label>
-        <button class="remove-course-btn" type="button" aria-label="Remove course ${number}" title="Remove course">
-          <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3m-10 0 1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/></svg>
-        </button>`;
-      const name = row.querySelector('.course-name');
-      const credits = row.querySelector('.course-credits');
-      const grade = row.querySelector('.course-grade');
-      const remove = row.querySelector('.remove-course-btn');
-      name.value = course.name;
-      credits.value = course.credits;
-      const points = this.coursePoints(course);
-      const mark = course.marks[scale];
-      if (manual) {
-        grade.value = Number.isFinite(points) ? String(points) : '';
-      } else {
-        grade.add(new Option('Select', ''));
-        for (const [value, label] of choices) grade.add(new Option(label, value));
-        // Retain a manually entered decimal even when switching to the list.
-        if (mark && !choices.some(([value]) => value === mark)) {
-          grade.add(new Option(mark + ' pts', mark));
-        }
-        grade.value = mark;
-      }
-      const updateCourse = () => {
-        // A sample on the other scale could be mistaken for a converted grade.
-        if (!course.edited) {
-          course.marks[scale === 4 ? 10 : 4] = '';
-          course.edited = true;
-        }
-        course.name = name.value;
-        course.credits = credits.value;
-        this.calcGPA();
-      };
-      name.oninput = credits.oninput = updateCourse;
-      const updateMark = () => { course.marks[scale] = grade.value; updateCourse(); };
-      if (manual) grade.oninput = updateMark;
-      else grade.onchange = updateMark;
-      remove.disabled = this.courses.length === 1;
-      remove.onclick = () => {
-        this.courses.splice(index, 1);
-        this.renderCourses();
-        const next = list.children[Math.min(index, list.children.length - 1)];
-        next.querySelector('.course-name').focus();
-      };
-      return row;
-    }));
+
+    list.innerHTML = this.courses.map((course, idx) => `
+      <div class="course-row" data-id="${course.id}">
+        <input type="text" class="form-input course-name" value="${course.name}" placeholder="Course Name" onchange="OtherCalcs.updateCourse(${course.id}, 'name', this.value)">
+        <input type="number" class="form-input course-credits" value="${course.credits}" min="0.5" max="10" step="0.5" placeholder="Credits" oninput="OtherCalcs.updateCourse(${course.id}, 'credits', parseFloat(this.value) || 0)">
+        <select class="form-select course-grade" onchange="OtherCalcs.updateCourse(${course.id}, 'grade', this.value)">
+          ${Object.keys(this.gradePoints).map(g => `<option value="${g}" ${course.grade === g ? 'selected' : ''}>${g} (${this.gradePoints[g]})</option>`).join('')}
+        </select>
+        <button class="remove-course-btn" onclick="OtherCalcs.removeCourse(${course.id})" title="Remove course">×</button>
+      </div>
+    `).join('');
+
     this.calcGPA();
   },
 
   addCourse() {
-    this.courses.push({ id: this.nextCourseId++, name: '', credits: '3', marks: { 4: '', 10: '' } });
+    const newId = Date.now();
+    this.courses.push({
+      id: newId,
+      name: `Course ${this.courses.length + 1}`,
+      credits: 3,
+      grade: 'A'
+    });
     this.renderCourses();
-    document.querySelector('#gpa-course-list .course-row:last-child .course-name')?.focus();
+  },
+
+  removeCourse(id) {
+    if (this.courses.length <= 1) {
+      window.showToast?.('Must have at least one course');
+      return;
+    }
+    this.courses = this.courses.filter(c => c.id !== id);
+    this.renderCourses();
+  },
+
+  updateCourse(id, field, value) {
+    const course = this.courses.find(c => c.id === id);
+    if (course) {
+      course[field] = value;
+      this.calcGPA();
+    }
   },
 
   calcGPA() {
-    const list = document.getElementById('gpa-course-list');
-    if (!list) return;
-    let credits = 0;
-    let total = 0;
-    let problem = '';
-    const bars = document.createDocumentFragment();
-    this.courses.forEach((course, index) => {
-      const weight = Number(course.credits);
-      const points = this.coursePoints(course);
-      const row = list.children[index];
-      const badCredits = !Number.isFinite(weight) || weight <= 0;
-      const badGrade = !Number.isFinite(points) || points < 0 || points > this.gpaScale;
-      row.querySelector('.course-credits').setAttribute('aria-invalid', String(badCredits));
-      row.querySelector('.course-grade').setAttribute('aria-invalid', String(badGrade));
-      if (badCredits || badGrade) {
-        if (!problem) problem = badCredits
-          ? `Enter credits greater than zero for course ${index + 1}.`
-          : `Enter a grade from 0 to ${this.gpaScale} for course ${index + 1}.`;
-        return;
-      }
-      credits += weight;
-      total += weight * points;
-      const bar = document.createElement('li');
-      const name = course.name.trim() || 'Course ' + (index + 1);
-      bar.innerHTML = '<span></span><i aria-hidden="true"></i><b></b>';
-      bar.firstElementChild.textContent = name;
-      bar.firstElementChild.title = name;
-      bar.querySelector('i').style.setProperty('--score', points / this.gpaScale * 100 + '%');
-      bar.lastElementChild.textContent = String(points);
-      bars.appendChild(bar);
+    let totalCredits = 0;
+    let totalQualityPoints = 0;
+
+    this.courses.forEach(c => {
+      const credits = parseFloat(c.credits) || 0;
+      const pts = this.gradePoints[c.grade] || 0;
+      totalCredits += credits;
+      totalQualityPoints += credits * pts;
     });
-    const set = (id, value) => { document.getElementById(id).textContent = value; };
-    if (!Number.isFinite(total) || !Number.isFinite(credits)) problem = 'Check the number of credits entered.';
-    const error = document.getElementById('gpa-error');
-    error.hidden = !problem;
-    error.textContent = problem;
-    const average = total / credits;
-    const rounded = value => String(Number(value.toFixed(6)));
-    set('res-gpa-val', problem ? '—' : average.toFixed(2));
-    set('res-gpa-credits', problem ? '—' : rounded(credits));
-    set('res-gpa-quality', problem ? '—' : rounded(total));
-    set('res-gpa-pct', problem ? '—' : rounded(Number((average / this.gpaScale * 100).toFixed(2))) + '%');
-    document.getElementById('gpa-chart').hidden = !!problem;
-    document.getElementById('gpa-bars').replaceChildren(bars);
+
+    const gpa = totalCredits > 0 ? totalQualityPoints / totalCredits : 0;
+    const roundedGPA = Math.round(gpa * 100) / 100;
+    const pctEquivalent = Math.round((roundedGPA / 4.0) * 100);
+
+    const resGpa = document.getElementById('res-gpa-val');
+    const resCredits = document.getElementById('res-gpa-credits');
+    const resPct = document.getElementById('res-gpa-pct');
+
+    if (resGpa) resGpa.textContent = roundedGPA.toFixed(2);
+    if (resCredits) resCredits.textContent = totalCredits;
+    if (resPct) resPct.textContent = `${pctEquivalent}%`;
   },
 
   // ------------------------------------------------------------------------
@@ -729,7 +645,8 @@ const OtherCalcs = {
   // Initialize listeners
   init() {
     // 1. GPA Calculator
-    this.initGPA();
+    this.renderCourses();
+    document.getElementById('add-course-btn')?.addEventListener('click', () => this.addCourse());
 
     // 2. Stair Calculator
     ['stair-rise', 'stair-target-riser', 'stair-tread'].forEach(id => {
@@ -827,7 +744,25 @@ const OtherCalcs = {
       if (catalogView) catalogView.style.display = 'block';
     }
 
-    const visibleCount = window.SuiteSearchEngine.filterTopics('other', filterKey);
+    const boxes = document.querySelectorAll('#other-catalog-view .feature-big-box');
+    let visibleCount = 0;
+    boxes.forEach(box => {
+      const groups = (box.dataset.otherGroup || 'other general').split(' ');
+      const match = filterKey === 'all' || groups.includes(filterKey);
+      box.style.display = match ? 'flex' : 'none';
+      if (match) visibleCount++;
+    });
+
+    // Toggle topic sections so empty ones are hidden
+    document.querySelectorAll('#other-catalog-view .calc-topic-section').forEach(sec => {
+      if (sec.id === 'other-search-results-section') return;
+      if (filterKey === 'all') {
+        sec.style.display = '';
+      } else {
+        const hasVisible = Array.from(sec.querySelectorAll('.feature-big-box')).some(b => b.style.display !== 'none');
+        sec.style.display = hasVisible ? '' : 'none';
+      }
+    });
 
     const badge = document.getElementById('other-count-badge');
     if (badge) {

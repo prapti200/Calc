@@ -3,16 +3,190 @@ import { getAllSingleSegmentParams, getCalc, STANDALONE_PAGES, normalizeSuiteKey
 import OmniCalcClient from '@/components/OmniCalcClient';
 import CalculatorJsonLd from '@/components/CalculatorJsonLd';
 import { buildCalculatorPageSchemas } from '@/lib/calculator-seo';
-import { pages, pageMetadata } from '@/lib/site-meta';
+import { getCalcSeoEntry } from '@/lib/seo-catalog';
 
-export function generateStaticParams() {
-  return getAllSingleSegmentParams().map(category => ({ category }));
+function resolveSingleCalc(category) {
+  const lower = (category || '').toLowerCase();
+  if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculator' || lower === 'scientific-keypad') {
+    return getCalc('standard', 'scientific-calculator');
+  }
+  if (lower === 'standard' || lower === 'standard-calculator' || lower === 'standard-keypad') {
+    return getCalc('standard', 'standard-calculator');
+  }
+  return getCalc(lower);
+}
+
+export async function generateStaticParams() {
+  const allParams = getAllSingleSegmentParams();
+  return allParams.map(category => ({ category }));
 }
 
 export async function generateMetadata({ params }) {
   const { category } = params;
-  const key = STANDALONE_PAGES[category]?.key || getCalc(category)?.id || normalizeSuiteKey(category);
-  return pageMetadata(pages[key] || pages.home);
+  const lower = (category || '').toLowerCase();
+
+  const singleMatch = resolveSingleCalc(category);
+  const singleEntry = getCalcSeoEntry(singleMatch?.id);
+  if (singleEntry && !STANDALONE_PAGES[category]) {
+    const canonicalUrl = `https://numzyra.com${singleEntry.canonicalPath}`;
+    return {
+      title: {
+        absolute: singleEntry.metaTitle,
+      },
+      description: singleEntry.metaDescription,
+      keywords: [...singleEntry.keywords],
+      alternates: {
+        canonical: canonicalUrl,
+      },
+      openGraph: {
+        siteName: 'Numzyra',
+        type: 'website',
+        title: singleEntry.metaTitle,
+        description: singleEntry.metaDescription,
+        url: canonicalUrl,
+        images: ['/assets/numzyra-logo-full.jpg'],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: singleEntry.metaTitle,
+        description: singleEntry.metaDescription,
+        images: ['/assets/numzyra-logo-full.jpg'],
+      },
+    };
+  }
+
+  if (STANDALONE_PAGES[category]) {
+    const p = STANDALONE_PAGES[category];
+    const standaloneMetaMap = {
+      about: {
+        title: 'About Numzyra – 45+ Free Client-Side Calculators | Numzyra',
+        description:
+          'Discover Numzyra, a privacy-first online calculator suite with 45+ audited finance, health, math, daily utility, and scientific tools. No sign-up.',
+      },
+      privacy: {
+        title: 'Privacy Policy – 100% Browser-Based Processing | Numzyra',
+        description:
+          'Read the Numzyra Privacy Policy covering 100% client-side computation, local browser history controls, analytics, and ad cookie choices.',
+      },
+      methodology: {
+        title: 'Formula & Accuracy Standards – Verified Math | Numzyra',
+        description:
+          'Explore verified formulas behind Numzyra: reducing-balance EMI, US Navy body fat, IOM targets, MoSPI CPI inflation & IEEE 754 precision.',
+      },
+      security: {
+        title: 'Security Architecture – Private Browser Sandbox | Numzyra',
+        description:
+          'Zero-server, zero-telemetry calculator architecture. Every financial, health, and math calculation on Numzyra stays strictly on your device.',
+      },
+      contact: {
+        title: 'Contact & Tool Requests – Numzyra Support | Numzyra',
+        description:
+          'Contact Numzyra support to request a new online calculator, report a formula bug, or share feedback with our engineering team.',
+      },
+      terms: {
+        title: 'Terms of Service – Free Online Calculator Usage | Numzyra',
+        description:
+          'Review Numzyra Terms of Service governing free client-side calculators, PDF exports, educational estimates, and intellectual property.',
+      },
+      disclaimer: {
+        title: 'Financial & Health Disclaimer – Educational Tools | Numzyra',
+        description:
+          'Read the Numzyra financial, loan EMI, and health body composition disclaimer. All calculators provide automated educational estimates only.',
+      },
+      cookie: {
+        title: 'Cookie Policy – Local Storage & Ad Preferences | Numzyra',
+        description:
+          'Learn how Numzyra uses localStorage for saved history and favorites versus third-party analytics and Google advertising cookies.',
+      },
+      editorial: {
+        title: 'Editorial Policy – Formula Verification Standards | Numzyra',
+        description:
+          'See how Numzyra verifies mathematical, financial, and health calculator formulas against clinical and statutory standards before release.',
+      },
+      affiliate: {
+        title: 'Affiliate & Advertising Disclosure – Transparency | Numzyra',
+        description:
+          'Read the Numzyra Affiliate and Advertising Disclosure explaining how free client-side calculators remain 100% free with zero paywalls.',
+      },
+    };
+    const metaInfo = standaloneMetaMap[p.key] || {
+      title: `${p.title} | Numzyra`,
+      description: `Read ${p.title} on Numzyra—free 100% client-side calculators for finance, health, math, and everyday utilities. No sign-up.`,
+    };
+    const canonicalUrl = `https://numzyra.com/${p.slug}`;
+    return {
+      title: { absolute: metaInfo.title },
+      description: metaInfo.description,
+      alternates: { canonical: canonicalUrl },
+      openGraph: {
+        siteName: 'Numzyra',
+        type: 'website',
+        title: metaInfo.title,
+        description: metaInfo.description,
+        url: canonicalUrl,
+        images: ['/assets/numzyra-logo-full.jpg'],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: metaInfo.title,
+        description: metaInfo.description,
+        images: ['/assets/numzyra-logo-full.jpg'],
+      },
+    };
+  }
+
+  const normalized = normalizeSuiteKey(category);
+  const canonicalSuitePaths = {
+    financial: '/financial',
+    fitness: '/fitness',
+    math: '/math',
+    other: lower === 'utility' || lower === 'utilities' ? '/utility' : '/other',
+    standard: '/standard-calculator',
+  };
+  const titles = {
+    financial: 'Financial Calculators – Free Loan, Tax & SIP | Numzyra',
+    fitness: 'Health & Fitness Calculators – Free Body Tools | Numzyra',
+    math: 'Math Calculators – Free Algebra & Geometry Tools | Numzyra',
+    other: 'Utility Calculators – GPA, Fuel, Grade & More | Numzyra',
+    standard: 'Standard & Scientific Calculators – Free Online | Numzyra',
+  };
+  const suiteDescs = {
+    financial:
+      'Calculate loan EMI, in-hand salary, inflation, HELOC, SIP & ROI instantly with free financial calculators. Step-by-step formulas & charts. No sign-up.',
+    fitness:
+      'Calculate body fat %, daily protein, BSA, ovulation & pregnancy weight targets instantly with free health calculators. Private & accurate. No sign-up.',
+    math:
+      'Calculate slope, factors, LCM, GCF, percentages, area, volume & triangles instantly with free math solvers. Step-by-step solutions & graphs. No sign-up.',
+    other:
+      'Calculate college GPA, final grades, fuel costs, mileage, stair dimensions & gravel instantly with free utility tools. Clear formulas & steps. No sign-up.',
+    standard:
+      'Use free online Standard and Scientific calculators with trig, logarithms, memory keys & calculation tape. Instant client-side precision. No sign-up.',
+  };
+
+  const suiteTitle = titles[normalized] || 'Free Online Calculators – Math, Finance & Health | Numzyra';
+  const suiteDesc = suiteDescs[normalized] || 'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.';
+  const suitePath = canonicalSuitePaths[normalized] || `/${category}`;
+  const suiteUrl = `https://numzyra.com${suitePath}`;
+
+  return {
+    title: { absolute: suiteTitle },
+    description: suiteDesc,
+    alternates: { canonical: suiteUrl },
+    openGraph: {
+      siteName: 'Numzyra',
+      type: 'website',
+      title: suiteTitle,
+      description: suiteDesc,
+      url: suiteUrl,
+      images: ['/assets/numzyra-logo-full.jpg'],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: suiteTitle,
+      description: suiteDesc,
+      images: ['/assets/numzyra-logo-full.jpg'],
+    },
+  };
 }
 
 export default function CategoryPage({ params }) {
@@ -20,7 +194,7 @@ export default function CategoryPage({ params }) {
   const html = getAppHtml(category);
 
   const lower = (category || '').toLowerCase();
-  const singleCalc = getCalc(category);
+  const singleCalc = resolveSingleCalc(category);
   const isAbout = lower === 'about' || lower === 'about-us';
   const isMethodology = lower === 'methodology' || lower === 'formula-standards';
   const singleCalcSchemas = singleCalc ? buildCalculatorPageSchemas(singleCalc) : null;
@@ -49,9 +223,9 @@ export default function CategoryPage({ params }) {
   const aboutPageSchema = isAbout ? {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "name": "About Numzyra • Free Modern Online Calculator Suite (45 Tools)",
+    "name": "About Numzyra • Free Modern Online Calculator Suite (45+ Tools)",
     "url": "https://numzyra.com/about",
-    "description": "Numzyra is a privacy-first modern online calculator studio offering 45 free online calculator suite tools across finance, health, math, daily utilities, and scientific computation.",
+    "description": "Numzyra is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools across finance, health, math, daily utilities, and scientific computation.",
     "mainEntity": {
       "@type": "Organization",
       "name": "Numzyra",

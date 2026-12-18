@@ -7,9 +7,9 @@ const indexPath = path.join(root, 'index.html');
 const partialsDir = path.join(root, 'public', 'partials');
 
 const html = fs.readFileSync(indexPath, 'utf8');
-const bodyStart = html.indexOf('>', html.indexOf('<body')) + 1;
+const bodyStart = html.indexOf('<body>') + '<body>'.length;
 const scriptsStart = html.indexOf('<!-- Scripts -->');
-if (!html.includes('<body') || bodyStart === 0 || scriptsStart < bodyStart) {
+if (bodyStart < 6 || scriptsStart === -1) {
   throw new Error('Could not locate <body> or <!-- Scripts --> in index.html');
 }
 

@@ -1,14 +1,93 @@
 <section class="view-section page-view-section" id="view-page-about">
             <div class="page-content-card">
-        <nav class="nz-crumbs" aria-label="Breadcrumb"><a href="/">All calculators</a><span aria-hidden="true">/</span><span aria-current="page">About</span></nav>
-        <h1 class="page-title">About Numzyra</h1>
-        <p class="page-intro-text">Numzyra is a collection of free calculators for math, personal finance, health and everyday tasks. You can use the tools without creating an account.</p>
-        <h2>Using a calculator</h2>
-        <p>Choose a calculator, replace the sample values and check the units. Most results update as you type. The notes below each tool explain the formula and give an example.</p>
-        <h2>Saving your work</h2>
-        <p>Save a calculator using the heart beside its name. Favorites and history stay in your browser. To keep a calculation, download a PDF from the calculator page.</p>
-        <h2>Checking a result</h2>
-        <p>Read about <a href="/methodology">our methods</a> and the <a href="/disclaimer">limits of these estimates</a>. If a result looks wrong, <a href="/contact">contact us</a> with the calculator name and an example.</p>
+        <!-- Hero Section -->
+        <div class="about-hero-block">
+          <span class="about-eyebrow">ABOUT NUMZYRA</span>
+          <h1 class="about-hero-h1">Built for Instant Clarity and Complete Privacy.</h1>
+          <p class="about-hero-sub">
+            Numzyra is a modern online calculator studio bringing together 45+ audited financial, health, math, daily utility, and scientific calculators inside one fast, free, and distraction-free client-side workspace.
+          </p>
+        </div>
+
+        <!-- Key Metrics Strip (4-Column Responsive) -->
+        <div class="about-metrics-grid" aria-label="Numzyra Platform Metrics">
+          <div class="about-metric-card">
+            <span class="about-metric-num">45+</span>
+            <span class="about-metric-label">Verified Calculators</span>
+          </div>
+          <div class="about-metric-card">
+            <span class="about-metric-num">100%</span>
+            <span class="about-metric-label">Client-Side Execution</span>
+          </div>
+          <div class="about-metric-card">
+            <span class="about-metric-num">0 Bytes</span>
+            <span class="about-metric-label">Personal Data Stored on Servers</span>
+          </div>
+          <div class="about-metric-card">
+            <span class="about-metric-num">1-Click</span>
+            <span class="about-metric-label">Clean PDF Summary Exports</span>
+          </div>
+        </div>
+
+        <!-- Core Principles (2x2 Feature Card Grid) -->
+        <div class="about-principles-grid">
+          <article class="about-principle-card">
+            <span class="about-principle-num">01</span>
+            <h3 class="about-principle-title">01. Zero-Server Privacy</h3>
+            <p class="about-principle-desc">
+              Every salary, loan amount, interest schedule, and body composition metric stays strictly inside your own browser&rsquo;s JavaScript runtime&mdash;with zero server telemetry, zero user tracking, and zero registration walls.
+            </p>
+          </article>
+
+          <article class="about-principle-card">
+            <span class="about-principle-num">02</span>
+            <h3 class="about-principle-title">02. Audited Mathematical Precision</h3>
+            <p class="about-principle-desc">
+              Calculations implement verified institutional standards including reducing-balance EMI amortization, the U.S. Navy body fat formula, IOM pregnancy targets, MoSPI CPI inflation benchmarks, and IEEE 754 floating-point math.
+            </p>
+          </article>
+
+          <article class="about-principle-card">
+            <span class="about-principle-num">03</span>
+            <h3 class="about-principle-title">03. Comprehensive 5-Category Suite</h3>
+            <p class="about-principle-desc">
+              Navigate seamlessly across Finance, Health &amp; Fitness, Math Solvers, Daily Utilities, and Scientific keypads&mdash;each unified with crisp visualizations, breakdown tables, and step-by-step explanations.
+            </p>
+          </article>
+
+          <article class="about-principle-card">
+            <span class="about-principle-num">04</span>
+            <h3 class="about-principle-title">04. Designed for Speed &amp; Export</h3>
+            <p class="about-principle-desc">
+              Jump to any calculator instantly with <code>&#8984;K</code> glassmorphic command search, bookmark favorites, review saved calculation history, and export print-ready PDF summaries locally on your device.
+            </p>
+          </article>
+        </div>
+
+        <!-- Editorial & Formula Verification Note -->
+        <div class="about-verification-callout">
+          <h3>Editorial &amp; Formula Verification Standards</h3>
+          <p>
+            Before any tool goes live in our privacy-first calculator suite, its underlying equations, edge cases, and rounding behavior are verified against primary financial, clinical, and mathematical references. Explore our technical standards and disclosures anytime:
+          </p>
+          <div class="about-verification-links">
+            <a href="/methodology" class="about-inline-pill-link" onclick="if(window.navigateToPage){navigateToPage('methodology');return false;}">Formula &amp; Accuracy Standards &rarr;</a>
+            <a href="/disclaimer" class="about-inline-pill-link" onclick="if(window.navigateToPage){navigateToPage('disclaimer');return false;}">Financial &amp; Medical Disclaimer &rarr;</a>
+            <a href="/contact" class="about-inline-pill-link" onclick="if(window.navigateToPage){navigateToPage('contact');return false;}">Contact Studio &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Bottom CTA Banner -->
+        <div class="about-cta-banner">
+          <div>
+            <h3>Ready to calculate without clutter?</h3>
+            <p>Start using any of our 45+ free client-side tools or suggest a new calculator for our next release.</p>
+          </div>
+          <div class="about-cta-actions">
+            <a href="/" class="about-cta-btn-primary" onclick="if(window.backToZenithHub){backToZenithHub();return false;}">Explore All Calculators &rarr;</a>
+            <a href="/contact" class="about-cta-btn-ghost" onclick="if(window.navigateToPage){navigateToPage('contact');return false;}">Request a Tool</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -37,9 +116,9 @@
             <span class="meth-eyebrow-pill">SUPPORT &amp; FEEDBACK</span>
             <span class="page-meta-badge">Typically Replies in 24&ndash;48 Hours</span>
           </div>
-          <h1 class="page-title meth-hero-h1">Contact Numzyra</h1>
+          <h1 class="page-title meth-hero-h1">Contact Numzyra &amp; Request a Calculator</h1>
           <p class="meth-hero-sub">
-            Suggest a calculator, report an issue or ask a question.
+            Have an idea for a new calculator tool, noticed an edge-case bug in a formula, or want to discuss a partnership? Reach our studio directly below.
           </p>
         </header>
 
@@ -47,8 +126,8 @@
         <div class="contact-page-grid">
           <!-- Left Column: Interactive Request Form -->
           <div class="contact-form-panel">
-            <h2 class="contact-panel-title">Your message</h2>
-            <p class="contact-panel-sub">Prepare your message here, then send it from your email app.</p>
+            <h2 class="contact-panel-title">Submit a Request or Feedback</h2>
+            <p class="contact-panel-sub">Validated locally in your browser with optional one-click email app handoff.</p>
 
             <form id="contact-request-form" onsubmit="return window.handleContactPageSubmit(event)" novalidate>
               <div class="contact-field-group">
@@ -85,26 +164,26 @@
               <div id="contact-form-error" class="contact-error-banner" role="alert" style="display:none;"></div>
 
               <button type="submit" class="contact-submit-btn">
-                Prepare email
+                Send Request &rarr;
               </button>
 
               <div class="contact-mailto-row">
                 Prefer your own email client?
-                <a href="mailto:support@calcstudio.app?subject=Numzyra%20Support%20%2F%20Tool%20Request">Email support:support@calcstudio.app &rarr;</a>
+                <a href="mailto:support@calcstudio.app?subject=Numzyra%20Support%20%2F%20Tool%20Request">Open directly via mailto:support@calcstudio.app &rarr;</a>
               </div>
             </form>
 
             <!-- Instant Confirmation State -->
             <div id="contact-confirmation-box" class="contact-confirm-card" style="display:none;" role="status" aria-live="polite">
-              <div class="contact-confirm-badge">Draft ready</div>
-              <h3>Send your message</h3>
+              <div class="contact-confirm-badge">&#10003; REQUEST LOGGED</div>
+              <h3>Thank you! Your request has been logged.</h3>
               <p id="contact-confirm-summary">We review every new calculator request and formula note carefully.</p>
               <div class="contact-confirm-actions">
                 <a id="contact-mailto-fallback" href="mailto:support@calcstudio.app" class="contact-submit-btn" style="text-decoration:none;justify-content:center;">
-                  Open email app
+                  Send via Your Email App &rarr;
                 </a>
                 <button type="button" class="contact-reset-btn" onclick="window.resetContactPageForm()">
-                  Start over
+                  Submit Another Request
                 </button>
               </div>
             </div>
@@ -116,7 +195,7 @@
             <div class="contact-info-box">
               <div class="contact-info-eyebrow">DIRECT SUPPORT</div>
               <h3>Direct Support Email</h3>
-              <p>You can also email us directly.</p>
+              <p>Copy our studio support address or launch your default mail client directly.</p>
               <div class="contact-copy-row">
                 <code id="contact-support-email-text">support@calcstudio.app</code>
                 <button type="button" id="contact-copy-email-btn" class="contact-copy-btn" onclick="window.copySupportEmail()">
@@ -451,7 +530,7 @@
         <div class="page-section-box">
           <h3>2. Algorithmic Transparency</h3>
           <p>
-            Calculator reports show the values you entered and the results. Where available, they also explain the formula or calculation steps.
+            We disclose formulas directly in the interface and in exported PDF reports. Users can view the exact mathematical expressions and standard variable definitions without paywalls or hidden parameters.
           </p>
         </div>
 
@@ -538,7 +617,7 @@
               100% Client-Side Verified
             </span>
           </div>
-          <h1 class="page-title meth-hero-h1">Data and privacy</h1>
+          <h1 class="page-title meth-hero-h1">Private by Design. Zero Server Telemetry.</h1>
           <p class="meth-hero-sub">
             Numzyra is engineered as a true client-side browser calculator: your sensitive salary figures, loan balances, tax projections, and personal health metrics execute strictly inside your device&rsquo;s memory and never leave your browser.
           </p>
@@ -601,7 +680,7 @@
             <span class="sec-pillar-num">03</span>
             <h3>Client-Side PDF Generation</h3>
             <p>
-              Your browser generates the PDF locally. Creating a report does not send your calculation to a document service.
+              Downloadable amortization schedules and summary PDF reports are compiled directly inside local browser memory using our bundled client-side PDF engine, eliminating cloud document rendering and upload exposure.
             </p>
           </article>
 

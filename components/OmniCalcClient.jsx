@@ -2,7 +2,14 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { ESSENTIAL_SCRIPTS, VER } from '@/lib/runtime-assets';
+
+const VER = '20261216_v25';
+
+const ESSENTIAL_SCRIPTS = [
+  `/js/router.js?v=${VER}`,
+  `/js/standard-calc.js?v=${VER}`,
+  `/js/app.js?v=${VER}`
+];
 
 const SUITE_SCRIPT_MAP = {
   financial: `/js/financial-calcs.js?v=${VER}`,
@@ -10,6 +17,33 @@ const SUITE_SCRIPT_MAP = {
   math: `/js/math-calcs.js?v=${VER}`,
   other: `/js/other-calcs.js?v=${VER}`
 };
+
+const ALL_DEFERRED_ADDONS = [
+  `/js/financial-calcs.js?v=${VER}`,
+  `/js/fitness-calcs.js?v=${VER}`,
+  `/js/math-calcs.js?v=${VER}`,
+  `/js/other-calcs.js?v=${VER}`,
+  `/js/seo-guide.js?v=${VER}`,
+  `/js/pdf-report.js?v=${VER}`,
+  '/js/html2pdf.bundle.min.js'
+];
+
+function detectRouteSuite(pathname) {
+  const p = (pathname || '/').toLowerCase();
+  if (p.includes('financial') || p.includes('finance') || p.includes('loan') || p.includes('emi') || p.includes('salary') || p.includes('inflation') || p.includes('heloc') || p.includes('sip') || p.includes('roi') || p.includes('discount')) {
+    return 'financial';
+  }
+  if (p.includes('fitness') || p.includes('health') || p.includes('body-fat') || p.includes('bmi') || p.includes('bmr') || p.includes('protein') || p.includes('ovulation') || p.includes('pregnancy') || p.includes('bsa')) {
+    return 'fitness';
+  }
+  if (p.includes('math') || p.includes('percent') || p.includes('fraction') || p.includes('lcm') || p.includes('gcd') || p.includes('factor') || p.includes('stats') || p.includes('statistics') || p.includes('triangle') || p.includes('volume') || p.includes('area') || p.includes('slope') || p.includes('quadratic') || p.includes('binary') || p.includes('hex') || p.includes('exponent') || p.includes('log') || p.includes('root') || p.includes('ratio') || p.includes('rounding')) {
+    return 'math';
+  }
+  if (p.includes('other') || p.includes('utilit') || p.includes('gpa') || p.includes('grade') || p.includes('fuel') || p.includes('mileage') || p.includes('bra') || p.includes('stair') || p.includes('gravel') || p.includes('density') || p.includes('tire') || p.includes('horsepower')) {
+    return 'other';
+  }
+  return null;
+}
 
 function injectOrderedBatch(srcs) {
   if (typeof window === 'undefined') return Promise.resolve();
@@ -28,11 +62,7 @@ function injectOrderedBatch(srcs) {
       el.async = false;
       el.setAttribute('data-omni-src', src);
       el.onload = resolve;
-      el.onerror = () => {
-        delete window.__omniScriptPromises[cleanKey];
-        el.remove();
-        resolve();
-      };
+      el.onerror = resolve;
       document.body.appendChild(el);
     });
     return window.__omniScriptPromises[cleanKey];
@@ -40,21 +70,42 @@ function injectOrderedBatch(srcs) {
   return Promise.all(promises);
 }
 
-function ensureRouteScriptsLoaded() {
+function ensureRouteScriptsLoaded(pathname) {
+  if (typeof window === 'undefined') return Promise.resolve();
   window.__ensureLegacyScript = (src) => injectOrderedBatch([src]);
-  window.__ensureReportScripts = () => injectOrderedBatch([`/js/pdf-report.js?v=${VER}`]);
-  window.__ensureCategoryScripts = (cat) => injectOrderedBatch([
-    SUITE_SCRIPT_MAP[cat], `/js/seo-guide.js?v=${VER}`, `/js/pdf-report.js?v=${VER}`
-  ].filter(Boolean));
+  window.__ensureCategoryScripts = (cat) => {
+    const batch = [];
+    if (cat && SUITE_SCRIPT_MAP[cat]) batch.push(SUITE_SCRIPT_MAP[cat]);
+    batch.push(`/js/seo-guide.js?v=${VER}`);
+    return injectOrderedBatch(batch);
+  };
 
-  // The static page already identifies the correct suite, including legacy aliases.
-  const view = document.querySelector('.view-section.active')?.id.replace(/^view-/, '');
-  const batch = [...ESSENTIAL_SCRIPTS];
-  if (SUITE_SCRIPT_MAP[view]) batch.push(SUITE_SCRIPT_MAP[view]);
-  if (SUITE_SCRIPT_MAP[view] || view === 'standard') {
-    batch.push(`/js/seo-guide.js?v=${VER}`, `/js/pdf-report.js?v=${VER}`);
+  const activeSuite = detectRouteSuite(pathname);
+  const initialBatch = [...ESSENTIAL_SCRIPTS];
+  if (activeSuite && SUITE_SCRIPT_MAP[activeSuite]) {
+    initialBatch.push(SUITE_SCRIPT_MAP[activeSuite]);
+    initialBatch.push(`/js/seo-guide.js?v=${VER}`);
   }
-  return injectOrderedBatch(batch);
+
+  return injectOrderedBatch(initialBatch).then(() => {
+    const loadIdleAddons = () => {
+      const idleBatch = ALL_DEFERRED_ADDONS.filter((s) => !s.includes('html2pdf'));
+      injectOrderedBatch(idleBatch).then(() => {
+        if (typeof window.initSubEngines === 'function') window.initSubEngines();
+      });
+      setTimeout(() => {
+        injectOrderedBatch(['/js/html2pdf.bundle.min.js']);
+      }, 1500);
+    };
+    if (!window.__omniIdleScheduled) {
+      window.__omniIdleScheduled = true;
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(loadIdleAddons, { timeout: 2200 });
+      } else {
+        setTimeout(loadIdleAddons, 900);
+      }
+    }
+  });
 }
 
 export default function OmniCalcClient() {
@@ -98,15 +149,15 @@ export default function OmniCalcClient() {
           window.stdCalc.rebind();
         }
         const searchQ = new URLSearchParams(window.location.search).get('q');
-        if (document.getElementById('paw-hub-search')) {
-          const saved = window.location.hash === '#saved';
-          if (searchQ) window.applySearchToCatalog(searchQ);
-          else if (saved) window.openSavedCalculators();
+        if (searchQ && window.SuiteSearchEngine) {
+          const inp = document.getElementById('global-search-input');
+          if (inp) inp.value = searchQ;
+          window.SuiteSearchEngine.search('hub', searchQ);
         }
       } catch (_) {}
     };
 
-    ensureRouteScriptsLoaded().then(syncRuntime);
+    ensureRouteScriptsLoaded(pathname).then(syncRuntime);
 
     const handleInput = (e) => {
       const target = e.target;

@@ -16,21 +16,6 @@
       "source": "/financial/heloc",
       "destination": "/financial/heloc-calculator",
       "permanent": true
-    },
-    {
-      "source": "/body-fat",
-      "destination": "/fitness/body-fat-calculator",
-      "permanent": true
-    },
-    {
-      "source": "/fitness/body-fat",
-      "destination": "/fitness/body-fat-calculator",
-      "permanent": true
-    },
-    {
-      "source": "/body-fat-calculator",
-      "destination": "/fitness/body-fat-calculator",
-      "permanent": true
     }
   ],
   "headers": [
