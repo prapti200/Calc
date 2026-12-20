@@ -23,12 +23,12 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata = {
   metadataBase: new URL('https://numzyra.com'),
   title: {
-    default: 'Free Online Calculators – Math, Finance & Health | Numzyra',
+    default: 'Numzyra: Free Online Calculators – Finance, Health & Math',
     template: '%s | Numzyra',
   },
   description:
-    'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.',
-  keywords: 'numzyra, calculator, modern calculator, scientific calculator, loan emi, mortgage calculator, 401k planner, compound interest, sip calculator, bmi gauge, unit converter, age calculator, gpa calculator',
+    'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.',
+  keywords: 'numzyra, free online calculators, finance calculators, health calculators, math solvers, scientific calculator, loan emi, salary calculator, body fat, slope calculator, percentage calculator',
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -47,18 +47,18 @@ export const metadata = {
   manifest: '/site.webmanifest',
   openGraph: {
     siteName: 'Numzyra',
-    title: 'Free Online Calculators – Math, Finance & Health | Numzyra',
+    title: 'Numzyra: Free Online Calculators – Finance, Health & Math',
     description:
-      'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.',
+      'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.',
     url: 'https://numzyra.com/',
     type: 'website',
     images: ['/assets/numzyra-logo-full.jpg'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Online Calculators – Math, Finance & Health | Numzyra',
+    title: 'Numzyra: Free Online Calculators – Finance, Health & Math',
     description:
-      'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.',
+      'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.',
     images: ['/assets/numzyra-logo-full.jpg'],
   },
 };
@@ -69,6 +69,8 @@ const globalWebsiteSchema = {
   name: 'Numzyra',
   alternateName: ['Numzyra Calculators', 'numzyra.com'],
   url: 'https://numzyra.com/',
+  description:
+    'Numzyra is a free, privacy-first online calculator suite with 45+ tools covering Finance, Health & Fitness, Math Solvers, Daily Utilities, and Scientific tools.',
   potentialAction: {
     '@type': 'SearchAction',
     target: {

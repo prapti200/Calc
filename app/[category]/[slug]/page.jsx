@@ -58,7 +58,7 @@ export async function generateMetadata({ params }) {
 
   const fallbackName = (calc?.title || slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())).trim();
   const fallbackTitle = `${fallbackName} – Free Online Tool | Numzyra`;
-  const fallbackDesc = `Calculate ${fallbackName.toLowerCase()} results instantly with our free online tool. Step-by-step formulas, visual breakdowns & PDF export. No sign-up.`;
+  const fallbackDesc = `Calculate ${fallbackName.toLowerCase()} results instantly with Numzyra's free online tool. Step-by-step formulas & visual breakdowns—fast, accurate, no sign-up.`;
   const fallbackUrl = `https://numzyra.com/${category}/${slug}`;
 
   return {

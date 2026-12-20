@@ -61,52 +61,52 @@ export async function generateMetadata({ params }) {
       about: {
         title: 'About Numzyra – 45+ Free Client-Side Calculators | Numzyra',
         description:
-          'Discover Numzyra, a privacy-first online calculator suite with 45+ audited finance, health, math, daily utility, and scientific tools. No sign-up.',
+          'Discover Numzyra, a privacy-first online calculator suite with 45+ audited finance, health, math, daily utility, and scientific tools—fast, accurate, no sign-up.',
       },
       privacy: {
         title: 'Privacy Policy – 100% Browser-Based Processing | Numzyra',
         description:
-          'Read the Numzyra Privacy Policy covering 100% client-side computation, local browser history controls, analytics, and ad cookie choices.',
+          'Read the Numzyra Privacy Policy covering 100% client-side computation, local browser history controls, analytics, and ad cookie choices on numzyra.com.',
       },
       methodology: {
         title: 'Formula & Accuracy Standards – Verified Math | Numzyra',
         description:
-          'Explore verified formulas behind Numzyra: reducing-balance EMI, US Navy body fat, IOM targets, MoSPI CPI inflation & IEEE 754 precision.',
+          'Explore verified formulas behind Numzyra: reducing-balance EMI, US Navy body fat, IOM targets, MoSPI CPI inflation & IEEE 754 math—fast, accurate, no sign-up.',
       },
       security: {
         title: 'Security Architecture – Private Browser Sandbox | Numzyra',
         description:
-          'Zero-server, zero-telemetry calculator architecture. Every financial, health, and math calculation on Numzyra stays strictly on your device.',
+          'Zero-server, zero-telemetry calculator architecture. Every financial, health, and math calculation on Numzyra stays strictly inside your local browser.',
       },
       contact: {
-        title: 'Contact & Tool Requests – Numzyra Support | Numzyra',
+        title: 'Contact & Tool Requests – Free Online Support | Numzyra',
         description:
-          'Contact Numzyra support to request a new online calculator, report a formula bug, or share feedback with our engineering team.',
+          'Contact Numzyra support to request a new online calculator, report a formula issue, or share feedback directly with our engineering team on numzyra.com.',
       },
       terms: {
         title: 'Terms of Service – Free Online Calculator Usage | Numzyra',
         description:
-          'Review Numzyra Terms of Service governing free client-side calculators, PDF exports, educational estimates, and intellectual property.',
+          'Review Numzyra Terms of Service governing free client-side calculators, PDF exports, educational estimates, and intellectual property across numzyra.com.',
       },
       disclaimer: {
         title: 'Financial & Health Disclaimer – Educational Tools | Numzyra',
         description:
-          'Read the Numzyra financial, loan EMI, and health body composition disclaimer. All calculators provide automated educational estimates only.',
+          'Read the Numzyra financial, loan EMI, and health body composition disclaimer. All calculators provide automated educational estimates for free with no sign-up.',
       },
       cookie: {
         title: 'Cookie Policy – Local Storage & Ad Preferences | Numzyra',
         description:
-          'Learn how Numzyra uses localStorage for saved history and favorites versus third-party analytics and Google advertising cookies.',
+          'Learn how Numzyra uses localStorage for saved history and favorites versus third-party analytics and Google advertising cookies across numzyra.com.',
       },
       editorial: {
         title: 'Editorial Policy – Formula Verification Standards | Numzyra',
         description:
-          'See how Numzyra verifies mathematical, financial, and health calculator formulas against clinical and statutory standards before release.',
+          'See how Numzyra verifies mathematical, financial, and health calculator formulas against clinical and statutory standards before publishing on numzyra.com.',
       },
       affiliate: {
-        title: 'Affiliate & Advertising Disclosure – Transparency | Numzyra',
+        title: 'Affiliate & Advertising Disclosure – Free Info | Numzyra',
         description:
-          'Read the Numzyra Affiliate and Advertising Disclosure explaining how free client-side calculators remain 100% free with zero paywalls.',
+          'Read the Numzyra Affiliate and Advertising Disclosure explaining how free client-side calculators remain 100% free with zero registration walls or paywalls.',
       },
     };
     const metaInfo = standaloneMetaMap[p.key] || {
@@ -144,27 +144,27 @@ export async function generateMetadata({ params }) {
     standard: '/standard-calculator',
   };
   const titles = {
-    financial: 'Financial Calculators – Free Loan, Tax & SIP | Numzyra',
-    fitness: 'Health & Fitness Calculators – Free Body Tools | Numzyra',
-    math: 'Math Calculators – Free Algebra & Geometry Tools | Numzyra',
-    other: 'Utility Calculators – GPA, Fuel, Grade & More | Numzyra',
+    financial: 'Financial Calculators – Free Online Loan & Tax | Numzyra',
+    fitness: 'Health & Fitness Calculators – Free Online Tools | Numzyra',
+    math: 'Math Solvers & Calculators – Free Online Tools | Numzyra',
+    other: 'Daily Utility Calculators – Free Online Tools | Numzyra',
     standard: 'Standard & Scientific Calculators – Free Online | Numzyra',
   };
   const suiteDescs = {
     financial:
-      'Calculate loan EMI, in-hand salary, inflation, HELOC, SIP & ROI instantly with free financial calculators. Step-by-step formulas & charts. No sign-up.',
+      'Calculate loan EMI, in-hand salary, inflation, HELOC, SIP & ROI instantly with Numzyra’s free financial tools. Step-by-step charts—fast, accurate, no sign-up.',
     fitness:
-      'Calculate body fat %, daily protein, BSA, ovulation & pregnancy weight targets instantly with free health calculators. Private & accurate. No sign-up.',
+      'Compute body fat %, daily protein, BSA, ovulation & pregnancy targets instantly with Numzyra’s free health tools. Clinical formulas—fast, accurate, no sign-up.',
     math:
-      'Calculate slope, factors, LCM, GCF, percentages, area, volume & triangles instantly with free math solvers. Step-by-step solutions & graphs. No sign-up.',
+      'Solve percentage, slope, factors, LCM, GCF, area & triangle equations instantly with Numzyra’s free math solvers. Steps & graphs—fast, accurate, no sign-up.',
     other:
-      'Calculate college GPA, final grades, fuel costs, mileage, stair dimensions & gravel instantly with free utility tools. Clear formulas & steps. No sign-up.',
+      'Estimate college GPA, final grades, fuel cost, mileage, stairs & gravel instantly with Numzyra’s free utility tools. Clear formulas—fast, accurate, no sign-up.',
     standard:
-      'Use free online Standard and Scientific calculators with trig, logarithms, memory keys & calculation tape. Instant client-side precision. No sign-up.',
+      'Use Numzyra’s free online Standard and Scientific calculators with trig, logs, memory keys & tape. Instant client-side math—fast, accurate, no sign-up.',
   };
 
-  const suiteTitle = titles[normalized] || 'Free Online Calculators – Math, Finance & Health | Numzyra';
-  const suiteDesc = suiteDescs[normalized] || 'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.';
+  const suiteTitle = titles[normalized] || 'Numzyra: Free Online Calculators – Finance, Health & Math';
+  const suiteDesc = suiteDescs[normalized] || 'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.';
   const suitePath = canonicalSuitePaths[normalized] || `/${category}`;
   const suiteUrl = `https://numzyra.com${suitePath}`;
 

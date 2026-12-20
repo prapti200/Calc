@@ -1003,14 +1003,20 @@
   // --- FILEZENITH ACTIVE CALCULATOR TITLE SYNCHRONIZER ---
   window.updateActiveCalculatorTitle = function (suitePrefix, calcId) {
     const titleEl = document.getElementById(`${suitePrefix}-active-calc-title`);
+    const subEl = document.getElementById(`${suitePrefix}-active-calc-sub`);
     if (!titleEl) return;
 
     let title = '';
+    let subtitle = '';
     const panel = document.getElementById(calcId);
     if (panel) {
-      const heading = panel.querySelector('.panel-title-group h1, .panel-title-group h2, .section-heading, .panel-title, h1, h2');
-      if (heading) {
-        title = heading.textContent.trim();
+      title = (panel.getAttribute('data-calc-title') || '').trim();
+      subtitle = (panel.getAttribute('data-calc-subtitle') || '').trim();
+      if (!title) {
+        const heading = panel.querySelector('.panel-title-group h1, .panel-title-group h2, .section-heading, .panel-title, h1, h2');
+        if (heading) {
+          title = heading.textContent.trim();
+        }
       }
     }
 
@@ -1030,6 +1036,15 @@
     }
 
     titleEl.textContent = title;
+    if (subEl) {
+      if (subtitle) {
+        subEl.textContent = subtitle;
+        subEl.style.display = 'block';
+      } else {
+        subEl.textContent = '';
+        subEl.style.display = 'none';
+      }
+    }
   };
 
   // --- FILEZENITH MOBILE-FRIENDLY SMOOTH SCROLL HELPER ---
@@ -1039,9 +1054,9 @@
       if (detailView && detailView.style.display !== 'none') {
         var headerCard = detailView.querySelector('.calc-detail-header-card') || detailView;
         var headerEl = document.querySelector('.app-header');
-        var headerHeight = headerEl ? headerEl.offsetHeight : 64;
+        var headerHeight = headerEl ? headerEl.offsetHeight : 68;
         var rect = headerCard.getBoundingClientRect();
-        var topOffset = rect.top + (window.pageYOffset || document.documentElement.scrollTop) - headerHeight - 12;
+        var topOffset = rect.top + (window.pageYOffset || document.documentElement.scrollTop) - headerHeight - 18;
         window.scrollTo({ top: Math.max(0, topOffset), behavior: 'smooth' });
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });

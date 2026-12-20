@@ -3,27 +3,27 @@ import OmniCalcClient from '@/components/OmniCalcClient';
 
 export const metadata = {
   title: {
-    absolute: 'Free Online Calculators – Math, Finance & Health | Numzyra',
+    absolute: 'Numzyra: Free Online Calculators – Finance, Health & Math',
   },
   description:
-    'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.',
+    'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.',
   alternates: {
     canonical: 'https://numzyra.com/',
   },
   openGraph: {
     siteName: 'Numzyra',
-    title: 'Free Online Calculators – Math, Finance & Health | Numzyra',
+    title: 'Numzyra: Free Online Calculators – Finance, Health & Math',
     description:
-      'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.',
+      'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.',
     url: 'https://numzyra.com/',
     type: 'website',
     images: ['/assets/numzyra-logo-full.jpg'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Online Calculators – Math, Finance & Health | Numzyra',
+    title: 'Numzyra: Free Online Calculators – Finance, Health & Math',
     description:
-      'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.',
+      'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.',
     images: ['/assets/numzyra-logo-full.jpg'],
   },
 };
@@ -33,6 +33,8 @@ const homeOrganizationSchema = {
   '@type': 'Organization',
   name: 'Numzyra',
   url: 'https://numzyra.com/',
+  description:
+    'Numzyra is a free, privacy-first online calculator suite covering Finance, Health & Fitness, Math Solvers, Daily Utilities, and Scientific tools—100% browser-based with zero sign-up.',
   logo: {
     '@type': 'ImageObject',
     url: 'https://numzyra.com/assets/numzyra-logo-512.png',
@@ -50,7 +52,7 @@ const homeWebAppSchema = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',
   description:
-    'Calculate loans, salaries, body fat, slope, GPA & percentages instantly with 45+ free online calculators. Step-by-step math, charts & PDFs. No sign-up.',
+    'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.',
   offers: {
     '@type': 'Offer',
     price: '0',

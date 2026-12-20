@@ -97,6 +97,23 @@ if (fs.existsSync(seoCatalogPath) && fs.existsSync(seoGuidePubPath)) {
     }
   }
 
+  const pctGuidePath = path.join(root, 'lib', 'percentage-guide.ts');
+  if (fs.existsSync(pctGuidePath)) {
+    const pgSrc = fs.readFileSync(pctGuidePath, 'utf8');
+    const pgJs = ts.transpileModule(pgSrc, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+    const pgMod = { exports: {} };
+    new Function('exports', 'module', pgJs)(pgMod.exports, pgMod);
+    const pgHtml = pgMod.exports.getPercentageGuideHtml ? pgMod.exports.getPercentageGuideHtml() : '';
+    const pStart = '/* <PCT_GUIDE_START> */';
+    const pEnd = '/* <PCT_GUIDE_END> */';
+    const psIdx = guideSrc.indexOf(pStart);
+    const peIdx = guideSrc.indexOf(pEnd);
+    if (psIdx !== -1 && peIdx !== -1 && peIdx > psIdx && pgHtml) {
+      const pgRep = `${pStart}\n      const pctGuideInner = ${JSON.stringify(pgHtml)};\n      ${pEnd}`;
+      guideSrc = guideSrc.slice(0, psIdx) + pgRep + guideSrc.slice(peIdx + pEnd.length);
+    }
+  }
+
   fs.writeFileSync(seoGuidePubPath, guideSrc, 'utf8');
   fs.writeFileSync(seoGuideRootPath, guideSrc, 'utf8');
   console.log(`Synced ${Object.keys(mod.exports.CALC_SEO_CATALOG || {}).length} SEO entries to public/js/seo-guide.js & js/seo-guide.js`);

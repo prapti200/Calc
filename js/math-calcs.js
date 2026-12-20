@@ -22,48 +22,264 @@ const MathCalcs = {
   },
 
   // 1. PERCENTAGE CALCULATORS (3 IN 1)
+  _formatPctNum(val, maxDec = 6) {
+    if (!Number.isFinite(val)) return { raw: NaN, plain: '', display: '—' };
+    const rounded = Number(val.toFixed(maxDec));
+    const safe = Object.is(rounded, -0) ? 0 : rounded;
+    return {
+      raw: safe,
+      plain: String(safe),
+      display: safe.toLocaleString('en-US', { maximumFractionDigits: maxDec })
+    };
+  },
+
+  _parsePctInput(id) {
+    const el = document.getElementById(id);
+    if (!el) return { valid: false, empty: true, val: NaN };
+    const str = String(el.value ?? '').trim();
+    if (str === '') return { valid: false, empty: true, val: NaN };
+    const num = Number(str);
+    if (!Number.isFinite(num)) return { valid: false, empty: false, val: NaN };
+    return { valid: true, empty: false, val: num };
+  },
+
   calcPercentages() {
     // Case 1: What is X% of Y?
-    const p1 = parseFloat(document.getElementById('pct1-p')?.value);
-    const y1 = parseFloat(document.getElementById('pct1-y')?.value);
+    const p1In = this._parsePctInput('pct1-p');
+    const y1In = this._parsePctInput('pct1-y');
     const res1 = document.getElementById('res-pct-1');
+    const step1 = document.getElementById('pct-step-1');
     if (res1) {
-      if (!isNaN(p1) && !isNaN(y1)) {
-        const val = (p1 / 100) * y1;
-        res1.textContent = Math.round(val * 1e6) / 1e6;
+      if (p1In.valid && y1In.valid) {
+        const val = (p1In.val / 100) * y1In.val;
+        if (Number.isFinite(val)) {
+          const decFmt = this._formatPctNum(p1In.val / 100, 6);
+          const ansFmt = this._formatPctNum(val, 6);
+          res1.textContent = ansFmt.display;
+          res1.className = 'pct-res-badge is-neutral';
+          res1.dataset.copyValue = ansFmt.plain;
+          if (step1) {
+            step1.innerHTML = `<span><strong>Step 1:</strong> ${this._formatPctNum(p1In.val).display} &divide; 100 = <code>${decFmt.display}</code> &nbsp;&bull;&nbsp; <strong>Step 2:</strong> ${decFmt.display} &times; ${this._formatPctNum(y1In.val).display} = <strong>${ansFmt.display}</strong></span>`;
+          }
+        } else {
+          res1.textContent = 'Out of range';
+          res1.className = 'pct-res-badge is-warn';
+          res1.dataset.copyValue = '';
+          if (step1) step1.innerHTML = '<span>Result exceeds numeric precision range. Try smaller inputs.</span>';
+        }
       } else {
-        res1.textContent = '-';
+        res1.textContent = '—';
+        res1.className = 'pct-res-badge is-empty';
+        res1.dataset.copyValue = '';
+        if (step1) {
+          step1.innerHTML = '<span><strong>Formula:</strong> <code>(X &divide; 100) &times; Y</code> &mdash; enter both values above to compute the answer.</span>';
+        }
       }
     }
 
     // Case 2: X is what % of Y?
-    const x2 = parseFloat(document.getElementById('pct2-x')?.value);
-    const y2 = parseFloat(document.getElementById('pct2-y')?.value);
+    const x2In = this._parsePctInput('pct2-x');
+    const y2In = this._parsePctInput('pct2-y');
     const res2 = document.getElementById('res-pct-2');
+    const step2 = document.getElementById('pct-step-2');
     if (res2) {
-      if (!isNaN(x2) && !isNaN(y2) && y2 !== 0) {
-        const val = (x2 / y2) * 100;
-        res2.textContent = `${(Math.round(val * 100) / 100)}%`;
+      if (x2In.valid && y2In.valid) {
+        if (y2In.val === 0) {
+          res2.textContent = 'Cannot divide by 0';
+          res2.className = 'pct-res-badge is-warn';
+          res2.dataset.copyValue = '';
+          if (step2) {
+            step2.innerHTML = '<span><strong>Formula:</strong> <code>(X &divide; Y) &times; 100%</code> &mdash; denominator <strong>Y cannot be 0</strong> (division by zero is undefined).</span>';
+          }
+        } else {
+          const val = (x2In.val / y2In.val) * 100;
+          if (Number.isFinite(val)) {
+            const ratioFmt = this._formatPctNum(x2In.val / y2In.val, 6);
+            const pctFmt = this._formatPctNum(val, 4);
+            res2.textContent = `${pctFmt.display}%`;
+            res2.className = 'pct-res-badge is-neutral';
+            res2.dataset.copyValue = `${pctFmt.plain}%`;
+            if (step2) {
+              step2.innerHTML = `<span><strong>Step 1:</strong> ${this._formatPctNum(x2In.val).display} &divide; ${this._formatPctNum(y2In.val).display} = <code>${ratioFmt.display}</code> &nbsp;&bull;&nbsp; <strong>Step 2:</strong> ${ratioFmt.display} &times; 100 = <strong>${pctFmt.display}%</strong></span>`;
+            }
+          } else {
+            res2.textContent = 'Out of range';
+            res2.className = 'pct-res-badge is-warn';
+            res2.dataset.copyValue = '';
+            if (step2) step2.innerHTML = '<span>Result exceeds numeric precision range. Try smaller inputs.</span>';
+          }
+        }
       } else {
-        res2.textContent = '-';
+        res2.textContent = '—';
+        res2.className = 'pct-res-badge is-empty';
+        res2.dataset.copyValue = '';
+        if (step2) {
+          step2.innerHTML = '<span><strong>Formula:</strong> <code>(X &divide; Y) &times; 100%</code> &mdash; enter both values above to compute the percentage.</span>';
+        }
       }
     }
 
     // Case 3: % Increase/Decrease from X to Y
-    const x3 = parseFloat(document.getElementById('pct3-x')?.value);
-    const y3 = parseFloat(document.getElementById('pct3-y')?.value);
+    const x3In = this._parsePctInput('pct3-x');
+    const y3In = this._parsePctInput('pct3-y');
     const res3 = document.getElementById('res-pct-3');
+    const step3 = document.getElementById('pct-step-3');
     if (res3) {
-      if (!isNaN(x3) && !isNaN(y3) && x3 !== 0) {
-        const diff = y3 - x3;
-        const pctDiff = (diff / Math.abs(x3)) * 100;
-        const rounded = Math.round(pctDiff * 100) / 100;
-        const sign = rounded > 0 ? '+' : '';
-        const direction = rounded > 0 ? 'Increase ↗' : rounded < 0 ? 'Decrease ↘' : 'No Change';
-        res3.textContent = `${sign}${rounded}% (${direction})`;
+      if (x3In.valid && y3In.valid) {
+        if (x3In.val === 0) {
+          res3.textContent = 'Undefined (from 0)';
+          res3.className = 'pct-res-badge is-warn';
+          res3.dataset.copyValue = '';
+          if (step3) {
+            step3.innerHTML = '<span><strong>Formula:</strong> <code>[(New &minus; Old) &divide; |Old|] &times; 100%</code> &mdash; percentage change from a starting value of <strong>0</strong> is undefined.</span>';
+          }
+        } else {
+          const diff = y3In.val - x3In.val;
+          const pctDiff = (diff / Math.abs(x3In.val)) * 100;
+          if (Number.isFinite(pctDiff)) {
+            const pctFmt = this._formatPctNum(pctDiff, 4);
+            const diffFmt = this._formatPctNum(diff, 6);
+            const diffSign = diffFmt.raw > 0 ? '+' : '';
+            if (pctFmt.raw > 0) {
+              res3.textContent = `+${pctFmt.display}% Increase ↗`;
+              res3.className = 'pct-res-badge is-up';
+              res3.dataset.copyValue = `+${pctFmt.plain}% Increase`;
+            } else if (pctFmt.raw < 0) {
+              res3.textContent = `${pctFmt.display}% Decrease ↘`;
+              res3.className = 'pct-res-badge is-down';
+              res3.dataset.copyValue = `${pctFmt.plain}% Decrease`;
+            } else {
+              res3.textContent = '0% (No Change)';
+              res3.className = 'pct-res-badge is-flat';
+              res3.dataset.copyValue = '0% (No Change)';
+            }
+            if (step3) {
+              const pSign = pctFmt.raw > 0 ? '+' : '';
+              step3.innerHTML = `<span><strong>Step 1:</strong> Change = ${this._formatPctNum(y3In.val).display} &minus; ${this._formatPctNum(x3In.val).display} = <code>${diffSign}${diffFmt.display}</code> &nbsp;&bull;&nbsp; <strong>Step 2:</strong> (${diffFmt.display} &divide; |${this._formatPctNum(x3In.val).display}|) &times; 100 = <strong>${pSign}${pctFmt.display}%</strong></span>`;
+            }
+          } else {
+            res3.textContent = 'Out of range';
+            res3.className = 'pct-res-badge is-warn';
+            res3.dataset.copyValue = '';
+            if (step3) step3.innerHTML = '<span>Result exceeds numeric precision range. Try smaller inputs.</span>';
+          }
+        }
       } else {
-        res3.textContent = '-';
+        res3.textContent = '—';
+        res3.className = 'pct-res-badge is-empty';
+        res3.dataset.copyValue = '';
+        if (step3) {
+          step3.innerHTML = '<span><strong>Formula:</strong> <code>[(New &minus; Old) &divide; |Old|] &times; 100%</code> &mdash; enter starting and new values above.</span>';
+        }
       }
+    }
+  },
+
+  clearPctCard(idx) {
+    const idMap = {
+      1: ['pct1-p', 'pct1-y'],
+      2: ['pct2-x', 'pct2-y'],
+      3: ['pct3-x', 'pct3-y']
+    };
+    const ids = idMap[idx];
+    if (!ids) return;
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    this.calcPercentages();
+    const first = document.getElementById(ids[0]);
+    if (first && typeof first.focus === 'function') first.focus();
+  },
+
+  resetAllPercentages() {
+    const defaults = {
+      'pct1-p': '15',
+      'pct1-y': '280',
+      'pct2-x': '45',
+      'pct2-y': '180',
+      'pct3-x': '50',
+      'pct3-y': '75'
+    };
+    Object.keys(defaults).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = defaults[id];
+    });
+    this.calcPercentages();
+    if (typeof window !== 'undefined' && typeof window.showToast === 'function') {
+      window.showToast('Percentage calculators reset to default examples', 'info');
+    }
+  },
+
+  togglePctFormula(idx, btnEl) {
+    const stepEl = document.getElementById(`pct-step-${idx}`);
+    if (!stepEl || !btnEl) return;
+    const isHidden = stepEl.hasAttribute('hidden');
+    if (isHidden) {
+      stepEl.removeAttribute('hidden');
+      btnEl.setAttribute('aria-expanded', 'true');
+      const txt = btnEl.querySelector('.pct-toggle-text');
+      if (txt) txt.textContent = 'Hide Formula / Step-by-Step';
+    } else {
+      stepEl.setAttribute('hidden', '');
+      btnEl.setAttribute('aria-expanded', 'false');
+      const txt = btnEl.querySelector('.pct-toggle-text');
+      if (txt) txt.textContent = 'Show Formula / Step-by-Step';
+    }
+  },
+
+  copyPctResult(idx, btnEl) {
+    const resEl = document.getElementById(`res-pct-${idx}`);
+    const val = resEl ? (resEl.dataset.copyValue || '').trim() : '';
+    if (!val) {
+      if (typeof window !== 'undefined' && typeof window.showToast === 'function') {
+        window.showToast('Enter valid inputs before copying a result', 'warning');
+      }
+      return;
+    }
+
+    const markCopied = () => {
+      if (btnEl) {
+        btnEl.classList.add('is-copied');
+        const lbl = btnEl.querySelector('.pct-copy-label');
+        if (lbl) lbl.textContent = 'Copied!';
+        clearTimeout(btnEl._copyTimer);
+        btnEl._copyTimer = setTimeout(() => {
+          btnEl.classList.remove('is-copied');
+          if (lbl) lbl.textContent = 'Copy';
+        }, 1600);
+      }
+      if (typeof window !== 'undefined' && typeof window.showToast === 'function') {
+        window.showToast(`Copied: ${val}`, 'success');
+      }
+    };
+
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(markCopied).catch(() => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          markCopied();
+        } catch (_) {}
+      });
+    } else {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = val;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        markCopied();
+      } catch (_) {}
     }
   },
 
@@ -3170,8 +3386,17 @@ const MathCalcs = {
     init() {
     // 1. Percentage
     ['pct1-p', 'pct1-y', 'pct2-x', 'pct2-y', 'pct3-x', 'pct3-y'].forEach(id => {
-      document.getElementById(id)?.addEventListener('input', () => this.calcPercentages());
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => this.calcPercentages());
+      el.addEventListener('change', () => this.calcPercentages());
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          this.calcPercentages();
+        }
+      });
     });
+    this.calcPercentages();
 
     // 4. GCD & LCM
     document.getElementById('gcd-input')?.addEventListener('input', () => this.calcGcdLcm());

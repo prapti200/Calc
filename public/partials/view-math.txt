@@ -817,7 +817,8 @@
                 <span class="calc-status-dot"></span>
                 <span class="calc-instant-badge">Live Calculator</span>
               </div>
-              <h1 class="calc-active-main-title" id="math-active-calc-title">Percentage Calculator (3-in-1 Suite)</h1>
+              <h1 class="calc-active-main-title" id="math-active-calc-title">Percentage Calculator</h1>
+              <p class="calc-active-sub" id="math-active-calc-sub" style="display:none;"></p>
             </div>
             <div class="calc-detail-header-right">
               <div class="calc-header-action-group">
@@ -853,52 +854,147 @@
 
 
           <!-- 1. Percentage 3-in-1 -->
-          <div class="calc-panel math-calc-unit" id="sec-pct-calc" style="display:none;">
-            <div class="panel-header">
-              <div class="panel-title-group">
-                <h2 class="section-heading" style="font-size:1.65rem;">Percentage Calculator (3-in-1 Suite)</h2>
+          <div class="calc-panel math-calc-unit" id="sec-pct-calc" data-calc-title="Percentage Calculator" data-calc-subtitle="Solve all three core percentage problems live — X% of Y, % share of a total, and % increase or decrease — with copyable answers &amp; step-by-step formulas." style="display:none;">
+            <div class="pct-suite-wrap">
+              <div class="pct-suite-topbar">
+                <div class="pct-suite-meta">
+                  <span class="pct-suite-pill">3-in-1 Live Suite</span>
+                  <span class="pct-suite-hint">Supports decimals, negative numbers &amp; instant keyboard entry</span>
+                </div>
+                <button type="button" id="btn-pct-reset-all" class="pct-btn-reset-all" onclick="MathCalcs.resetAllPercentages()" aria-label="Reset all three percentage calculators to default examples">
+                  Reset All
+                </button>
               </div>
-          </div>
-          <div style="padding:1.5rem; display:flex; flex-direction:column; gap:1.75rem;">
-            <!-- Formula 1 -->
-            <div style="background:var(--bg-secondary); padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--card-border);">
-              <div style="font-weight:700; margin-bottom:0.75rem; color:var(--accent-secondary);">1. What is X% of Y?</div>
-              <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-                <span>What is</span>
-                <input type="number" id="pct1-p" class="form-input" style="width:90px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="15">
-                <span>% of</span>
-                <input type="number" id="pct1-y" class="form-input" style="width:110px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="280">
-                <span>=</span>
-                <span class="stat-box-val" id="res-pct-1" style="color:var(--accent-green); font-size:1.35rem;" data-copyable="true">42</span>
-              </div>
-            </div>
 
-            <!-- Formula 2 -->
-            <div style="background:var(--bg-secondary); padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--card-border);">
-              <div style="font-weight:700; margin-bottom:0.75rem; color:var(--accent-secondary);">2. X is what % of Y?</div>
-              <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-                <input type="number" id="pct2-x" class="form-input" style="width:90px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="45">
-                <span>is what % of</span>
-                <input type="number" id="pct2-y" class="form-input" style="width:110px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="180">
-                <span>=</span>
-                <span class="stat-box-val" id="res-pct-2" style="color:var(--accent-primary); font-size:1.35rem;" data-copyable="true">25%</span>
-              </div>
-            </div>
+              <div class="pct-suite-grid">
+                <!-- Calculator 1: What is X% of Y? -->
+                <section class="pct-card" data-pct-card="1" aria-labelledby="pct-card-title-1">
+                  <div class="pct-card-head">
+                    <h3 id="pct-card-title-1" class="pct-card-title">1. What is X% of Y?</h3>
+                    <button type="button" class="pct-btn-clear" onclick="MathCalcs.clearPctCard(1)" aria-label="Clear calculator 1 inputs">Clear</button>
+                  </div>
+                  <div class="pct-sentence-row">
+                    <div class="pct-inputs-cluster">
+                      <span class="pct-word pct-word-lead">What is</span>
+                      <div class="pct-field-group">
+                        <label class="sr-only" for="pct1-p">Percentage X</label>
+                        <div class="pct-input-box has-suffix">
+                          <input type="number" inputmode="decimal" step="any" id="pct1-p" class="form-input pct-input" value="15" placeholder="0" aria-label="Percentage value X">
+                          <span class="pct-input-suffix" aria-hidden="true">%</span>
+                        </div>
+                      </div>
+                      <span class="pct-word">of</span>
+                      <div class="pct-field-group">
+                        <label class="sr-only" for="pct1-y">Base number Y</label>
+                        <div class="pct-input-box">
+                          <input type="number" inputmode="decimal" step="any" id="pct1-y" class="form-input pct-input" value="280" placeholder="0" aria-label="Base number Y">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pct-result-cluster">
+                      <span class="pct-eq" aria-hidden="true">=</span>
+                      <output id="res-pct-1" for="pct1-p pct1-y" class="pct-res-badge is-neutral" aria-live="polite" data-copyable="true" data-copy-value="42">42</output>
+                      <button type="button" class="pct-copy-btn" data-pct-copy="1" onclick="MathCalcs.copyPctResult(1, this)" aria-label="Copy result from calculator 1">
+                        <span class="pct-copy-label">Copy</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="pct-card-foot">
+                    <button type="button" class="pct-formula-toggle" aria-expanded="false" aria-controls="pct-step-1" onclick="MathCalcs.togglePctFormula(1, this)">
+                      <span class="pct-toggle-text">Show Formula / Step-by-Step</span>
+                      <span class="pct-chevron" aria-hidden="true">&#9662;</span>
+                    </button>
+                    <div id="pct-step-1" class="pct-step-box" hidden>
+                      <span><strong>Formula:</strong> <code>(X &divide; 100) &times; Y</code> &rarr; (15 &divide; 100) &times; 280 = <strong>42</strong></span>
+                    </div>
+                  </div>
+                </section>
 
-            <!-- Formula 3 -->
-            <div style="background:var(--bg-secondary); padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--card-border);">
-              <div style="font-weight:700; margin-bottom:0.75rem; color:var(--accent-secondary);">3. Percentage Increase / Decrease from X to Y</div>
-              <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-                <span>Change from</span>
-                <input type="number" id="pct3-x" class="form-input" style="width:100px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="50">
-                <span>to</span>
-                <input type="number" id="pct3-y" class="form-input" style="width:100px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="75">
-                <span>=</span>
-                <span class="stat-box-val" id="res-pct-3" style="color:var(--accent-amber); font-size:1.35rem;" data-copyable="true">+50% (Increase ↗)</span>
+                <!-- Calculator 2: X is what % of Y? -->
+                <section class="pct-card" data-pct-card="2" aria-labelledby="pct-card-title-2">
+                  <div class="pct-card-head">
+                    <h3 id="pct-card-title-2" class="pct-card-title">2. X is what percent of Y?</h3>
+                    <button type="button" class="pct-btn-clear" onclick="MathCalcs.clearPctCard(2)" aria-label="Clear calculator 2 inputs">Clear</button>
+                  </div>
+                  <div class="pct-sentence-row">
+                    <div class="pct-inputs-cluster">
+                      <div class="pct-field-group">
+                        <label class="sr-only" for="pct2-x">Part value X</label>
+                        <div class="pct-input-box">
+                          <input type="number" inputmode="decimal" step="any" id="pct2-x" class="form-input pct-input" value="45" placeholder="0" aria-label="Part value X">
+                        </div>
+                      </div>
+                      <span class="pct-word">is what % of</span>
+                      <div class="pct-field-group">
+                        <label class="sr-only" for="pct2-y">Whole value Y</label>
+                        <div class="pct-input-box">
+                          <input type="number" inputmode="decimal" step="any" id="pct2-y" class="form-input pct-input" value="180" placeholder="0" aria-label="Whole value Y">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pct-result-cluster">
+                      <span class="pct-eq" aria-hidden="true">=</span>
+                      <output id="res-pct-2" for="pct2-x pct2-y" class="pct-res-badge is-neutral" aria-live="polite" data-copyable="true" data-copy-value="25%">25%</output>
+                      <button type="button" class="pct-copy-btn" data-pct-copy="2" onclick="MathCalcs.copyPctResult(2, this)" aria-label="Copy result from calculator 2">
+                        <span class="pct-copy-label">Copy</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="pct-card-foot">
+                    <button type="button" class="pct-formula-toggle" aria-expanded="false" aria-controls="pct-step-2" onclick="MathCalcs.togglePctFormula(2, this)">
+                      <span class="pct-toggle-text">Show Formula / Step-by-Step</span>
+                      <span class="pct-chevron" aria-hidden="true">&#9662;</span>
+                    </button>
+                    <div id="pct-step-2" class="pct-step-box" hidden>
+                      <span><strong>Formula:</strong> <code>(X &divide; Y) &times; 100%</code> &rarr; (45 &divide; 180) &times; 100 = <strong>25%</strong></span>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Calculator 3: Percentage Increase or Decrease -->
+                <section class="pct-card" data-pct-card="3" aria-labelledby="pct-card-title-3">
+                  <div class="pct-card-head">
+                    <h3 id="pct-card-title-3" class="pct-card-title">3. Percentage Increase or Decrease</h3>
+                    <button type="button" class="pct-btn-clear" onclick="MathCalcs.clearPctCard(3)" aria-label="Clear calculator 3 inputs">Clear</button>
+                  </div>
+                  <div class="pct-sentence-row">
+                    <div class="pct-inputs-cluster">
+                      <span class="pct-word pct-word-lead">From</span>
+                      <div class="pct-field-group">
+                        <label class="sr-only" for="pct3-x">Initial value</label>
+                        <div class="pct-input-box">
+                          <input type="number" inputmode="decimal" step="any" id="pct3-x" class="form-input pct-input" value="50" placeholder="0" aria-label="Initial starting value">
+                        </div>
+                      </div>
+                      <span class="pct-word">to</span>
+                      <div class="pct-field-group">
+                        <label class="sr-only" for="pct3-y">New value</label>
+                        <div class="pct-input-box">
+                          <input type="number" inputmode="decimal" step="any" id="pct3-y" class="form-input pct-input" value="75" placeholder="0" aria-label="Final new value">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pct-result-cluster">
+                      <span class="pct-eq" aria-hidden="true">=</span>
+                      <output id="res-pct-3" for="pct3-x pct3-y" class="pct-res-badge is-up" aria-live="polite" data-copyable="true" data-copy-value="+50% Increase">+50% Increase &#8599;</output>
+                      <button type="button" class="pct-copy-btn" data-pct-copy="3" onclick="MathCalcs.copyPctResult(3, this)" aria-label="Copy result from calculator 3">
+                        <span class="pct-copy-label">Copy</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="pct-card-foot">
+                    <button type="button" class="pct-formula-toggle" aria-expanded="false" aria-controls="pct-step-3" onclick="MathCalcs.togglePctFormula(3, this)">
+                      <span class="pct-toggle-text">Show Formula / Step-by-Step</span>
+                      <span class="pct-chevron" aria-hidden="true">&#9662;</span>
+                    </button>
+                    <div id="pct-step-3" class="pct-step-box" hidden>
+                      <span><strong>Formula:</strong> <code>[(New &minus; Old) &divide; |Old|] &times; 100%</code> &rarr; ((75 &minus; 50) &divide; |50|) &times; 100 = <strong>+50%</strong></span>
+                    </div>
+                  </div>
+                </section>
               </div>
             </div>
           </div>
-        </div>
 
         <!-- 4. GCD & LCM -->
         <div class="calc-panel math-calc-unit" id="sec-gcd-calc" style="display:none;">
