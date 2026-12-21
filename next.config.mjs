@@ -23,12 +23,12 @@ const nextConfig = {
       },
       {
         source: '/body-fat',
-        destination: '/body-fat-calculator',
+        destination: '/fitness/body-fat-calculator',
         permanent: true,
       },
       {
         source: '/fitness/body-fat',
-        destination: '/body-fat-calculator',
+        destination: '/fitness/body-fat-calculator',
         permanent: true,
       },
     ];

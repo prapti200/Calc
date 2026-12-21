@@ -7036,15 +7036,15 @@
             <div class="calc-inputs-side">
               <div class="form-group">
                 <label for="hl-initial">Initial Quantity (N₀)</label>
-                <input type="number" id="hl-initial" class="form-input" value="100" min="0" step="any">
+                <input inputmode="decimal" type="number" id="hl-initial" class="form-input" value="100" min="0" step="any">
               </div>
               <div class="form-group">
                 <label for="hl-halflife">Half-Life Period (t½)</label>
-                <input type="number" id="hl-halflife" class="form-input" value="5730" min="0.0001" step="any">
+                <input inputmode="decimal" type="number" id="hl-halflife" class="form-input" value="5730" min="0.0001" step="any">
               </div>
               <div class="form-group">
                 <label for="hl-time">Elapsed Time (t)</label>
-                <input type="number" id="hl-time" class="form-input" value="11460" min="0" step="any">
+                <input inputmode="decimal" type="number" id="hl-time" class="form-input" value="11460" min="0" step="any">
               </div>
             </div>
 
@@ -7087,7 +7087,7 @@
             <div class="calc-inputs-side">
               <div class="form-group">
                 <label for="log-x">Number / Argument (x)</label>
-                <input type="number" id="log-x" class="form-input" value="1000" min="0.0001" step="any">
+                <input inputmode="decimal" type="number" id="log-x" class="form-input" value="1000" min="0.0001" step="any">
               </div>
 
               <div class="form-group">
@@ -7102,7 +7102,7 @@
 
               <div class="form-group" id="log-custom-wrap" style="display:none;">
                 <label for="log-custom-base">Custom Base Value (b)</label>
-                <input type="number" id="log-custom-base" class="form-input" value="3" min="0.0001" step="any">
+                <input inputmode="decimal" type="number" id="log-custom-base" class="form-input" value="3" min="0.0001" step="any">
               </div>
             </div>
 
@@ -7138,7 +7138,7 @@
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Ratio & Proportion Calculator</h2>
-              <span class="panel-subtitle">Solve equivalent proportions $A : B = C : D$, simplify ratios to irreducible lowest terms, scale dimensions, and analyze aspect ratios</span>
+              <span class="panel-subtitle">Solve equivalent proportions A : B = C : D, simplify ratios to lowest terms, scale dimensions, and analyze aspect ratios</span>
             </div>
             <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
               <button class="radio-pill-btn" onclick="MathCalcs.setRatioPreset(16, 9, 1920)" type="button">16:9 (1080p)</button>
@@ -7148,15 +7148,27 @@
           </div>
           <div class="calc-split-layout">
             <div class="calc-inputs-side">
-              <div style="font-weight:700; margin-bottom:0.4rem; color:var(--text-primary);">Proportion Equation: A : B = C : D</div>
-              <div style="display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; align-items:center; gap:0.4rem;">
-                <input type="number" id="ratio-a" class="form-input" value="16" placeholder="A">
-                <span style="font-weight:700;">:</span>
-                <input type="number" id="ratio-b" class="form-input" value="9" placeholder="B">
-                <span style="font-weight:700;">=</span>
-                <input type="number" id="ratio-c" class="form-input" value="1920" placeholder="C">
-                <span style="font-weight:700;">:</span>
-                <span style="font-weight:700; color:#3b82f6;">D (Solved)</span>
+              <div style="font-weight:700; margin-bottom:0.6rem; color:var(--text-primary);">Proportion Equation: A : B = C : D</div>
+              <div class="ratio-equation-grid">
+                <div class="ratio-field-wrap">
+                  <label class="ratio-mini-lbl" for="ratio-a">A</label>
+                  <input type="number" inputmode="decimal" step="any" id="ratio-a" class="form-input" value="16" placeholder="A" aria-label="Ratio value A">
+                </div>
+                <span class="ratio-sep" aria-hidden="true">:</span>
+                <div class="ratio-field-wrap">
+                  <label class="ratio-mini-lbl" for="ratio-b">B</label>
+                  <input type="number" inputmode="decimal" step="any" id="ratio-b" class="form-input" value="9" placeholder="B" aria-label="Ratio value B">
+                </div>
+                <span class="ratio-sep ratio-eq" aria-hidden="true">=</span>
+                <div class="ratio-field-wrap">
+                  <label class="ratio-mini-lbl" for="ratio-c">C</label>
+                  <input type="number" inputmode="decimal" step="any" id="ratio-c" class="form-input" value="1920" placeholder="C" aria-label="Ratio value C">
+                </div>
+                <span class="ratio-sep" aria-hidden="true">:</span>
+                <div class="ratio-field-wrap ratio-d-pill">
+                  <span class="ratio-mini-lbl">D (Solved)</span>
+                  <span class="ratio-d-indicator">Auto-Solved &rarr;</span>
+                </div>
               </div>
             </div>
 
@@ -7191,8 +7203,32 @@
         <div class="calc-panel math-calc-unit" id="sec-root-calc" style="display:none;">
           <div class="panel-header">
             <div class="panel-title-group">
-              <h2 class="section-heading" style="font-size:1.65rem;">Root & Radical Calculator</h2>
-                <div style="margin-top:0.35rem; font-size:0.9rem; font-weight:700; color:var(--accent-secondary);" id="res-root-simple">6√2</div>
+              <h2 class="section-heading" style="font-size:1.65rem;">Root &amp; Radical Calculator</h2>
+              <span class="panel-subtitle">Compute square roots, cube roots, and any nth root with exact radical simplification (k√m) and decimal precision</span>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="form-group">
+                <label for="root-x">Radicand (Number x)</label>
+                <input type="number" inputmode="decimal" step="any" id="root-x" class="form-input" value="72" placeholder="e.g. 72">
+              </div>
+              <div class="form-group">
+                <label for="root-n">Root Degree (n)</label>
+                <input type="number" inputmode="numeric" step="1" min="1" id="root-n" class="form-input" value="2" placeholder="2 for square root">
+                <div class="root-degree-pills">
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.setRootDegree(2)">√ Square (n=2)</button>
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.setRootDegree(3)">∛ Cube (n=3)</button>
+                  <button type="button" class="radio-pill-btn" onclick="MathCalcs.setRootDegree(4)">⁴√ 4th Root (n=4)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Calculated n-th Root</div>
+                <div class="result-value-huge" id="res-root-val" data-copyable="true">8.485281</div>
+                <div style="margin-top:0.35rem; font-size:0.9rem; font-weight:700; color:var(--accent-secondary);" id="res-root-simple">Simplified Radical: 6√2</div>
               </div>
 
               <div class="result-stat-grid">
@@ -7608,7 +7644,7 @@
         <div class="calc-panel math-calc-unit" id="sec-volume-calc" style="display:none;">
           <div class="panel-header">
             <div class="panel-title-group">
-              <h2 class="section-heading" style="font-size:1.65rem;">🧊 Volume Calculator (3D Solid Solids &amp; Capacity)</h2>
+              <h2 class="section-heading" style="font-size:1.65rem;">🧊 Volume Calculator (3D Solids &amp; Capacity)</h2>
               <span class="panel-subtitle">Calculate cubic volume and capacity (liters, gallons, ft³, cm³) for sphere, cylinder, cone, cuboid, cube, pyramid, and ellipsoid.</span>
             </div>
           </div>
@@ -7630,15 +7666,15 @@
 
               <div class="form-group" id="vol-wrap-1">
                 <label id="vol-label-1" for="vol-p1">Radius (r)</label>
-                <input type="number" id="vol-p1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="3" step="any" min="0.0001" oninput="MathCalcs.calcVolume()">
+                <input inputmode="decimal" type="number" id="vol-p1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="3" step="any" min="0.0001" oninput="MathCalcs.calcVolume()">
               </div>
               <div class="form-group" id="vol-wrap-2" style="display:none;">
                 <label id="vol-label-2" for="vol-p2">Height (h)</label>
-                <input type="number" id="vol-p2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="5" step="any" min="0.0001" oninput="MathCalcs.calcVolume()">
+                <input inputmode="decimal" type="number" id="vol-p2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="5" step="any" min="0.0001" oninput="MathCalcs.calcVolume()">
               </div>
               <div class="form-group" id="vol-wrap-3" style="display:none;">
                 <label id="vol-label-3" for="vol-p3">Depth / Height</label>
-                <input type="number" id="vol-p3" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="4" step="any" min="0.0001" oninput="MathCalcs.calcVolume()">
+                <input inputmode="decimal" type="number" id="vol-p3" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="4" step="any" min="0.0001" oninput="MathCalcs.calcVolume()">
               </div>
             </div>
 
@@ -7715,21 +7751,21 @@
                 <div class="calc-inputs-grid-2">
                   <div class="form-group">
                     <label for="slope-x1">Point 1: x₁</label>
-                    <input type="number" id="slope-x1" class="form-input slope-num-input" value="1" step="any" oninput="MathCalcs.calcSlope()">
+                    <input inputmode="decimal" type="number" id="slope-x1" class="form-input slope-num-input" value="1" step="any" oninput="MathCalcs.calcSlope()">
                   </div>
                   <div class="form-group">
                     <label for="slope-y1">Point 1: y₁</label>
-                    <input type="number" id="slope-y1" class="form-input slope-num-input" value="2" step="any" oninput="MathCalcs.calcSlope()">
+                    <input inputmode="decimal" type="number" id="slope-y1" class="form-input slope-num-input" value="2" step="any" oninput="MathCalcs.calcSlope()">
                   </div>
                 </div>
                 <div class="calc-inputs-grid-2">
                   <div class="form-group">
                     <label for="slope-x2">Point 2: x₂</label>
-                    <input type="number" id="slope-x2" class="form-input slope-num-input" value="4" step="any" oninput="MathCalcs.calcSlope()">
+                    <input inputmode="decimal" type="number" id="slope-x2" class="form-input slope-num-input" value="4" step="any" oninput="MathCalcs.calcSlope()">
                   </div>
                   <div class="form-group">
                     <label for="slope-y2">Point 2: y₂</label>
-                    <input type="number" id="slope-y2" class="form-input slope-num-input" value="8" step="any" oninput="MathCalcs.calcSlope()">
+                    <input inputmode="decimal" type="number" id="slope-y2" class="form-input slope-num-input" value="8" step="any" oninput="MathCalcs.calcSlope()">
                   </div>
                 </div>
               </div>
@@ -7739,17 +7775,17 @@
                 <div class="calc-inputs-grid-2">
                   <div class="form-group">
                     <label for="slope2-x1">Point 1: x₁</label>
-                    <input type="number" id="slope2-x1" class="form-input slope-num-input" value="1" step="any" oninput="MathCalcs.calcSlope()">
+                    <input inputmode="decimal" type="number" id="slope2-x1" class="form-input slope-num-input" value="1" step="any" oninput="MathCalcs.calcSlope()">
                   </div>
                   <div class="form-group">
                     <label for="slope2-y1">Point 1: y₁</label>
-                    <input type="number" id="slope2-y1" class="form-input slope-num-input" value="2" step="any" oninput="MathCalcs.calcSlope()">
+                    <input inputmode="decimal" type="number" id="slope2-y1" class="form-input slope-num-input" value="2" step="any" oninput="MathCalcs.calcSlope()">
                   </div>
                 </div>
 
                 <div class="form-group">
                   <label for="slope2-d">Distance (d)</label>
-                  <input type="number" id="slope2-d" class="form-input slope-num-input" value="5" min="0" step="any" oninput="MathCalcs.calcSlope()">
+                  <input inputmode="decimal" type="number" id="slope2-d" class="form-input slope-num-input" value="5" min="0" step="any" oninput="MathCalcs.calcSlope()">
                 </div>
 
                 <div class="slope-sub-toggle-wrap">
@@ -7762,12 +7798,12 @@
 
                 <div class="form-group" id="slope2-m-wrap">
                   <label for="slope2-m">Slope (m)</label>
-                  <input type="number" id="slope2-m" class="form-input slope-num-input" value="2" step="any" oninput="MathCalcs.calcSlope()">
+                  <input inputmode="decimal" type="number" id="slope2-m" class="form-input slope-num-input" value="2" step="any" oninput="MathCalcs.calcSlope()">
                 </div>
 
                 <div class="form-group" id="slope2-angle-wrap" style="display:none;">
                   <label for="slope2-theta">Angle of Incline (&theta; in degrees)</label>
-                  <input type="number" id="slope2-theta" class="form-input slope-num-input" value="63.4349" step="any" oninput="MathCalcs.calcSlope()">
+                  <input inputmode="decimal" type="number" id="slope2-theta" class="form-input slope-num-input" value="63.4349" step="any" oninput="MathCalcs.calcSlope()">
                 </div>
 
                 <div class="slope2-formula-hint" id="slope2-formula-hint">
@@ -7968,15 +8004,15 @@
 
               <div class="form-group" id="area-wrap-1">
                 <label id="area-label-1" for="area-p1">Length (l)</label>
-                <input type="number" id="area-p1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="5" step="any" min="0.0001" oninput="MathCalcs.calcArea()">
+                <input inputmode="decimal" type="number" id="area-p1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="5" step="any" min="0.0001" oninput="MathCalcs.calcArea()">
               </div>
               <div class="form-group" id="area-wrap-2">
                 <label id="area-label-2" for="area-p2">Width (w)</label>
-                <input type="number" id="area-p2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="10" step="any" min="0.0001" oninput="MathCalcs.calcArea()">
+                <input inputmode="decimal" type="number" id="area-p2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="10" step="any" min="0.0001" oninput="MathCalcs.calcArea()">
               </div>
               <div class="form-group" id="area-wrap-3" style="display:none;">
                 <label id="area-label-3" for="area-p3">Height (h)</label>
-                <input type="number" id="area-p3" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="4" step="any" min="0.0001" oninput="MathCalcs.calcArea()">
+                <input inputmode="decimal" type="number" id="area-p3" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="4" step="any" min="0.0001" oninput="MathCalcs.calcArea()">
               </div>
             </div>
 
@@ -8030,31 +8066,31 @@
               <div class="calc-inputs-grid-2">
                 <div class="form-group">
                   <label for="dist-x1">Point 1: x₁</label>
-                  <input type="number" id="dist-x1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="0" step="any" oninput="MathCalcs.calcDistance()">
+                  <input inputmode="decimal" type="number" id="dist-x1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="0" step="any" oninput="MathCalcs.calcDistance()">
                 </div>
                 <div class="form-group">
                   <label for="dist-y1">Point 1: y₁</label>
-                  <input type="number" id="dist-y1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="0" step="any" oninput="MathCalcs.calcDistance()">
+                  <input inputmode="decimal" type="number" id="dist-y1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="0" step="any" oninput="MathCalcs.calcDistance()">
                 </div>
               </div>
               <div class="form-group" id="dist-wrap-z1" style="display:none;">
                 <label for="dist-z1">Point 1: z₁</label>
-                <input type="number" id="dist-z1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="0" step="any" oninput="MathCalcs.calcDistance()">
+                <input inputmode="decimal" type="number" id="dist-z1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="0" step="any" oninput="MathCalcs.calcDistance()">
               </div>
 
               <div class="calc-inputs-grid-2">
                 <div class="form-group">
                   <label for="dist-x2">Point 2: x₂</label>
-                  <input type="number" id="dist-x2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="3" step="any" oninput="MathCalcs.calcDistance()">
+                  <input inputmode="decimal" type="number" id="dist-x2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="3" step="any" oninput="MathCalcs.calcDistance()">
                 </div>
                 <div class="form-group">
                   <label for="dist-y2">Point 2: y₂</label>
-                  <input type="number" id="dist-y2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="4" step="any" oninput="MathCalcs.calcDistance()">
+                  <input inputmode="decimal" type="number" id="dist-y2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="4" step="any" oninput="MathCalcs.calcDistance()">
                 </div>
               </div>
               <div class="form-group" id="dist-wrap-z2" style="display:none;">
                 <label for="dist-z2">Point 2: z₂</label>
-                <input type="number" id="dist-z2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="0" step="any" oninput="MathCalcs.calcDistance()">
+                <input inputmode="decimal" type="number" id="dist-z2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="0" step="any" oninput="MathCalcs.calcDistance()">
               </div>
             </div>
 
@@ -8109,12 +8145,12 @@
 
               <div class="form-group">
                 <label id="circ-input-label" for="circ-input-val">Radius (r)</label>
-                <input type="number" id="circ-input-val" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="5" step="any" min="0.0001" oninput="MathCalcs.calcCircleUnified()">
+                <input inputmode="decimal" type="number" id="circ-input-val" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="5" step="any" min="0.0001" oninput="MathCalcs.calcCircleUnified()">
               </div>
 
               <div class="form-group">
                 <label for="circ-theta">Central Angle θ (degrees, 0° - 360°)</label>
-                <input type="number" id="circ-theta" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="60" step="any" min="0.01" max="360" oninput="MathCalcs.calcCircleUnified()">
+                <input inputmode="decimal" type="number" id="circ-theta" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="60" step="any" min="0.01" max="360" oninput="MathCalcs.calcCircleUnified()">
               </div>
 
               <!-- Hidden inputs for backward compatibility -->
@@ -8188,15 +8224,15 @@
 
               <div class="form-group" id="sa-wrap-1">
                 <label id="sa-label-1" for="sa-p1">Radius (r)</label>
-                <input type="number" id="sa-p1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="3" step="any" min="0.0001" oninput="MathCalcs.calcSurfaceArea()">
+                <input inputmode="decimal" type="number" id="sa-p1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="3" step="any" min="0.0001" oninput="MathCalcs.calcSurfaceArea()">
               </div>
               <div class="form-group" id="sa-wrap-2" style="display:none;">
                 <label id="sa-label-2" for="sa-p2">Height (h)</label>
-                <input type="number" id="sa-p2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="7" step="any" min="0.0001" oninput="MathCalcs.calcSurfaceArea()">
+                <input inputmode="decimal" type="number" id="sa-p2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="7" step="any" min="0.0001" oninput="MathCalcs.calcSurfaceArea()">
               </div>
               <div class="form-group" id="sa-wrap-3" style="display:none;">
                 <label id="sa-label-3" for="sa-p3">Depth / Height</label>
-                <input type="number" id="sa-p3" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="4" step="any" min="0.0001" oninput="MathCalcs.calcSurfaceArea()">
+                <input inputmode="decimal" type="number" id="sa-p3" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="4" step="any" min="0.0001" oninput="MathCalcs.calcSurfaceArea()">
               </div>
             </div>
 
@@ -8250,15 +8286,15 @@
 
               <div class="form-group" id="pyth-wrap-a">
                 <label id="pyth-label-a" for="pyth-a">Leg a</label>
-                <input type="number" id="pyth-a" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="6" step="any" min="0.0001" oninput="MathCalcs.calcPythagorean()">
+                <input inputmode="decimal" type="number" id="pyth-a" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="6" step="any" min="0.0001" oninput="MathCalcs.calcPythagorean()">
               </div>
               <div class="form-group" id="pyth-wrap-b">
                 <label id="pyth-label-b" for="pyth-b">Leg b</label>
-                <input type="number" id="pyth-b" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="8" step="any" min="0.0001" oninput="MathCalcs.calcPythagorean()">
+                <input inputmode="decimal" type="number" id="pyth-b" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="8" step="any" min="0.0001" oninput="MathCalcs.calcPythagorean()">
               </div>
               <div class="form-group" id="pyth-wrap-c">
                 <label id="pyth-label-c" for="pyth-c">Hypotenuse c</label>
-                <input type="number" id="pyth-c" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="10" step="any" min="0.0001" disabled oninput="MathCalcs.calcPythagorean()">
+                <input inputmode="decimal" type="number" id="pyth-c" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="10" step="any" min="0.0001" disabled oninput="MathCalcs.calcPythagorean()">
               </div>
             </div>
 
@@ -8317,11 +8353,11 @@
 
               <div class="form-group">
                 <label id="rt-label-1" for="rt-p1">Leg a</label>
-                <input type="number" id="rt-p1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="5" step="any" min="0.0001" oninput="MathCalcs.calcRightTriangle()">
+                <input inputmode="decimal" type="number" id="rt-p1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="5" step="any" min="0.0001" oninput="MathCalcs.calcRightTriangle()">
               </div>
               <div class="form-group">
                 <label id="rt-label-2" for="rt-p2">Leg b</label>
-                <input type="number" id="rt-p2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="12" step="any" min="0.0001" oninput="MathCalcs.calcRightTriangle()">
+                <input inputmode="decimal" type="number" id="rt-p2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="12" step="any" min="0.0001" oninput="MathCalcs.calcRightTriangle()">
               </div>
             </div>
 

@@ -22,6 +22,14 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata = {
   metadataBase: new URL('https://numzyra.com'),
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
   title: {
     default: 'Numzyra: Free Online Calculators – Finance, Health & Math',
     template: '%s | Numzyra',
