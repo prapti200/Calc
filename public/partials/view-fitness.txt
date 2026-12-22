@@ -390,9 +390,9 @@
   <!-- Header Section -->
   <div class="panel-header" style="margin-bottom:1.5rem; text-align:left;">
     <div class="panel-title-group" style="display:flex; flex-direction:column; align-items:flex-start; gap:0.4rem; width:100%;">
-      <h1 class="section-heading" style="font-size:1.85rem; font-weight:800; color:#0f172a; margin:0; line-height:1.25; letter-spacing:-0.02em;">
+      <h2 class="section-heading" style="font-size:1.85rem; font-weight:800; color:#0f172a; margin:0; line-height:1.25; letter-spacing:-0.02em;">
         Body Fat Calculator
-      </h1>
+      </h2>
       <p class="panel-subtitle" style="font-size:0.95rem; line-height:1.6; color:#475569; max-width:880px; margin:0.35rem 0 0 0;">
         Calculate your exact body fat percentage, total fat mass, lean muscle mass, and ACE fitness category instantly using simple tape measurements or the BMI method. Get accurate body composition metrics calibrated for both men and women.
       </p>

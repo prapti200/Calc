@@ -472,7 +472,7 @@
         <div class="calc-panel fin-calc-unit" id="sec-loan-calc" style="display:none;">
           <div class="panel-header">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
-              <h1 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Bike EMI Calculator</h1>
+              <h2 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Bike EMI Calculator</h2>
               <p class="panel-subtitle" style="font-size:0.88rem; line-height:1.55; color:var(--text-secondary); margin:0.25rem 0 0 0;">
                 Calculate your monthly two-wheeler installments instantly with our free Bike EMI Calculator and two-wheeler loan EMI calculator. Estimate scooter loan EMI, interest breakdown, and total repayment across car and personal loans in seconds.
               </p>
@@ -759,7 +759,7 @@
                 <div class="calc-panel fin-calc-unit" id="sec-inflation-calc" style="display:none;">
           <div class="panel-header">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
-              <h1 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Inflation Calculator India – Calculate Future Value &amp; Purchasing Power</h1>
+              <h2 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Inflation Calculator India – Calculate Future Value &amp; Purchasing Power</h2>
               <p class="panel-subtitle" style="font-size:0.88rem; line-height:1.55; color:var(--text-secondary); margin:0.25rem 0 0 0;">
                 Calculate how rising consumer prices erode your rupee purchasing power over time. Use this free inflation calculator for India and global planning to project future living costs, estimate real investment returns, and protect long-term financial goals against CPI inflation.
               </p>
@@ -983,7 +983,7 @@
                 <div class="calc-panel fin-calc-unit" id="sec-heloc-calc" style="display:none;">
           <div class="panel-header" style="margin-bottom:1.5rem;">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.4rem;">
-              <h1 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">HELOC Calculator – Estimate Your Monthly Draw &amp; Repayment Payments</h1>
+              <h2 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">HELOC Calculator – Estimate Your Monthly Draw &amp; Repayment Payments</h2>
               <p class="panel-subtitle" style="font-size:0.925rem; line-height:1.6; color:var(--text-secondary); max-width:880px; margin:0.25rem 0 0 0;">
                 Estimate your exact monthly payments across both the interest-only draw period and principal-and-interest repayment phase with our free HELOC calculator. Compare variable APR scenarios indexed to the U.S. Prime Rate, evaluate combined loan-to-value (CLTV) limits on your home equity, calculate payment shock jump, and model early principal payoff savings.
               </p>
@@ -1266,9 +1266,9 @@
         <div class="calc-panel fin-calc-unit" id="sec-salary-calc" style="display:none;">
   <div class="panel-header" style="margin-bottom:1.5rem;">
     <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.4rem;">
-      <h1 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">
+      <h2 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">
         Salary Calculator: In Hand, Payroll &amp; 8th Pay Commission Estimator
-      </h1>
+      </h2>
       <p class="panel-subtitle" style="font-size:0.925rem; line-height:1.6; color:var(--text-secondary); max-width:880px; margin:0.25rem 0 0 0;">
         Calculate your exact monthly take-home pay using our free Salary Calculator with dedicated modes for CTC breakdown, payroll deductions, and central government pay revision.
       </p>

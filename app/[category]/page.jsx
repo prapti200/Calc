@@ -136,18 +136,21 @@ export async function generateMetadata({ params }) {
   }
 
   const normalized = normalizeSuiteKey(category);
+  const isUtilityHub = lower === 'utility' || lower === 'utilities';
+  const isHubAlias = lower === 'calc' || lower === 'calculator' || lower === 'calculators' || lower === 'all';
   const canonicalSuitePaths = {
     financial: '/financial',
     fitness: '/fitness',
     math: '/math',
-    other: lower === 'utility' || lower === 'utilities' ? '/utility' : '/other',
+    other: isUtilityHub ? '/utility' : '/other',
     standard: '/standard-calculator',
   };
   const titles = {
-    financial: 'Financial Calculators – Free Online Loan & Tax | Numzyra',
-    fitness: 'Health & Fitness Calculators – Free Online Tools | Numzyra',
+    financial: 'Financial Calculators – Free Loan, Tax & SIP | Numzyra',
+    fitness: 'Health & Fitness Calculators – Free Body Tools | Numzyra',
     math: 'Math Solvers & Calculators – Free Online Tools | Numzyra',
-    other: 'Daily Utility Calculators – Free Online Tools | Numzyra',
+    other: 'Everyday & Measurement Calculators – Free Tools | Numzyra',
+    utility: 'GPA, Grade & Utility Calculators – Free Online | Numzyra',
     standard: 'Standard & Scientific Calculators – Free Online | Numzyra',
   };
   const suiteDescs = {
@@ -158,15 +161,18 @@ export async function generateMetadata({ params }) {
     math:
       'Solve percentage, slope, factors, LCM, GCF, area & triangle equations instantly with Numzyra’s free math solvers. Steps & graphs—fast, accurate, no sign-up.',
     other:
-      'Estimate college GPA, final grades, fuel cost, mileage, stairs & gravel instantly with Numzyra’s free utility tools. Clear formulas—fast, accurate, no sign-up.',
+      'Estimate trip fuel cost, business mileage, stair code risers, gravel yards & density instantly with Numzyra’s free tools. Clear formulas—fast, accurate, no sign-up.',
+    utility:
+      'Calculate college GPA, weighted class grades & exact bra sizes instantly with Numzyra’s free academic and personal utility tools—fast, accurate, no sign-up.',
     standard:
       'Use Numzyra’s free online Standard and Scientific calculators with trig, logs, memory keys & tape. Instant client-side math—fast, accurate, no sign-up.',
   };
 
-  const suiteTitle = titles[normalized] || 'Numzyra: Free Online Calculators – Finance, Health & Math';
-  const suiteDesc = suiteDescs[normalized] || 'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.';
-  const suitePath = canonicalSuitePaths[normalized] || `/${category}`;
-  const suiteUrl = `https://numzyra.com${suitePath}`;
+  const suiteKey = isUtilityHub ? 'utility' : normalized;
+  const suiteTitle = titles[suiteKey] || 'Numzyra: Free Online Calculators – Finance, Health & Math';
+  const suiteDesc = suiteDescs[suiteKey] || 'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.';
+  const suitePath = isHubAlias ? '/' : (canonicalSuitePaths[normalized] || `/${category}`);
+  const suiteUrl = suitePath === '/' ? 'https://numzyra.com/' : `https://numzyra.com${suitePath}`;
 
   return {
     title: { absolute: suiteTitle },

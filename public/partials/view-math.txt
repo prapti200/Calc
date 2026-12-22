@@ -1127,7 +1127,7 @@
 
               <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.25rem;">
                 <button type="button" class="btn-primary" onclick="MathCalcs.calcSci()" style="padding:0.6rem 1.5rem; font-weight:700;">Calculate Result =</button>
-                <a href="/scientific" class="box-open-btn" style="text-decoration:none; display:inline-flex; align-items:center; gap:0.35rem;">Open Full Keypad View ↗</a>
+                <a href="/scientific-calculator" class="box-open-btn" style="text-decoration:none; display:inline-flex; align-items:center; gap:0.35rem;">Open Full Keypad View ↗</a>
               </div>
             </div>
 
