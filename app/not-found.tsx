@@ -6,36 +6,40 @@ export const metadata: Metadata = {
   title: '404 — Page Not Found',
   description:
     'The requested calculator or page could not be found. Browse all 45+ free online calculators across Finance, Health & Fitness, Math Solvers, Daily Utilities, and Scientific.',
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 const CATEGORY_LINKS = [
   {
     title: 'Finance',
-    href: '/financial',
+    href: '/finance',
     kicker: 'Category',
     desc: 'Loan EMI, Salary, Inflation, SIP & ROI calculators.',
   },
   {
     title: 'Health & Fitness',
-    href: '/fitness',
+    href: '/health-fitness',
     kicker: 'Category',
     desc: 'Body Fat, Protein, BSA, Ovulation & Pregnancy trackers.',
   },
   {
     title: 'Math Solvers',
-    href: '/math',
+    href: '/math-solvers',
     kicker: 'Category',
     desc: 'LCM, GCF, Percentage, Statistics, Roots & Geometry.',
   },
   {
     title: 'Daily Utilities',
-    href: '/other',
+    href: '/daily-utilities',
     kicker: 'Category',
     desc: 'GPA, Grade, Fuel Cost, Mileage, Stair & Density tools.',
   },
   {
     title: 'Scientific',
-    href: '/scientific-calculator',
+    href: '/scientific',
     kicker: 'Interactive',
     desc: 'Full scientific & standard calculator keypad with DEG/RAD.',
   },

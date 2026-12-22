@@ -3,27 +3,24 @@ import OmniCalcClient from '@/components/OmniCalcClient';
 
 export const metadata = {
   title: {
-    absolute: 'Numzyra: Free Online Calculators – Finance, Health & Math',
+    absolute: 'Numzyra — Free Online Financial, Health & Math Calculators',
   },
-  description:
-    'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.',
+  description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
   alternates: {
-    canonical: 'https://numzyra.com/',
+    canonical: 'https://numzyra.com',
   },
   openGraph: {
     siteName: 'Numzyra',
-    title: 'Numzyra: Free Online Calculators – Finance, Health & Math',
-    description:
-      'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.',
-    url: 'https://numzyra.com/',
+    title: 'Numzyra — Free Online Financial, Health & Math Calculators',
+    description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
+    url: 'https://numzyra.com',
     type: 'website',
     images: ['/assets/numzyra-logo-full.jpg'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Numzyra: Free Online Calculators – Finance, Health & Math',
-    description:
-      'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.',
+    title: 'Numzyra — Free Online Financial, Health & Math Calculators',
+    description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
     images: ['/assets/numzyra-logo-full.jpg'],
   },
 };
@@ -33,8 +30,6 @@ const homeOrganizationSchema = {
   '@type': 'Organization',
   name: 'Numzyra',
   url: 'https://numzyra.com/',
-  description:
-    'Numzyra is a free, privacy-first online calculator suite covering Finance, Health & Fitness, Math Solvers, Daily Utilities, and Scientific tools—100% browser-based with zero sign-up.',
   logo: {
     '@type': 'ImageObject',
     url: 'https://numzyra.com/assets/numzyra-logo-512.png',
@@ -44,15 +39,32 @@ const homeOrganizationSchema = {
   image: 'https://numzyra.com/assets/numzyra-logo-512.png',
 };
 
+const homeWebSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Numzyra',
+  alternateName: 'numzyra.com',
+  url: 'https://numzyra.com',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Numzyra',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://numzyra.com/assets/numzyra-logo-512.png',
+      width: 512,
+      height: 512,
+    },
+  },
+};
+
 const homeWebAppSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   name: 'Numzyra',
   url: 'https://numzyra.com/',
   applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'All',
-  description:
-    'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.',
+  operatingSystem: 'Any',
+  description: '45 free, audited, 100% client-side calculators for finance, health, mathematics, and daily decisions with PDF export and local history.',
   offers: {
     '@type': 'Offer',
     price: '0',
@@ -114,6 +126,10 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeOrganizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeWebSiteSchema) }}
       />
       <script
         type="application/ld+json"

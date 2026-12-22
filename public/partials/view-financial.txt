@@ -9,7 +9,7 @@
           <div>
             <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.35rem;">
               <h2 class="section-heading" style="font-size:1.35rem; margin-bottom:0;">Financial Calculators Suite</h2>
-              <span class="zenith-count-capsule" style="background:#f4f8fd; color:#3b5984; border:1px solid #dbe6f4; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px;">7 Precision Financial Tools</span>
+              <span class="zenith-count-capsule" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 0 0 2px rgba(37,99,235,0.25), 0 2px 6px rgba(37,99,235,0.3);">7 Precision Financial Tools</span>
             </div>
             <p class="section-subtext">Institutional financial suite: Loan & EMI, HELOC, Salary & Wage conversion, Inflation, ROI & Profit Margin, SIP Investment, and Sale Price Discount.</p>
           </div>
@@ -472,7 +472,7 @@
         <div class="calc-panel fin-calc-unit" id="sec-loan-calc" style="display:none;">
           <div class="panel-header">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
-              <h2 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Bike EMI Calculator</h2>
+              <h1 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Bike EMI Calculator</h1>
               <p class="panel-subtitle" style="font-size:0.88rem; line-height:1.55; color:var(--text-secondary); margin:0.25rem 0 0 0;">
                 Calculate your monthly two-wheeler installments instantly with our free Bike EMI Calculator and two-wheeler loan EMI calculator. Estimate scooter loan EMI, interest breakdown, and total repayment across car and personal loans in seconds.
               </p>
@@ -759,7 +759,7 @@
                 <div class="calc-panel fin-calc-unit" id="sec-inflation-calc" style="display:none;">
           <div class="panel-header">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
-              <h2 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Inflation Calculator India – Calculate Future Value &amp; Purchasing Power</h2>
+              <h1 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Inflation Calculator India – Calculate Future Value &amp; Purchasing Power</h1>
               <p class="panel-subtitle" style="font-size:0.88rem; line-height:1.55; color:var(--text-secondary); margin:0.25rem 0 0 0;">
                 Calculate how rising consumer prices erode your rupee purchasing power over time. Use this free inflation calculator for India and global planning to project future living costs, estimate real investment returns, and protect long-term financial goals against CPI inflation.
               </p>
@@ -983,7 +983,7 @@
                 <div class="calc-panel fin-calc-unit" id="sec-heloc-calc" style="display:none;">
           <div class="panel-header" style="margin-bottom:1.5rem;">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.4rem;">
-              <h2 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">HELOC Calculator – Estimate Your Monthly Draw &amp; Repayment Payments</h2>
+              <h1 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">HELOC Calculator – Estimate Your Monthly Draw &amp; Repayment Payments</h1>
               <p class="panel-subtitle" style="font-size:0.925rem; line-height:1.6; color:var(--text-secondary); max-width:880px; margin:0.25rem 0 0 0;">
                 Estimate your exact monthly payments across both the interest-only draw period and principal-and-interest repayment phase with our free HELOC calculator. Compare variable APR scenarios indexed to the U.S. Prime Rate, evaluate combined loan-to-value (CLTV) limits on your home equity, calculate payment shock jump, and model early principal payoff savings.
               </p>
@@ -993,7 +993,7 @@
           <!-- Mode / View Tabs -->
           <div class="heloc-mode-tabs-container" style="display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:0.6rem; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--card-border);">
             <div class="radio-pill-group heloc-mode-group" style="display:inline-flex; gap:0.35rem; padding:0.3rem; background:var(--bg-tertiary); border:1px solid var(--card-border); border-radius:10px;">
-              <button type="button" class="radio-pill-btn heloc-tab-btn active" id="tab-btn-heloc-payment" onclick="FinancialCalcs.setHelocMode('payment')" style="padding:0.65rem 1.25rem; font-size:0.875rem; font-weight:600; border-radius:8px; cursor:pointer; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; transition:all 0.15s ease;">
+              <button type="button" class="radio-pill-btn heloc-tab-btn active" id="tab-btn-heloc-payment" onclick="FinancialCalcs.setHelocMode('payment')" style="padding:0.65rem 1.25rem; font-size:0.875rem; font-weight:600; border-radius:8px; cursor:pointer; background:var(--btn-active-bg, #eff6ff); color:var(--btn-active-text, #2563eb); border:1px solid var(--btn-active-border, #bfdbfe); box-shadow:0 1px 3px rgba(37,99,235,0.12); transition:all 0.15s ease;">
                 1. HELOC Payment Estimator (Draw + Repayment)
               </button>
               <button type="button" class="radio-pill-btn heloc-tab-btn" id="tab-btn-heloc-equity" onclick="FinancialCalcs.setHelocMode('equity')" style="padding:0.65rem 1.25rem; font-size:0.875rem; font-weight:600; border-radius:8px; cursor:pointer; background:var(--bg-secondary, #ffffff); color:var(--text-secondary, #64748b); border:1px solid var(--card-border, #e2e8f0); transition:all 0.15s ease;">
@@ -1128,7 +1128,7 @@
                 </div>
 
                 <div style="margin-top:1.25rem;">
-                  <button type="button" id="btn-heloc-use-line" onclick="FinancialCalcs.useMaxHelocLine()" style="width:100%; padding:0.85rem 1.25rem; background:#1e293b; color:#ffffff; border:1px solid #1e293b; border-radius:10px; font-weight:700; font-size:0.925rem; cursor:pointer; transition:all 0.2s;">
+                  <button type="button" id="btn-heloc-use-line" onclick="FinancialCalcs.useMaxHelocLine()" style="width:100%; padding:0.85rem 1.25rem; background:linear-gradient(135deg, var(--primary-color, #2563eb), #1d4ed8); color:#ffffff; border:none; border-radius:10px; font-weight:700; font-size:0.925rem; cursor:pointer; box-shadow:0 3px 12px rgba(37,99,235,0.25); transition:all 0.2s;">
                     Use This Max Line in Payment Estimator →
                   </button>
                 </div>
@@ -1207,8 +1207,8 @@
                 <span style="display:inline-flex; align-items:center; gap:0.35rem; color:#059669; font-weight:600; background:rgba(16,185,129,0.1); padding:0.25rem 0.6rem; border-radius:6px;">
                   <span style="display:inline-block; width:8px; height:8px; background:#10b981; border-radius:50%;"></span> <span id="heloc-legend-draw">Draw Payment ($312.50)</span>
                 </span>
-                <span style="display:inline-flex; align-items:center; gap:0.35rem; color:#3b5984; font-weight:600; background:#f4f8fd; border:1px solid #e1eaf5; padding:0.25rem 0.6rem; border-radius:6px;">
-                  <span style="display:inline-block; width:8px; height:8px; background:#6b93c4; border-radius:50%;"></span> <span id="heloc-legend-repay">Repayment ($402.80)</span>
+                <span style="display:inline-flex; align-items:center; gap:0.35rem; color:#2563eb; font-weight:600; background:rgba(37,99,235,0.08); padding:0.25rem 0.6rem; border-radius:6px;">
+                  <span style="display:inline-block; width:8px; height:8px; background:#3b82f6; border-radius:50%;"></span> <span id="heloc-legend-repay">Repayment ($402.80)</span>
                 </span>
                 <span style="display:inline-flex; align-items:center; gap:0.35rem; color:#d97706; font-weight:600; background:rgba(245,158,11,0.1); padding:0.25rem 0.6rem; border-radius:6px;">
                   <span style="display:inline-block; width:8px; height:8px; background:#f59e0b; border-radius:50%;"></span> Loan Balance
@@ -1266,9 +1266,9 @@
         <div class="calc-panel fin-calc-unit" id="sec-salary-calc" style="display:none;">
   <div class="panel-header" style="margin-bottom:1.5rem;">
     <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.4rem;">
-      <h2 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">
+      <h1 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">
         Salary Calculator: In Hand, Payroll &amp; 8th Pay Commission Estimator
-      </h2>
+      </h1>
       <p class="panel-subtitle" style="font-size:0.925rem; line-height:1.6; color:var(--text-secondary); max-width:880px; margin:0.25rem 0 0 0;">
         Calculate your exact monthly take-home pay using our free Salary Calculator with dedicated modes for CTC breakdown, payroll deductions, and central government pay revision.
       </p>
@@ -1276,24 +1276,24 @@
       <!-- Prominently Visible Target Keywords & LSI Semantic Tags Bar -->
       <div class="sal-keyword-tags-bar" style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:0.75rem; align-items:center;">
         <span style="font-size:0.72rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.05em; margin-right:0.2rem;">Target Keywords:</span>
-        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:6px; background:#f8fafc; color:#334155; border:1px solid #e2e8f0;">
+        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; box-shadow:0 1px 2px rgba(37,99,235,0.06);">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
           salary calculator
         </span>
-        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:6px; background:#f8fafc; color:#334155; border:1px solid #e2e8f0;">
+        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; box-shadow:0 1px 2px rgba(37,99,235,0.06);">
           in hand salary calculator
         </span>
-        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:6px; background:#f8fafc; color:#334155; border:1px solid #e2e8f0;">
+        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; box-shadow:0 1px 2px rgba(37,99,235,0.06);">
           adp salary calculator
         </span>
-        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:6px; background:#f8fafc; color:#334155; border:1px solid #e2e8f0;">
+        <span class="seo-keyword-pill" style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; box-shadow:0 1px 2px rgba(37,99,235,0.06);">
           8th pay commission salary calculator
         </span>
       </div>
 
       <!-- Unified 3-Mode Tab Bar -->
       <div class="sal-mode-tabs-bar" style="display:flex; gap:0.5rem; margin-top:1.25rem; width:100%; border-bottom:2px solid var(--card-border, #e2e8f0); padding-bottom:0.25rem;">
-        <button type="button" class="sal-mode-tab active" id="tab-btn-inhand" onclick="FinancialCalcs.switchSalaryTab('inhand', this)" style="padding:0.65rem 1.15rem; font-weight:700; font-size:0.9rem; border-radius:6px 6px 0 0; border:1px solid #cbd5e1; border-bottom:2px solid #1e293b; background:#ffffff; color:#0f172a; cursor:pointer; transition:all 0.15s ease;">
+        <button type="button" class="sal-mode-tab active" id="tab-btn-inhand" onclick="FinancialCalcs.switchSalaryTab('inhand', this)" style="padding:0.65rem 1.15rem; font-weight:700; font-size:0.9rem; border-radius:6px 6px 0 0; border:1px solid var(--btn-active-border, #bfdbfe); border-bottom:2px solid #2563eb; background:var(--btn-active-bg, #eff6ff); color:var(--btn-active-text, #2563eb); cursor:pointer; transition:all 0.15s ease;">
           In Hand Salary Calculator
         </button>
         <button type="button" class="sal-mode-tab" id="tab-btn-adp" onclick="FinancialCalcs.switchSalaryTab('adp', this)" style="padding:0.65rem 1.15rem; font-weight:600; font-size:0.9rem; border-radius:6px 6px 0 0; border:1px solid transparent; border-bottom:2px solid transparent; background:transparent; color:var(--text-secondary); cursor:pointer; transition:all 0.15s ease;">

@@ -1003,26 +1003,14 @@
   // --- FILEZENITH ACTIVE CALCULATOR TITLE SYNCHRONIZER ---
   window.updateActiveCalculatorTitle = function (suitePrefix, calcId) {
     const titleEl = document.getElementById(`${suitePrefix}-active-calc-title`);
-    const subEl = document.getElementById(`${suitePrefix}-active-calc-sub`);
     if (!titleEl) return;
 
     let title = '';
-    let subtitle = '';
     const panel = document.getElementById(calcId);
     if (panel) {
-      title = (panel.getAttribute('data-calc-title') || '').trim();
-      subtitle = (panel.getAttribute('data-calc-subtitle') || '').trim();
-      if (!title) {
-        const heading = panel.querySelector('.panel-title-group h1, .panel-title-group h2, .section-heading, .panel-title, h1, h2');
-        if (heading) {
-          title = heading.textContent.trim();
-        }
-      }
-      if (!subtitle) {
-        const subNode = panel.querySelector('.panel-subtitle');
-        if (subNode) {
-          subtitle = subNode.textContent.trim();
-        }
+      const heading = panel.querySelector('.panel-title-group h1, .panel-title-group h2, .section-heading, .panel-title, h1, h2');
+      if (heading) {
+        title = heading.textContent.trim();
       }
     }
 
@@ -1042,37 +1030,23 @@
     }
 
     titleEl.textContent = title;
-    if (subEl) {
-      if (subtitle) {
-        subEl.textContent = subtitle;
-        subEl.style.display = 'block';
-      } else {
-        subEl.textContent = '';
-        subEl.style.display = 'none';
-      }
-    }
   };
 
-  // --- FILEZENITH ZERO-JUMP SCROLL ALIGNMENT HELPER ---
+  // --- FILEZENITH MOBILE-FRIENDLY SMOOTH SCROLL HELPER ---
   window.scrollToActiveCalculator = function (suitePrefix) {
-    if (window.AppRouter && window.AppRouter.isDispatching && (window.pageYOffset || document.documentElement.scrollTop || 0) < 32) {
-      return;
-    }
-    var detailView = document.getElementById(suitePrefix + '-detail-view');
-    if (detailView && detailView.style.display !== 'none') {
-      var headerCard = detailView.querySelector('.calc-detail-header-card') || detailView;
-      var headerEl = document.querySelector('.app-header');
-      var headerHeight = headerEl ? headerEl.offsetHeight : 68;
-      var rect = headerCard.getBoundingClientRect();
-      var currentY = window.pageYOffset || document.documentElement.scrollTop || 0;
-      // Only scroll if user is scrolled down or header card is covered/offscreen
-      if (rect.top < headerHeight + 4 || rect.top > headerHeight + 120 || currentY > 24) {
-        var topOffset = rect.top + currentY - headerHeight - 14;
-        window.scrollTo({ top: Math.max(0, topOffset), behavior: 'auto' });
+    setTimeout(function () {
+      var detailView = document.getElementById(suitePrefix + '-detail-view');
+      if (detailView && detailView.style.display !== 'none') {
+        var headerCard = detailView.querySelector('.calc-detail-header-card') || detailView;
+        var headerEl = document.querySelector('.app-header');
+        var headerHeight = headerEl ? headerEl.offsetHeight : 64;
+        var rect = headerCard.getBoundingClientRect();
+        var topOffset = rect.top + (window.pageYOffset || document.documentElement.scrollTop) - headerHeight - 12;
+        window.scrollTo({ top: Math.max(0, topOffset), behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-    } else if ((window.pageYOffset || document.documentElement.scrollTop || 0) > 24) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    }
+    }, 40);
   };
 
   // --- ON-DEMAND SECTION PARTIAL & ENGINE LOADER (Speed Optimization) ---
@@ -1167,26 +1141,21 @@
       btn.classList.toggle('active', btn.getAttribute('onclick')?.includes(`'${category}'`));
     });
 
-    // Call sub-engine calculator activator (guard duplicate scroll during outer transition)
-    window.__skipCalcScroll = true;
-    try {
-      if (category === 'financial' && window.FinancialCalcs) {
-        window.FinancialCalcs.showCalculator(calcId);
-      } else if (category === 'fitness' && window.FitnessCalcs) {
-        window.FitnessCalcs.showCalculator(calcId);
-      } else if (category === 'math' && window.MathCalcs) {
-        window.MathCalcs.showCalculator(calcId);
-      } else if (category === 'other' && window.OtherCalcs) {
-        window.OtherCalcs.showCalculator(calcId);
-      } else if (category === 'standard' && window.stdCalc) {
-        if (calcId === 'box-sci-mode') {
-          window.stdCalc.setScientificMode(true);
-        } else {
-          window.stdCalc.setScientificMode(false);
-        }
+    // Call sub-engine calculator activator
+    if (category === 'financial' && window.FinancialCalcs) {
+      window.FinancialCalcs.showCalculator(calcId);
+    } else if (category === 'fitness' && window.FitnessCalcs) {
+      window.FitnessCalcs.showCalculator(calcId);
+    } else if (category === 'math' && window.MathCalcs) {
+      window.MathCalcs.showCalculator(calcId);
+    } else if (category === 'other' && window.OtherCalcs) {
+      window.OtherCalcs.showCalculator(calcId);
+    } else if (category === 'standard' && window.stdCalc) {
+      if (calcId === 'box-sci-mode') {
+        window.stdCalc.setScientificMode(true);
+      } else {
+        window.stdCalc.setScientificMode(false);
       }
-    } finally {
-      window.__skipCalcScroll = false;
     }
 
     const suiteMap = { financial: 'fin', fitness: 'fit', math: 'math', other: 'other' };
@@ -1200,8 +1169,8 @@
 
     if (suiteMap[category] && window.scrollToActiveCalculator) {
       window.scrollToActiveCalculator(suiteMap[category]);
-    } else if ((window.pageYOffset || document.documentElement.scrollTop || 0) > 24) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 

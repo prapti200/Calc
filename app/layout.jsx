@@ -22,27 +22,14 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata = {
   metadataBase: new URL('https://numzyra.com'),
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-      'max-video-preview': -1,
-    },
-  },
   title: {
-    default: 'Numzyra: Free Online Calculators – Finance, Health & Math',
+    default: 'Numzyra — Free Online Financial, Health & Math Calculators',
     template: '%s | Numzyra',
   },
-  description:
-    'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.',
-  keywords: 'numzyra, free online calculators, finance calculators, health calculators, math solvers, scientific calculator, loan emi, salary calculator, body fat, slope calculator, percentage calculator',
+  description: 'Numzyra — Free 100% client-side suite of calculators for US & Indian Finance, Health & Fitness, Math Solvers, and Daily Utilities.',
+  keywords: 'numzyra, calculator, modern calculator, scientific calculator, loan emi, mortgage calculator, 401k planner, compound interest, sip calculator, bmi gauge, unit converter, age calculator, gpa calculator',
   icons: {
     icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
       { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
       { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
       { url: '/favicon-144x144.png', sizes: '144x144', type: 'image/png' },
@@ -58,37 +45,17 @@ export const metadata = {
   manifest: '/site.webmanifest',
   openGraph: {
     siteName: 'Numzyra',
-    title: 'Numzyra: Free Online Calculators – Finance, Health & Math',
-    description:
-      'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.',
-    url: 'https://numzyra.com/',
+    title: 'Numzyra — Free Online Financial, Health & Math Calculators',
+    description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities.',
+    url: 'https://numzyra.com',
     type: 'website',
     images: ['/assets/numzyra-logo-full.jpg'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Numzyra: Free Online Calculators – Finance, Health & Math',
-    description:
-      'Use 45+ free online calculators for finance, health, math, and daily utilities. Get instant, accurate results with step-by-step formulas—100% private, no sign-up.',
+    title: 'Numzyra — Free Online Financial, Health & Math Calculators',
+    description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities.',
     images: ['/assets/numzyra-logo-full.jpg'],
-  },
-};
-
-const globalWebsiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Numzyra',
-  alternateName: ['Numzyra Calculators', 'numzyra.com'],
-  url: 'https://numzyra.com/',
-  description:
-    'Numzyra is a free, privacy-first online calculator suite with 45+ tools covering Finance, Health & Fitness, Math Solvers, Daily Utilities, and Scientific tools.',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: 'https://numzyra.com/?q={search_term_string}',
-    },
-    'query-input': 'required name=search_term_string',
   },
 };
 
@@ -303,13 +270,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="light" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalWebsiteSchema) }}
-        />
-        <link rel="preload" href="/js/router.js?v=20261217_v26" as="script" />
-        <link rel="preload" href="/js/standard-calc.js?v=20261217_v26" as="script" />
-        <link rel="preload" href="/js/app.js?v=20261217_v26" as="script" />
+        <link rel="preload" href="/js/router.js?v=20261216_v24" as="script" />
+        <link rel="preload" href="/js/standard-calc.js?v=20261216_v24" as="script" />
+        <link rel="preload" href="/js/app.js?v=20261216_v24" as="script" />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9049766896835830"

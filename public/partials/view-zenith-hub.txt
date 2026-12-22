@@ -1237,10 +1237,6 @@
           <p class="paw-why-intro">From everyday budgets to complex equations, every calculator is engineered for instant clarity and complete privacy.</p>
         </div>
 
-        <p class="paw-entity-summary">
-          <strong>Numzyra</strong> (<code>numzyra.com</code>) is a free, privacy-first online calculator suite featuring <strong>45+ audited tools across 5 core categories</strong>: <strong>Finance</strong> (loan EMI, take-home salary, CPI inflation, HELOC, SIP, ROI, and discount calculators), <strong>Health &amp; Fitness</strong> (US Navy body fat, IOM pregnancy weight gain, ovulation, period, daily protein, and BSA estimators), <strong>Math Solvers</strong> (percentage, slope, factor tree, GCF/LCM, statistics, trigonometry, and 2D/3D geometry), <strong>Daily Utilities</strong> (college GPA, weighted grades, trip fuel cost, business mileage, stair code, gravel, and density), and full-featured <strong>Standard &amp; Scientific Keypads</strong>. Every tool calculates 100% locally in your web browser with step-by-step formulas, interactive charts, and instant PDF exports&mdash;zero accounts, sign-ups, or server data collection.
-        </p>
-
         <div class="paw-why-list">
           <div class="paw-why-row">
             <span class="paw-why-num">01</span>

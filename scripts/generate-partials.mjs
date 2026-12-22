@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import ts from 'typescript';
 
 const root = process.cwd();
 const indexPath = path.join(root, 'index.html');
@@ -55,66 +54,3 @@ for (let i = 0; i < offsets.length; i++) {
 }
 
 console.log(`Generated ${offsets.length} static partials in public/partials/`);
-
-// Sync CALC_SEO_CATALOG from lib/seo-catalog.ts into public/js/seo-guide.js & js/seo-guide.js
-const seoCatalogPath = path.join(root, 'lib', 'seo-catalog.ts');
-const seoGuidePubPath = path.join(root, 'public', 'js', 'seo-guide.js');
-const seoGuideRootPath = path.join(root, 'js', 'seo-guide.js');
-
-if (fs.existsSync(seoCatalogPath) && fs.existsSync(seoGuidePubPath)) {
-  const tsSrc = fs.readFileSync(seoCatalogPath, 'utf8');
-  const jsOut = ts.transpileModule(tsSrc, {
-    compilerOptions: { module: ts.ModuleKind.CommonJS },
-  }).outputText;
-  const mod = { exports: {} };
-  new Function('exports', 'module', jsOut)(mod.exports, mod);
-  const catalogJson = JSON.stringify(mod.exports.CALC_SEO_CATALOG || {});
-
-  const startMarker = '/* <SEO_CATALOG_START> */';
-  const endMarker = '/* <SEO_CATALOG_END> */';
-  let guideSrc = fs.readFileSync(seoGuidePubPath, 'utf8');
-  const sIdx = guideSrc.indexOf(startMarker);
-  const eIdx = guideSrc.indexOf(endMarker);
-  if (sIdx !== -1 && eIdx !== -1 && eIdx > sIdx) {
-    const replacement = `${startMarker}\n  const CALC_SEO_RUNTIME = ${catalogJson};\n  ${endMarker}`;
-    guideSrc = guideSrc.slice(0, sIdx) + replacement + guideSrc.slice(eIdx + endMarker.length);
-  }
-
-  const factorGuidePath = path.join(root, 'lib', 'factor-guide.js');
-  if (fs.existsSync(factorGuidePath)) {
-    const fgSrc = fs.readFileSync(factorGuidePath, 'utf8');
-    const fgJs = ts.transpileModule(fgSrc, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
-    const fgMod = { exports: {} };
-    new Function('exports', 'module', fgJs)(fgMod.exports, fgMod);
-    const fgHtml = fgMod.exports.getFactorGuideHtml ? fgMod.exports.getFactorGuideHtml() : '';
-    const fStart = '/* <FACTOR_GUIDE_START> */';
-    const fEnd = '/* <FACTOR_GUIDE_END> */';
-    const fsIdx = guideSrc.indexOf(fStart);
-    const feIdx = guideSrc.indexOf(fEnd);
-    if (fsIdx !== -1 && feIdx !== -1 && feIdx > fsIdx && fgHtml) {
-      const fgRep = `${fStart}\n      const factorGuideInner = ${JSON.stringify(fgHtml)};\n      ${fEnd}`;
-      guideSrc = guideSrc.slice(0, fsIdx) + fgRep + guideSrc.slice(feIdx + fEnd.length);
-    }
-  }
-
-  const pctGuidePath = path.join(root, 'lib', 'percentage-guide.ts');
-  if (fs.existsSync(pctGuidePath)) {
-    const pgSrc = fs.readFileSync(pctGuidePath, 'utf8');
-    const pgJs = ts.transpileModule(pgSrc, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
-    const pgMod = { exports: {} };
-    new Function('exports', 'module', pgJs)(pgMod.exports, pgMod);
-    const pgHtml = pgMod.exports.getPercentageGuideHtml ? pgMod.exports.getPercentageGuideHtml() : '';
-    const pStart = '/* <PCT_GUIDE_START> */';
-    const pEnd = '/* <PCT_GUIDE_END> */';
-    const psIdx = guideSrc.indexOf(pStart);
-    const peIdx = guideSrc.indexOf(pEnd);
-    if (psIdx !== -1 && peIdx !== -1 && peIdx > psIdx && pgHtml) {
-      const pgRep = `${pStart}\n      const pctGuideInner = ${JSON.stringify(pgHtml)};\n      ${pEnd}`;
-      guideSrc = guideSrc.slice(0, psIdx) + pgRep + guideSrc.slice(peIdx + pEnd.length);
-    }
-  }
-
-  fs.writeFileSync(seoGuidePubPath, guideSrc, 'utf8');
-  fs.writeFileSync(seoGuideRootPath, guideSrc, 'utf8');
-  console.log(`Synced ${Object.keys(mod.exports.CALC_SEO_CATALOG || {}).length} SEO entries to public/js/seo-guide.js & js/seo-guide.js`);
-}
