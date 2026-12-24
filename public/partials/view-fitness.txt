@@ -132,7 +132,7 @@
                 <span class="box-tag">Fitness Categories</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/fitness/body-fat-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -154,21 +154,21 @@
                 <span class="box-tag">Population Normal</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/fitness/bsa-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
           </div>
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-bf-calc" data-fit-group="fitness body" data-keywords="body fat navy method adipose lean mass circumference neck waist hip composition percentage" onclick="FitnessCalcs.openCalculator('sec-bf-calc')" title="Body Fat % (US Navy Method)">
+            <a class="compact-calc-link" href="/fitness/body-fat-calculator" data-calc-id="sec-bf-calc" data-fit-group="fitness body" data-keywords="body fat navy method adipose lean mass circumference neck waist hip composition percentage" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FitnessCalcs.openCalculator('sec-bf-calc')}" title="Body Fat % (US Navy Method)">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Body Fat % (US Navy Method)</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-bsa-calc" data-fit-group="fitness body" data-keywords="body surface area calculator bsa mosteller dubois haycock boyd gehan oncology dosing" onclick="FitnessCalcs.openCalculator('sec-bsa-calc')" title="Body Surface Area (BSA)">
+            <a class="compact-calc-link" href="/fitness/bsa-calculator" data-calc-id="sec-bsa-calc" data-fit-group="fitness body" data-keywords="body surface area calculator bsa mosteller dubois haycock boyd gehan oncology dosing" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FitnessCalcs.openCalculator('sec-bsa-calc')}" title="Body Surface Area (BSA)">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Body Surface Area (BSA)</span>
@@ -213,7 +213,7 @@
                 <span class="box-tag">Food Equivalents</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/fitness/protein-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -221,7 +221,7 @@
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-protein-calc" data-fit-group="fitness nutrition" data-keywords="protein calculator protein intake muscle building hypertrophy rda issn athlete" onclick="FitnessCalcs.openCalculator('sec-protein-calc')" title="Protein Calculator">
+            <a class="compact-calc-link" href="/fitness/protein-calculator" data-calc-id="sec-protein-calc" data-fit-group="fitness nutrition" data-keywords="protein calculator protein intake muscle building hypertrophy rda issn athlete" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FitnessCalcs.openCalculator('sec-protein-calc')}" title="Protein Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Protein Calculator</span>
@@ -263,7 +263,7 @@
                 <span class="box-tag">Weekly Rate Target</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/fitness/pregnancy-weight-gain-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -282,7 +282,7 @@
                 <span class="box-tag">6-Month Calendar</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/fitness/ovulation-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -301,28 +301,28 @@
                 <span class="box-tag">PMS Symptom Window</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/fitness/period-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
           </div>
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-pregnancy-weight-calc" data-fit-group="pregnancy maternity" data-keywords="pregnancy weight gain calculator iom acog pre-pregnancy bmi singleton twins recommended weight targets" onclick="FitnessCalcs.openCalculator('sec-pregnancy-weight-calc')" title="Pregnancy Weight Gain">
+            <a class="compact-calc-link" href="/fitness/pregnancy-weight-gain-calculator" data-calc-id="sec-pregnancy-weight-calc" data-fit-group="pregnancy maternity" data-keywords="pregnancy weight gain calculator iom acog pre-pregnancy bmi singleton twins recommended weight targets" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FitnessCalcs.openCalculator('sec-pregnancy-weight-calc')}" title="Pregnancy Weight Gain">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Pregnancy Weight Gain</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-ovulation-calc" data-fit-group="pregnancy fertility" data-keywords="ovulation calculator fertile window peak fertility luteal phase get pregnant lh surge calendar" onclick="FitnessCalcs.openCalculator('sec-ovulation-calc')" title="Ovulation Calculator">
+            <a class="compact-calc-link" href="/fitness/ovulation-calculator" data-calc-id="sec-ovulation-calc" data-fit-group="pregnancy fertility" data-keywords="ovulation calculator fertile window peak fertility luteal phase get pregnant lh surge calendar" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FitnessCalcs.openCalculator('sec-ovulation-calc')}" title="Ovulation Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Ovulation Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-period-calc" data-fit-group="pregnancy fertility" data-keywords="period calculator menstrual cycle tracker period predictor pms follicular luteal ovulation days" onclick="FitnessCalcs.openCalculator('sec-period-calc')" title="Period Calculator">
+            <a class="compact-calc-link" href="/fitness/period-calculator" data-calc-id="sec-period-calc" data-fit-group="pregnancy fertility" data-keywords="period calculator menstrual cycle tracker period predictor pms follicular luteal ovulation days" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FitnessCalcs.openCalculator('sec-period-calc')}" title="Period Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Period Calculator</span>
@@ -353,14 +353,14 @@
             </div>
             <div class="calc-detail-header-right">
               <div class="calc-header-action-group">
-                <button class="calc-nav-action-btn back-btn" onclick="FitnessCalcs.closeCalculator()" type="button" title="Back to Health & Fitness Catalog">
+                <a class="calc-nav-action-btn back-btn" href="/fitness" style="text-decoration:none;" title="Back to Health & Fitness Catalog" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FitnessCalcs.closeCalculator();}">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
                   <span>Health Catalog</span>
-                </button>
-                <button class="calc-nav-action-btn directory-btn" onclick="backToZenithHub()" type="button" title="Back to All Calculators Directory">
+                </a>
+                <a class="calc-nav-action-btn directory-btn" href="/" style="text-decoration:none;" title="Back to All Calculators Directory" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();backToZenithHub();}">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
                   <span>All Directory</span>
-                </button>
+                </a>
                 <button class="calc-nav-action-btn pdf-btn" onclick="CalcPdfReport.downloadCurrentPdf()" type="button" title="Download official calculation report as PDF">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -390,9 +390,9 @@
   <!-- Header Section -->
   <div class="panel-header" style="margin-bottom:1.5rem; text-align:left;">
     <div class="panel-title-group" style="display:flex; flex-direction:column; align-items:flex-start; gap:0.4rem; width:100%;">
-      <h1 class="section-heading" style="font-size:1.85rem; font-weight:800; color:#0f172a; margin:0; line-height:1.25; letter-spacing:-0.02em;">
+      <h2 class="section-heading" style="font-size:1.85rem; font-weight:800; color:#0f172a; margin:0; line-height:1.25; letter-spacing:-0.02em;">
         Body Fat Calculator
-      </h1>
+      </h2>
       <p class="panel-subtitle" style="font-size:0.95rem; line-height:1.6; color:#475569; max-width:880px; margin:0.35rem 0 0 0;">
         Calculate your exact body fat percentage, total fat mass, lean muscle mass, and ACE fitness category instantly using simple tape measurements or the BMI method. Get accurate body composition metrics calibrated for both men and women.
       </p>

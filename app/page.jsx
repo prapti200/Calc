@@ -7,13 +7,13 @@ export const metadata = {
   },
   description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
   alternates: {
-    canonical: 'https://numzyra.com',
+    canonical: 'https://numzyra.com/',
   },
   openGraph: {
     siteName: 'Numzyra',
     title: 'Numzyra — Free Online Financial, Health & Math Calculators',
     description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
-    url: 'https://numzyra.com',
+    url: 'https://numzyra.com/',
     type: 'website',
     images: ['/assets/numzyra-logo-full.jpg'],
   },
@@ -44,7 +44,7 @@ const homeWebSiteSchema = {
   '@type': 'WebSite',
   name: 'Numzyra',
   alternateName: 'numzyra.com',
-  url: 'https://numzyra.com',
+  url: 'https://numzyra.com/',
   publisher: {
     '@type': 'Organization',
     name: 'Numzyra',

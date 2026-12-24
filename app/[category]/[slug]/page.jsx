@@ -194,7 +194,7 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
     };
   }
 
-    if (slug === 'bike-emi-calculator' || slug === 'loan-calculator' || calc?.id === 'sec-loan-calc') {
+    if (calc?.id === 'sec-loan-calc' || slug === 'bike-emi-calculator') {
     const bikeTitle = 'Bike EMI Calculator – Two-Wheeler Loan EMI & Interest Calculator | Numzyra';
     const bikeDesc = 'Calculate your monthly two-wheeler loan EMI instantly with Numzyra’s free Bike EMI Calculator. Check down payment impact, reducing-balance interest, tenure comparison, and amortization schedule.';
     return {
@@ -295,23 +295,26 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
   if (calc) {
     const calcSeo = getCalculatorSeo(calc);
     const calcCanonical = calcSeo?.canonicalPath || `/${calc.cat}/${calc.slug}`;
+    const calcTitle = calcSeo?.title || calc.title;
     const calcDesc = calcSeo?.description || `Use the free, interactive ${calc.title} on Numzyra - 100% client-side precision calculations, instantaneous results, and comprehensive benchmarks.`;
     return {
-      title: calc.title,
+      title: calcTitle,
       description: calcDesc,
       ...(calc.keywords ? { keywords: calc.keywords } : {}),
       alternates: { canonical: `https://numzyra.com${calcCanonical}` },
       openGraph: {
         siteName: 'Numzyra',
         type: 'website',
-        title: `${calc.title} | Numzyra`,
+        title: `${calcTitle} | Numzyra`,
         description: calcDesc,
         url: `https://numzyra.com${calcCanonical}`,
+        images: ['/assets/numzyra-logo-full.jpg'],
       },
       twitter: {
         card: 'summary_large_image',
-        title: `${calc.title} | Numzyra`,
+        title: `${calcTitle} | Numzyra`,
         description: calcDesc,
+        images: ['/assets/numzyra-logo-full.jpg'],
       },
     };
   }
@@ -326,7 +329,7 @@ export default function CalculatorPage({ params }) {
   const calc = getCalc(category, slug);
   const html = getAppHtml(`${category}/${slug}`);
 
-  const isBikeCalc = slug === 'bike-emi-calculator' || slug === 'loan-calculator' || calc?.id === 'sec-loan-calc';
+  const isBikeCalc = calc?.id === 'sec-loan-calc' || slug === 'bike-emi-calculator';
   const isInflationCalc = slug === 'inflation-calculator' || slug === 'inflation' || calc?.id === 'sec-inflation-calc';
   const isBfCalc = slug === 'body-fat-calculator' || slug === 'body-fat' || slug === 'bf' || calc?.id === 'sec-bf-calc';
   const isSlopeCalc = calc?.id === 'sec-slope-calc' || slug === 'slope-calculator' || slug === 'slope' || slug === 'gradient' || slug === 'slope-intercept-calculator';
@@ -793,11 +796,13 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
     : (calc?.cat === 'fitness' || category === 'health' || category === 'fitness') ? 'HealthApplication'
     : (calc?.cat === 'math' || category === 'math') ? 'EducationalApplication'
     : 'UtilitiesApplication';
+  const fallbackCat = calc?.cat === 'utility' ? 'other' : (calc?.cat || category);
+  const canonicalUrl = `https://numzyra.com/${calc?.cat || category}/${calc?.slug || slug}`;
   const genericSoftwareSchema = !hasCustomSchema ? (genericCalcBundle?.softwareSchema || {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": genericCalcTitle,
-    "url": `https://numzyra.com/${category}/${slug}`,
+    "url": canonicalUrl,
     "operatingSystem": "Any",
     "applicationCategory": genericAppCat,
     "description": `Free 100% client-side ${genericCalcTitle} with mathematical formula reference, worked example, and local PDF export.`,
@@ -813,8 +818,8 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://numzyra.com/" },
-      { "@type": "ListItem", "position": 2, "name": category.charAt(0).toUpperCase() + category.slice(1), "item": `https://numzyra.com/${category}` },
-      { "@type": "ListItem", "position": 3, "name": genericCalcTitle, "item": `https://numzyra.com/${category}/${slug}` }
+      { "@type": "ListItem", "position": 2, "name": fallbackCat.charAt(0).toUpperCase() + fallbackCat.slice(1), "item": `https://numzyra.com/${fallbackCat}` },
+      { "@type": "ListItem", "position": 3, "name": genericCalcTitle, "item": canonicalUrl }
     ]
   }) : null;
 

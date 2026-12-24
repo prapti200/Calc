@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { getAllLegacyRedirects } from '../lib/registry.js';
 
 const root = process.cwd();
 const indexPath = path.join(root, 'index.html');
@@ -54,3 +55,13 @@ for (let i = 0; i < offsets.length; i++) {
 }
 
 console.log(`Generated ${offsets.length} static partials in public/partials/`);
+
+const legacyRedirects = getAllLegacyRedirects();
+const redirectsLines = [
+  '# Cloudflare Pages single-hop permanent 301 redirects for consolidated duplicate & legacy routes',
+  '# Generated automatically from lib/registry.js during prebuild',
+  ...legacyRedirects.map(({ from, to }) => `${from} ${to} 301`),
+  '',
+];
+fs.writeFileSync(path.join(root, 'public', '_redirects'), redirectsLines.join('\n'), 'utf8');
+console.log(`Generated ${legacyRedirects.length} single-hop 301 redirects in public/_redirects`);

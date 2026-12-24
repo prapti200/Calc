@@ -114,6 +114,28 @@
         }
       ]
     },
+    'sec-general-loan-calc': {
+      id: 'sec-general-loan-calc',
+      title: 'Loan & EMI Calculator – Monthly Payment & Interest Estimator',
+      category: 'Financial Planning & Banking',
+      badge: 'Banking Standard Amortization',
+      tagline: 'Calculate monthly loan payments, total interest liability, and principal repayment ratio across personal, auto, and fixed-rate loans.',
+      overview: 'Use Numzyra’s free Loan & EMI Calculator to evaluate personal loans, auto financing, student loans, and general fixed-rate loans with reducing-balance amortization.',
+      steps: [
+        { title: 'Select Personal, Auto or Mortgage Preset', desc: 'Pick a realistic starting benchmark or adjust the inputs to your exact borrowing amount.' },
+        { title: 'Enter Loan Principal & APR', desc: 'Specify the total loan principal and annual interest rate (supports 0% APR financing).' },
+        { title: 'Set Repayment Tenure (Years)', desc: 'Compare shorter vs. longer terms to balance monthly cash flow against total interest cost.' }
+      ],
+      formulaName: 'Reducing Balance Loan Amortization Formula (EMI)',
+      formulaExpr: 'EMI = P × r × (1 + r)^n / [(1 + r)^n − 1]',
+      formulaExplanation: 'Where P is Loan Principal, r is Monthly Interest Rate (Annual APR ÷ 12 ÷ 100), and n is Total Payments in Months (Years × 12).',
+      example: '<strong>Worked Example:</strong> Borrowing <strong>$25,000</strong> at <strong>7.5% APR</strong> over <strong>5 years (60 months)</strong> yields a monthly payment of <strong>$500.95/mo</strong> and <strong>$5,056.92</strong> total interest.',
+      faqs: [
+        { q: 'How is a monthly loan payment (EMI) calculated?', a: 'Monthly payments for amortizing personal, auto, and bank loans use the standard annuity formula EMI = [P × r × (1 + r)^n] / [(1 + r)^n - 1], where P is the loan principal, r is the monthly interest rate, and n is the total months of the term.' },
+        { q: 'Does shortening the loan term save money?', a: 'Yes. A shorter repayment period increases your monthly payment slightly while dramatically cutting total interest paid over the life of the loan.' },
+        { q: 'Can I calculate 0% APR financing or gold loans?', a: 'Yes. Setting the interest rate to 0% divides principal evenly across your chosen number of months, and switching the currency selector supports USD, INR, EUR, GBP, CAD, AUD, and JPY.' }
+      ]
+    },
     'sec-loan-calc': {
       id: 'sec-loan-calc',
       title: 'Bike EMI Calculator – Two-Wheeler Loan EMI & Interest Calculator',
@@ -476,141 +498,16 @@
 
   };
 
-  function ensureEightFaqs(faqs, title, category) {
-    if (title && (title.includes('Bike EMI') || title.includes('Loan & EMI') || title.includes('Two-Wheeler'))) {
-      return (faqs || []).slice(0, 6);
+  function ensureEightFaqs(faqs) {
+    const out = [];
+    const seen = new Set();
+    for (const f of (faqs || [])) {
+      const qLower = (f?.q || '').toLowerCase().trim();
+      if (!qLower || seen.has(qLower)) continue;
+      seen.add(qLower);
+      out.push(f);
     }
-    if (title && (title.includes('Inflation') || title.includes('Purchasing Power'))) {
-      return (faqs || []).slice(0, 7);
-    }
-    if (title && (title.includes('HELOC') || title.includes('Home Equity Line'))) {
-      return (faqs || []).slice(0, 7);
-    }
-    const existingQuestions = new Set((faqs || []).map(f => (f.q || '').toLowerCase().trim()));
-    const isFin = category === 'financial' || category === 'finance';
-    const isFit = category === 'fitness' || category === 'health';
-    const isMath = category === 'math';
-    const isOther = !isFin && !isFit && !isMath;
-    const domainPool = [];
-
-    if (isFin) {
-      domainPool.push(
-        {
-          q: `What is the difference between APR and interest rate in the ${title}?`,
-          a: `The nominal interest rate reflects purely the cost of borrowing principal. The Annual Percentage Rate (APR) incorporates mandatory lender origination fees, closing points, and administrative charges, providing a true comparison metric of overall borrowing expense.`
-        },
-        {
-          q: `How do inflation and macroeconomic changes impact these figures?`,
-          a: `Purchasing power diminishes over time due to inflation. For long-term loans or savings horizons, evaluating both nominal and real (inflation-adjusted) values ensures realistic planning and prevents underestimating future capital needs.`
-        },
-        {
-          q: `Can making bi-weekly or lump-sum payments accelerate my goal?`,
-          a: `Yes! Switching to an accelerated bi-weekly payment schedule produces 26 half-payments per year—equating to 13 full monthly payments. This extra payment directly reduces principal, shaving years off your tenure and saving thousands in cumulative interest.`
-        }
-      );
-    } else if (isFit) {
-      domainPool.push(
-        {
-          q: `How frequently should I recalculate my metrics with the ${title}?`,
-          a: `Body composition, basal metabolic rate, and caloric targets shift as your weight, body fat percentage, and activity levels change. Recalculating every 3 to 4 weeks ensures your caloric intake, macro splits, and training targets remain aligned with your physiological progress.`
-        },
-        {
-          q: `Does the ${title} account for individual metabolic differences?`,
-          a: `Calculators provide standardized estimations based on validated clinical equations (e.g., Mifflin-St Jeor, Katch-McArdle, or CDC guidelines). Genetic variance, hormone balance, thyroid function, and lean muscle mass create individual adjustments of approximately 5-10%.`
-        },
-        {
-          q: `What is the best way to track progress using this calculator?`,
-          a: `Combine numerical estimates with objective bio-markers: weekly scale weight averages, body circumference measurements, progress photographs, and physical performance benchmarks rather than relying on a single daily scale reading.`
-        },
-        {
-          q: `Are these health and fitness metrics medically diagnostic?`,
-          a: `No. Calculations are designed for fitness tracking, nutritional planning, and athletic conditioning. They should never replace specialized clinical diagnostic evaluations or individualized medical treatment prescribed by a licensed physician or registered dietitian.`
-        }
-      );
-    } else if (isMath) {
-      domainPool.push(
-        {
-          q: `What precision standards does the ${title} utilize?`,
-          a: `Our mathematical calculation engines utilize IEEE 754 double-precision 64-bit floating-point arithmetic with built-in epsilon rounding guards, ensuring accuracy up to 15 significant decimal digits without accumulating binary truncation errors.`
-        },
-        {
-          q: `How does the ${title} handle undefined values or edge boundaries?`,
-          a: `The algorithm contains rigorous sanity checks that flag division by zero, negative square roots in real-number mode, and overflow constraints, displaying clear explanatory warnings rather than silent calculation crashes.`
-        },
-        {
-          q: `Can I input fractional or decimal values into the calculation fields?`,
-          a: `Yes! All input controls support fractional numbers, multi-digit decimals, and scientific standard notation, allowing seamless execution across standard, engineering, and academic problems.`
-        },
-        {
-          q: `How can I verify the step-by-step mathematical working?`,
-          a: `Refer to the Mathematical Foundation section above, which details the exact algebraic formulas, variable definitions, and substitution steps applied to produce the final computed result.`
-        }
-      );
-    }
-
-    // Universal fallback questions to guarantee 8 FAQs
-    const universalPool = [
-      {
-        q: `What is the primary purpose and utility of the ${title}?`,
-        a: `The <strong>${title}</strong> delivers instantaneous, mathematically verified estimations designed to assist users in evaluating scenarios, comparing options, and making data-backed decisions with complete precision.`
-      },
-      {
-        q: `What formulas and computational principles govern the ${title}?`,
-        a: `Calculations follow established mathematical, engineering, or clinical reference models with verified rounding rules, ensuring reliable results across standard, edge-case, and boundary scenarios.`
-      },
-      {
-        q: `How accurate are the results produced by this calculator?`,
-        a: `The computational engine runs double-precision floating-point logic verified against institutional reference models. In real-world applications, minor variations may occur due to external institution policies, local tax laws, or specialized fees.`
-      },
-      {
-        q: `How can I optimize my inputs to achieve the most favorable outcome?`,
-        a: `Experiment with our real-time interactive sliders and presets. Testing slight adjustments reveals sensitivity thresholds, optimal cost-saving points, and the most efficient allocation strategy.`
-      },
-      {
-        q: `What common mistakes should users avoid when using the ${title}?`,
-        a: `Frequent errors include confusing annual with monthly rates, neglecting auxiliary fees or local sales taxes, failing to adjust for timeline variations, and assuming fixed returns on variable investments.`
-      },
-      {
-        q: `Can I export, save, or share my calculation results?`,
-        a: `Yes! You can instantly generate a verified, publication-grade single-page PDF report with dynamic charts, copy individual numbers directly to your clipboard, or share a direct link with your exact parameters.`
-      },
-      {
-        q: `Is the ${title} fully functional on mobile devices?`,
-        a: `Yes! The entire calculator is 100% mobile-friendly with touch-optimized sliders, compact result displays, and rapid sub-millisecond calculation response on all smartphones and tablets.`
-      },
-      {
-        q: `Is my financial or personal data kept completely private?`,
-        a: `<strong>100% Private.</strong> All calculations run strictly inside your web browser. Zero personal numbers, salary figures, health data, or inputs are ever transmitted over the internet or saved to remote databases.`
-      }
-    ];
-
-    const combinedPool = [...domainPool, ...universalPool];
-
-    for (const item of combinedPool) {
-      if (faqs.length >= 8) break;
-      const qLower = item.q.toLowerCase().trim();
-      let exists = false;
-      for (const eq of existingQuestions) {
-        if (eq.includes(qLower.slice(0, 20)) || qLower.includes(eq.slice(0, 20))) {
-          exists = true;
-          break;
-        }
-      }
-      if (!exists) {
-        faqs.push(item);
-        existingQuestions.add(qLower);
-      }
-    }
-
-    // Safety fallback: if somehow still under 8
-    while (faqs.length < 8) {
-      faqs.push({
-        q: `Can I perform unlimited calculations on the ${title}?`,
-        a: `Yes, Numzyra provides 100% free, unrestricted access with unlimited calculations, zero subscription paywalls, and zero forced registration.`
-      });
-    }
-
-    return faqs.slice(0, 8);
+    return out;
   }
 
 
@@ -873,7 +770,8 @@
   function buildRelatedCalcsHtml(calcId, category) {
     const fallbackItems = {
       financial: [
-        { id: 'sec-loan-calc', cat: 'financial', slug: 'bike-emi-calculator', title: 'Bike & Loan EMI Calculator', desc: 'Monthly installment & amortization table.' },
+        { id: 'sec-general-loan-calc', cat: 'financial', slug: 'loan-calculator', title: 'Loan & EMI Calculator', desc: 'Monthly loan payment & interest ratio.' },
+        { id: 'sec-loan-calc', cat: 'financial', slug: 'bike-emi-calculator', title: 'Bike EMI Calculator', desc: 'Two-wheeler installment & down payment.' },
         { id: 'sec-salary-calc', cat: 'financial', slug: 'salary-calculator', title: 'In-Hand Salary Calculator', desc: 'CTC-to-net pay, ADP & 8th CPC projections.' },
         { id: 'sec-inflation-calc', cat: 'financial', slug: 'inflation-calculator', title: 'Inflation Calculator', desc: 'CPI-adjusted purchasing power estimator.' },
         { id: 'sec-heloc-calc', cat: 'financial', slug: 'heloc-calculator', title: 'HELOC Calculator', desc: 'Interest-only draw vs. repayment shock.' },
@@ -989,20 +887,7 @@
       }
     }
 
-    const initialFaqs = [
-      {
-        q: `What is the primary purpose and utility of the ${title}?`,
-        a: `The <strong>${title}</strong> provides fast, reliable, and mathematically verified answers. Engineered for precision and ease of use, it features real-time dynamic inputs, interactive range sliders, and instant result computation designed to assist users in making informed, data-driven decisions.`
-      },
-      {
-        q: `How accurate are the results produced by the ${title}?`,
-        a: `Our calculation engines use high-precision IEEE 754 floating-point arithmetic verified against industry and clinical standard reference models with strict rounding safeguards.`
-      },
-      {
-        q: 'Is my data transmitted or logged on any external server?',
-        a: '<strong>No.</strong> This tool runs 100% client-side directly within your web browser. Your inputs, calculations, and personal numbers are completely private, confidential, and safe.'
-      }
-    ];
+    const initialFaqs = [];
 
     const extra = EXTRA_CALC_GUIDES[calcId] || null;
     return {
@@ -1010,20 +895,18 @@
       catKey: category || 'financial',
       title: title,
       category: extra?.category || `${catName} Suite`,
-      badge: 'Audited Client-Side Formula',
-      tagline: `Instant, accurate computation for ${title} with interactive controls and verified mathematical logic.`,
-      overview: `The <strong>${title}</strong> is a dedicated calculation utility providing fast, reliable, and mathematically verified answers. Engineered for precision and ease of use, it features real-time dynamic inputs, interactive range sliders, and instant result computation designed to assist users in making informed decisions.`,
+      badge: 'Verified Client-Side Formula',
+      tagline: `Calculate ${title} results directly in your browser.`,
+      overview: `Use the <strong>${title}</strong> to evaluate inputs immediately inside your browser without server uploads.`,
       steps: [
-        { title: 'Configure Calculation Inputs', desc: `Provide your initial parameters and values into the designated input fields.` },
-        { title: 'Adjust Settings or Sliders', desc: `Fine-tune your calculation parameters using interactive sliders or dropdown selectors for real-time adjustments.` },
-        { title: 'Review Real-Time Results', desc: `Inspect immediate visual results, breakdown summaries, and comparative statistics generated instantaneously.` },
-        { title: 'Save History or Export PDF', desc: `Bookmark to Favorites, view saved History, or export a formatted PDF summary locally in your browser.` }
+        { title: 'Configure Inputs', desc: `Enter your values in the input fields above.` },
+        { title: 'Review Live Output', desc: `Results update automatically as parameters change.` }
       ],
-      formulaName: extra?.formulaName || 'Standard Computational Methodology',
-      formulaExpr: extra?.formulaExpr || 'Result = f(Input Parameters)',
-      formulaExplanation: extra?.formulaExplanation || `All calculations follow established mathematical, engineering, or clinical standards with verified rounding rules and IEEE 754 floating-point precision.`,
-      example: extra?.example || `<strong>Usage Example:</strong> Enter your baseline figures into the inputs above; the engine recalculates instantaneously on every keystroke with zero server delay.`,
-      faqs: ensureEightFaqs(initialFaqs, title, catName)
+      formulaName: extra?.formulaName || 'Verified Formula',
+      formulaExpr: extra?.formulaExpr || 'Result = f(Inputs)',
+      formulaExplanation: extra?.formulaExplanation || `Computed in double-precision IEEE 754 JavaScript directly in your browser.`,
+      example: extra?.example || '',
+      faqs: ensureEightFaqs(initialFaqs)
     };
   }
 
@@ -1032,27 +915,33 @@
    */
   function updateFaqSchema(data) {
     try {
+      const hasSsrSchema = document.querySelectorAll('head script[type="application/ld+json"]:not([id^="calc-"])').length > 0;
+      if (hasSsrSchema && !window.__omniSwitchedCalc) {
+        return;
+      }
       // 1. FAQPage Schema
       let scriptEl = document.getElementById('calc-faq-schema-ld');
-      if (!scriptEl) {
-        scriptEl = document.createElement('script');
-        scriptEl.id = 'calc-faq-schema-ld';
-        scriptEl.type = 'application/ld+json';
-        document.head.appendChild(scriptEl);
+      if (data.faqs && data.faqs.length > 0) {
+        if (!scriptEl) {
+          scriptEl = document.createElement('script');
+          scriptEl.id = 'calc-faq-schema-ld';
+          scriptEl.type = 'application/ld+json';
+          document.head.appendChild(scriptEl);
+        }
+        const schemaData = {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": data.faqs.map(f => ({
+            "@type": "Question",
+            "name": (f.q || '').replace(/<[^>]+>/g, '').trim(),
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": (f.a || '').replace(/<[^>]+>/g, '').trim()
+            }
+          }))
+        };
+        scriptEl.textContent = JSON.stringify(schemaData);
       }
-      const schemaData = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": (data.faqs || []).map(f => ({
-          "@type": "Question",
-          "name": (f.q || '').replace(/<[^>]+>/g, '').trim(),
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": (f.a || '').replace(/<[^>]+>/g, '').trim()
-          }
-        }))
-      };
-      scriptEl.textContent = JSON.stringify(schemaData);
 
       // 2. SoftwareApplication Schema
       let appScriptEl = document.getElementById('calc-software-schema-ld');
@@ -1062,7 +951,7 @@
         appScriptEl.type = 'application/ld+json';
         document.head.appendChild(appScriptEl);
       }
-      const isBike = (data.id === 'sec-loan-calc' || (data.title && (data.title.includes('Bike EMI') || data.title.includes('Loan'))));
+      const isBike = (data.id === 'sec-loan-calc');
       const isInflation = (data.id === 'sec-inflation-calc' || (data.title && data.title.includes('Inflation')));
                   const isBf = (data.id === 'sec-bf-calc' || (data.title && data.title.includes('Body Fat')));
       if (isBf) {
@@ -1891,38 +1780,6 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
             </p>
             <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:0.85rem;">
               
-              <a href="/bmi-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
-                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#dbeafe; color:#1d4ed8; font-weight:800; font-size:0.85rem;">BMI</span>
-                <div>
-                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">BMI Calculator</div>
-                  <div style="font-size:0.75rem; color:#64748b;">Body Mass Index &amp; Healthy Weight</div>
-                </div>
-              </a>
-
-              <a href="/fitness/calorie-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
-                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#fef3c7; color:#d97706; font-weight:800; font-size:0.85rem;">CAL</span>
-                <div>
-                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">Calorie / TDEE Calculator</div>
-                  <div style="font-size:0.75rem; color:#64748b;">Daily Energy &amp; Deficit Targets</div>
-                </div>
-              </a>
-
-              <a href="/fitness/ideal-weight-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
-                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#dcfce7; color:#15803d; font-weight:800; font-size:0.85rem;">IBW</span>
-                <div>
-                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">Ideal Weight Calculator</div>
-                  <div style="font-size:0.75rem; color:#64748b;">Hamwi, Devine &amp; Robinson Formulas</div>
-                </div>
-              </a>
-
-              <a href="/fitness/bmr-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
-                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#f3e8ff; color:#7e22ce; font-weight:800; font-size:0.85rem;">BMR</span>
-                <div>
-                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">BMR Calculator</div>
-                  <div style="font-size:0.75rem; color:#64748b;">Basal Metabolic Rate Estimator</div>
-                </div>
-              </a>
-
               <a href="/fitness/protein-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
                 <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#fae8ff; color:#a21caf; font-weight:800; font-size:0.85rem;">PRO</span>
                 <div>
@@ -1936,6 +1793,38 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
                 <div>
                   <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">Body Surface Area (BSA)</div>
                   <div style="font-size:0.75rem; color:#64748b;">Mosteller &amp; Du Bois Methods</div>
+                </div>
+              </a>
+
+              <a href="/fitness/pregnancy-weight-gain-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
+                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#dcfce7; color:#15803d; font-weight:800; font-size:0.85rem;">PWG</span>
+                <div>
+                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">Pregnancy Weight Gain</div>
+                  <div style="font-size:0.75rem; color:#64748b;">IOM &amp; ACOG Targets</div>
+                </div>
+              </a>
+
+              <a href="/fitness/ovulation-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
+                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#fef3c7; color:#d97706; font-weight:800; font-size:0.85rem;">OVU</span>
+                <div>
+                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">Ovulation Calculator</div>
+                  <div style="font-size:0.75rem; color:#64748b;">Fertile Window &amp; Cycle</div>
+                </div>
+              </a>
+
+              <a href="/fitness/period-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
+                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#f3e8ff; color:#7e22ce; font-weight:800; font-size:0.85rem;">CYC</span>
+                <div>
+                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">Period Calculator</div>
+                  <div style="font-size:0.75rem; color:#64748b;">Menstrual Cycle Forecast</div>
+                </div>
+              </a>
+
+              <a href="/math/percentage-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
+                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#dbeafe; color:#1d4ed8; font-weight:800; font-size:0.85rem;">%</span>
+                <div>
+                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">Percentage Calculator</div>
+                  <div style="font-size:0.75rem; color:#64748b;">Body Mass &amp; Change Solver</div>
                 </div>
               </a>
 
@@ -3137,8 +3026,7 @@ if (data.id === 'sec-heloc-calc') {
       `;
     }
 
-    // STRICT GUARANTEE: Ensure exactly 8 FAQs are present
-    data.faqs = ensureEightFaqs(data.faqs || [], data.title, data.category);
+    data.faqs = ensureEightFaqs(data.faqs || []);
 
     const stepsHtml = (data.steps || []).map((s, idx) => `
       <div class="seo-step-item">
@@ -3318,17 +3206,15 @@ if (data.id === 'sec-heloc-calc') {
     // Fetch data from curated DB or generate dynamic fallback
     const baseData = SEO_DATABASE[calcId] || generateFallbackGuide(calcId, category);
     const guideData = Object.assign({}, baseData, { id: baseData.id || calcId, catKey: category || baseData.catKey });
+    guideData.faqs = ensureEightFaqs(guideData.faqs || []);
 
-    // Strict 8 FAQs enforcement (preserve exact curated FAQs for Factor & Slope Calculators)
-    if (calcId !== 'sec-factor-calc' && calcId !== 'sec-slope-calc') {
-      guideData.faqs = ensureEightFaqs(guideData.faqs || [], guideData.title, guideData.category);
+    // Preserve pre-rendered SSR guide HTML on initial hydration; only replace if empty or switching tools
+    if (!container.innerHTML.trim() || window.__omniSwitchedCalc) {
+      container.innerHTML = buildGuideHtml(guideData);
     }
-
-    // Update HTML
-    container.innerHTML = buildGuideHtml(guideData);
     container.style.display = 'block';
 
-    // Only overwrite document <head> schemas when viewing a calculator route (preserve homepage FAQ schema on '/')
+    // Only update <head> JSON-LD when navigating interactively to another tool
     const hubEl = document.getElementById('view-zenith-hub');
     const onHub = hubEl && hubEl.classList.contains('active') && (window.location.pathname === '/' || window.location.pathname === '');
     if (!onHub) {
@@ -3344,17 +3230,16 @@ if (data.id === 'sec-heloc-calc') {
     initSeoGuides
   };
 
-  // Auto-init on DOMContentLoaded (or immediately if loaded after hydration) for the initial default calculators
+  // Auto-init on DOMContentLoaded: only hydrate active container if empty
   function initSeoGuides() {
-    const activeFin = document.querySelector('.fin-calc-unit[style*="display: block"], .fin-calc-unit[style*="display:block"]')?.id || 'sec-loan-calc';
-    const activeFit = document.querySelector('.fit-calc-unit[style*="display: block"], .fit-calc-unit[style*="display:block"]')?.id || 'sec-bf-calc';
-    const activeMath = document.querySelector('.math-calc-unit[style*="display: block"], .math-calc-unit[style*="display:block"]')?.id || 'sec-sci-calc';
-    const activeOther = document.querySelector('.other-calc-unit[style*="display: block"], .other-calc-unit[style*="display:block"]')?.id || 'sec-gpa-calc';
-    updateGuide(activeFin, 'financial');
-    updateGuide(activeFit, 'fitness');
-    updateGuide(activeMath, 'math');
-    updateGuide(activeOther, 'other');
-    updateGuide('sec-sci-calc', 'standard');
+    const activeFin = document.querySelector('.fin-calc-unit[style*="display: block"], .fin-calc-unit[style*="display:block"]')?.id;
+    const activeFit = document.querySelector('.fit-calc-unit[style*="display: block"], .fit-calc-unit[style*="display:block"]')?.id;
+    const activeMath = document.querySelector('.math-calc-unit[style*="display: block"], .math-calc-unit[style*="display:block"]')?.id;
+    const activeOther = document.querySelector('.other-calc-unit[style*="display: block"], .other-calc-unit[style*="display:block"]')?.id;
+    if (activeFin) updateGuide(activeFin, 'financial');
+    if (activeFit) updateGuide(activeFit, 'fitness');
+    if (activeMath) updateGuide(activeMath, 'math');
+    if (activeOther) updateGuide(activeOther, 'other');
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initSeoGuides);

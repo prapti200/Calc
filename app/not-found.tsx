@@ -15,25 +15,25 @@ export const metadata: Metadata = {
 const CATEGORY_LINKS = [
   {
     title: 'Finance',
-    href: '/finance',
+    href: '/financial',
     kicker: 'Category',
     desc: 'Loan EMI, Salary, Inflation, SIP & ROI calculators.',
   },
   {
     title: 'Health & Fitness',
-    href: '/health-fitness',
+    href: '/fitness',
     kicker: 'Category',
     desc: 'Body Fat, Protein, BSA, Ovulation & Pregnancy trackers.',
   },
   {
     title: 'Math Solvers',
-    href: '/math-solvers',
+    href: '/math',
     kicker: 'Category',
     desc: 'LCM, GCF, Percentage, Statistics, Roots & Geometry.',
   },
   {
     title: 'Daily Utilities',
-    href: '/daily-utilities',
+    href: '/other',
     kicker: 'Category',
     desc: 'GPA, Grade, Fuel Cost, Mileage, Stair & Density tools.',
   },
@@ -47,10 +47,16 @@ const CATEGORY_LINKS = [
 
 const POPULAR_TOOLS = [
   {
-    title: 'Loan / EMI Calculator',
+    title: 'Loan & EMI Calculator',
+    href: '/financial/loan-calculator',
+    kicker: 'Finance',
+    desc: 'Calculate monthly loan payments, total interest, and amortization.',
+  },
+  {
+    title: 'Bike EMI Calculator',
     href: '/financial/bike-emi-calculator',
     kicker: 'Finance',
-    desc: 'Calculate monthly EMIs, total interest, and loan amortization.',
+    desc: 'Estimate two-wheeler monthly EMIs, down payment impact, and interest.',
   },
   {
     title: 'Salary Calculator',

@@ -29,6 +29,7 @@ const FinancialCalcs = {
     // Re-run all financial calculations
     this.calcMortgage?.();
     this.calcLoanEMI?.();
+    this.calcGeneralLoan?.();
     this.calcInterest?.();
     this.calcPayment?.();
     this.calcRetirement?.();
@@ -160,43 +161,67 @@ const FinancialCalcs = {
   // ------------------------------------------------------------------------
   // 2. LOAN & EMI CALCULATOR (Auto, Personal, Student Loans)
   // ------------------------------------------------------------------------
-  calcLoanEMI() {
-    const rawP = parseFloat(document.getElementById('loan-amount')?.value);
-    const rawR = parseFloat(document.getElementById('loan-rate')?.value);
-    const rawY = parseFloat(document.getElementById('loan-years')?.value);
-
-    const principal = isNaN(rawP) ? 0 : Math.max(0, rawP);
-    const annualRate = isNaN(rawR) ? 0 : Math.max(0, rawR);
-    const tenureYears = isNaN(rawY) ? 0 : Math.max(0, rawY);
-
+  computeAmortizedLoan(principal, annualRate, tenureYears) {
     if (principal <= 0 || tenureYears <= 0) {
-      this.updateLoanOutputs(0, 0, 0, 100, 0);
-      return;
+      return { emi: 0, totalInterest: 0, totalPayment: 0, principalPct: 100, interestPct: 0 };
     }
-
     const totalMonths = tenureYears * 12;
     if (totalMonths <= 0) {
-      this.updateLoanOutputs(0, 0, 0, 100, 0);
-      return;
+      return { emi: 0, totalInterest: 0, totalPayment: 0, principalPct: 100, interestPct: 0 };
     }
-
-    // Handle 0% interest rate without dividing by zero
     if (annualRate <= 0) {
-      const emi = principal / totalMonths;
-      this.updateLoanOutputs(emi, 0, principal, 100, 0);
-      return;
+      return { emi: principal / totalMonths, totalInterest: 0, totalPayment: principal, principalPct: 100, interestPct: 0 };
     }
-
     const monthlyRate = (annualRate / 12) / 100;
     const factor = Math.pow(1 + monthlyRate, totalMonths);
     const emi = (principal * monthlyRate * factor) / (factor - 1);
     const totalPayment = emi * totalMonths;
     const totalInterest = totalPayment - principal;
-
     const principalPct = totalPayment > 0 ? Math.round((principal / totalPayment) * 100) : 100;
-    const interestPct = 100 - principalPct;
+    return { emi, totalInterest, totalPayment, principalPct, interestPct: 100 - principalPct };
+  },
 
-    this.updateLoanOutputs(emi, totalInterest, totalPayment, principalPct, interestPct);
+  calcLoanEMI() {
+    const rawP = parseFloat(document.getElementById('loan-amount')?.value);
+    const rawR = parseFloat(document.getElementById('loan-rate')?.value);
+    const rawY = parseFloat(document.getElementById('loan-years')?.value);
+
+    const res = this.computeAmortizedLoan(
+      isNaN(rawP) ? 0 : Math.max(0, rawP),
+      isNaN(rawR) ? 0 : Math.max(0, rawR),
+      isNaN(rawY) ? 0 : Math.max(0, rawY)
+    );
+    this.updateLoanOutputs(res.emi, res.totalInterest, res.totalPayment, res.principalPct, res.interestPct);
+  },
+
+  calcGeneralLoan() {
+    const rawP = parseFloat(document.getElementById('gen-loan-amount')?.value);
+    const rawR = parseFloat(document.getElementById('gen-loan-rate')?.value);
+    const rawY = parseFloat(document.getElementById('gen-loan-years')?.value);
+    const res = this.computeAmortizedLoan(
+      isNaN(rawP) ? 0 : Math.max(0, rawP),
+      isNaN(rawR) ? 0 : Math.max(0, rawR),
+      isNaN(rawY) ? 0 : Math.max(0, rawY)
+    );
+    const sym = document.querySelector('#sec-general-loan-calc .curr-symbol')?.textContent || '$';
+    const locale = sym === '₹' ? 'en-IN' : 'en-US';
+    const fmt = (v) => `${sym}${(isNaN(v) || !isFinite(v) ? 0 : v).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+    const emiEl = document.getElementById('res-gen-loan-emi');
+    const interestEl = document.getElementById('res-gen-loan-interest');
+    const totalEl = document.getElementById('res-gen-loan-total');
+    const barPrincipal = document.getElementById('gen-loan-bar-principal');
+    const barInterest = document.getElementById('gen-loan-bar-interest');
+    const pctPrincipal = document.getElementById('gen-loan-pct-principal');
+    const pctInterest = document.getElementById('gen-loan-pct-interest');
+
+    if (emiEl) emiEl.textContent = fmt(res.emi);
+    if (interestEl) interestEl.textContent = fmt(res.totalInterest);
+    if (totalEl) totalEl.textContent = fmt(res.totalPayment);
+    if (barPrincipal) barPrincipal.style.width = `${res.principalPct}%`;
+    if (barInterest) barInterest.style.width = `${res.interestPct}%`;
+    if (pctPrincipal) pctPrincipal.textContent = `${res.principalPct}%`;
+    if (pctInterest) pctInterest.textContent = `${res.interestPct}%`;
   },
 
   updateLoanOutputs(emi, interest, total, principalPct, interestPct) {
@@ -2721,6 +2746,37 @@ const FinancialCalcs = {
     this.syncInputSlider('loan-rate', 'loan-rate-range', () => this.calcLoanEMI());
     this.syncInputSlider('loan-years', 'loan-years-range', () => this.calcLoanEMI());
 
+    // 2a. General Loan & EMI Presets & Sliders
+    document.querySelectorAll('.gen-loan-preset-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const amt = parseFloat(btn.dataset.amt);
+        const rate = parseFloat(btn.dataset.rate);
+        const years = parseFloat(btn.dataset.years);
+        const amtInp = document.getElementById('gen-loan-amount');
+        const amtRange = document.getElementById('gen-loan-amount-range');
+        const rateInp = document.getElementById('gen-loan-rate');
+        const rateRange = document.getElementById('gen-loan-rate-range');
+        const yearsInp = document.getElementById('gen-loan-years');
+        const yearsRange = document.getElementById('gen-loan-years-range');
+        if (amtInp) amtInp.value = amt;
+        if (amtRange) {
+          if (amt > parseFloat(amtRange.max)) amtRange.max = amt * 1.5;
+          amtRange.value = amt;
+        }
+        if (rateInp) rateInp.value = rate;
+        if (rateRange) rateRange.value = rate;
+        if (yearsInp) yearsInp.value = years;
+        if (yearsRange) yearsRange.value = years;
+        document.querySelectorAll('.gen-loan-preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        this.calcGeneralLoan();
+      });
+    });
+    this.syncInputSlider('gen-loan-amount', 'gen-loan-amount-range', () => this.calcGeneralLoan());
+    this.syncInputSlider('gen-loan-rate', 'gen-loan-rate-range', () => this.calcGeneralLoan());
+    this.syncInputSlider('gen-loan-years', 'gen-loan-years-range', () => this.calcGeneralLoan());
+
     // 4. Compound Interest Inputs
     ['ci-principal', 'ci-monthly', 'ci-rate', 'ci-years', 'ci-freq'].forEach(id => {
     });
@@ -3282,6 +3338,7 @@ const FinancialCalcs = {
     // Run all initial calculations
     this.calcMortgage();
     this.calcLoanEMI();
+    this.calcGeneralLoan();
     this.calcInterest();
     this.calcPayment();
     this.calcRetirement();

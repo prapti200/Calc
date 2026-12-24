@@ -1,7 +1,7 @@
 import { getAppHtml } from '@/lib/template';
 import { getAllSingleSegmentParams, getCalc, STANDALONE_PAGES, normalizeSuiteKey } from '@/lib/registry';
 import OmniCalcClient from '@/components/OmniCalcClient';
-import { buildCalculatorPageSchemas, getCalculatorSeo } from '@/lib/calculator-seo';
+import { buildCalculatorPageSchemas, buildCategoryHubSchemas, CATEGORY_HUB_META, getCalculatorSeo } from '@/lib/calculator-seo';
 import {
   SLOPE_SEO_META,
   SLOPE_SOFTWARE_SCHEMA,
@@ -57,22 +57,25 @@ export async function generateMetadata({ params }) {
   }
 
 if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculator') {
-    const sciDesc = 'High-precision interactive scientific calculator with trigonometry, logarithms, powers, and full evaluation history.';
+    const sciTitle = 'Scientific Keypad Calculator – Trig, Log & History | Numzyra';
+    const sciDesc = 'High-precision interactive scientific calculator keypad with trigonometry, logarithms, powers, and full evaluation history.';
     return {
-      title: 'Scientific Calculator',
+      title: { absolute: sciTitle },
       description: sciDesc,
       alternates: { canonical: 'https://numzyra.com/scientific' },
       openGraph: {
         siteName: 'Numzyra',
         type: 'website',
-        title: 'Scientific Calculator | Numzyra',
+        title: sciTitle,
         description: sciDesc,
         url: 'https://numzyra.com/scientific',
+        images: ['/assets/numzyra-logo-full.jpg'],
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'Scientific Calculator | Numzyra',
+        title: sciTitle,
         description: sciDesc,
+        images: ['/assets/numzyra-logo-full.jpg'],
       },
     };
   }
@@ -100,68 +103,86 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
 
   if (STANDALONE_PAGES[category]) {
     const p = STANDALONE_PAGES[category];
+    const policyCanonical = `https://numzyra.com/${p.slug}`;
+    const wrapPolicyMeta = (meta) => ({
+      ...meta,
+      openGraph: {
+        siteName: 'Numzyra',
+        type: 'website',
+        title: typeof meta.title === 'object' ? meta.title.absolute : `${meta.title} | Numzyra`,
+        description: meta.description,
+        url: meta.alternates?.canonical || policyCanonical,
+        images: ['/assets/numzyra-logo-full.jpg'],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: typeof meta.title === 'object' ? meta.title.absolute : `${meta.title} | Numzyra`,
+        description: meta.description,
+        images: ['/assets/numzyra-logo-full.jpg'],
+      },
+    });
     if (p.key === 'about') {
-      return {
+      return wrapPolicyMeta({
         title: { absolute: 'About Numzyra • Free Modern Online Calculator Suite (45+ Tools)' },
         description: 'Numzyra is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools across finance, health, math, daily utilities, and scientific calculations.',
         keywords: ['free online calculator suite', 'privacy-first calculator', 'modern online calculator', 'client-side calculator'],
-        alternates: { canonical: `https://numzyra.com/${p.slug}` },
-      };
+        alternates: { canonical: 'https://numzyra.com/about' },
+      });
     }
     if (p.key === 'privacy') {
-      return {
+      return wrapPolicyMeta({
         title: { absolute: 'Privacy Policy • Numzyra' },
         description: 'Privacy Policy for Numzyra: 100% client-side browser processing, localStorage preferences disclosure, and Google AdSense & cookie compliance.',
         alternates: { canonical: 'https://numzyra.com/privacy-policy' },
-      };
+      });
     }
     if (p.key === 'methodology') {
-      return {
+      return wrapPolicyMeta({
         title: { absolute: 'Formula & Accuracy Standards • Verified Calculator Math | Numzyra' },
         description: 'Explore accurate online calculator formulas and verified financial calculator math on Numzyra, including US Navy body fat & EMI formula standards, IOM clinical targets, and IEEE 754 precision.',
         keywords: ['accurate online calculator formulas', 'verified financial calculator math', 'US Navy body fat & EMI formula standards', 'IEEE 754 calculator precision'],
         alternates: { canonical: 'https://numzyra.com/methodology' },
-      };
+      });
     }
     if (p.key === 'security') {
-      return {
+      return wrapPolicyMeta({
         title: { absolute: 'Security Architecture • Client-Side Browser Calculator | Numzyra' },
         description: 'Zero-server, zero telemetry online calculator architecture. Numzyra is a client-side browser calculator and private financial calculator with no data stored on remote servers.',
         keywords: ['client-side browser calculator', 'private financial calculator no data stored', 'zero telemetry online calculator', 'local browser sandbox calculator'],
         alternates: { canonical: 'https://numzyra.com/security' },
-      };
+      });
     }
     if (p.key === 'contact') {
-      return {
+      return wrapPolicyMeta({
         title: { absolute: 'Contact & Tool Requests • Numzyra Support' },
         description: 'Contact Numzyra support to request a custom calculator, report formula bugs, or share free online calculator feedback with our engineering studio.',
         keywords: ['request a custom calculator', 'Numzyra support', 'free online calculator feedback', 'report calculator bug'],
         alternates: { canonical: 'https://numzyra.com/contact' },
-      };
+      });
     }
     if (p.key === 'terms') {
-      return {
+      return wrapPolicyMeta({
         title: { absolute: 'Terms of Service • Numzyra' },
         description: 'Review Numzyra terms of service and free online calculator usage terms governing client-side tools, PDF exports, disclaimers, intellectual property, and AdSense compliance.',
         keywords: ['Numzyra terms of service', 'free online calculator usage terms', 'Numzyra legal compliance', 'client-side calculator terms'],
         alternates: { canonical: 'https://numzyra.com/terms' },
-      };
+      });
     }
     if (p.key === 'disclaimer') {
-      return {
+      return wrapPolicyMeta({
         title: { absolute: 'Financial & Medical Disclaimer • Numzyra' },
         description: 'Important financial calculator disclaimer, loan EMI estimate disclaimer, and BMI and body fat medical disclaimer. Numzyra provides automated educational mathematical estimates only.',
         keywords: ['financial calculator disclaimer', 'BMI and body fat medical disclaimer', 'loan EMI estimate disclaimer', 'YMYL calculator disclaimer'],
         alternates: { canonical: 'https://numzyra.com/disclaimer' },
-      };
+      });
     }
     if (p.key === 'cookie') {
-      return {
+      return wrapPolicyMeta({
         title: { absolute: 'Cookie Policy • Numzyra' },
         description: 'Numzyra cookie policy explaining localStorage calculation history and favorites on your device versus Google AdSense advertising cookies and how to opt out.',
         keywords: ['Numzyra cookie policy', 'localStorage calculation history', 'Google AdSense advertising cookies', 'DoubleClick DART opt out'],
         alternates: { canonical: 'https://numzyra.com/cookie-policy' },
-      };
+      });
     }
     const descMap = {
       methodology: 'Detailed breakdown of audited formulas used across Numzyra: reducing-balance amortization, US Navy body composition, IOM guidelines, MoSPI CPI, and IEEE 754 precision.',
@@ -170,11 +191,11 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
       disclaimer: 'Financial, tax, loan, and medical/health disclaimer for Numzyra calculators.',
       cookie: 'Cookie Policy explaining client-side localStorage preferences versus third-party analytics and advertising cookies.',
     };
-    return {
+    return wrapPolicyMeta({
       title: p.title,
       description: descMap[p.key] || `${p.title} for Numzyra.`,
-      alternates: { canonical: `https://numzyra.com/${p.slug}` },
-    };
+      alternates: { canonical: policyCanonical },
+    });
   }
 
   const calc = getCalc(category);
@@ -249,52 +270,59 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
     const calcCanonical = calcSeo?.canonicalPath || (calc.cat === 'standard'
       ? (calc.id === 'box-sci-mode' ? '/scientific' : '/standard-calculator')
       : `/${calc.cat}/${calc.slug}`);
+    const calcTitle = calcSeo?.title || calc.title;
     const calcDesc = calcSeo?.description || `Use the free, interactive ${calc.title} on Numzyra - 100% client-side precision calculations and instant results.`;
     return {
-      title: calc.title,
+      title: calcTitle,
       description: calcDesc,
       ...(calc.keywords ? { keywords: calc.keywords } : {}),
       alternates: { canonical: `https://numzyra.com${calcCanonical}` },
       openGraph: {
         siteName: 'Numzyra',
         type: 'website',
-        title: `${calc.title} | Numzyra`,
+        title: `${calcTitle} | Numzyra`,
         description: calcDesc,
         url: `https://numzyra.com${calcCanonical}`,
+        images: ['/assets/numzyra-logo-full.jpg'],
       },
       twitter: {
         card: 'summary_large_image',
-        title: `${calc.title} | Numzyra`,
+        title: `${calcTitle} | Numzyra`,
         description: calcDesc,
+        images: ['/assets/numzyra-logo-full.jpg'],
       },
     };
   }
 
   const normalized = normalizeSuiteKey(category);
-  const titles = {
-    financial: 'Financial Calculators Suite',
-    fitness: 'Health & Fitness Calculators Suite',
-    math: 'Math & Algebra Solvers',
-    other: 'Daily Utilities & Tools',
-    standard: 'Standard & Scientific Calculator',
-  };
-  const suiteDescs = {
-    financial: 'Free client-side financial calculators for Loan EMI, In-Hand Salary, HELOC, Inflation, SIP, ROI, and Price Discounts.',
-    fitness: 'Free health and body composition calculators including US Navy Body Fat, Protein Intake, BSA, Ovulation, and Pregnancy Weight Gain.',
-    math: '22 interactive math and geometry solvers for percentages, statistics, logs, roots, GCD/LCM, volume, area, and triangles.',
-    other: 'Everyday utility calculators for GPA, Final Grade, Bra Size, Fuel Cost, Mileage, Staircases, Gravel, and Density.',
-    standard: 'Precision scientific and standard keypads with history tape, memory registers, and keyboard support.',
-  };
+  const hubMeta = CATEGORY_HUB_META[normalized];
+  if (hubMeta) {
+    const hubCanonical = `https://numzyra.com/${hubMeta.slug}`;
+    return {
+      title: { absolute: hubMeta.title },
+      description: hubMeta.description,
+      alternates: { canonical: hubCanonical },
+      openGraph: {
+        siteName: 'Numzyra',
+        type: 'website',
+        title: hubMeta.title,
+        description: hubMeta.description,
+        url: hubCanonical,
+        images: ['/assets/numzyra-logo-full.jpg'],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: hubMeta.title,
+        description: hubMeta.description,
+        images: ['/assets/numzyra-logo-full.jpg'],
+      },
+    };
+  }
 
   return {
-    title: titles[normalized] || { absolute: 'Numzyra — Free Online Financial, Health & Math Calculators' },
-    description: suiteDescs[normalized] || 'Free 100% client-side calculators on Numzyra.',
-    alternates: { canonical: `https://numzyra.com/${category}` },
-    openGraph: {
-      siteName: 'Numzyra',
-      type: 'website',
-      url: `https://numzyra.com/${category}`,
-    },
+    title: { absolute: 'Numzyra — Free Online Financial, Health & Math Calculators' },
+    description: 'Free 100% client-side calculators on Numzyra.',
+    alternates: { canonical: 'https://numzyra.com/' },
   };
 }
 
@@ -313,6 +341,8 @@ export default function CategoryPage({ params }) {
   const isAbout = lower === 'about' || lower === 'about-us';
   const isMethodology = lower === 'methodology' || lower === 'formula-standards';
   const singleCalcSchemas = singleCalc && !isBf && !isSlope ? buildCalculatorPageSchemas(singleCalc) : null;
+  const normalizedHub = normalizeSuiteKey(category);
+  const hubSchemas = !singleCalc && !STANDALONE_PAGES[category] ? buildCategoryHubSchemas(normalizedHub) : null;
 
   const methodologySchema = isMethodology ? {
     "@context": "https://schema.org",
@@ -441,6 +471,18 @@ export default function CategoryPage({ params }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(methodologySchema) }}
         />
+      )}
+      {hubSchemas && (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(hubSchemas.collectionSchema) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(hubSchemas.breadcrumbSchema) }}
+          />
+        </>
       )}
       {singleCalcSchemas && (
         <>

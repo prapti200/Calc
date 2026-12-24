@@ -138,7 +138,7 @@
                 <span class="box-tag">Real-Time</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/math/percentage-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -157,11 +157,11 @@
                 <span class="box-tag">Prime Factors</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/math/gcd-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
-            <div class="feature-big-box" data-math-group="math scientific" data-keywords="scientific calculator trig sin cos tan log ln sqrt radians degrees functions" onclick="MathCalcs.openCalculator('sec-sci-calc')">
+            <div class="feature-big-box" data-math-group="math scientific" data-keywords="scientific calculator trig sin cos tan log ln sqrt radians degrees functions" onclick="openZenithCalc('standard', 'box-sci-mode')">
               <div class="box-header-row">
                 <div class="box-icon-container">
                   <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="10" y2="14"></line><line x1="14" y1="14" x2="16" y2="14"></line><line x1="8" y1="18" x2="10" y2="18"></line><line x1="14" y1="18" x2="16" y2="18"></line></svg>
@@ -179,7 +179,7 @@
                 <span class="box-tag">Formula Tape</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/scientific" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -201,7 +201,7 @@
                 <span class="box-tag">Arbitrary Base</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/math/log-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -223,7 +223,7 @@
                 <span class="box-tag">Aspect Ratios</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/math/ratio-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -245,7 +245,7 @@
                 <span class="box-tag">Radical Simplification</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/math/root-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -267,7 +267,7 @@
                 <span class="box-tag">Multiples Table</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/math/least-common-multiple-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -289,7 +289,7 @@
                 <span class="box-tag">Factor Sets</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/math/greatest-common-factor-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -311,7 +311,7 @@
                 <span class="box-tag">Prime Factorization</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/math/factor-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -333,7 +333,7 @@
                 <span class="box-tag">Metric Prefixes</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/math/scientific-notation-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -341,70 +341,70 @@
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-pct-calc" data-math-group="math arithmetic" data-keywords="percentage percent ratio increase decrease difference discount what is x of y arithmetic formulas" onclick="MathCalcs.openCalculator('sec-pct-calc')" title="Percentage Calculator (3-in-1 Suite)">
+            <a class="compact-calc-link" href="/math/percentage-calculator" data-calc-id="sec-pct-calc" data-math-group="math arithmetic" data-keywords="percentage percent ratio increase decrease difference discount what is x of y arithmetic formulas" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-pct-calc')}" title="Percentage Calculator (3-in-1 Suite)">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Percentage Calculator (3-in-1 Suite)</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-gcd-calc" data-math-group="math theory" data-keywords="gcd lcm greatest common divisor least common multiple prime factorization euclidean algorithm numbers factors" onclick="MathCalcs.openCalculator('sec-gcd-calc')" title="GCD & LCM Solver">
+            <a class="compact-calc-link" href="/math/gcd-calculator" data-calc-id="sec-gcd-calc" data-math-group="math theory" data-keywords="gcd lcm greatest common divisor least common multiple prime factorization euclidean algorithm numbers factors" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-gcd-calc')}" title="GCD & LCM Solver">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">GCD & LCM Solver</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-sci-calc" data-math-group="math scientific" data-keywords="scientific calculator trig sin cos tan log ln sqrt radians degrees functions" onclick="MathCalcs.openCalculator('sec-sci-calc')" title="Scientific Calculator">
+            <a class="compact-calc-link" href="/scientific" data-calc-id="sec-sci-calc" data-math-group="math scientific" data-keywords="scientific calculator trig sin cos tan log ln sqrt radians degrees functions" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();openZenithCalc('standard', 'box-sci-mode')}" title="Scientific Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Scientific Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-log-calc" data-math-group="math algebra" data-keywords="log calculator logarithm natural log ln common log log10 binary log log2 base" onclick="MathCalcs.openCalculator('sec-log-calc')" title="Log Calculator">
+            <a class="compact-calc-link" href="/math/log-calculator" data-calc-id="sec-log-calc" data-math-group="math algebra" data-keywords="log calculator logarithm natural log ln common log log10 binary log log2 base" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-log-calc')}" title="Log Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Log Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-ratio-calc" data-math-group="math arithmetic" data-keywords="ratio calculator proportion aspect ratio 16:9 scale simplify lowest terms golden ratio" onclick="MathCalcs.openCalculator('sec-ratio-calc')" title="Ratio Calculator">
+            <a class="compact-calc-link" href="/math/ratio-calculator" data-calc-id="sec-ratio-calc" data-math-group="math arithmetic" data-keywords="ratio calculator proportion aspect ratio 16:9 scale simplify lowest terms golden ratio" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-ratio-calc')}" title="Ratio Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Ratio Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-root-calc" data-math-group="math algebra" data-keywords="root calculator square root cube root radical simplification nth root" onclick="MathCalcs.openCalculator('sec-root-calc')" title="Root Calculator">
+            <a class="compact-calc-link" href="/math/root-calculator" data-calc-id="sec-root-calc" data-math-group="math algebra" data-keywords="root calculator square root cube root radical simplification nth root" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-root-calc')}" title="Root Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Root Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-lcm-calc" data-math-group="math theory" data-keywords="lcm calculator least common multiple lowest common multiple prime factors numbers" onclick="MathCalcs.openCalculator('sec-lcm-calc')" title="Least Common Multiple (LCM)">
+            <a class="compact-calc-link" href="/math/least-common-multiple-calculator" data-calc-id="sec-lcm-calc" data-math-group="math theory" data-keywords="lcm calculator least common multiple lowest common multiple prime factors numbers" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-lcm-calc')}" title="Least Common Multiple (LCM)">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Least Common Multiple (LCM)</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-gcf-calc" data-math-group="math theory" data-keywords="gcf calculator hcf greatest common factor divisor euclidean algorithm prime" onclick="MathCalcs.openCalculator('sec-gcf-calc')" title="Greatest Common Factor (GCF / HCF)">
+            <a class="compact-calc-link" href="/math/greatest-common-factor-calculator" data-calc-id="sec-gcf-calc" data-math-group="math theory" data-keywords="gcf calculator hcf greatest common factor divisor euclidean algorithm prime" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-gcf-calc')}" title="Greatest Common Factor (GCF / HCF)">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Greatest Common Factor (GCF / HCF)</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-factor-calc" data-math-group="math theory" data-keywords="factor calculator all factors divisors prime factorization perfect abundant composite" onclick="MathCalcs.openCalculator('sec-factor-calc')" title="Factor Calculator">
+            <a class="compact-calc-link" href="/math/factor-calculator" data-calc-id="sec-factor-calc" data-math-group="math theory" data-keywords="factor calculator all factors divisors prime factorization perfect abundant composite" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-factor-calc')}" title="Factor Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Factor Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-sci-notation-calc" data-math-group="math scientific" data-keywords="scientific notation calculator standard form engineering notation e-notation powers of ten" onclick="MathCalcs.openCalculator('sec-sci-notation-calc')" title="Scientific Notation Calculator">
+            <a class="compact-calc-link" href="/math/scientific-notation-calculator" data-calc-id="sec-sci-notation-calc" data-math-group="math scientific" data-keywords="scientific notation calculator standard form engineering notation e-notation powers of ten" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-sci-notation-calc')}" title="Scientific Notation Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Scientific Notation Calculator</span>
@@ -582,56 +582,56 @@
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-volume-calc" data-math-group="math geometry" data-keywords="volume 3d sphere cylinder cone cube cuboid pyramid ellipsoid cubic capacity liters gallons" onclick="MathCalcs.openCalculator('sec-volume-calc')" title="Volume Calculator">
+            <a class="compact-calc-link" href="/math/volume-calculator" data-calc-id="sec-volume-calc" data-math-group="math geometry" data-keywords="volume 3d sphere cylinder cone cube cuboid pyramid ellipsoid cubic capacity liters gallons" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-volume-calc')}" title="Volume Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Volume Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-slope-calc" data-math-group="math geometry" data-keywords="slope gradient point slope intercept rise run delta x delta y inclination grade perpendicular" onclick="MathCalcs.openCalculator('sec-slope-calc')" title="Slope Calculator">
+            <a class="compact-calc-link" href="/math/slope-calculator" data-calc-id="sec-slope-calc" data-math-group="math geometry" data-keywords="slope gradient point slope intercept rise run delta x delta y inclination grade perpendicular" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-slope-calc')}" title="Slope Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Slope Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-area-calc" data-math-group="math geometry" data-keywords="area 2d rectangle circle triangle trapezoid polygon regular ellipse sector square feet acres" onclick="MathCalcs.openCalculator('sec-area-calc')" title="Area Calculator">
+            <a class="compact-calc-link" href="/math/area-calculator" data-calc-id="sec-area-calc" data-math-group="math geometry" data-keywords="area 2d rectangle circle triangle trapezoid polygon regular ellipse sector square feet acres" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-area-calc')}" title="Area Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Area Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-distance-calc" data-math-group="math geometry" data-keywords="distance 2d 3d coordinates euclidean manhattan midpoint cartesian vector length" onclick="MathCalcs.openCalculator('sec-distance-calc')" title="Distance Calculator">
+            <a class="compact-calc-link" href="/math/distance-calculator" data-calc-id="sec-distance-calc" data-math-group="math geometry" data-keywords="distance 2d 3d coordinates euclidean manhattan midpoint cartesian vector length" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-distance-calc')}" title="Distance Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Distance Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-circle-calc" data-math-group="math geometry" data-keywords="circle radius diameter circumference area sector arc length chord segment angle" onclick="MathCalcs.openCalculator('sec-circle-calc')" title="Circle Calculator">
+            <a class="compact-calc-link" href="/math/circle-calculator" data-calc-id="sec-circle-calc" data-math-group="math geometry" data-keywords="circle radius diameter circumference area sector arc length chord segment angle" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-circle-calc')}" title="Circle Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Circle Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-surface-area-calc" data-math-group="math geometry" data-keywords="surface area total lateral base sphere cylinder cone cube cuboid pyramid capsule" onclick="MathCalcs.openCalculator('sec-surface-area-calc')" title="Surface Area Calculator">
+            <a class="compact-calc-link" href="/math/surface-area-calculator" data-calc-id="sec-surface-area-calc" data-math-group="math geometry" data-keywords="surface area total lateral base sphere cylinder cone cube cuboid pyramid capsule" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-surface-area-calc')}" title="Surface Area Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Surface Area Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-pythagorean-calc" data-math-group="math geometry" data-keywords="pythagorean theorem pythagoras a2 b2 c2 hypotenuse legs right triangle triple primitive" onclick="MathCalcs.openCalculator('sec-pythagorean-calc')" title="Pythagorean Theorem Calculator">
+            <a class="compact-calc-link" href="/math/pythagorean-theorem-calculator" data-calc-id="sec-pythagorean-calc" data-math-group="math geometry" data-keywords="pythagorean theorem pythagoras a2 b2 c2 hypotenuse legs right triangle triple primitive" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-pythagorean-calc')}" title="Pythagorean Theorem Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Pythagorean Theorem Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-right-triangle-calc" data-math-group="math geometry" data-keywords="right triangle trigonometry hypotenuse sine cosine tangent alpha beta altitude area perimeter" onclick="MathCalcs.openCalculator('sec-right-triangle-calc')" title="Right Triangle Calculator">
+            <a class="compact-calc-link" href="/math/right-triangle-calculator" data-calc-id="sec-right-triangle-calc" data-math-group="math geometry" data-keywords="right triangle trigonometry hypotenuse sine cosine tangent alpha beta altitude area perimeter" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-right-triangle-calc')}" title="Right Triangle Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Right Triangle Calculator</span>
@@ -677,7 +677,7 @@
                 <span class="box-tag">Bit Shifts</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/math/volume-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -699,21 +699,21 @@
                 <span class="box-tag">Tri-Base Display</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/math/hex-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
           </div>
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-binary-calc" data-math-group="math cs" data-keywords="binary calculator base 2 bitwise and or xor not shift two complement bit logic computer science" onclick="MathCalcs.openCalculator('sec-binary-calc')" title="Binary Calculator">
+            <a class="compact-calc-link" href="/math/binary-calculator" data-calc-id="sec-binary-calc" data-math-group="math cs" data-keywords="binary calculator base 2 bitwise and or xor not shift two complement bit logic computer science" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-binary-calc')}" title="Binary Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Binary Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-hex-calc" data-math-group="math cs" data-keywords="hex calculator hexadecimal base 16 hex math memory addresses color codes" onclick="MathCalcs.openCalculator('sec-hex-calc')" title="Hex Calculator">
+            <a class="compact-calc-link" href="/math/hex-calculator" data-calc-id="sec-hex-calc" data-math-group="math cs" data-keywords="hex calculator hexadecimal base 16 hex math memory addresses color codes" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-hex-calc')}" title="Hex Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Hex Calculator</span>
@@ -756,7 +756,7 @@
                 <span class="box-tag">Standard Deviation</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/math/statistics-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -778,21 +778,21 @@
                 <span class="box-tag">Common Presets</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/math/half-life-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
           </div>
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-stats-calc" data-math-group="math theory" data-keywords="statistics stats mean median mode range sum sample variance standard deviation population data analysis" onclick="MathCalcs.openCalculator('sec-stats-calc')" title="Statistics & Data Analyzer">
+            <a class="compact-calc-link" href="/math/statistics-calculator" data-calc-id="sec-stats-calc" data-math-group="math theory" data-keywords="statistics stats mean median mode range sum sample variance standard deviation population data analysis" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-stats-calc')}" title="Statistics & Data Analyzer">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Statistics & Data Analyzer</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-half-life-calc" data-math-group="math scientific" data-keywords="half life calculator radioactive decay isotope carbon 14 kinetics pharmacology elimination" onclick="MathCalcs.openCalculator('sec-half-life-calc')" title="Half-Life Calculator">
+            <a class="compact-calc-link" href="/math/half-life-calculator" data-calc-id="sec-half-life-calc" data-math-group="math scientific" data-keywords="half life calculator radioactive decay isotope carbon 14 kinetics pharmacology elimination" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-half-life-calc')}" title="Half-Life Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Half-Life Calculator</span>
@@ -821,14 +821,14 @@
             </div>
             <div class="calc-detail-header-right">
               <div class="calc-header-action-group">
-                <button class="calc-nav-action-btn back-btn" onclick="MathCalcs.closeCalculator()" type="button" title="Back to Math Suite Catalog">
+                <a class="calc-nav-action-btn back-btn" href="/math" style="text-decoration:none;" title="Back to Math Suite Catalog" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.closeCalculator();}">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
                   <span>Math Suite</span>
-                </button>
-                <button class="calc-nav-action-btn directory-btn" onclick="backToZenithHub()" type="button" title="Back to All Calculators Directory">
+                </a>
+                <a class="calc-nav-action-btn directory-btn" href="/" style="text-decoration:none;" title="Back to All Calculators Directory" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();backToZenithHub();}">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
                   <span>All Directory</span>
-                </button>
+                </a>
                 <button class="calc-nav-action-btn pdf-btn" onclick="CalcPdfReport.downloadCurrentPdf()" type="button" title="Download official calculation report as PDF">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>

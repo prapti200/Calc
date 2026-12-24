@@ -22,6 +22,17 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata = {
   metadataBase: new URL('https://numzyra.com'),
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   title: {
     default: 'Numzyra — Free Online Financial, Health & Math Calculators',
     template: '%s | Numzyra',
@@ -271,7 +282,6 @@ export default function RootLayout({ children }) {
     <html lang="en" data-theme="light" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
         <link rel="preload" href="/js/router.js?v=20261216_v24" as="script" />
-        <link rel="preload" href="/js/standard-calc.js?v=20261216_v24" as="script" />
         <link rel="preload" href="/js/app.js?v=20261216_v24" as="script" />
         <script
           async

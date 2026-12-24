@@ -1051,18 +1051,21 @@
 
   // --- ON-DEMAND SECTION PARTIAL & ENGINE LOADER (Speed Optimization) ---
   const __partialPromises = {};
-  window.ensureSectionLoaded = function (sectionId) {
+  window.ensureSectionLoaded = function (sectionId, requiredChildId) {
     if (!sectionId) return Promise.resolve();
     const isPage = sectionId.startsWith('view-page-');
     const partialKey = isPage ? 'view-pages' : sectionId;
     const cat = sectionId.startsWith('view-') ? sectionId.slice(5) : null;
 
     const existingEl = document.getElementById(sectionId);
-    const scriptReadyPromise = (cat && typeof window.__ensureCategoryScripts === 'function' && (cat === 'financial' || cat === 'fitness' || cat === 'math' || cat === 'other'))
+    const isTrimmed = existingEl && existingEl.getAttribute('data-partial-trimmed') === '1';
+    const childMissing = requiredChildId && !document.getElementById(requiredChildId);
+
+    const scriptReadyPromise = (cat && typeof window.__ensureCategoryScripts === 'function' && (cat === 'standard' || cat === 'financial' || cat === 'fitness' || cat === 'math' || cat === 'other'))
       ? window.__ensureCategoryScripts(cat)
       : Promise.resolve();
 
-    if (existingEl) {
+    if (existingEl && (!isTrimmed || !childMissing)) {
       return scriptReadyPromise.then(() => {
         if (typeof window.initSubEngines === 'function') window.initSubEngines();
       });
@@ -1074,9 +1077,19 @@
         scriptReadyPromise
       ]).then(([htmlText]) => {
         if (htmlText) {
-          const mainEl = document.querySelector('main.main-wrapper');
-          if (mainEl && !document.getElementById(sectionId)) {
-            mainEl.insertAdjacentHTML('beforeend', htmlText);
+          const currentEl = document.getElementById(sectionId);
+          if (!currentEl) {
+            const mainEl = document.querySelector('main.main-wrapper');
+            if (mainEl) {
+              mainEl.insertAdjacentHTML('beforeend', htmlText);
+            }
+          } else if (currentEl.getAttribute('data-partial-trimmed') === '1') {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = htmlText;
+            const fullSec = tmp.querySelector(`#${sectionId}`) || tmp.firstElementChild;
+            if (fullSec) {
+              currentEl.replaceWith(fullSec);
+            }
           }
         }
         if (typeof window.initSubEngines === 'function') window.initSubEngines();
@@ -1090,11 +1103,15 @@
     return __partialPromises[partialKey];
   };
 
-  // Deferred PDF lazy stub until /js/pdf-report.js finishes idle load
+  // Deferred PDF lazy stub: load html2pdf + pdf-report ONLY when user clicks PDF export
   if (!window.CalcPdfReport) {
+    const loadPdfEngine = () => Promise.all([
+      window.__ensureLegacyScript?.('/js/html2pdf.bundle.min.js'),
+      window.__ensureLegacyScript?.('/js/pdf-report.js?v=20261216_v24')
+    ]);
     window.CalcPdfReport = {
-      downloadCurrentPdf: () => window.__ensureLegacyScript?.('/js/pdf-report.js?v=20261211_v18').then(() => window.CalcPdfReport?.downloadCurrentPdf?.()),
-      openReportModal: () => window.__ensureLegacyScript?.('/js/pdf-report.js?v=20261211_v18').then(() => window.CalcPdfReport?.openReportModal?.())
+      downloadCurrentPdf: () => loadPdfEngine().then(() => window.CalcPdfReport?.downloadCurrentPdf?.()),
+      openReportModal: () => loadPdfEngine().then(() => window.CalcPdfReport?.openReportModal?.())
     };
   }
 
@@ -1108,7 +1125,9 @@
       if (category === 'health') category = 'fitness';
     }
     const targetSecId = `view-${category}`;
-    const hasSection = !!document.getElementById(targetSecId);
+    const existingSection = document.getElementById(targetSecId);
+    const hasPanel = !!(calcId && document.getElementById(calcId));
+    const hasSection = !!existingSection && (category === 'standard' || hasPanel || existingSection.getAttribute('data-partial-trimmed') !== '1');
     const engineLoaded = (category === 'standard') ||
       (category === 'financial' && !!window.FinancialCalcs) ||
       (category === 'fitness' && !!window.FitnessCalcs) ||
@@ -1116,7 +1135,7 @@
       (category === 'other' && !!window.OtherCalcs);
 
     if (!hasSection || !engineLoaded) {
-      return window.ensureSectionLoaded(targetSecId).then(() => window.openZenithCalc(category, calcId));
+      return window.ensureSectionLoaded(targetSecId, calcId).then(() => window.openZenithCalc(category, calcId));
     }
     // Clear and close any open detail search suggestions dropdowns
     ['fin', 'fit', 'math', 'other'].forEach(p => {
@@ -1140,6 +1159,10 @@
     document.querySelectorAll('.zenith-nav-dropdown').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('onclick')?.includes(`'${category}'`));
     });
+
+    if (!window.AppRouter || !window.AppRouter.isDispatching) {
+      window.__omniSwitchedCalc = true;
+    }
 
     // Call sub-engine calculator activator
     if (category === 'financial' && window.FinancialCalcs) {
@@ -1201,13 +1224,22 @@
     );
 
     const targetSecId = (navKey === 'all') ? 'view-zenith-hub' : `view-${navKey}`;
+    const catViewIdMap = {
+      financial: 'fin-catalog-view',
+      fitness: 'fit-catalog-view',
+      math: 'math-catalog-view',
+      other: 'other-catalog-view',
+    };
+    const requiredCatElId = catViewIdMap[navKey] || null;
+    const targetSecEl = document.getElementById(targetSecId);
+    const hasFullCat = !!targetSecEl && (!requiredCatElId || !!document.getElementById(requiredCatElId));
     const engineLoaded = (navKey === 'all' || navKey === 'standard') ||
       (navKey === 'financial' && !!window.FinancialCalcs) ||
       (navKey === 'fitness' && !!window.FitnessCalcs) ||
       (navKey === 'math' && !!window.MathCalcs) ||
       (navKey === 'other' && !!window.OtherCalcs);
-    if (!document.getElementById(targetSecId) || !engineLoaded) {
-      return window.ensureSectionLoaded(targetSecId).then(() => window.navigateToTab(navKey, btnEl));
+    if (!hasFullCat || !engineLoaded) {
+      return window.ensureSectionLoaded(targetSecId, requiredCatElId).then(() => window.navigateToTab(navKey, btnEl));
     }
 
     // Update active state on upper ribbon navigation buttons
@@ -2223,7 +2255,14 @@
   // --- 11. COMPANY & LEGAL MODAL CONTROLLER ---
   window.openLegalModal = function (tabKey = 'about') {
     const modal = document.getElementById('legal-modal');
-    if (!modal) return;
+    if (!modal) {
+      if (typeof window.navigateToPage === 'function') {
+        window.navigateToPage(tabKey, true);
+      } else {
+        window.location.href = `/${tabKey === 'privacy' ? 'privacy-policy' : tabKey}`;
+      }
+      return;
+    }
     window.switchLegalTab(tabKey);
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
