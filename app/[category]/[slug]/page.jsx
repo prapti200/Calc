@@ -14,7 +14,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const { category, slug } = params;
+  const { category, slug } = await params;
   const calc = getCalc(category, slug);
 
   if (slug === 'inflation-calculator' || slug === 'inflation' || calc?.id === 'sec-inflation-calc') {
@@ -324,8 +324,8 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
   };
 }
 
-export default function CalculatorPage({ params }) {
-  const { category, slug } = params;
+export default async function CalculatorPage({ params }) {
+  const { category, slug } = await params;
   const calc = getCalc(category, slug);
   const html = getAppHtml(`${category}/${slug}`);
 

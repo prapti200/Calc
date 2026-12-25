@@ -15,7 +15,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const { category } = params;
+  const { category } = await params;
   const lower = (category || '').toLowerCase();
 
     if (lower === 'body-fat-calculator' || lower === 'body-fat' || lower === 'bf' || lower === 'body-fat-percentage') {
@@ -326,8 +326,8 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
   };
 }
 
-export default function CategoryPage({ params }) {
-  const { category } = params;
+export default async function CategoryPage({ params }) {
+  const { category } = await params;
   const html = getAppHtml(category);
   
   const lower = (category || '').toLowerCase();
