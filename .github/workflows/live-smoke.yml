@@ -1,0 +1,45 @@
+name: Live Deployment Smoke Test (Read-Only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      strict_www_redirect:
+        description: 'Fail if www.numzyra.com does not 301/308 to https://numzyra.com (enable after Cloudflare Redirect Rule is active)'
+        type: boolean
+        required: false
+        default: false
+  schedule:
+    # Daily read-only production health check at 06:00 UTC
+    - cron: '0 6 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  live-smoke:
+    name: Read-Only Live Check (numzyra.com)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository (baseline & test script only)
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Chrome for live percentage calculation check
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+
+      - name: Run read-only live deployment smoke test
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+          LIVE_ORIGIN: https://numzyra.com
+          WWW_ORIGIN: https://www.numzyra.com
+          STRICT_WWW_REDIRECT: ${{ inputs.strict_www_redirect || 'false' }}
+        run: npm run test:live

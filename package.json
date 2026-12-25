@@ -9,7 +9,10 @@
     "postbuild": "node scripts/postbuild-adsense-guard.mjs",
     "start": "next start",
     "test:seo": "node scripts/seo-regression-check.mjs",
-    "test:e2e": "node scripts/browser-e2e-check.mjs"
+    "test:e2e": "node scripts/browser-e2e-check.mjs",
+    "test:safeguards": "node scripts/release-safeguard-check.mjs",
+    "test:live": "node scripts/live-smoke-test.mjs",
+    "baseline:update": "node scripts/release-safeguard-check.mjs --update-baseline"
   },
   "dependencies": {
     "next": "14.2.35",
