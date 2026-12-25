@@ -706,6 +706,8 @@ const OtherCalcs = {
 
     // Switcher pills inside detail view
     document.querySelectorAll('#other-detail-view .switcher-pill').forEach(pill => {
+      if (pill.dataset.pillBound === '1') return;
+      pill.dataset.pillBound = '1';
       pill.addEventListener('click', () => {
         const target = pill.dataset.target;
         if (target) this.openCalculator(target);
@@ -719,6 +721,10 @@ const OtherCalcs = {
   currentFilter: 'all',
 
   filterCatalog(filterKey, btnEl) {
+    if (!document.getElementById('other-catalog-view') && typeof window.ensureSectionLoaded === 'function') {
+      window.ensureSectionLoaded('view-other', 'other-catalog-view').then(() => this.filterCatalog(filterKey, btnEl)).catch(() => {});
+      return;
+    }
     this.currentFilter = filterKey || 'all';
 
     // Reset any active search query
@@ -795,6 +801,10 @@ const OtherCalcs = {
   },
 
   showCatalog() {
+    if (!document.getElementById('other-catalog-view') && typeof window.ensureSectionLoaded === 'function') {
+      window.ensureSectionLoaded('view-other', 'other-catalog-view').then(() => this.showCatalog()).catch(() => {});
+      return;
+    }
     const catalogView = document.getElementById('other-catalog-view');
     const detailView = document.getElementById('other-detail-view');
     if (catalogView) catalogView.style.display = 'block';
@@ -836,6 +846,16 @@ const OtherCalcs = {
   },
 
   openCalculator(calcId) {
+    if (calcId && !document.getElementById(calcId) && typeof window.ensureSectionLoaded === 'function') {
+      window.ensureSectionLoaded('view-other', calcId).then(() => {
+        window.__omniSwitchedCalc = true;
+        this.openCalculator(calcId);
+      }).catch(() => {});
+      return;
+    }
+    if (!window.AppRouter || !window.AppRouter.isDispatching) {
+      window.__omniSwitchedCalc = true;
+    }
     const catalogView = document.getElementById('other-catalog-view');
     const detailView = document.getElementById('other-detail-view');
     if (catalogView) catalogView.style.display = 'none';
@@ -897,3 +917,6 @@ const OtherCalcs = {
 };
 
 window.OtherCalcs = OtherCalcs;
+if (typeof window !== 'undefined' && typeof window.initSubEngines === 'function') {
+  window.initSubEngines();
+}

@@ -1234,7 +1234,7 @@
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Logarithm Calculator (Natural, Common & Custom Base)</h2>
-              <span class="panel-subtitle">Evaluate natural logarithms ($ln x$), common logarithms ($log_{10} x$), binary logarithms ($log_2 x$), and arbitrary base change-of-base rules</span>
+              <span class="panel-subtitle">Evaluate natural logarithms (ln x), common logarithms (log<sub>10</sub> x), binary logarithms (log<sub>2</sub> x), and arbitrary change-of-base rules</span>
             </div>
           </div>
           <div class="calc-split-layout">
@@ -1292,7 +1292,7 @@
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Ratio & Proportion Calculator</h2>
-              <span class="panel-subtitle">Solve equivalent proportions $A : B = C : D$, simplify ratios to irreducible lowest terms, scale dimensions, and analyze aspect ratios</span>
+              <span class="panel-subtitle">Solve equivalent proportions A : B = C : D, simplify ratios to irreducible lowest terms, scale dimensions, and analyze aspect ratios</span>
             </div>
             <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
               <button class="radio-pill-btn" onclick="MathCalcs.setRatioPreset(16, 9, 1920)" type="button">16:9 (1080p)</button>
@@ -1346,7 +1346,7 @@
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Root & Radical Calculator</h2>
-              <span class="panel-subtitle">Compute square roots, cube roots, and general $n$-th degree roots with automatic simplified radical form extraction</span>
+              <span class="panel-subtitle">Compute square roots, cube roots, and general <em>n</em>-th degree roots with automatic simplified radical form extraction</span>
             </div>
           </div>
           <div class="calc-split-layout">

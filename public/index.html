@@ -7140,7 +7140,7 @@
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Logarithm Calculator (Natural, Common & Custom Base)</h2>
-              <span class="panel-subtitle">Evaluate natural logarithms ($ln x$), common logarithms ($log_{10} x$), binary logarithms ($log_2 x$), and arbitrary base change-of-base rules</span>
+              <span class="panel-subtitle">Evaluate natural logarithms (ln x), common logarithms (log<sub>10</sub> x), binary logarithms (log<sub>2</sub> x), and arbitrary change-of-base rules</span>
             </div>
           </div>
           <div class="calc-split-layout">
@@ -7198,7 +7198,7 @@
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Ratio & Proportion Calculator</h2>
-              <span class="panel-subtitle">Solve equivalent proportions $A : B = C : D$, simplify ratios to irreducible lowest terms, scale dimensions, and analyze aspect ratios</span>
+              <span class="panel-subtitle">Solve equivalent proportions A : B = C : D, simplify ratios to irreducible lowest terms, scale dimensions, and analyze aspect ratios</span>
             </div>
             <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
               <button class="radio-pill-btn" onclick="MathCalcs.setRatioPreset(16, 9, 1920)" type="button">16:9 (1080p)</button>
@@ -7252,7 +7252,7 @@
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Root & Radical Calculator</h2>
-              <span class="panel-subtitle">Compute square roots, cube roots, and general $n$-th degree roots with automatic simplified radical form extraction</span>
+              <span class="panel-subtitle">Compute square roots, cube roots, and general <em>n</em>-th degree roots with automatic simplified radical form extraction</span>
             </div>
           </div>
           <div class="calc-split-layout">
@@ -9863,7 +9863,7 @@
                 </div>
                 <div class="contact-field-group">
                   <label for="contact-email">Email Address <span aria-hidden="true">*</span></label>
-                  <input type="email" id="contact-email" name="email" class="contact-input" placeholder="alex@example.com" required autocomplete="email">
+                  <input type="email" id="contact-email" name="email" class="contact-input" placeholder="name@domain.com" required autocomplete="email">
                 </div>
               </div>
 
@@ -9880,24 +9880,23 @@
               <div id="contact-form-error" class="contact-error-banner" role="alert" style="display:none;"></div>
 
               <button type="submit" class="contact-submit-btn">
-                Send Request &rarr;
+                Format &amp; Log Request &rarr;
               </button>
 
               <div class="contact-mailto-row">
-                Prefer your own email client?
-                <a href="mailto:support@calcstudio.app?subject=Numzyra%20Support%20%2F%20Tool%20Request">Open directly via mailto:support@calcstudio.app &rarr;</a>
+                Runs locally in your browser: formats your request into a ready-to-copy inquiry summary.
               </div>
             </form>
 
             <!-- Instant Confirmation State -->
             <div id="contact-confirmation-box" class="contact-confirm-card" style="display:none;" role="status" aria-live="polite">
-              <div class="contact-confirm-badge">&#10003; REQUEST LOGGED</div>
-              <h3>Thank you! Your request has been logged.</h3>
+              <div class="contact-confirm-badge">&#10003; REQUEST PREPARED</div>
+              <h3>Your request summary is ready.</h3>
               <p id="contact-confirm-summary">We review every new calculator request and formula note carefully.</p>
               <div class="contact-confirm-actions">
-                <a id="contact-mailto-fallback" href="mailto:support@calcstudio.app" class="contact-submit-btn" style="text-decoration:none;justify-content:center;">
-                  Send via Your Email App &rarr;
-                </a>
+                <button type="button" id="contact-copy-summary-btn" class="contact-submit-btn" onclick="window.copySupportEmail()" style="justify-content:center;">
+                  Copy Formatted Request &rarr;
+                </button>
                 <button type="button" class="contact-reset-btn" onclick="window.resetContactPageForm()">
                   Submit Another Request
                 </button>
@@ -9907,15 +9906,15 @@
 
           <!-- Right Column: Quick Info Cards -->
           <aside class="contact-info-stack" aria-label="Support Information">
-            <!-- 1. Direct Support Email Card -->
+            <!-- 1. Formula Report Template Card -->
             <div class="contact-info-box">
-              <div class="contact-info-eyebrow">DIRECT SUPPORT</div>
-              <h3>Direct Support Email</h3>
-              <p>Copy our studio support address or launch your default mail client directly.</p>
+              <div class="contact-info-eyebrow">INQUIRY BUILDER</div>
+              <h3>Structured Feedback Format</h3>
+              <p>Prepare a complete formula correction or new calculator request using the structured template below, then copy it with one click.</p>
               <div class="contact-copy-row">
-                <code id="contact-support-email-text">support@calcstudio.app</code>
+                <code id="contact-support-email-text">Calculator / Sample Inputs / Expected Result</code>
                 <button type="button" id="contact-copy-email-btn" class="contact-copy-btn" onclick="window.copySupportEmail()">
-                  Copy Email
+                  Copy Template
                 </button>
               </div>
             </div>
@@ -10016,7 +10015,10 @@
         <div class="page-section-box" id="pp-analytics">
           <h3>4. Analytics &amp; Non-Personal Log Data</h3>
           <p>
-            Our hosting infrastructure may collect standard, non-personally-identifying operational metrics&mdash;such as browser type, device category (desktop/mobile), aggregate page views, and edge latency diagnostics&mdash;strictly to preserve page speed, security, and uptime. We never correlate traffic logs with calculator inputs or sell visitor profiles to data brokers.
+            Numzyra uses <strong>Google Analytics 4 (GA4)</strong> alongside standard edge hosting diagnostics to understand aggregated page views, browser/device categories, and site performance. Google Consent Mode v2 controls analytics and advertising storage based on regional consent rules (including EEA/UK/CH consent defaults and Global Privacy Control signals). We never capture, transmit, or correlate numbers typed into any calculator input field.
+          </p>
+          <p style="margin-top:0.65rem;">
+            You can review or update your cookie and ad consent selection anytime using the <button type="button" class="about-inline-pill-link" style="cursor:pointer;border:1px solid var(--border-subtle);" onclick="if(window.openPrivacyPreferences){window.openPrivacyPreferences();}">Cookie &amp; Privacy Preferences</button> control.
           </p>
         </div>
 
@@ -10239,21 +10241,21 @@
         <div class="page-section-box">
           <h3>1. Verification Against Official Standards</h3>
           <p>
-            Financial models (such as Loan Amortization, APR, and Mortgages) follow standard U.S. Federal Reserve Regulation Z guidelines and CFPB criteria. Clinical fitness algorithms implement peer-reviewed standards including the Mifflin-St Jeor and Harris-Benedict BMR models, Jackson-Pollock body composition equations, and ACSM aerobic target zones.
+            Financial models (such as Loan Amortization, HELOC Payment Shock, and Inflation) follow standard reducing-balance amortization mathematics and published macroeconomic series such as U.S. CPI-U and India MoSPI CPI benchmarks. Clinical and fitness algorithms implement peer-reviewed equations including the Mifflin-St Jeor and Harris-Benedict BMR models, the U.S. Navy body composition equations, Mosteller/Du Bois BSA formulas, and IOM gestational weight gain guidelines.
           </p>
         </div>
 
         <div class="page-section-box">
-          <h3>2. Algorithmic Transparency</h3>
+          <h3>2. Algorithmic Transparency &amp; Step-by-Step Worked Examples</h3>
           <p>
-            We disclose formulas directly in the interface and in exported PDF reports. Users can view the exact mathematical expressions and standard variable definitions without paywalls or hidden parameters.
+            Every calculator page presents its underlying mathematical formula, variable definitions, and worked sample calculations directly in readable text alongside optional PDF summaries&mdash;with zero paywalls, registration walls, or hidden parameters.
           </p>
         </div>
 
         <div class="page-section-box">
-          <h3>3. Ongoing Maintenance &amp; Regulatory Audits</h3>
+          <h3>3. Error Reporting, Updates &amp; Limitation of Scope</h3>
           <p>
-            All regulatory parameters&mdash;such as IRS tax brackets, standard deduction limits, and Social Security benefit cost-of-living adjustments&mdash;are reviewed and updated annually.
+            Reference tax brackets, statutory rates, and unit conversion constants are reviewed periodically for accuracy. If a visitor identifies a rounding edge case or outdated benchmark, feedback submitted through our <a href="/contact" onclick="if(window.navigateToPage){navigateToPage('contact');return false;}" style="text-decoration:underline;color:inherit;">Contact &amp; Tool Requests</a> page is evaluated against authoritative source formulas. Numzyra tools are strictly educational and do not replace licensed financial or medical advice.
           </p>
         </div>
 
@@ -10270,30 +10272,30 @@
          ====================================================================== -->
     <section class="view-section page-view-section" id="view-page-affiliate">
             <div class="page-content-card">
-        <h1 class="page-title">Affiliate &amp; Advertising Disclosure</h1>
-        <div class="page-meta-badge">FTC Compliance Certified &bull; 100% Commercial Independence</div>
+        <h1 class="page-title">Advertising &amp; Editorial Independence Disclosure</h1>
+        <div class="page-meta-badge">Transparent Ad Funding &bull; Zero Formula Bias</div>
         <p class="page-intro-text">
-          In compliance with the Federal Trade Commission (FTC) guidelines, we maintain 100% transparency regarding our business operations and third-party relationships.
+          Numzyra is committed to complete transparency regarding how this free 45+ calculator suite is funded and why third-party advertisements never alter calculation behavior.
         </p>
 
         <div class="page-section-box">
           <h3>1. Zero Commercial Bias in Calculations</h3>
           <p>
-            Calculation outcomes, rankings, and mathematical estimates are <strong>never altered, weighted, or biased</strong> to favor any commercial bank, lender, credit card issuer, or health product sponsor. An EMI or mortgage payment computed on Numzyra is derived solely from pure mathematical formulas.
+            Calculation outcomes, schedules, and mathematical estimates are <strong>never altered, weighted, or biased</strong> to favor any bank, lender, insurer, or product vendor. Every EMI, salary breakdown, mortgage figure, or biometric estimate is computed deterministically from documented formulas inside your browser.
           </p>
         </div>
 
         <div class="page-section-box">
-          <h3>2. Independence &amp; Privacy</h3>
+          <h3>2. Display Advertising (Google AdSense) &amp; Privacy Isolation</h3>
           <p>
-            We do not sell user lead data. When you calculate a $500,000 mortgage or debt consolidation schedule, that information remains strictly on your device and is never bundled as a "lead" to financial sales brokers.
+            To offer every calculator free without subscriptions, Numzyra displays advertising managed through <strong>Google AdSense</strong> and Google-certified ad partners. Advertising networks cannot access or inspect numbers entered inside calculator form fields. Visitors may control ad cookies anytime via <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:inherit;">Google Ads Settings</a> or our <a href="/cookie-policy" onclick="if(window.navigateToPage){navigateToPage('cookie');return false;}" style="text-decoration:underline;color:inherit;">Cookie Policy</a>.
           </p>
         </div>
 
         <div class="page-section-box">
-          <h3>3. Clear Sponsorship Disclosures</h3>
+          <h3>3. Zero Lead Selling &amp; Clear Labeling</h3>
           <p>
-            If commercial sponsorships or educational partnerships are ever displayed, they are explicitly labeled as "Sponsored" or "Partner". Such relationships have zero influence on our calculation models or editorial guidelines.
+            We do not collect personal financial applications or sell user leads to loan brokers or marketers. Any sponsored content or external partner link, if ever featured, is clearly labeled in compliance with applicable advertising disclosure guidelines and kept separate from our calculation engines.
           </p>
         </div>
 
@@ -10945,7 +10947,7 @@
                 To keep all 45+ calculators 100% free, Numzyra may display advertisements served by <strong>Google AdSense</strong> and certified third-party ad vendors. Third-party vendors, including Google, use cookies (such as Google&rsquo;s advertising/DoubleClick DART cookies) to serve ads based on a user&rsquo;s prior visits to Numzyra or other websites on the internet.
               </p>
               <p class="legal-clause-body" style="margin-top:0.75rem;">
-                Google&rsquo;s use of advertising cookies enables it and its partners to serve personalized ads based on browsing history. Third-party ad networks cannot inspect calculator inputs on Numzyra. You may opt out of personalized advertising anytime by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">https://adssettings.google.com</a>, or opt out of third-party vendor advertising cookies across the industry at <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">https://www.aboutads.info</a>.
+                Google&rsquo;s use of advertising cookies enables it and its partners to serve personalized ads based on browsing history, alongside aggregated site analytics measured via <strong>Google Analytics 4 (GA4)</strong>. Third-party ad networks cannot inspect calculator inputs on Numzyra. You may manage your site consent preference anytime via <button type="button" class="about-inline-pill-link" style="cursor:pointer;border:1px solid var(--border-subtle);padding:0.2rem 0.6rem;font-size:0.84rem;" onclick="if(window.openPrivacyPreferences){window.openPrivacyPreferences();}">Manage Cookie Preferences</button>, opt out of personalized advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">https://adssettings.google.com</a>, or review industry controls at <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">https://www.aboutads.info</a>.
               </p>
             </article>
 
@@ -11064,6 +11066,7 @@
           <ul class="paw-footer-links">
             <li><a href="/about" onclick="if(window.navigateToPage){navigateToPage('about');return false;}">About Us</a></li>
             <li><a href="/methodology" onclick="if(window.navigateToPage){navigateToPage('methodology');return false;}">Formula &amp; Accuracy Standards</a></li>
+            <li><a href="/editorial-policy" onclick="if(window.navigateToPage){navigateToPage('editorial');return false;}">Editorial Policy</a></li>
             <li><a href="/contact" onclick="if(window.navigateToPage){navigateToPage('contact');return false;}">Contact &amp; Tool Requests</a></li>
             <li><a href="/security" onclick="if(window.navigateToPage){navigateToPage('security');return false;}">Security Architecture</a></li>
           </ul>
@@ -11076,6 +11079,7 @@
             <li><a href="/terms" onclick="if(window.navigateToPage){navigateToPage('terms');return false;}">Terms of Service</a></li>
             <li><a href="/disclaimer" onclick="if(window.navigateToPage){navigateToPage('disclaimer');return false;}">Financial &amp; Medical Disclaimer</a></li>
             <li><a href="/cookie-policy" onclick="if(window.navigateToPage){navigateToPage('cookie');return false;}">Cookie Policy</a></li>
+            <li><a href="/affiliate-disclosure" onclick="if(window.navigateToPage){navigateToPage('affiliate');return false;}">Advertising Disclosure</a></li>
           </ul>
         </div>
       </div>
@@ -11086,6 +11090,7 @@
           <a href="/privacy-policy" onclick="if(window.navigateToPage){navigateToPage('privacy');return false;}">Privacy</a>
           <a href="/terms" onclick="if(window.navigateToPage){navigateToPage('terms');return false;}">Terms</a>
           <a href="/disclaimer" onclick="if(window.navigateToPage){navigateToPage('disclaimer');return false;}">Disclaimer</a>
+          <button type="button" class="paw-footer-pref-btn" onclick="if(window.openPrivacyPreferences){window.openPrivacyPreferences();}">Cookie Preferences</button>
         </div>
       </div>
     </div>
@@ -11129,66 +11134,63 @@
         <div class="legal-tab-pane active" id="legal-pane-about" role="tabpanel">
           <div class="legal-pane-header">
             <h4>Precision Math. Universal Access. Absolute Privacy.</h4>
-            <div class="legal-meta-badge">Founded 2026 &bull; Nashik, Maharashtra</div>
+            <div class="legal-meta-badge">Est. 2026 &bull; 100% Client-Side</div>
           </div>
           <p>
-            Founded in <strong>2026</strong> in <strong>Nashik, Maharashtra</strong>, <strong>Numzyra</strong> was established by a collaborative collective of software engineers, financial quantitative analysts, and health sciences researchers. Our vision was straightforward yet uncompromising: build a modern, lightning-fast suite of high-precision calculations that respects user privacy without compromise.
+            Established in <strong>2026</strong>, <strong>Numzyra</strong> brings together free, fast, privacy-first browser calculators across finance, health &amp; fitness, math, and everyday utilities without registration walls.
           </p>
           <div class="legal-highlights-grid">
             <div class="legal-highlight-card">
-              <div class="highlight-num">140+</div>
+              <div class="highlight-num">45+</div>
               <div class="highlight-label">Engineered Calculators</div>
-              <p>Covering consumer loans, clinical fitness metrics, college tuition, STEM algebra, and everyday conversions.</p>
+              <p>Covering loans, salary estimation, inflation, biometrics, STEM algebra, and practical conversions.</p>
             </div>
             <div class="legal-highlight-card">
               <div class="highlight-num">100%</div>
               <div class="highlight-label">Client-Side Privacy</div>
-              <p>Every single equation executes within your browser's local sandbox. No loan amounts, salaries, or health metrics are ever transmitted to remote servers.</p>
+              <p>Every equation executes within your browser's local sandbox. No loan amounts, salaries, or health metrics are transmitted to remote servers.</p>
             </div>
             <div class="legal-highlight-card">
               <div class="highlight-num">IEEE 754</div>
               <div class="highlight-label">Precision Mathematical Standard</div>
-              <p>Guaranteed compliance with standard floating-point arithmetic, verified against official federal and clinical benchmarks.</p>
+              <p>Consistent floating-point arithmetic referenced to documented financial, mathematical, and clinical equations.</p>
             </div>
           </div>
-          <h5 style="margin-top:1.2rem; margin-bottom:0.5rem; font-size:0.95rem; color:var(--text-primary);">Headquarters &amp; Engineering Center</h5>
+          <h5 style="margin-top:1.2rem; margin-bottom:0.5rem; font-size:0.95rem; color:var(--text-primary);">Global Compatibility</h5>
           <p>
-            <strong>Location:</strong> Nashik, Maharashtra, India.<br>
-            <strong>Global Reach:</strong> Serving users across 140+ countries with localized formatting for currencies (USD $, EUR &euro;, GBP &pound;, INR &#8377;, JPY &yen;) and dynamic metric/imperial unit conversions.
+            <strong>Access:</strong> Free 24/7 browser execution worldwide with currency formatting (USD $, EUR &euro;, GBP &pound;, INR &#8377;, JPY &yen;) and metric/imperial unit toggles.
           </p>
         </div>
 
         <!-- Tab 2: Contact & Support -->
         <div class="legal-tab-pane" id="legal-pane-contact" role="tabpanel">
           <div class="legal-pane-header">
-            <h4>Contact &amp; Engineering Support</h4>
-            <div class="legal-meta-badge">Average Response: &lt; 24h</div>
+            <h4>Contact &amp; Formula Feedback</h4>
+            <div class="legal-meta-badge">Browser Request Composer</div>
           </div>
           <p>
-            Have feedback on a calculator, noticed an edge-case calculation, or want to suggest a new financial or engineering formula? Our Nashik, Maharashtra engineering team is at your disposal.
+            Have feedback on a calculator, noticed an edge-case calculation, or want to suggest a new financial or math formula? Prepare your request using the form below.
           </p>
           <div class="contact-split-layout">
             <div class="contact-info-card">
-              <h5 style="margin-top:0; font-size:0.95rem; color:var(--text-primary);">Direct Channels</h5>
+              <h5 style="margin-top:0; font-size:0.95rem; color:var(--text-primary);">Feedback &amp; Standards</h5>
               <p style="font-size:0.85rem; line-height:1.6;">
-                <strong>General Support:</strong> support@calc-platform.local<br>
-                <strong>Engineering &amp; Algorithms:</strong> math-team@calc-platform.local<br>
-                <strong>Security Inquiries:</strong> security@calc-platform.local<br>
-                <strong>Corporate Office:</strong> City Centre, Nashik, Maharashtra 422002, India
+                <strong>Request Page:</strong> <a href="/contact" onclick="closeLegalModal(); if(window.navigateToPage){navigateToPage('contact');} return false;">numzyra.com/contact</a><br>
+                <strong>Formula Docs:</strong> <a href="/methodology" onclick="closeLegalModal(); if(window.navigateToPage){navigateToPage('methodology');} return false;">numzyra.com/methodology</a>
               </p>
               <div style="margin-top:1rem; padding:0.75rem; border-radius:8px; background:rgba(37,99,235,0.06); border:1px solid rgba(37,99,235,0.15); font-size:0.82rem; color:var(--text-secondary);">
-                <strong>Operating Hours:</strong> Monday &ndash; Friday, 9:00 AM &ndash; 6:30 PM IST.
+                <strong>Privacy Note:</strong> Drafts are formatted locally in your browser without third-party tracking.
               </div>
             </div>
             <form class="contact-form-card" onsubmit="handleContactSubmit(event)">
-              <h5 style="margin-top:0; font-size:0.95rem; color:var(--text-primary);">Send Us a Direct Message</h5>
+              <h5 style="margin-top:0; font-size:0.95rem; color:var(--text-primary);">Prepare a Feedback Summary</h5>
               <div class="form-group" style="margin-bottom:0.6rem;">
                 <label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.25rem;">Your Name</label>
                 <input type="text" required class="form-input" placeholder="e.g., Alex Morgan" style="width:100%; padding:0.45rem 0.65rem; font-size:0.82rem; border-radius:6px;">
               </div>
               <div class="form-group" style="margin-bottom:0.6rem;">
                 <label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.25rem;">Email Address</label>
-                <input type="email" required class="form-input" placeholder="alex@example.com" style="width:100%; padding:0.45rem 0.65rem; font-size:0.82rem; border-radius:6px;">
+                <input type="email" required class="form-input" placeholder="name@domain.com" style="width:100%; padding:0.45rem 0.65rem; font-size:0.82rem; border-radius:6px;">
               </div>
               <div class="form-group" style="margin-bottom:0.6rem;">
                 <label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.25rem;">Inquiry Topic</label>
@@ -11358,7 +11360,7 @@
       <!-- Modal Footer -->
       <div class="legal-modal-footer">
         <div class="legal-footer-left">
-          <span>Nashik, Maharashtra, India &bull; Est. 2026 &bull; Global Operations</span>
+          <span>Numzyra &bull; Est. 2026 &bull; 100% Client-Side Calculators</span>
         </div>
         <button class="btn-secondary" onclick="closeLegalModal()" type="button" style="padding:0.45rem 1rem; font-size:0.85rem;">Close Window</button>
       </div>

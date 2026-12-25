@@ -39,6 +39,9 @@ export const metadata = {
   },
   description: 'Numzyra — Free 100% client-side suite of calculators for US & Indian Finance, Health & Fitness, Math Solvers, and Daily Utilities.',
   keywords: 'numzyra, calculator, modern calculator, scientific calculator, loan emi, mortgage calculator, 401k planner, compound interest, sip calculator, bmi gauge, unit converter, age calculator, gpa calculator',
+  other: {
+    'google-adsense-account': 'ca-pub-9049766896835830',
+  },
   icons: {
     icon: [
       { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
@@ -76,8 +79,45 @@ export const viewport = {
   initialScale: 1,
 };
 
+const ASSET_VER = process.env.NEXT_PUBLIC_ASSET_VERSION || '20261225_v1';
+
 const earlyBootstrapScript = `
   (function() {
+    window.__OMNI_ASSET_VER__ = ${JSON.stringify(ASSET_VER)};
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+    try {
+      var savedConsent = localStorage.getItem('numzyra_consent_v1');
+      var gpcOn = !!(typeof navigator !== 'undefined' && navigator.globalPrivacyControl);
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500,
+        region: ['AT','BE','BG','CH','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK']
+      });
+      if (savedConsent === 'denied') {
+        window.gtag('consent', 'update', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied'
+        });
+      } else if (savedConsent === 'granted') {
+        window.gtag('consent', 'update', {
+          ad_storage: 'granted',
+          ad_user_data: gpcOn ? 'denied' : 'granted',
+          ad_personalization: gpcOn ? 'denied' : 'granted',
+          analytics_storage: 'granted'
+        });
+      } else if (gpcOn) {
+        window.gtag('consent', 'update', {
+          ad_user_data: 'denied',
+          ad_personalization: 'denied'
+        });
+      }
+    } catch (_) {}
     function syncThemeAttrs(theme) {
       var t = (theme === 'dark') ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', t);
@@ -281,8 +321,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="light" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/js/router.js?v=20261216_v24" as="script" />
-        <link rel="preload" href="/js/app.js?v=20261216_v24" as="script" />
+        <link rel="preload" href={`/js/router.js?v=${ASSET_VER}`} as="script" />
+        <link rel="preload" href={`/js/app.js?v=${ASSET_VER}`} as="script" />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9049766896835830"
@@ -299,9 +339,9 @@ export default function RootLayout({ children }) {
         <Script id="google-analytics-ga4" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-3FXQ2P3NRK');
+            window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+            window.gtag('js', new Date());
+            window.gtag('config', 'G-3FXQ2P3NRK');
           `}
         </Script>
       </body>

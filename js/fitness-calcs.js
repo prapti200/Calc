@@ -1013,6 +1013,8 @@ const FitnessCalcs = {
 
     // Switcher pills inside detail view
     document.querySelectorAll('#fit-detail-view .switcher-pill').forEach(pill => {
+      if (pill.dataset.pillBound === '1') return;
+      pill.dataset.pillBound = '1';
       pill.addEventListener('click', () => {
         const target = pill.dataset.target;
         if (target) this.openCalculator(target);
@@ -1034,6 +1036,10 @@ const FitnessCalcs = {
   currentFilter: 'all',
 
   filterCatalog(filterKey, btnEl) {
+    if (!document.getElementById('fit-catalog-view') && typeof window.ensureSectionLoaded === 'function') {
+      window.ensureSectionLoaded('view-fitness', 'fit-catalog-view').then(() => this.filterCatalog(filterKey, btnEl)).catch(() => {});
+      return;
+    }
     this.currentFilter = filterKey || 'all';
 
     // Reset any active search query
@@ -1111,6 +1117,10 @@ const FitnessCalcs = {
   },
 
   showCatalog() {
+    if (!document.getElementById('fit-catalog-view') && typeof window.ensureSectionLoaded === 'function') {
+      window.ensureSectionLoaded('view-fitness', 'fit-catalog-view').then(() => this.showCatalog()).catch(() => {});
+      return;
+    }
     const catalogView = document.getElementById('fit-catalog-view');
     const detailView = document.getElementById('fit-detail-view');
     if (catalogView) catalogView.style.display = 'block';
@@ -1128,6 +1138,16 @@ const FitnessCalcs = {
   },
 
   openCalculator(calcId) {
+    if (calcId && !document.getElementById(calcId) && typeof window.ensureSectionLoaded === 'function') {
+      window.ensureSectionLoaded('view-fitness', calcId).then(() => {
+        window.__omniSwitchedCalc = true;
+        this.openCalculator(calcId);
+      }).catch(() => {});
+      return;
+    }
+    if (!window.AppRouter || !window.AppRouter.isDispatching) {
+      window.__omniSwitchedCalc = true;
+    }
     const catalogView = document.getElementById('fit-catalog-view');
     const detailView = document.getElementById('fit-detail-view');
     if (catalogView) catalogView.style.display = 'none';
@@ -1200,3 +1220,6 @@ const FitnessCalcs = {
 };
 
 window.FitnessCalcs = FitnessCalcs;
+if (typeof window !== 'undefined' && typeof window.initSubEngines === 'function') {
+  window.initSubEngines();
+}

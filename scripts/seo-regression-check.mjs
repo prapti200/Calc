@@ -4,6 +4,7 @@ import http from 'node:http';
 
 const outDir = path.resolve('out');
 const redirectsPath = path.join(outDir, '_redirects');
+const adsTxtPath = path.join(outDir, 'ads.txt');
 const sitemapPath = path.join(outDir, 'sitemap.xml');
 const robotsPath = path.join(outDir, 'robots.txt');
 const notFoundPath = path.join(outDir, '404.html');
@@ -13,9 +14,14 @@ function fail(msg) {
   process.exitCode = 1;
 }
 
-if (!fs.existsSync(outDir) || !fs.existsSync(sitemapPath) || !fs.existsSync(robotsPath) || !fs.existsSync(notFoundPath) || !fs.existsSync(redirectsPath)) {
+if (!fs.existsSync(outDir) || !fs.existsSync(sitemapPath) || !fs.existsSync(robotsPath) || !fs.existsSync(notFoundPath) || !fs.existsSync(redirectsPath) || !fs.existsSync(adsTxtPath)) {
   console.error('Missing build artifacts in out/. Run `npm run build` first.');
   process.exit(1);
+}
+
+const adsTxtContent = fs.readFileSync(adsTxtPath, 'utf8');
+if (!adsTxtContent.includes('google.com, pub-9049766896835830, DIRECT, f08c47fec0942fa0')) {
+  fail('out/ads.txt is missing expected publisher record pub-9049766896835830');
 }
 
 const redirectsRaw = fs.readFileSync(redirectsPath, 'utf8')
@@ -151,6 +157,17 @@ async function run() {
       fail(`Calculator page ${u.pathname} should have exactly 1 calc-panel in initial HTML, found ${panelCount}`);
     }
 
+    // AdSense & trust integrity checks on every indexable canonical URL
+    if (!html.includes('ca-pub-9049766896835830')) {
+      fail(`Missing AdSense publisher ID ca-pub-9049766896835830 on ${u.pathname}`);
+    }
+    if (!html.includes('name="google-adsense-account"')) {
+      fail(`Missing google-adsense-account verification meta on ${u.pathname}`);
+    }
+    if (/calcstudio\.app|calc-platform\.local|alex@example\.com|City Centre, Nashik/i.test(html)) {
+      fail(`Stale legacy template contact/brand placeholder found on ${u.pathname}`);
+    }
+
     // Performance / bloat guardrails: no hidden #legal-modal or eager heavy assets in SSR HTML
     if (html.includes('id="legal-modal"')) fail(`Hidden #legal-modal bloat found on ${u.pathname}`);
     if (/preload"\s+href="\/js\/standard-calc\.js/i.test(html)) fail(`Unnecessary preload of standard-calc.js on ${u.pathname}`);
@@ -204,11 +221,14 @@ async function run() {
     }
   }
 
-  // 4. Verify 404 keeps valid noindex
+  // 4. Verify 404 keeps valid noindex and serves ZERO AdSense tags
   const r404 = await fetch(`${base}/nonexistent-route-check-404`, { redirect: 'manual' });
   const h404 = await r404.text();
   if (r404.status !== 404 || !/content="[^"]*noindex/i.test(h404)) {
     fail('404 page does not return status 404 with noindex');
+  }
+  if (/adsbygoogle\.js|ca-pub-/i.test(h404)) {
+    fail('404 page must not include AdSense ad script tags');
   }
 
   // 5. Verify all single-hop redirects in _redirects (no static file shadow + target exists in out/)

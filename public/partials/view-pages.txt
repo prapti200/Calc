@@ -147,7 +147,7 @@
                 </div>
                 <div class="contact-field-group">
                   <label for="contact-email">Email Address <span aria-hidden="true">*</span></label>
-                  <input type="email" id="contact-email" name="email" class="contact-input" placeholder="alex@example.com" required autocomplete="email">
+                  <input type="email" id="contact-email" name="email" class="contact-input" placeholder="name@domain.com" required autocomplete="email">
                 </div>
               </div>
 
@@ -164,24 +164,23 @@
               <div id="contact-form-error" class="contact-error-banner" role="alert" style="display:none;"></div>
 
               <button type="submit" class="contact-submit-btn">
-                Send Request &rarr;
+                Format &amp; Log Request &rarr;
               </button>
 
               <div class="contact-mailto-row">
-                Prefer your own email client?
-                <a href="mailto:support@calcstudio.app?subject=Numzyra%20Support%20%2F%20Tool%20Request">Open directly via mailto:support@calcstudio.app &rarr;</a>
+                Runs locally in your browser: formats your request into a ready-to-copy inquiry summary.
               </div>
             </form>
 
             <!-- Instant Confirmation State -->
             <div id="contact-confirmation-box" class="contact-confirm-card" style="display:none;" role="status" aria-live="polite">
-              <div class="contact-confirm-badge">&#10003; REQUEST LOGGED</div>
-              <h3>Thank you! Your request has been logged.</h3>
+              <div class="contact-confirm-badge">&#10003; REQUEST PREPARED</div>
+              <h3>Your request summary is ready.</h3>
               <p id="contact-confirm-summary">We review every new calculator request and formula note carefully.</p>
               <div class="contact-confirm-actions">
-                <a id="contact-mailto-fallback" href="mailto:support@calcstudio.app" class="contact-submit-btn" style="text-decoration:none;justify-content:center;">
-                  Send via Your Email App &rarr;
-                </a>
+                <button type="button" id="contact-copy-summary-btn" class="contact-submit-btn" onclick="window.copySupportEmail()" style="justify-content:center;">
+                  Copy Formatted Request &rarr;
+                </button>
                 <button type="button" class="contact-reset-btn" onclick="window.resetContactPageForm()">
                   Submit Another Request
                 </button>
@@ -191,15 +190,15 @@
 
           <!-- Right Column: Quick Info Cards -->
           <aside class="contact-info-stack" aria-label="Support Information">
-            <!-- 1. Direct Support Email Card -->
+            <!-- 1. Formula Report Template Card -->
             <div class="contact-info-box">
-              <div class="contact-info-eyebrow">DIRECT SUPPORT</div>
-              <h3>Direct Support Email</h3>
-              <p>Copy our studio support address or launch your default mail client directly.</p>
+              <div class="contact-info-eyebrow">INQUIRY BUILDER</div>
+              <h3>Structured Feedback Format</h3>
+              <p>Prepare a complete formula correction or new calculator request using the structured template below, then copy it with one click.</p>
               <div class="contact-copy-row">
-                <code id="contact-support-email-text">support@calcstudio.app</code>
+                <code id="contact-support-email-text">Calculator / Sample Inputs / Expected Result</code>
                 <button type="button" id="contact-copy-email-btn" class="contact-copy-btn" onclick="window.copySupportEmail()">
-                  Copy Email
+                  Copy Template
                 </button>
               </div>
             </div>
@@ -300,7 +299,10 @@
         <div class="page-section-box" id="pp-analytics">
           <h3>4. Analytics &amp; Non-Personal Log Data</h3>
           <p>
-            Our hosting infrastructure may collect standard, non-personally-identifying operational metrics&mdash;such as browser type, device category (desktop/mobile), aggregate page views, and edge latency diagnostics&mdash;strictly to preserve page speed, security, and uptime. We never correlate traffic logs with calculator inputs or sell visitor profiles to data brokers.
+            Numzyra uses <strong>Google Analytics 4 (GA4)</strong> alongside standard edge hosting diagnostics to understand aggregated page views, browser/device categories, and site performance. Google Consent Mode v2 controls analytics and advertising storage based on regional consent rules (including EEA/UK/CH consent defaults and Global Privacy Control signals). We never capture, transmit, or correlate numbers typed into any calculator input field.
+          </p>
+          <p style="margin-top:0.65rem;">
+            You can review or update your cookie and ad consent selection anytime using the <button type="button" class="about-inline-pill-link" style="cursor:pointer;border:1px solid var(--border-subtle);" onclick="if(window.openPrivacyPreferences){window.openPrivacyPreferences();}">Cookie &amp; Privacy Preferences</button> control.
           </p>
         </div>
 
@@ -523,21 +525,21 @@
         <div class="page-section-box">
           <h3>1. Verification Against Official Standards</h3>
           <p>
-            Financial models (such as Loan Amortization, APR, and Mortgages) follow standard U.S. Federal Reserve Regulation Z guidelines and CFPB criteria. Clinical fitness algorithms implement peer-reviewed standards including the Mifflin-St Jeor and Harris-Benedict BMR models, Jackson-Pollock body composition equations, and ACSM aerobic target zones.
+            Financial models (such as Loan Amortization, HELOC Payment Shock, and Inflation) follow standard reducing-balance amortization mathematics and published macroeconomic series such as U.S. CPI-U and India MoSPI CPI benchmarks. Clinical and fitness algorithms implement peer-reviewed equations including the Mifflin-St Jeor and Harris-Benedict BMR models, the U.S. Navy body composition equations, Mosteller/Du Bois BSA formulas, and IOM gestational weight gain guidelines.
           </p>
         </div>
 
         <div class="page-section-box">
-          <h3>2. Algorithmic Transparency</h3>
+          <h3>2. Algorithmic Transparency &amp; Step-by-Step Worked Examples</h3>
           <p>
-            We disclose formulas directly in the interface and in exported PDF reports. Users can view the exact mathematical expressions and standard variable definitions without paywalls or hidden parameters.
+            Every calculator page presents its underlying mathematical formula, variable definitions, and worked sample calculations directly in readable text alongside optional PDF summaries&mdash;with zero paywalls, registration walls, or hidden parameters.
           </p>
         </div>
 
         <div class="page-section-box">
-          <h3>3. Ongoing Maintenance &amp; Regulatory Audits</h3>
+          <h3>3. Error Reporting, Updates &amp; Limitation of Scope</h3>
           <p>
-            All regulatory parameters&mdash;such as IRS tax brackets, standard deduction limits, and Social Security benefit cost-of-living adjustments&mdash;are reviewed and updated annually.
+            Reference tax brackets, statutory rates, and unit conversion constants are reviewed periodically for accuracy. If a visitor identifies a rounding edge case or outdated benchmark, feedback submitted through our <a href="/contact" onclick="if(window.navigateToPage){navigateToPage('contact');return false;}" style="text-decoration:underline;color:inherit;">Contact &amp; Tool Requests</a> page is evaluated against authoritative source formulas. Numzyra tools are strictly educational and do not replace licensed financial or medical advice.
           </p>
         </div>
 
@@ -554,30 +556,30 @@
          ====================================================================== -->
     <section class="view-section page-view-section" id="view-page-affiliate">
             <div class="page-content-card">
-        <h1 class="page-title">Affiliate &amp; Advertising Disclosure</h1>
-        <div class="page-meta-badge">FTC Compliance Certified &bull; 100% Commercial Independence</div>
+        <h1 class="page-title">Advertising &amp; Editorial Independence Disclosure</h1>
+        <div class="page-meta-badge">Transparent Ad Funding &bull; Zero Formula Bias</div>
         <p class="page-intro-text">
-          In compliance with the Federal Trade Commission (FTC) guidelines, we maintain 100% transparency regarding our business operations and third-party relationships.
+          Numzyra is committed to complete transparency regarding how this free 45+ calculator suite is funded and why third-party advertisements never alter calculation behavior.
         </p>
 
         <div class="page-section-box">
           <h3>1. Zero Commercial Bias in Calculations</h3>
           <p>
-            Calculation outcomes, rankings, and mathematical estimates are <strong>never altered, weighted, or biased</strong> to favor any commercial bank, lender, credit card issuer, or health product sponsor. An EMI or mortgage payment computed on Numzyra is derived solely from pure mathematical formulas.
+            Calculation outcomes, schedules, and mathematical estimates are <strong>never altered, weighted, or biased</strong> to favor any bank, lender, insurer, or product vendor. Every EMI, salary breakdown, mortgage figure, or biometric estimate is computed deterministically from documented formulas inside your browser.
           </p>
         </div>
 
         <div class="page-section-box">
-          <h3>2. Independence &amp; Privacy</h3>
+          <h3>2. Display Advertising (Google AdSense) &amp; Privacy Isolation</h3>
           <p>
-            We do not sell user lead data. When you calculate a $500,000 mortgage or debt consolidation schedule, that information remains strictly on your device and is never bundled as a "lead" to financial sales brokers.
+            To offer every calculator free without subscriptions, Numzyra displays advertising managed through <strong>Google AdSense</strong> and Google-certified ad partners. Advertising networks cannot access or inspect numbers entered inside calculator form fields. Visitors may control ad cookies anytime via <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:inherit;">Google Ads Settings</a> or our <a href="/cookie-policy" onclick="if(window.navigateToPage){navigateToPage('cookie');return false;}" style="text-decoration:underline;color:inherit;">Cookie Policy</a>.
           </p>
         </div>
 
         <div class="page-section-box">
-          <h3>3. Clear Sponsorship Disclosures</h3>
+          <h3>3. Zero Lead Selling &amp; Clear Labeling</h3>
           <p>
-            If commercial sponsorships or educational partnerships are ever displayed, they are explicitly labeled as "Sponsored" or "Partner". Such relationships have zero influence on our calculation models or editorial guidelines.
+            We do not collect personal financial applications or sell user leads to loan brokers or marketers. Any sponsored content or external partner link, if ever featured, is clearly labeled in compliance with applicable advertising disclosure guidelines and kept separate from our calculation engines.
           </p>
         </div>
 
@@ -1229,7 +1231,7 @@
                 To keep all 45+ calculators 100% free, Numzyra may display advertisements served by <strong>Google AdSense</strong> and certified third-party ad vendors. Third-party vendors, including Google, use cookies (such as Google&rsquo;s advertising/DoubleClick DART cookies) to serve ads based on a user&rsquo;s prior visits to Numzyra or other websites on the internet.
               </p>
               <p class="legal-clause-body" style="margin-top:0.75rem;">
-                Google&rsquo;s use of advertising cookies enables it and its partners to serve personalized ads based on browsing history. Third-party ad networks cannot inspect calculator inputs on Numzyra. You may opt out of personalized advertising anytime by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">https://adssettings.google.com</a>, or opt out of third-party vendor advertising cookies across the industry at <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">https://www.aboutads.info</a>.
+                Google&rsquo;s use of advertising cookies enables it and its partners to serve personalized ads based on browsing history, alongside aggregated site analytics measured via <strong>Google Analytics 4 (GA4)</strong>. Third-party ad networks cannot inspect calculator inputs on Numzyra. You may manage your site consent preference anytime via <button type="button" class="about-inline-pill-link" style="cursor:pointer;border:1px solid var(--border-subtle);padding:0.2rem 0.6rem;font-size:0.84rem;" onclick="if(window.openPrivacyPreferences){window.openPrivacyPreferences();}">Manage Cookie Preferences</button>, opt out of personalized advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">https://adssettings.google.com</a>, or review industry controls at <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">https://www.aboutads.info</a>.
               </p>
             </article>
 

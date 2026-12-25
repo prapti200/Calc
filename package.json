@@ -6,8 +6,10 @@
     "prebuild": "node scripts/generate-partials.mjs",
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/postbuild-adsense-guard.mjs",
     "start": "next start",
-    "test:seo": "node scripts/seo-regression-check.mjs"
+    "test:seo": "node scripts/seo-regression-check.mjs",
+    "test:e2e": "node scripts/browser-e2e-check.mjs"
   },
   "dependencies": {
     "next": "14.2.35",

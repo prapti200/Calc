@@ -3,19 +3,38 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
-const VER = '20261216_v24';
+function getAssetVer() {
+  if (typeof window !== 'undefined' && window.__OMNI_ASSET_VER__) {
+    return window.__OMNI_ASSET_VER__;
+  }
+  return process.env.NEXT_PUBLIC_ASSET_VERSION || '20261225_v1';
+}
 
-const ESSENTIAL_SCRIPTS = [
-  `/js/router.js?v=${VER}`,
-  `/js/app.js?v=${VER}`
-];
+function getEssentialScripts(ver) {
+  return [
+    `/js/router.js?v=${ver}`,
+    `/js/app.js?v=${ver}`,
+  ];
+}
 
-const SUITE_SCRIPT_MAP = {
-  standard: `/js/standard-calc.js?v=${VER}`,
-  financial: `/js/financial-calcs.js?v=${VER}`,
-  fitness: `/js/fitness-calcs.js?v=${VER}`,
-  math: `/js/math-calcs.js?v=${VER}`,
-  other: `/js/other-calcs.js?v=${VER}`
+function getSuiteScriptMap(ver) {
+  return {
+    standard: `/js/standard-calc.js?v=${ver}`,
+    financial: `/js/financial-calcs.js?v=${ver}`,
+    fitness: `/js/fitness-calcs.js?v=${ver}`,
+    math: `/js/math-calcs.js?v=${ver}`,
+    other: `/js/other-calcs.js?v=${ver}`,
+  };
+}
+
+const EXPECTED_SCRIPT_GLOBALS = {
+  '/js/router.js': () => Boolean(window.AppRouter),
+  '/js/app.js': () => Boolean(window.__omniAppReady && typeof window.initSubEngines === 'function'),
+  '/js/standard-calc.js': () => Boolean(window.stdCalc),
+  '/js/financial-calcs.js': () => Boolean(window.FinancialCalcs && typeof window.FinancialCalcs.init === 'function'),
+  '/js/fitness-calcs.js': () => Boolean(window.FitnessCalcs && typeof window.FitnessCalcs.init === 'function'),
+  '/js/math-calcs.js': () => Boolean(window.MathCalcs && typeof window.MathCalcs.init === 'function'),
+  '/js/other-calcs.js': () => Boolean(window.OtherCalcs && typeof window.OtherCalcs.init === 'function'),
 };
 
 function detectRouteSuite(pathname) {
@@ -38,45 +57,103 @@ function detectRouteSuite(pathname) {
   return null;
 }
 
-function injectOrderedBatch(srcs) {
-  if (typeof window === 'undefined') return Promise.resolve();
+function loadSingleOrderedScript(src) {
+  const cleanKey = src.split('?')[0];
   window.__omniScriptPromises = window.__omniScriptPromises || {};
-  const promises = srcs.map((src) => {
-    const cleanKey = src.split('?')[0];
-    if (window.__omniScriptPromises[cleanKey]) return window.__omniScriptPromises[cleanKey];
-    const existing = document.querySelector(`script[data-omni-src^="${cleanKey}"]`);
-    if (existing) {
-      window.__omniScriptPromises[cleanKey] = Promise.resolve();
-      return window.__omniScriptPromises[cleanKey];
-    }
-    window.__omniScriptPromises[cleanKey] = new Promise((resolve) => {
-      const el = document.createElement('script');
-      el.src = src;
-      el.async = false;
-      el.setAttribute('data-omni-src', src);
-      el.onload = resolve;
-      el.onerror = resolve;
-      document.body.appendChild(el);
-    });
+  window.__omniEngineErrors = window.__omniEngineErrors || {};
+
+  const checkReady = EXPECTED_SCRIPT_GLOBALS[cleanKey];
+  if (checkReady && checkReady()) {
+    delete window.__omniEngineErrors[cleanKey];
+    return Promise.resolve({ src: cleanKey, ok: true });
+  }
+
+  if (window.__omniScriptPromises[cleanKey]) {
     return window.__omniScriptPromises[cleanKey];
+  }
+
+  const p = new Promise((resolve, reject) => {
+    const stale = document.querySelector(`script[data-omni-src^="${cleanKey}"]`);
+    if (stale && stale.dataset.omniLoaded !== '1') {
+      stale.remove();
+    } else if (stale && stale.dataset.omniLoaded === '1' && (!checkReady || checkReady())) {
+      resolve({ src: cleanKey, ok: true });
+      return;
+    }
+
+    const el = document.createElement('script');
+    el.src = src;
+    el.async = false;
+    el.setAttribute('data-omni-src', src);
+
+    el.onload = () => {
+      if (checkReady && !checkReady()) {
+        el.remove();
+        delete window.__omniScriptPromises[cleanKey];
+        const err = new Error(`Engine script ${cleanKey} loaded but did not register its runtime global.`);
+        window.__omniEngineErrors[cleanKey] = err.message;
+        reject(err);
+        return;
+      }
+      el.dataset.omniLoaded = '1';
+      delete window.__omniEngineErrors[cleanKey];
+      resolve({ src: cleanKey, ok: true });
+    };
+
+    el.onerror = () => {
+      el.remove();
+      delete window.__omniScriptPromises[cleanKey];
+      const err = new Error(`Failed to load script: ${src}`);
+      window.__omniEngineErrors[cleanKey] = err.message;
+      reject(err);
+    };
+
+    document.body.appendChild(el);
   });
-  return Promise.all(promises);
+
+  window.__omniScriptPromises[cleanKey] = p;
+  return p;
+}
+
+function injectOrderedBatch(srcs) {
+  if (typeof window === 'undefined') return Promise.resolve([]);
+  return Promise.all(srcs.map((src) => loadSingleOrderedScript(src)));
+}
+
+function reportScriptLoadError(err) {
+  console.error('Numzyra engine load error:', err);
+  if (typeof window !== 'undefined' && typeof window.showToast === 'function') {
+    window.showToast('Unable to load calculator engine. Please retry or refresh.', '⚠️');
+  }
 }
 
 function ensureRouteScriptsLoaded(pathname) {
   if (typeof window === 'undefined') return Promise.resolve();
-  window.__ensureLegacyScript = (src) => injectOrderedBatch([src]);
+  const ver = getAssetVer();
+  const suiteMap = getSuiteScriptMap(ver);
+
+  window.__ensureLegacyScript = (src) => {
+    const clean = src.split('?')[0];
+    const resolved = src.includes('?v=') || clean === '/js/html2pdf.bundle.min.js' ? src : `${clean}?v=${ver}`;
+    return injectOrderedBatch([resolved]);
+  };
+
   window.__ensureCategoryScripts = (cat) => {
     const batch = [];
-    if (cat && SUITE_SCRIPT_MAP[cat]) batch.push(SUITE_SCRIPT_MAP[cat]);
-    if (cat && cat !== 'all') batch.push(`/js/seo-guide.js?v=${VER}`);
-    return injectOrderedBatch(batch);
+    if (cat && suiteMap[cat]) batch.push(suiteMap[cat]);
+    if (cat && cat !== 'all') batch.push(`/js/seo-guide.js?v=${ver}`);
+    return injectOrderedBatch(batch).then((res) => {
+      if (typeof window.initSubEngines === 'function') {
+        window.initSubEngines();
+      }
+      return res;
+    });
   };
 
   const activeSuite = detectRouteSuite(pathname);
-  const initialBatch = [...ESSENTIAL_SCRIPTS];
-  if (activeSuite && SUITE_SCRIPT_MAP[activeSuite]) {
-    initialBatch.push(SUITE_SCRIPT_MAP[activeSuite]);
+  const initialBatch = [...getEssentialScripts(ver)];
+  if (activeSuite && suiteMap[activeSuite]) {
+    initialBatch.push(suiteMap[activeSuite]);
   }
 
   return injectOrderedBatch(initialBatch);
@@ -125,7 +202,14 @@ export default function OmniCalcClient() {
       } catch (_) {}
     };
 
-    ensureRouteScriptsLoaded(pathname).then(syncRuntime);
+    ensureRouteScriptsLoaded(pathname)
+      .then(syncRuntime)
+      .catch((err) => {
+        if (!cancelled) {
+          reportScriptLoadError(err);
+          syncRuntime();
+        }
+      });
 
     const handleInput = (e) => {
       const target = e.target;

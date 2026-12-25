@@ -572,14 +572,22 @@
 
         if (route.type === 'catalog') {
           const catSecId = `view-${route.category}`;
+          const catCatalogMap = {
+            financial: 'fin-catalog-view',
+            fitness: 'fit-catalog-view',
+            math: 'math-catalog-view',
+            other: 'other-catalog-view',
+          };
+          const catCatalogId = catCatalogMap[route.category] || null;
           const catMissing = !document.getElementById(catSecId) ||
+            (catCatalogId && !document.getElementById(catCatalogId)) ||
             (route.category === 'financial' && !window.FinancialCalcs) ||
             (route.category === 'fitness' && !window.FitnessCalcs) ||
             (route.category === 'math' && !window.MathCalcs) ||
             (route.category === 'other' && !window.OtherCalcs);
           if (catMissing && typeof window.ensureSectionLoaded === 'function') {
             this.isDispatching = false;
-            window.ensureSectionLoaded(catSecId).then(() => this.applyRoute(route));
+            window.ensureSectionLoaded(catSecId, catCatalogId).then(() => this.applyRoute(route)).catch((err) => console.error(err));
             return;
           }
           // Switch to category view
@@ -625,14 +633,15 @@
           const calcId = route.id;
           const actualViewCat = (cat === 'internet' || cat === 'utility' || cat === 'everyday' || cat === 'weather' || cat === 'transportation' || cat === 'entertainment') ? 'other' : cat;
           const calcSecId = `view-${actualViewCat}`;
-          const engineMissing = !document.getElementById(calcSecId) ||
+          const panelMissing = !!(calcId && actualViewCat !== 'standard' && !document.getElementById(calcId));
+          const engineMissing = !document.getElementById(calcSecId) || panelMissing ||
             (cat === 'financial' && !window.FinancialCalcs) ||
             (cat === 'fitness' && !window.FitnessCalcs) ||
             (cat === 'math' && !window.MathCalcs) ||
             (actualViewCat === 'other' && !window.OtherCalcs);
           if (engineMissing && typeof window.ensureSectionLoaded === 'function') {
             this.isDispatching = false;
-            window.ensureSectionLoaded(calcSecId).then(() => this.applyRoute(route));
+            window.ensureSectionLoaded(calcSecId, actualViewCat !== 'standard' ? calcId : null).then(() => this.applyRoute(route)).catch((err) => console.error(err));
             return;
           }
 

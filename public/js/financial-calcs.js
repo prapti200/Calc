@@ -2517,6 +2517,10 @@ const FinancialCalcs = {
   // ------------------------------------------------------------------------
   // 71. COMMISSION CALCULATOR
   showCatalog() {
+    if (!document.getElementById('fin-catalog-view') && typeof window.ensureSectionLoaded === 'function') {
+      window.ensureSectionLoaded('view-financial', 'fin-catalog-view').then(() => this.showCatalog()).catch(() => {});
+      return;
+    }
     const catalogView = document.getElementById('fin-catalog-view');
     const detailView = document.getElementById('fin-detail-view');
     if (catalogView) catalogView.style.display = 'block';
@@ -2528,6 +2532,10 @@ const FinancialCalcs = {
   },
 
   filterCatalog(filterKey, btnEl) {
+    if (!document.getElementById('fin-catalog-view') && typeof window.ensureSectionLoaded === 'function') {
+      window.ensureSectionLoaded('view-financial', 'fin-catalog-view').then(() => this.filterCatalog(filterKey, btnEl)).catch(() => {});
+      return;
+    }
     this.currentFilter = filterKey;
     const catalogView = document.getElementById('fin-catalog-view');
     const detailView = document.getElementById('fin-detail-view');
@@ -2605,6 +2613,16 @@ const FinancialCalcs = {
   },
 
   openCalculator(calcId) {
+    if (calcId && !document.getElementById(calcId) && typeof window.ensureSectionLoaded === 'function') {
+      window.ensureSectionLoaded('view-financial', calcId).then(() => {
+        window.__omniSwitchedCalc = true;
+        this.openCalculator(calcId);
+      }).catch(() => {});
+      return;
+    }
+    if (!window.AppRouter || !window.AppRouter.isDispatching) {
+      window.__omniSwitchedCalc = true;
+    }
     const catalogView = document.getElementById('fin-catalog-view');
     const detailView = document.getElementById('fin-detail-view');
     if (catalogView) catalogView.style.display = 'none';
@@ -2676,6 +2694,8 @@ const FinancialCalcs = {
 
     // Switcher pills inside detail view
     document.querySelectorAll('#fin-detail-view .switcher-pill').forEach(pill => {
+      if (pill.dataset.pillBound === '1') return;
+      pill.dataset.pillBound = '1';
       pill.addEventListener('click', () => {
         const target = pill.dataset.target;
         if (target) this.openCalculator(target);
@@ -3375,6 +3395,9 @@ const FinancialCalcs = {
       }
     };
 
+    if (numInput.dataset.sliderBound === '1') return;
+    numInput.dataset.sliderBound = '1';
+
     numInput.addEventListener('input', () => {
       rangeInput.value = numInput.value;
       updatePreview();
@@ -3392,3 +3415,6 @@ const FinancialCalcs = {
 };
 
 window.FinancialCalcs = FinancialCalcs;
+if (typeof window !== 'undefined' && typeof window.initSubEngines === 'function') {
+  window.initSubEngines();
+}
