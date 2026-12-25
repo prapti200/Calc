@@ -496,149 +496,205 @@ const CALC_TEST_MATRIX = [
 ];
 
 async function run() {
-  await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  const { port } = server.address();
-  const base = `http://127.0.0.1:${port}`;
+  let userDataDir = null;
+  let chrome = null;
+  let ws = null;
+  let call = null;
 
-  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'numzyra-e2e-full-'));
-  const chrome = spawn(
-    browserBin,
-    [
+  const stopChrome = () => {
+    if (!chrome || chrome.exitCode !== null) return;
+    try {
+      if (process.platform === 'win32' && chrome.pid) {
+        execFileSync('taskkill', ['/F', '/T', '/PID', String(chrome.pid)], { stdio: 'ignore' });
+      } else if (chrome.pid) {
+        try {
+          process.kill(-chrome.pid, 'SIGTERM');
+        } catch (_) {
+          chrome.kill('SIGTERM');
+        }
+        setTimeout(() => {
+          if (chrome && chrome.exitCode === null) {
+            try { process.kill(-chrome.pid, 'SIGKILL'); } catch (_) {}
+            try { chrome.kill('SIGKILL'); } catch (_) {}
+          }
+        }, 1500).unref();
+      }
+    } catch (_) {}
+  };
+
+  try {
+    await new Promise((r) => server.listen(0, '127.0.0.1', r));
+    const { port } = server.address();
+    const base = `http://127.0.0.1:${port}`;
+
+    userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'numzyra-e2e-full-'));
+    const chromeArgs = [
       '--headless=new',
       '--disable-gpu',
       '--no-first-run',
       '--no-default-browser-check',
       '--remote-debugging-port=0',
       `--user-data-dir=${userDataDir}`,
-      'about:blank',
-    ],
-    { stdio: ['ignore', 'ignore', 'pipe'] }
-  );
-
-  const wsUrl = await new Promise((resolve, reject) => {
-    let buf = '';
-    let settled = false;
-    const done = (url) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(t);
-      clearInterval(poll);
-      resolve(url);
-    };
-    const dapPath = path.join(userDataDir, 'DevToolsActivePort');
-    const poll = setInterval(() => {
-      try {
-        if (fs.existsSync(dapPath)) {
-          const lines = fs.readFileSync(dapPath, 'utf8').trim().split(/\r?\n/);
-          if (lines.length >= 2 && lines[0] && lines[1]) {
-            done(`ws://127.0.0.1:${lines[0].trim()}${lines[1].trim()}`);
-          }
-        }
-      } catch (_) {}
-    }, 100);
-    const t = setTimeout(() => {
-      if (settled) return;
-      settled = true;
-      clearInterval(poll);
-      reject(new Error(`Chrome startup timeout: ${buf.slice(0, 300)}`));
-    }, 30000);
-    chrome.stderr.on('data', (d) => {
-      buf += d.toString();
-      const m = buf.match(/DevTools listening on (ws:\/\/[^\r\n]+)/);
-      if (m) done(m[1]);
-    });
-  });
-
-  const ws = new WebSocket(wsUrl);
-  await new Promise((r) => ws.addEventListener('open', r));
-  let msgId = 1;
-  const listeners = new Set();
-  const pendingCalls = new Map();
-  ws.addEventListener('message', (ev) => {
-    const msg = JSON.parse(ev.data);
-    if (msg.id && pendingCalls.has(msg.id)) {
-      const { res, rej, timer } = pendingCalls.get(msg.id);
-      clearTimeout(timer);
-      pendingCalls.delete(msg.id);
-      msg.error ? rej(new Error(JSON.stringify(msg.error))) : res(msg.result);
-      return;
-    }
-    for (const fn of listeners) fn(msg);
-  });
-
-  const call = (method, params = {}, sessionId, timeoutMs = 15000) =>
-    new Promise((res, rej) => {
-      const id = msgId++;
-      const timer = setTimeout(() => {
-        pendingCalls.delete(id);
-        rej(new Error(`CDP timeout calling ${method}`));
-      }, timeoutMs);
-      pendingCalls.set(id, { res, rej, timer });
-      ws.send(JSON.stringify(sessionId ? { id, method, params, sessionId } : { id, method, params }));
-    });
-
-  let passedCount = 0;
-  let failedCount = 0;
-  const failures = [];
-  const passCases = [];
-
-  const recordPass = (name, detail) => {
-    passedCount++;
-    passCases.push({ name, detail });
-  };
-  const recordFail = (name, err) => {
-    failedCount++;
-    failures.push({ name, error: String(err?.message || err) });
-    console.error(`FAIL [${name}]: ${err?.message || err}`);
-  };
-
-  // Reuse a fast configured tab helper; intercept only external ad/analytics hosts so local static assets stream cleanly without CDP IPC stalls
-  let blockMathScript = false;
-  const setupTab = async (width = 1280, height = 800, interceptMath = false) => {
-    const { targetId } = await call('Target.createTarget', { url: 'about:blank' });
-    const { sessionId } = await call('Target.attachToTarget', { targetId, flatten: true });
-    await call('Runtime.enable', {}, sessionId);
-    await call('Page.enable', {}, sessionId);
-    const patterns = [
-      { urlPattern: '*googlesyndication*' },
-      { urlPattern: '*googletagmanager*' },
-      { urlPattern: '*google-analytics*' },
-      { urlPattern: '*doubleclick*' },
     ];
-    if (interceptMath) patterns.push({ urlPattern: '*math-calcs.js*' });
-    await call('Fetch.enable', { patterns }, sessionId);
-    const localErrors = [];
-    const onMsg = (msg) => {
-      if (msg.sessionId !== sessionId) return;
-      if (msg.method === 'Fetch.requestPaused') {
-        const u = msg.params.request.url;
-        if (!u.startsWith(base)) {
-          call('Fetch.abortRequest', { requestId: msg.params.requestId }, sessionId).catch(() => {});
-          return;
-        }
-        if (blockMathScript && u.includes('math-calcs.js')) {
-          call('Fetch.failRequest', { requestId: msg.params.requestId, errorReason: 'Failed' }, sessionId).catch(() => {});
-          return;
-        }
-        call('Fetch.continueRequest', { requestId: msg.params.requestId }, sessionId).catch(() => {});
-      } else if (msg.method === 'Runtime.exceptionThrown') {
-        localErrors.push(msg.params.exceptionDetails?.text || 'RuntimeException');
-      }
-    };
-    listeners.add(onMsg);
-    await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 }, sessionId);
-    return {
-      targetId,
-      sessionId,
-      localErrors,
-      close: async () => {
-        listeners.delete(onMsg);
-        await call('Target.closeTarget', { targetId }).catch(() => {});
-      },
-    };
-  };
+    if (process.platform === 'linux') {
+      chromeArgs.push('--disable-dev-shm-usage');
+    }
+    chromeArgs.push('about:blank');
 
-  try {
+    chrome = spawn(browserBin, chromeArgs, {
+      stdio: ['ignore', 'ignore', 'pipe'],
+      detached: process.platform !== 'win32',
+    });
+
+    const wsUrl = await new Promise((resolve, reject) => {
+      let stderrBuf = '';
+      let settled = false;
+      const cleanupTimers = () => {
+        clearTimeout(t);
+        clearInterval(poll);
+      };
+      const done = (url) => {
+        if (settled) return;
+        settled = true;
+        cleanupTimers();
+        resolve(url);
+      };
+      const failStart = (reason) => {
+        if (settled) return;
+        settled = true;
+        cleanupTimers();
+        const diag = [
+          `reason=${reason}`,
+          `binary=${browserBin}`,
+          `platform=${process.platform}`,
+          `args=${JSON.stringify(chromeArgs)}`,
+          stderrBuf.trim() ? `stderr:\n${stderrBuf.trim()}` : 'stderr=(empty)',
+        ].join('\n');
+        reject(new Error(`Chrome startup failed:\n${diag}`));
+      };
+      const dapPath = path.join(userDataDir, 'DevToolsActivePort');
+      const poll = setInterval(() => {
+        try {
+          if (fs.existsSync(dapPath)) {
+            const lines = fs.readFileSync(dapPath, 'utf8').trim().split(/\r?\n/);
+            if (lines.length >= 2 && lines[0] && lines[1]) {
+              done(`ws://127.0.0.1:${lines[0].trim()}${lines[1].trim()}`);
+            }
+          }
+        } catch (_) {}
+      }, 100);
+      const t = setTimeout(() => {
+        failStart('startup timeout (30000ms)');
+      }, 30000);
+      chrome.stderr.on('data', (d) => {
+        stderrBuf += d.toString();
+        const m = stderrBuf.match(/DevTools listening on (ws:\/\/[^\r\n]+)/);
+        if (m) done(m[1]);
+      });
+      chrome.once('error', (err) => {
+        failStart(`spawn error: ${err.message}`);
+      });
+      chrome.once('exit', (code, signal) => {
+        failStart(`process exited early (code=${code}, signal=${signal})`);
+      });
+    });
+
+    ws = new WebSocket(wsUrl);
+    await new Promise((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error(`WebSocket open timeout for ${wsUrl}`)), 10000);
+      ws.addEventListener('open', () => { clearTimeout(t); resolve(); }, { once: true });
+      ws.addEventListener('error', (ev) => { clearTimeout(t); reject(new Error(`WebSocket error: ${ev?.message || 'connection failed'}`)); }, { once: true });
+    });
+    let msgId = 1;
+    const listeners = new Set();
+    const pendingCalls = new Map();
+    ws.addEventListener('message', (ev) => {
+      const msg = JSON.parse(ev.data);
+      if (msg.id && pendingCalls.has(msg.id)) {
+        const { res, rej, timer } = pendingCalls.get(msg.id);
+        clearTimeout(timer);
+        pendingCalls.delete(msg.id);
+        msg.error ? rej(new Error(JSON.stringify(msg.error))) : res(msg.result);
+        return;
+      }
+      for (const fn of listeners) fn(msg);
+    });
+
+    call = (method, params = {}, sessionId, timeoutMs = 15000) =>
+      new Promise((res, rej) => {
+        const id = msgId++;
+        const timer = setTimeout(() => {
+          pendingCalls.delete(id);
+          rej(new Error(`CDP timeout calling ${method}`));
+        }, timeoutMs);
+        pendingCalls.set(id, { res, rej, timer });
+        ws.send(JSON.stringify(sessionId ? { id, method, params, sessionId } : { id, method, params }));
+      });
+
+    // Confirm browser readiness via CDP before creating test tabs
+    const versionInfo = await call('Browser.getVersion');
+    console.log(`Browser ready: ${versionInfo.product} (${browserBin})`);
+
+    let passedCount = 0;
+    let failedCount = 0;
+    const failures = [];
+    const passCases = [];
+
+    const recordPass = (name, detail) => {
+      passedCount++;
+      passCases.push({ name, detail });
+    };
+    const recordFail = (name, err) => {
+      failedCount++;
+      failures.push({ name, error: String(err?.message || err) });
+      console.error(`FAIL [${name}]: ${err?.message || err}`);
+    };
+
+    // Reuse a fast configured tab helper; intercept only external ad/analytics hosts so local static assets stream cleanly without CDP IPC stalls
+    let blockMathScript = false;
+    const setupTab = async (width = 1280, height = 800, interceptMath = false) => {
+      const { targetId } = await call('Target.createTarget', { url: 'about:blank' });
+      const { sessionId } = await call('Target.attachToTarget', { targetId, flatten: true });
+      await call('Runtime.enable', {}, sessionId);
+      await call('Page.enable', {}, sessionId);
+      const patterns = [
+        { urlPattern: '*googlesyndication*' },
+        { urlPattern: '*googletagmanager*' },
+        { urlPattern: '*google-analytics*' },
+        { urlPattern: '*doubleclick*' },
+      ];
+      if (interceptMath) patterns.push({ urlPattern: '*math-calcs.js*' });
+      await call('Fetch.enable', { patterns }, sessionId);
+      const localErrors = [];
+      const onMsg = (msg) => {
+        if (msg.sessionId !== sessionId) return;
+        if (msg.method === 'Fetch.requestPaused') {
+          const u = msg.params.request.url;
+          if (!u.startsWith(base)) {
+            call('Fetch.abortRequest', { requestId: msg.params.requestId }, sessionId).catch(() => {});
+            return;
+          }
+          if (blockMathScript && u.includes('math-calcs.js')) {
+            call('Fetch.failRequest', { requestId: msg.params.requestId, errorReason: 'Failed' }, sessionId).catch(() => {});
+            return;
+          }
+          call('Fetch.continueRequest', { requestId: msg.params.requestId }, sessionId).catch(() => {});
+        } else if (msg.method === 'Runtime.exceptionThrown') {
+          localErrors.push(msg.params.exceptionDetails?.text || 'RuntimeException');
+        }
+      };
+      listeners.add(onMsg);
+      await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 }, sessionId);
+      return {
+        targetId,
+        sessionId,
+        localErrors,
+        close: async () => {
+          listeners.delete(onMsg);
+          await call('Target.closeTarget', { targetId }).catch(() => {});
+        },
+      };
+    };
     // PART A: Direct URL load + numerical verification + empty/zero/bad input edge test for EVERY ONE of the 45 calculators
     const tab = await setupTab(1280, 800);
     for (const tc of CALC_TEST_MATRIX) {
@@ -931,18 +987,14 @@ async function run() {
     if (failedCount > 0) process.exitCode = 1;
   } finally {
     try {
-      if (ws.readyState === 1) await call('Browser.close').catch(() => {});
+      if (ws && ws.readyState === 1 && call) await call('Browser.close').catch(() => {});
     } catch (_) {}
-    try { ws.close(); } catch (_) {}
-    try {
-      if (process.platform === 'win32' && chrome.pid) {
-        execFileSync('taskkill', ['/F', '/T', '/PID', String(chrome.pid)], { stdio: 'ignore' });
-      } else {
-        chrome.kill();
-      }
-    } catch (_) {}
+    try { if (ws) ws.close(); } catch (_) {}
+    stopChrome();
     server.close();
-    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch (_) {}
+    if (userDataDir) {
+      try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch (_) {}
+    }
   }
 }
 

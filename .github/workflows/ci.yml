@@ -35,6 +35,28 @@ jobs:
         with:
           chrome-version: stable
 
+      - name: Configure and verify Chrome sandbox
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: |
+          set -euo pipefail
+          echo "CHROME_PATH=$CHROME_PATH"
+          "$CHROME_PATH" --version
+          REAL_BIN="$(readlink -f "$CHROME_PATH")"
+          SANDBOX_BIN="$(dirname "$REAL_BIN")/chrome-sandbox"
+          if [ -f "$SANDBOX_BIN" ]; then
+            echo "Found chrome-sandbox at $SANDBOX_BIN"
+            sudo chown root:root "$SANDBOX_BIN"
+            sudo chmod 4755 "$SANDBOX_BIN"
+            ls -la "$SANDBOX_BIN"
+          else
+            echo "No chrome-sandbox beside $REAL_BIN; checking runner AppArmor/userns state"
+            sysctl -n kernel.apparmor_restrict_unprivileged_userns || true
+          fi
+          echo "Running sandboxed headless Chrome preflight..."
+          timeout 20s "$CHROME_PATH" --headless=new --disable-gpu --disable-dev-shm-usage --dump-dom about:blank >/dev/null
+          echo "Sandboxed headless Chrome preflight PASSED."
+
       - name: Install dependencies (reproducible lockfile)
         run: npm ci
 
