@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
 
   if (slug === 'inflation-calculator' || slug === 'inflation' || calc?.id === 'sec-inflation-calc') {
     return {
-      title: 'Inflation Calculator India – Future Value & Purchasing Power',
+      title: 'Inflation Calculator India – Purchasing Power',
       description: 'Free Inflation Calculator India to check future value of money, purchasing power loss, and real returns using RBI & MoSPI CPI rates. Fast, accurate & mobile-ready.',
       keywords: [
         'inflation calculator',
@@ -41,30 +41,15 @@ export async function generateMetadata({ params }) {
       },
       openGraph: {
         siteName: 'Numzyra',
-        title: 'Inflation Calculator India – Future Value & Purchasing Power',
+        title: 'Inflation Calculator India – Purchasing Power',
         description: 'Free Inflation Calculator India to check future value of money, purchasing power loss, and real returns using RBI & MoSPI CPI rates. Fast, accurate & mobile-ready.',
         url: 'https://numzyra.com/financial/inflation-calculator',
         type: 'website',
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'Inflation Calculator India – Future Value & Purchasing Power',
+        title: 'Inflation Calculator India – Purchasing Power',
         description: 'Free Inflation Calculator India to check future value of money, purchasing power loss, and real returns using RBI & MoSPI CPI rates. Fast, accurate & mobile-ready.',
-      keywords: [
-        'inflation calculator',
-        'inflation calculator india',
-        'future value of money calculator',
-        'purchasing power calculator',
-        'CPI inflation calculator India',
-        'rupee value over time',
-        'inflation adjusted return calculator',
-        'historical inflation rate in India',
-        'CAGR inflation formula',
-        'consumer price index',
-        'rbi inflation target',
-        'cpi inflation',
-        'mospi cpi'
-      ],
       },
     };
   }
@@ -95,22 +80,14 @@ export async function generateMetadata({ params }) {
         card: 'summary_large_image',
         title: 'Body Fat Calculator – Free US Navy & BMI Fat % Estimator',
         description: 'Calculate your body fat percentage, fat mass, and lean body mass instantly with our free Body Fat Calculator using the U.S. Navy tape method and BMI formula.',
-        keywords: [
-          'body fat calculator',
-          'body fat percentage calculator',
-          'us navy body fat calculator',
-          'body fat calculator men',
-          'body fat calculator women',
-          'lean body mass calculator'
-        ],
       },
     };
   }
 
 if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salary-calc') {
     return {
-      title: 'Salary Calculator – In Hand, ADP & 8th Pay Commission (2026)',
-      description: 'Free online Salary Calculator to check monthly take-home pay. Use our In Hand Salary Calculator, ADP Salary Calculator paycheck estimator, and 8th Pay Commission Salary Calculator.',
+      title: 'Salary Calculator – In-Hand & ADP Tax (2026)',
+      description: 'Free Salary Calculator to estimate monthly take-home pay, FY 2026-27 India tax slabs, ADP paycheck deductions, and 8th Pay Commission hike projections.',
       keywords: [
         'salary calculator',
         'in hand salary calculator',
@@ -129,28 +106,22 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
       },
       openGraph: {
         siteName: 'Numzyra',
-        title: 'Salary Calculator – In Hand, ADP & 8th Pay Commission (2026)',
-        description: 'Free online Salary Calculator to check monthly take-home pay. Use our In Hand Salary Calculator, ADP Salary Calculator paycheck estimator, and 8th Pay Commission Salary Calculator.',
+        title: 'Salary Calculator – In-Hand & ADP Tax (2026)',
+        description: 'Free Salary Calculator to estimate monthly take-home pay, FY 2026-27 India tax slabs, ADP paycheck deductions, and 8th Pay Commission hike projections.',
         url: 'https://numzyra.com/financial/salary-calculator',
         type: 'website',
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'Salary Calculator – In Hand, ADP & 8th Pay Commission (2026)',
-        description: 'Free online Salary Calculator to check monthly take-home pay. Use our In Hand Salary Calculator, ADP Salary Calculator paycheck estimator, and 8th Pay Commission Salary Calculator.',
-        keywords: [
-          'salary calculator',
-          'in hand salary calculator',
-          'adp salary calculator',
-          '8th pay commission salary calculator'
-        ],
+        title: 'Salary Calculator – In-Hand & ADP Tax (2026)',
+        description: 'Free Salary Calculator to estimate monthly take-home pay, FY 2026-27 India tax slabs, ADP paycheck deductions, and 8th Pay Commission hike projections.',
       },
     };
   }
 
   if (slug === 'heloc-calculator' || slug === 'heloc' || calc?.id === 'sec-heloc-calc') {
     return {
-      title: 'HELOC Calculator – Monthly Draw & Repayment Payment Estimator',
+      title: 'HELOC Calculator – Draw & Repayment Payment',
       description: 'Free HELOC Calculator to estimate your monthly payment during both the interest-only draw period and principal-and-interest repayment phase, plus max credit line.',
       keywords: [
         'heloc calculator',
@@ -170,33 +141,22 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
       },
       openGraph: {
         siteName: 'Numzyra',
-        title: 'HELOC Calculator – Monthly Draw & Repayment Payment Estimator',
+        title: 'HELOC Calculator – Draw & Repayment Payment',
         description: 'Free HELOC Calculator to estimate your monthly payment during both the interest-only draw period and principal-and-interest repayment phase, plus max credit line.',
         url: 'https://numzyra.com/financial/heloc-calculator',
         type: 'website',
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'HELOC Calculator – Monthly Draw & Repayment Payment Estimator',
+        title: 'HELOC Calculator – Draw & Repayment Payment',
         description: 'Free HELOC Calculator to estimate your monthly payment during both the interest-only draw period and principal-and-interest repayment phase, plus max credit line.',
-        keywords: [
-          'heloc calculator',
-          'heloc calculator payment',
-          'home equity line of credit calculator',
-          'heloc payment calculator',
-          'heloc interest only payment calculator',
-          'heloc draw period and repayment period calculator',
-          'combined loan to value (CLTV) calculator',
-          'how much equity can I borrow',
-          'heloc amortization schedule'
-        ],
       },
     };
   }
 
     if (calc?.id === 'sec-loan-calc' || slug === 'bike-emi-calculator') {
-    const bikeTitle = 'Bike EMI Calculator – Two-Wheeler Loan EMI & Interest Calculator | Numzyra';
-    const bikeDesc = 'Calculate your monthly two-wheeler loan EMI instantly with Numzyra’s free Bike EMI Calculator. Check down payment impact, reducing-balance interest, tenure comparison, and amortization schedule.';
+    const bikeTitle = 'Bike EMI Calculator – Monthly Payment & Interest | Numzyra';
+    const bikeDesc = 'Calculate monthly two-wheeler loan EMI instantly. Compare down payments, reducing-balance interest, loan tenure, and full repayment schedules for free.';
     return {
       title: {
         absolute: bikeTitle,
@@ -227,8 +187,8 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
   }
 
   if (calc?.id === 'sec-factor-calc' || slug === 'factor-calculator' || slug === 'factor' || slug === 'factors' || slug === 'prime-factors' || slug === 'divisors') {
-    const factorTitle = 'Factor Calculator – Find All Factors, Factor Pairs & Factor Tree | Numzyra';
-    const factorDesc = 'Free online Factor Calculator to instantly find all positive and negative factors, factor pairs, prime factorization, visual factor tree, and divisor formulas for any integer.';
+    const factorTitle = 'Factor Calculator – Divisors, Pairs & Tree | Numzyra';
+    const factorDesc = 'Free Factor Calculator to instantly find all positive and negative factors, factor pairs, prime factorization, visual factor tree, and divisor count formulas.';
     return {
       title: {
         absolute: factorTitle,
