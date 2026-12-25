@@ -81,7 +81,7 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
   }
 
   if (lower === 'standard' || lower === 'standard-calculator') {
-    const stdDesc = 'Clean, responsive standard 4-function calculator with active memory registers.';
+    const stdDesc = 'Free online standard 4-function calculator with memory keys (M+, M-, MR, MC), keyboard input, instant history tape, and 100% private local calculations.';
     return {
       title: 'Standard Calculator',
       description: stdDesc,
@@ -124,7 +124,7 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
     if (p.key === 'about') {
       return wrapPolicyMeta({
         title: { absolute: 'About Numzyra • Free Modern Online Calculator Suite (45+ Tools)' },
-        description: 'Numzyra is a privacy-first modern online calculator studio offering 45+ free online calculator suite tools across finance, health, math, daily utilities, and scientific calculations.',
+        description: 'Privacy-first online calculator suite with 45+ free tools across finance, health, math, and daily utilities—100% client-side with zero data tracking.',
         keywords: ['free online calculator suite', 'privacy-first calculator', 'modern online calculator', 'client-side calculator'],
         alternates: { canonical: 'https://numzyra.com/about' },
       });
@@ -139,7 +139,7 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
     if (p.key === 'methodology') {
       return wrapPolicyMeta({
         title: { absolute: 'Formula & Accuracy Standards • Verified Calculator Math | Numzyra' },
-        description: 'Explore accurate online calculator formulas and verified financial calculator math on Numzyra, including US Navy body fat & EMI formula standards, IOM clinical targets, and IEEE 754 precision.',
+        description: 'Explore Numzyra’s verified formulas across finance, health, and math—including reducing-balance EMI, US Navy body fat, IOM targets, and IEEE 754 precision.',
         keywords: ['accurate online calculator formulas', 'verified financial calculator math', 'US Navy body fat & EMI formula standards', 'IEEE 754 calculator precision'],
         alternates: { canonical: 'https://numzyra.com/methodology' },
       });
@@ -147,7 +147,7 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
     if (p.key === 'security') {
       return wrapPolicyMeta({
         title: { absolute: 'Security Architecture • Client-Side Browser Calculator | Numzyra' },
-        description: 'Zero-server, zero telemetry online calculator architecture. Numzyra is a client-side browser calculator and private financial calculator with no data stored on remote servers.',
+        description: 'Zero-server, zero-telemetry calculator architecture. Every Numzyra calculation runs strictly inside your browser with no personal data stored remotely.',
         keywords: ['client-side browser calculator', 'private financial calculator no data stored', 'zero telemetry online calculator', 'local browser sandbox calculator'],
         alternates: { canonical: 'https://numzyra.com/security' },
       });
@@ -163,7 +163,7 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
     if (p.key === 'terms') {
       return wrapPolicyMeta({
         title: { absolute: 'Terms of Service • Numzyra' },
-        description: 'Review Numzyra terms of service and free online calculator usage terms governing client-side tools, PDF exports, disclaimers, intellectual property, and AdSense compliance.',
+        description: 'Read Numzyra’s terms of service governing our free client-side calculators, PDF exports, educational disclaimers, and acceptable site usage policies.',
         keywords: ['Numzyra terms of service', 'free online calculator usage terms', 'Numzyra legal compliance', 'client-side calculator terms'],
         alternates: { canonical: 'https://numzyra.com/terms' },
       });
@@ -171,7 +171,7 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
     if (p.key === 'disclaimer') {
       return wrapPolicyMeta({
         title: { absolute: 'Financial & Medical Disclaimer • Numzyra' },
-        description: 'Important financial calculator disclaimer, loan EMI estimate disclaimer, and BMI and body fat medical disclaimer. Numzyra provides automated educational mathematical estimates only.',
+        description: 'Important financial, loan EMI, tax, and health calculator disclaimer. Numzyra provides automated educational estimates, not professional or medical advice.',
         keywords: ['financial calculator disclaimer', 'BMI and body fat medical disclaimer', 'loan EMI estimate disclaimer', 'YMYL calculator disclaimer'],
         alternates: { canonical: 'https://numzyra.com/disclaimer' },
       });
@@ -190,6 +190,8 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
       terms: 'Terms of Service governing usage, intellectual property, and limitations of liability on Numzyra.',
       disclaimer: 'Financial, tax, loan, and medical/health disclaimer for Numzyra calculators.',
       cookie: 'Cookie Policy explaining client-side localStorage preferences versus third-party analytics and advertising cookies.',
+      editorial: 'Numzyra’s editorial policy explaining formula verification, independent accuracy reviews, transparent updates, and correction standards across all tools.',
+      affiliate: 'Numzyra’s affiliate disclosure explaining how our free calculators remain independent, how ad placements work, and our zero-paid-bias policy.',
     };
     return wrapPolicyMeta({
       title: p.title,
@@ -200,8 +202,8 @@ if (lower === 'scientific' || lower === 'sci' || lower === 'scientific-calculato
 
   const calc = getCalc(category);
   if (calc?.id === 'sec-factor-calc' || lower === 'factor-calculator' || lower === 'factor' || lower === 'factors' || lower === 'prime-factors' || lower === 'divisors') {
-    const factorTitle = 'Factor Calculator – Find All Factors, Factor Pairs & Factor Tree | Numzyra';
-    const factorDesc = 'Free online Factor Calculator to instantly find all positive and negative factors, factor pairs, prime factorization, visual factor tree, and divisor formulas for any integer.';
+    const factorTitle = 'Factor Calculator – Divisors, Pairs & Tree | Numzyra';
+    const factorDesc = 'Free Factor Calculator to instantly find all positive and negative factors, factor pairs, prime factorization, visual factor tree, and divisor count formulas.';
     return {
       title: {
         absolute: factorTitle,

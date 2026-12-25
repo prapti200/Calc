@@ -6,7 +6,7 @@ export interface SlopeFaqItem {
 export const SLOPE_SEO_META = {
   title: 'Slope Calculator – Find Gradient, Line Equations & Graph | Numzyra',
   description:
-    'Free online Slope Calculator & Gradient Calculator to find slope (m), slope-intercept form (y = mx + b), standard form, angle of incline, percentage grade, and an interactive coordinate graph.',
+    'Free Slope Calculator to find slope (m), slope-intercept form (y = mx + b), standard form, angle of incline, percent grade, and an interactive graph.',
   keywords: [
     'slope calculator',
     'gradient calculator',
