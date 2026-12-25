@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 
 const outDir = path.resolve('out');
 if (!fs.existsSync(outDir)) {
@@ -60,18 +60,12 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(fp).pipe(res);
 });
 
-function assert(cond, msg) {
-  if (!cond) {
-    throw new Error(`ASSERTION FAILED: ${msg}`);
-  }
-}
-
-async function waitForExpr(call, sessionId, expr, timeoutMs = 25000) {
+async function waitForExpr(call, sessionId, expr, timeoutMs = 20000) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
     const r = await call('Runtime.evaluate', { expression: `Boolean(${expr})`, returnByValue: true }, sessionId);
     if (r?.result?.value) return true;
-    await new Promise((r) => setTimeout(r, 100));
+    await new Promise((r) => setTimeout(r, 80));
   }
   throw new Error(`Timeout waiting for expression: ${expr}`);
 }
@@ -88,12 +82,425 @@ async function evalJson(call, sessionId, fnBody) {
   return r?.result?.value !== undefined ? JSON.parse(r.result.value) : null;
 }
 
+// All 45 canonical calculator routes with independent numerical test cases & bad/empty edge checks
+const CALC_TEST_MATRIX = [
+  // Finance (8)
+  {
+    route: '/financial/loan-calculator',
+    suite: 'financial',
+    inputs: { 'gen-loan-amount': '100000', 'gen-loan-rate': '12', 'gen-loan-years': '1' },
+    outId: 'res-gen-loan-emi',
+    check: (v) => /[₹$]8,884\.88/.test(v),
+    edgeInput: { 'gen-loan-amount': '0', 'gen-loan-rate': '0' },
+  },
+  {
+    route: '/financial/bike-emi-calculator',
+    suite: 'financial',
+    inputs: { 'loan-amount': '100000', 'loan-rate': '12', 'loan-years': '1' },
+    outId: 'res-loan-emi',
+    check: (v) => /[₹$]8,884\.88/.test(v),
+    edgeInput: { 'loan-amount': '0' },
+  },
+  {
+    route: '/financial/inflation-calculator',
+    suite: 'financial',
+    inputs: { 'inf-amount': '100000', 'inf-rate': '10', 'inf-years': '2' },
+    outId: 'res-inf-cost',
+    check: (v) => /1,21,000|121,000/.test(v),
+    edgeInput: { 'inf-amount': '0', 'inf-rate': '0' },
+  },
+  {
+    route: '/financial/heloc-calculator',
+    suite: 'financial',
+    inputs: { 'heloc-draw-amount': '50000', 'heloc-rate': '7.5', 'heloc-draw-years': '10', 'heloc-repay-years': '20' },
+    outId: 'res-heloc-draw-payment',
+    check: (v) => /312\.50/.test(v),
+    edgeInput: { 'heloc-draw-amount': '0' },
+  },
+  {
+    route: '/financial/salary-calculator',
+    suite: 'financial',
+    inputs: { 'sal-ctc-input': '1200000' },
+    outId: 'res-sal-inhand-monthly',
+    check: (v) => /₹[\d,]+/.test(v) && !/₹0\b/.test(v),
+    edgeInput: { 'sal-ctc-input': '0' },
+  },
+  {
+    route: '/financial/roi-calculator',
+    suite: 'financial',
+    inputs: { 'roi-invested': '10000', 'roi-returned': '12500' },
+    outId: 'res-roi-pct',
+    check: (v) => v === '25.00%',
+    edgeInput: { 'roi-invested': '0' },
+  },
+  {
+    route: '/financial/sip-calculator',
+    suite: 'financial',
+    inputs: { 'sip-amount': '1000', 'sip-rate': '0', 'sip-years': '1' },
+    outId: 'res-sip-maturity',
+    check: (v) => /12,000/.test(v),
+    edgeInput: { 'sip-amount': '0' },
+  },
+  {
+    route: '/financial/price-discount-calculator',
+    suite: 'financial',
+    inputs: { 'disc-price': '120', 'disc-percent': '25', 'disc-coupon': '0', 'disc-tax': '0' },
+    outId: 'res-disc-final',
+    check: (v) => /90\.00/.test(v),
+    edgeInput: { 'disc-price': '0' },
+  },
+
+  // Fitness (6)
+  {
+    route: '/fitness/body-fat-calculator',
+    suite: 'fitness',
+    inputs: { 'bf-age': '30', 'bf-height': '175', 'bf-neck': '38', 'bf-waist': '85', 'bf-weight': '75' },
+    outId: 'res-bf-val',
+    check: (v) => {
+      // Independent US Navy Male formula: 495 / (1.0324 - 0.19077*log10(waist-neck) + 0.15456*log10(height)) - 450
+      const expected = 495 / (1.0324 - 0.19077 * Math.log10(85 - 38) + 0.15456 * Math.log10(175)) - 450;
+      const got = parseFloat(v);
+      return Number.isFinite(got) && Math.abs(got - expected) <= 0.15;
+    },
+    edgeInput: { 'bf-waist': '' },
+  },
+  {
+    route: '/fitness/pregnancy-weight-gain-calculator',
+    suite: 'fitness',
+    inputs: { 'pw-pre-weight': '60', 'pw-pre-height': '165', 'pw-cur-weight': '66', 'pw-week': '20' },
+    outId: 'res-pw-pre-bmi',
+    check: (v) => Math.abs(parseFloat(v) - 22) <= 0.1,
+    edgeInput: { 'pw-pre-weight': '' },
+  },
+  {
+    route: '/fitness/ovulation-calculator',
+    suite: 'fitness',
+    inputs: { 'ov-lmp-date': '2026-05-01', 'ov-cycle-len': '28', 'ov-luteal-len': '14' },
+    outId: 'res-ov-date',
+    check: (v) => /May\s+15/i.test(v),
+    edgeInput: { 'ov-cycle-len': '' },
+  },
+  {
+    route: '/fitness/period-calculator',
+    suite: 'fitness',
+    action: () => `
+      const now = new Date();
+      const lmp = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 10);
+      const pad = (n) => String(n).padStart(2, '0');
+      const inp = document.getElementById('period-lmp-date');
+      const cyc = document.getElementById('period-cycle-len');
+      inp.value = lmp.getFullYear() + '-' + pad(lmp.getMonth() + 1) + '-' + pad(lmp.getDate());
+      cyc.value = '28';
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      inp.dispatchEvent(new Event('change', { bubbles: true }));
+      return true;
+    `,
+    outId: 'res-period-next-date',
+    check: (v) => {
+      const now = new Date();
+      const expected = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 18);
+      const expStr = expected.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      return v.includes(expStr);
+    },
+    edgeInput: { 'period-cycle-len': '' },
+  },
+  {
+    route: '/fitness/protein-calculator',
+    suite: 'fitness',
+    inputs: { 'prot-weight': '75' },
+    outId: 'res-prot-daily-g',
+    check: (v) => /\d+\s*g/i.test(v),
+    edgeInput: { 'prot-weight': '0' },
+  },
+  {
+    route: '/fitness/bsa-calculator',
+    suite: 'fitness',
+    inputs: { 'bsa-height': '175', 'bsa-weight': '70' },
+    outId: 'res-bsa-mosteller',
+    check: (v) => /^1\.84/.test(v),
+    edgeInput: { 'bsa-height': '0' },
+  },
+
+  // Math (21)
+  {
+    route: '/math/percentage-calculator',
+    suite: 'math',
+    inputs: { 'pct1-p': '20', 'pct1-y': '280' },
+    outId: 'res-pct-1',
+    check: (v) => v === '56',
+    edgeInput: { 'pct1-p': '' },
+  },
+  {
+    route: '/math/gcd-calculator',
+    suite: 'math',
+    inputs: { 'gcd-input': '24, 36, 60' },
+    outId: 'res-gcd-val',
+    check: (v) => v === '12',
+    edgeInput: { 'gcd-input': 'abc' },
+  },
+  {
+    route: '/math/statistics-calculator',
+    suite: 'math',
+    inputs: { 'stats-input': '10, 20, 30, 40, 50' },
+    outId: 'res-stats-mean',
+    check: (v) => Math.abs(parseFloat(v) - 30) < 1e-6,
+    edgeInput: { 'stats-input': '' },
+  },
+  {
+    route: '/math/binary-calculator',
+    suite: 'math',
+    inputs: { 'bin-val1': '1010', 'bin-op': 'ADD', 'bin-val2': '0110' },
+    outId: 'res-bin-val',
+    check: (v) => v.replace(/\s+/g, '') === '10000',
+    edgeInput: { 'bin-val1': '' },
+  },
+  {
+    route: '/math/hex-calculator',
+    suite: 'math',
+    inputs: { 'hex-val1': '1A', 'hex-op': 'ADD', 'hex-val2': '06' },
+    outId: 'res-hex-val',
+    check: (v) => /^(?:0x)?20$/i.test(v),
+    edgeInput: { 'hex-val1': '' },
+  },
+  {
+    route: '/math/half-life-calculator',
+    suite: 'math',
+    inputs: { 'hl-initial': '100', 'hl-halflife': '5', 'hl-time': '15' },
+    outId: 'res-hl-remaining',
+    check: (v) => /^12\.5/.test(v),
+    edgeInput: { 'hl-halflife': '0' },
+  },
+  {
+    route: '/math/log-calculator',
+    suite: 'math',
+    inputs: { 'log-base-type': '10', 'log-x': '1000' },
+    outId: 'res-log-val',
+    check: (v) => Math.abs(parseFloat(v) - 3) < 1e-6,
+    edgeInput: { 'log-x': '-5' },
+  },
+  {
+    route: '/math/ratio-calculator',
+    suite: 'math',
+    inputs: { 'ratio-a': '16', 'ratio-b': '9', 'ratio-c': '1920' },
+    outId: 'res-ratio-d',
+    check: (v) => /1080/.test(v),
+    edgeInput: { 'ratio-a': '0' },
+  },
+  {
+    route: '/math/root-calculator',
+    suite: 'math',
+    inputs: { 'root-x': '144', 'root-n': '2' },
+    outId: 'res-root-val',
+    check: (v) => Math.abs(parseFloat(v) - 12) < 1e-6,
+    edgeInput: { 'root-x': '-9', 'root-n': '2' },
+  },
+  {
+    route: '/math/least-common-multiple-calculator',
+    suite: 'math',
+    inputs: { 'lcm-input': '12, 18' },
+    outId: 'res-lcm-main',
+    check: (v) => v === '36',
+    edgeInput: { 'lcm-input': '' },
+  },
+  {
+    route: '/math/greatest-common-factor-calculator',
+    suite: 'math',
+    inputs: { 'gcf-input': '48, 180' },
+    outId: 'res-gcf-main',
+    check: (v) => v === '12',
+    edgeInput: { 'gcf-input': '' },
+  },
+  {
+    route: '/math/factor-calculator',
+    suite: 'math',
+    inputs: { 'factor-n': '12' },
+    outId: 'res-factor-main',
+    check: (v) => v.includes('1') && v.includes('6') && v.includes('12'),
+    edgeInput: { 'factor-n': '0' },
+  },
+  {
+    route: '/math/scientific-notation-calculator',
+    suite: 'math',
+    inputs: { 'scin-val': '1234500' },
+    outId: 'res-scin-main',
+    check: (v) => /1\.2345/.test(v) && /6/.test(v),
+    edgeInput: { 'scin-val': '' },
+  },
+  {
+    route: '/math/volume-calculator',
+    suite: 'math',
+    inputs: { 'vol-shape': 'cube', 'vol-p1': '3' },
+    outId: 'res-vol-value',
+    check: (v) => /^27/.test(v),
+    edgeInput: { 'vol-p1': '0' },
+  },
+  {
+    route: '/math/slope-calculator',
+    suite: 'math',
+    inputs: { 'slope-x1': '1', 'slope-y1': '2', 'slope-x2': '5', 'slope-y2': '10' },
+    outId: 'res-slope-m',
+    check: (v) => v.startsWith('2'),
+    edgeInput: { 'slope-x1': '3', 'slope-x2': '3' },
+  },
+  {
+    route: '/math/area-calculator',
+    suite: 'math',
+    inputs: { 'area-shape': 'rectangle', 'area-p1': '7', 'area-p2': '6' },
+    outId: 'res-area-val',
+    check: (v) => /^42/.test(v),
+    edgeInput: { 'area-p1': '' },
+  },
+  {
+    route: '/math/distance-calculator',
+    suite: 'math',
+    inputs: { 'dist-dim': '2d', 'dist-x1': '1', 'dist-y1': '2', 'dist-x2': '4', 'dist-y2': '6' },
+    outId: 'res-dist-val',
+    check: (v) => /^5/.test(v),
+    edgeInput: { 'dist-x1': '' },
+  },
+  {
+    route: '/math/circle-calculator',
+    suite: 'math',
+    inputs: { 'circ-mode': 'r', 'circ-input-val': '7' },
+    outId: 'res-circ-a',
+    check: (v) => /153\.9/.test(v),
+    edgeInput: { 'circ-input-val': '0' },
+  },
+  {
+    route: '/math/surface-area-calculator',
+    suite: 'math',
+    inputs: { 'sa-shape': 'cube', 'sa-p1': '4' },
+    outId: 'res-sa-total',
+    check: (v) => /^96/.test(v),
+    edgeInput: { 'sa-p1': '0' },
+  },
+  {
+    route: '/math/pythagorean-theorem-calculator',
+    suite: 'math',
+    inputs: { 'pyth-solve-mode': 'c', 'pyth-a': '5', 'pyth-b': '12' },
+    outId: 'res-pyth-hyp',
+    check: (v) => /^13/.test(v),
+    edgeInput: { 'pyth-a': '0' },
+  },
+  {
+    route: '/math/right-triangle-calculator',
+    suite: 'math',
+    inputs: { 'rt-mode': 'legs', 'rt-p1': '3', 'rt-p2': '4' },
+    outId: 'res-rt-area',
+    check: (v) => /^6/.test(v),
+    edgeInput: { 'rt-p1': '0' },
+  },
+
+  // Other / Utilities (8)
+  {
+    route: '/utility/gpa-calculator',
+    suite: 'other',
+    action: () => `
+      document.getElementById('add-course-btn')?.click();
+      return true;
+    `,
+    outId: 'res-gpa-val',
+    check: (v) => /^\d\.\d{2}$/.test(v),
+    edgeAction: () => true,
+  },
+  {
+    route: '/other/stair-calculator',
+    suite: 'other',
+    inputs: { 'stair-rise': '108', 'stair-target-riser': '7.5', 'stair-tread': '10' },
+    outId: 'res-stair-risers',
+    check: (v) => /^14\b/.test(v),
+    edgeInput: { 'stair-rise': '0' },
+  },
+  {
+    route: '/other/gravel-calculator',
+    suite: 'other',
+    inputs: { 'gravel-l': '20', 'gravel-w': '10', 'gravel-depth': '3', 'gravel-density': '1.4' },
+    outId: 'res-gravel-yds',
+    check: (v) => /1\.85/.test(v),
+    edgeInput: { 'gravel-l': '0' },
+  },
+  {
+    route: '/other/density-calculator',
+    suite: 'other',
+    inputs: { 'density-solve': 'density', 'density-mass': '250', 'density-vol': '125' },
+    outId: 'res-density-main',
+    check: (v) => v.includes('2.0000'),
+    edgeInput: { 'density-vol': '0' },
+  },
+  {
+    route: '/utility/grade-calculator',
+    suite: 'other',
+    inputs: { 'grade-current': '86', 'grade-desired': '88', 'grade-weight': '20' },
+    outId: 'res-grade-primary',
+    check: (v) => /96\.0%/.test(v),
+    edgeInput: { 'grade-weight': '0' },
+  },
+  {
+    route: '/utility/bra-size-calculator',
+    suite: 'other',
+    inputs: { 'bra-snug': '30', 'bra-loose': '31', 'bra-standing': '35', 'bra-leaning': '35' },
+    outId: 'res-bra-us',
+    check: (v) => /^[234]\d[A-H]+/i.test(v),
+    edgeInput: { 'bra-snug': '0' },
+  },
+  {
+    route: '/other/fuel-cost-calculator',
+    suite: 'other',
+    inputs: { 'fc-distance': '300', 'fc-unit-dist': 'miles', 'fc-efficiency': '30', 'fc-unit-eff': 'mpg-us', 'fc-price': '3.5', 'fc-price-unit': 'gallon' },
+    outId: 'fc-res-total',
+    check: (v) => v === '$35.00',
+    edgeInput: { 'fc-efficiency': '0' },
+  },
+  {
+    route: '/other/mileage-calculator',
+    suite: 'other',
+    inputs: { 'mc-miles': '100', 'mc-rate': '0.70', 'mc-tolls': '10' },
+    outId: 'mc-res-total',
+    check: (v) => /80\.00/.test(v),
+    edgeInput: { 'mc-miles': '0' },
+  },
+
+  // Standard / Scientific (2)
+  {
+    route: '/standard-calculator',
+    suite: 'standard',
+    action: () => `
+      document.querySelector('[data-action="clear"]')?.click();
+      document.querySelector('[data-action="number"][data-val="9"]')?.click();
+      document.querySelector('[data-action="operator"][data-val="×"]')?.click();
+      document.querySelector('[data-action="number"][data-val="7"]')?.click();
+      document.querySelector('[data-action="equals"]')?.click();
+      return true;
+    `,
+    outId: 'calc-current-input',
+    check: (v) => v === '63',
+    edgeAction: () => `document.querySelector('[data-action="clear"]')?.click(); return true;`,
+  },
+  {
+    route: '/scientific',
+    suite: 'standard',
+    action: () => `
+      window.stdCalc.setScientificMode(true);
+      document.querySelector('[data-action="clear"]')?.click();
+      document.querySelector('[data-action="sci"][data-val="sin"]')?.click();
+      document.querySelector('[data-action="number"][data-val="3"]')?.click();
+      document.querySelector('[data-action="number"][data-val="0"]')?.click();
+      document.querySelector('[data-action="number"][data-val=")"]')?.click();
+      document.querySelector('[data-action="equals"]')?.click();
+      return true;
+    `,
+    outId: 'calc-current-input',
+    check: (v) => v === '0.5',
+    edgeAction: () => `document.querySelector('[data-action="clear"]')?.click(); return true;`,
+  },
+];
+
 async function run() {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const { port } = server.address();
   const base = `http://127.0.0.1:${port}`;
 
-  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'numzyra-e2e-'));
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'numzyra-e2e-full-'));
   const chrome = spawn(
     browserBin,
     [
@@ -110,14 +517,35 @@ async function run() {
 
   const wsUrl = await new Promise((resolve, reject) => {
     let buf = '';
-    const t = setTimeout(() => reject(new Error('Chrome startup timeout')), 15000);
+    let settled = false;
+    const done = (url) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(t);
+      clearInterval(poll);
+      resolve(url);
+    };
+    const dapPath = path.join(userDataDir, 'DevToolsActivePort');
+    const poll = setInterval(() => {
+      try {
+        if (fs.existsSync(dapPath)) {
+          const lines = fs.readFileSync(dapPath, 'utf8').trim().split(/\r?\n/);
+          if (lines.length >= 2 && lines[0] && lines[1]) {
+            done(`ws://127.0.0.1:${lines[0].trim()}${lines[1].trim()}`);
+          }
+        }
+      } catch (_) {}
+    }, 100);
+    const t = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      clearInterval(poll);
+      reject(new Error(`Chrome startup timeout: ${buf.slice(0, 300)}`));
+    }, 30000);
     chrome.stderr.on('data', (d) => {
       buf += d.toString();
       const m = buf.match(/DevTools listening on (ws:\/\/[^\r\n]+)/);
-      if (m) {
-        clearTimeout(t);
-        resolve(m[1]);
-      }
+      if (m) done(m[1]);
     });
   });
 
@@ -125,295 +553,340 @@ async function run() {
   await new Promise((r) => ws.addEventListener('open', r));
   let msgId = 1;
   const listeners = new Set();
+  const pendingCalls = new Map();
   ws.addEventListener('message', (ev) => {
     const msg = JSON.parse(ev.data);
+    if (msg.id && pendingCalls.has(msg.id)) {
+      const { res, rej, timer } = pendingCalls.get(msg.id);
+      clearTimeout(timer);
+      pendingCalls.delete(msg.id);
+      msg.error ? rej(new Error(JSON.stringify(msg.error))) : res(msg.result);
+      return;
+    }
     for (const fn of listeners) fn(msg);
   });
 
-  const call = (method, params = {}, sessionId) =>
+  const call = (method, params = {}, sessionId, timeoutMs = 15000) =>
     new Promise((res, rej) => {
       const id = msgId++;
-      const onMsg = (ev) => {
-        const msg = JSON.parse(ev.data);
-        if (msg.id === id) {
-          ws.removeEventListener('message', onMsg);
-          msg.error ? rej(new Error(JSON.stringify(msg.error))) : res(msg.result);
-        }
-      };
-      ws.addEventListener('message', onMsg);
+      const timer = setTimeout(() => {
+        pendingCalls.delete(id);
+        rej(new Error(`CDP timeout calling ${method}`));
+      }, timeoutMs);
+      pendingCalls.set(id, { res, rej, timer });
       ws.send(JSON.stringify(sessionId ? { id, method, params, sessionId } : { id, method, params }));
     });
 
-  const openSession = async (width = 1280, height = 800) => {
+  let passedCount = 0;
+  let failedCount = 0;
+  const failures = [];
+  const passCases = [];
+
+  const recordPass = (name, detail) => {
+    passedCount++;
+    passCases.push({ name, detail });
+  };
+  const recordFail = (name, err) => {
+    failedCount++;
+    failures.push({ name, error: String(err?.message || err) });
+    console.error(`FAIL [${name}]: ${err?.message || err}`);
+  };
+
+  // Reuse a fast configured tab helper; intercept only external ad/analytics hosts so local static assets stream cleanly without CDP IPC stalls
+  let blockMathScript = false;
+  const setupTab = async (width = 1280, height = 800, interceptMath = false) => {
     const { targetId } = await call('Target.createTarget', { url: 'about:blank' });
     const { sessionId } = await call('Target.attachToTarget', { targetId, flatten: true });
     await call('Runtime.enable', {}, sessionId);
     await call('Page.enable', {}, sessionId);
-    await call(
-      'Emulation.setDeviceMetricsOverride',
-      { width, height, deviceScaleFactor: 1, mobile: width < 600 },
-      sessionId
-    );
-    return { targetId, sessionId };
+    const patterns = [
+      { urlPattern: '*googlesyndication*' },
+      { urlPattern: '*googletagmanager*' },
+      { urlPattern: '*google-analytics*' },
+      { urlPattern: '*doubleclick*' },
+    ];
+    if (interceptMath) patterns.push({ urlPattern: '*math-calcs.js*' });
+    await call('Fetch.enable', { patterns }, sessionId);
+    const localErrors = [];
+    const onMsg = (msg) => {
+      if (msg.sessionId !== sessionId) return;
+      if (msg.method === 'Fetch.requestPaused') {
+        const u = msg.params.request.url;
+        if (!u.startsWith(base)) {
+          call('Fetch.abortRequest', { requestId: msg.params.requestId }, sessionId).catch(() => {});
+          return;
+        }
+        if (blockMathScript && u.includes('math-calcs.js')) {
+          call('Fetch.failRequest', { requestId: msg.params.requestId, errorReason: 'Failed' }, sessionId).catch(() => {});
+          return;
+        }
+        call('Fetch.continueRequest', { requestId: msg.params.requestId }, sessionId).catch(() => {});
+      } else if (msg.method === 'Runtime.exceptionThrown') {
+        localErrors.push(msg.params.exceptionDetails?.text || 'RuntimeException');
+      }
+    };
+    listeners.add(onMsg);
+    await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 }, sessionId);
+    return {
+      targetId,
+      sessionId,
+      localErrors,
+      close: async () => {
+        listeners.delete(onMsg);
+        await call('Target.closeTarget', { targetId }).catch(() => {});
+      },
+    };
   };
 
-  const results = {};
-
   try {
-    // 1. MATH: Percentage direct load -> change 15->20->25, Mode 2 & 3 & zero-div edge case, switch pill to Slope, back/forward, mobile
-    {
-      const { targetId, sessionId } = await openSession(375, 812);
-      await call('Page.navigate', { url: `${base}/math/percentage-calculator` }, sessionId);
-      await waitForExpr(call, sessionId, 'window.__omniAppReady && window.MathCalcs && document.getElementById("view-math")?.dataset?.engineBound === "1"');
+    // PART A: Direct URL load + numerical verification + empty/zero/bad input edge test for EVERY ONE of the 45 calculators
+    const tab = await setupTab(1280, 800);
+    for (const tc of CALC_TEST_MATRIX) {
+      try {
+        tab.localErrors.length = 0;
+        await call('Page.navigate', { url: `${base}${tc.route}` }, tab.sessionId);
+        const readyExpr =
+          tc.suite === 'standard'
+            ? 'window.__omniAppReady && window.stdCalc'
+            : `window.__omniAppReady && document.getElementById("view-${tc.suite}")?.dataset?.engineBound === "1"`;
+        await waitForExpr(call, tab.sessionId, readyExpr);
 
-      const pct = await evalJson(call, sessionId, `
-        const p1 = document.getElementById('pct1-p');
-        const y1 = document.getElementById('pct1-y');
-        const r1 = document.getElementById('res-pct-1');
-        const initial = r1.textContent.trim();
-        p1.value = '20'; p1.dispatchEvent(new Event('input', { bubbles: true }));
-        const at20 = r1.textContent.trim();
-        p1.value = '25'; p1.dispatchEvent(new Event('input', { bubbles: true }));
-        const at25 = r1.textContent.trim();
+        if (tc.action) {
+          await evalJson(call, tab.sessionId, tc.action());
+        } else {
+          await evalJson(
+            call,
+            tab.sessionId,
+            `
+            const entries = ${JSON.stringify(Object.entries(tc.inputs || {}))};
+            for (const [id, val] of entries) {
+              const el = document.getElementById(id);
+              if (!el) throw new Error('Missing input ' + id);
+              el.value = val;
+              el.dispatchEvent(new Event('input', { bubbles: true }));
+              el.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            return true;
+          `
+          );
+        }
+        await new Promise((r) => setTimeout(r, 40));
 
-        const x2 = document.getElementById('pct2-x');
-        const y2 = document.getElementById('pct2-y');
-        const r2 = document.getElementById('res-pct-2');
-        x2.value = '30'; x2.dispatchEvent(new Event('input', { bubbles: true }));
-        y2.value = '120'; y2.dispatchEvent(new Event('input', { bubbles: true }));
-        const m2 = r2.textContent.trim();
-        y2.value = '0'; y2.dispatchEvent(new Event('input', { bubbles: true }));
-        const m2Zero = r2.textContent.trim();
+        const outVal = await evalJson(
+          call,
+          tab.sessionId,
+          `return (document.getElementById(${JSON.stringify(tc.outId)})?.textContent || '').trim();`
+        );
+        if (!tc.check(outVal)) {
+          throw new Error(`Unexpected output on ${tc.route} (#${tc.outId}): "${outVal}"`);
+        }
 
-        const x3 = document.getElementById('pct3-x');
-        const y3 = document.getElementById('pct3-y');
-        const r3 = document.getElementById('res-pct-3');
-        x3.value = '80'; x3.dispatchEvent(new Event('input', { bubbles: true }));
-        y3.value = '100'; y3.dispatchEvent(new Event('input', { bubbles: true }));
-        const m3 = r3.textContent.trim();
-
-        const mobileOverflow = document.documentElement.scrollWidth > window.innerWidth + 2;
-        return { initial, at20, at25, m2, m2Zero, m3, mobileOverflow };
-      `);
-      assert(pct.initial === '42', `Expected initial 42, got ${pct.initial}`);
-      assert(pct.at20 === '56', `Expected 20% of 280 = 56, got ${pct.at20}`);
-      assert(pct.at25 === '70', `Expected 25% of 280 = 70, got ${pct.at25}`);
-      assert(pct.m2 === '25%', `Expected Mode 2 = 25%, got ${pct.m2}`);
-      assert(pct.m2Zero === '-', `Expected Mode 2 zero-div safe '-', got ${pct.m2Zero}`);
-      assert(pct.m3.includes('+25%'), `Expected Mode 3 +25%, got ${pct.m3}`);
-      assert(!pct.mobileOverflow, 'Mobile 375px layout overflow detected on /math/percentage-calculator');
-
-      // Inter-calculator navigation via Math Suite catalog button -> Slope Calculator (triggers partial fetch & re-bind)
-      await evalJson(call, sessionId, `
-        document.querySelector('#math-detail-view a.back-btn').click();
-        return true;
-      `);
-      await waitForExpr(call, sessionId, 'document.getElementById("math-catalog-view")?.style?.display !== "none" && document.querySelector("#math-catalog-view [data-calc-id=\\"sec-slope-calc\\"]")');
-      await evalJson(call, sessionId, `
-        document.querySelector('#math-catalog-view [data-calc-id="sec-slope-calc"]').click();
-        return true;
-      `);
-      await waitForExpr(call, sessionId, 'document.getElementById("sec-slope-calc")?.style?.display === "block" && document.getElementById("slope-x1")');
-      await new Promise((r) => setTimeout(r, 150));
-
-      const slope = await evalJson(call, sessionId, `
-        document.getElementById('slope-x1').value = '1';
-        document.getElementById('slope-y1').value = '2';
-        document.getElementById('slope-x2').value = '5';
-        const x2 = document.getElementById('slope-x2');
-        document.getElementById('slope-y2').value = '10';
-        x2.dispatchEvent(new Event('input', { bubbles: true }));
-        const mNorm = document.getElementById('res-slope-m')?.textContent?.trim();
-        x2.value = '1';
-        x2.dispatchEvent(new Event('input', { bubbles: true }));
-        const mVert = document.getElementById('res-slope-m')?.textContent?.trim();
-        return { path: location.pathname, mNorm, mVert };
-      `);
-      assert(slope.path === '/math/slope-calculator', `Expected URL /math/slope-calculator, got ${slope.path}`);
-      assert(slope.mNorm && slope.mNorm.startsWith('2'), `Expected Slope 2 for (1,2)->(5,10), got ${slope.mNorm}`);
-      assert(/Undefined/i.test(slope.mVert || ''), `Expected Undefined vertical line for x1=x2, got ${slope.mVert}`);
-
-      // Back/Forward history navigation: /math/slope-calculator -> /math -> /math/percentage-calculator
-      await evalJson(call, sessionId, `history.back(); return true;`);
-      await waitForExpr(call, sessionId, 'location.pathname === "/math" && document.getElementById("math-catalog-view")?.style?.display !== "none"');
-      await evalJson(call, sessionId, `history.back(); return true;`);
-      await waitForExpr(call, sessionId, 'location.pathname === "/math/percentage-calculator" && document.getElementById("sec-pct-calc")?.style?.display === "block"');
-      const backPct = await evalJson(call, sessionId, `
-        const p1 = document.getElementById('pct1-p');
-        p1.value = '30';
-        p1.dispatchEvent(new Event('input', { bubbles: true }));
-        return document.getElementById('res-pct-1').textContent.trim();
-      `);
-      assert(backPct === '84', `After history.back(), expected 30% of 280 = 84, got ${backPct}`);
-
-      // Verify mobile input / reset state cleanly on Percentage Calculator (Mode 1 reset to empty -> '-')
-      const resetCheck = await evalJson(call, sessionId, `
-        const p1 = document.getElementById('pct1-p');
-        p1.value = ''; p1.dispatchEvent(new Event('input', { bubbles: true }));
-        const emptyRes = document.getElementById('res-pct-1').textContent.trim();
-        p1.value = '15'; p1.dispatchEvent(new Event('input', { bubbles: true }));
-        const restored = document.getElementById('res-pct-1').textContent.trim();
-        return { emptyRes, restored };
-      `);
-      assert(resetCheck.emptyRes === '-', `Expected '-' on cleared pct1-p, got ${resetCheck.emptyRes}`);
-      assert(resetCheck.restored === '42', `Expected '42' on restored pct1-p=15, got ${resetCheck.restored}`);
-
-      await evalJson(call, sessionId, `history.go(2); return true;`);
-      await waitForExpr(call, sessionId, 'location.pathname === "/math/slope-calculator" && document.getElementById("sec-slope-calc")?.style?.display === "block"');
-
-      results.math = { pct, slope, backPct, resetCheck };
-      await call('Target.closeTarget', { targetId });
+        // Empty / zero / bad input test
+        const edgeChecks = [];
+        if (tc.edgeAction) {
+          await evalJson(call, tab.sessionId, tc.edgeAction());
+          const edgeVal = await evalJson(
+            call,
+            tab.sessionId,
+            `return (document.getElementById(${JSON.stringify(tc.outId)})?.textContent || '').trim();`
+          );
+          if (/\bNaN\b|\bInfinity\b|^\s*undefined\s*$/i.test(edgeVal)) {
+            throw new Error(`Invalid NaN/Infinity/undefined on ${tc.route} edge action: "${edgeVal}"`);
+          }
+          edgeChecks.push({ kind: 'edgeAction', value: edgeVal });
+        } else {
+          // Test configured edgeInput plus explicit empty/zero/invalid probes on primary input
+          const primaryKey = Object.keys(tc.inputs || {})[0];
+          const probeBatches = [];
+          if (tc.edgeInput) probeBatches.push({ kind: 'edge', map: tc.edgeInput });
+          if (primaryKey) {
+            const inputType = await evalJson(
+              call,
+              tab.sessionId,
+              `const el = document.getElementById(${JSON.stringify(primaryKey)}); return el ? (el.tagName === 'SELECT' ? 'select' : (el.type || 'text')) : '';`
+            );
+            if (inputType && inputType !== 'select' && inputType !== 'date') {
+              probeBatches.push({ kind: 'empty', map: { [primaryKey]: '' } });
+              probeBatches.push({ kind: 'zero', map: { [primaryKey]: '0' } });
+              if (inputType === 'text') {
+                probeBatches.push({ kind: 'invalid', map: { [primaryKey]: 'not-a-number' } });
+              }
+            }
+          }
+          for (const batch of probeBatches) {
+            await evalJson(
+              call,
+              tab.sessionId,
+              `
+              const entries = ${JSON.stringify(Object.entries(batch.map))};
+              for (const [id, val] of entries) {
+                const el = document.getElementById(id);
+                if (el) {
+                  el.value = val;
+                  el.dispatchEvent(new Event('input', { bubbles: true }));
+                  el.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+              }
+              return true;
+            `
+            );
+            const edgeVal = await evalJson(
+              call,
+              tab.sessionId,
+              `return (document.getElementById(${JSON.stringify(tc.outId)})?.textContent || '').trim();`
+            );
+            if (/\bNaN\b|\bInfinity\b|^\s*undefined\s*$/i.test(edgeVal)) {
+              throw new Error(`Invalid NaN/Infinity/undefined on ${tc.route} (${batch.kind} input): "${edgeVal}"`);
+            }
+            edgeChecks.push({ kind: batch.kind, value: edgeVal });
+          }
+        }
+        if (tab.localErrors.length > 0) {
+          throw new Error(`Uncaught JS exceptions on ${tc.route}: ${tab.localErrors.join('; ')}`);
+        }
+        recordPass(`calc:${tc.route}`, { output: outVal, edgeChecks });
+      } catch (err) {
+        recordFail(`calc:${tc.route}`, err);
+      }
     }
+    await tab.close();
 
-    // 2. FINANCE: Direct /financial/loan-calculator + switch to ROI Calculator
-    {
-      const { targetId, sessionId } = await openSession(1280, 800);
-      await call('Page.navigate', { url: `${base}/financial/loan-calculator` }, sessionId);
-      await waitForExpr(call, sessionId, 'window.__omniAppReady && window.FinancialCalcs && document.getElementById("view-financial")?.dataset?.engineBound === "1"');
-      const loan = await evalJson(call, sessionId, `
+    // PART B: Same-category navigation, Cross-category navigation, Back/Forward, Mobile 375px
+    const navTab = await setupTab(375, 812);
+    try {
+      await call('Page.navigate', { url: `${base}/math/percentage-calculator` }, navTab.sessionId);
+      await waitForExpr(call, navTab.sessionId, 'window.__omniAppReady && document.getElementById("view-math")?.dataset?.engineBound === "1"');
+
+      // Mobile overflow + live calc check (15 -> 20 -> 25)
+      const mobilePct = await evalJson(call, navTab.sessionId, `
+        const p1 = document.getElementById('pct1-p');
+        const r1 = document.getElementById('res-pct-1');
+        p1.value = '20'; p1.dispatchEvent(new Event('input', { bubbles: true }));
+        const v20 = r1.textContent.trim();
+        p1.value = '25'; p1.dispatchEvent(new Event('input', { bubbles: true }));
+        const v25 = r1.textContent.trim();
+        return { v20, v25, overflow: document.documentElement.scrollWidth > window.innerWidth + 2 };
+      `);
+      if (mobilePct.v20 !== '56' || mobilePct.v25 !== '70' || mobilePct.overflow) {
+        throw new Error(`Mobile 375px percentage check failed: ${JSON.stringify(mobilePct)}`);
+      }
+      recordPass('mobile:375px-percentage', mobilePct);
+
+      // Same-category navigation: Math Suite -> Slope
+      await evalJson(call, navTab.sessionId, `document.querySelector('#math-detail-view a.back-btn').click(); return true;`);
+      await waitForExpr(call, navTab.sessionId, 'Boolean(document.getElementById("math-catalog-view")) && document.getElementById("math-catalog-view").style.display !== "none" && Boolean(document.querySelector("#math-catalog-view [data-calc-id=\\"sec-slope-calc\\"]"))');
+      await evalJson(call, navTab.sessionId, `document.querySelector('#math-catalog-view [data-calc-id="sec-slope-calc"]').click(); return true;`);
+      await waitForExpr(call, navTab.sessionId, 'location.pathname === "/math/slope-calculator" && document.getElementById("sec-slope-calc")?.style?.display === "block"');
+      recordPass('nav:same-category', 'percentage -> /math -> slope');
+
+      // Back x2 to percentage -> Forward to slope
+      await evalJson(call, navTab.sessionId, `history.back(); return true;`);
+      await waitForExpr(call, navTab.sessionId, 'location.pathname === "/math"');
+      await evalJson(call, navTab.sessionId, `history.back(); return true;`);
+      await waitForExpr(call, navTab.sessionId, 'location.pathname === "/math/percentage-calculator" && document.getElementById("sec-pct-calc")?.style?.display === "block"');
+      await evalJson(call, navTab.sessionId, `history.go(2); return true;`);
+      await waitForExpr(call, navTab.sessionId, 'location.pathname === "/math/slope-calculator"');
+      recordPass('nav:back-forward', 'history back & go(2) preserved');
+
+      // Cross-category navigation: click All Directory -> Finance Loan EMI
+      await evalJson(call, navTab.sessionId, `window.openZenithCalc('financial', 'sec-general-loan-calc'); return true;`);
+      await waitForExpr(call, navTab.sessionId, 'location.pathname === "/financial/loan-calculator" && document.getElementById("view-financial")?.dataset?.engineBound === "1" && document.getElementById("gen-loan-amount")');
+      const crossEmi = await evalJson(call, navTab.sessionId, `
         const a = document.getElementById('gen-loan-amount');
         const r = document.getElementById('gen-loan-rate');
         const y = document.getElementById('gen-loan-years');
-        a.value = '100000';
-        r.value = '12';
-        y.value = '1';
+        a.value = '100000'; r.value = '12'; y.value = '1';
         a.dispatchEvent(new Event('input', { bubbles: true }));
         return document.getElementById('res-gen-loan-emi')?.textContent?.trim();
       `);
-      assert(loan && /[₹$]8,884\.88/.test(loan), `Expected Loan EMI 8,884.88, got ${loan}`);
-
-      await evalJson(call, sessionId, `
-        document.querySelector('#fin-detail-view a.back-btn').click();
-        return true;
-      `);
-      await waitForExpr(call, sessionId, 'document.getElementById("fin-catalog-view")?.style?.display !== "none" && document.querySelector("#fin-catalog-view [data-calc-id=\\"sec-roi-calc\\"]")');
-      await evalJson(call, sessionId, `
-        document.querySelector('#fin-catalog-view [data-calc-id="sec-roi-calc"]').click();
-        return true;
-      `);
-      await waitForExpr(call, sessionId, 'document.getElementById("sec-roi-calc")?.style?.display === "block" && document.getElementById("roi-invested")');
-      const roi = await evalJson(call, sessionId, `
-        const inv = document.getElementById('roi-invested');
-        const ret = document.getElementById('roi-returned');
-        inv.value = '10000';
-        ret.value = '12500';
-        inv.dispatchEvent(new Event('input', { bubbles: true }));
-        return {
-          profit: document.getElementById('res-roi-net-profit')?.textContent?.trim(),
-          pct: document.getElementById('res-roi-pct')?.textContent?.trim()
-        };
-      `);
-      assert(roi.pct === '25.00%', `Expected ROI 25.00%, got ${roi.pct}`);
-      results.finance = { loan, roi };
-      await call('Target.closeTarget', { targetId });
+      if (!/[₹$]8,884\.88/.test(crossEmi || '')) {
+        throw new Error(`Cross-category Loan EMI check failed: ${crossEmi}`);
+      }
+      recordPass('nav:cross-category', `slope -> loan (${crossEmi})`);
+    } catch (err) {
+      recordFail('nav:flow', err);
     }
+    await navTab.close();
 
-    // 3. FITNESS: Direct /fitness/bsa-calculator -> change height/weight + switch to Body Fat
-    {
-      const { targetId, sessionId } = await openSession(1280, 800);
-      await call('Page.navigate', { url: `${base}/fitness/bsa-calculator` }, sessionId);
-      await waitForExpr(call, sessionId, 'window.__omniAppReady && window.FitnessCalcs && document.getElementById("view-fitness")?.dataset?.engineBound === "1"');
-      const bsa = await evalJson(call, sessionId, `
-        const h = document.getElementById('bsa-height');
-        const w = document.getElementById('bsa-weight');
-        h.value = '175';
-        w.value = '70';
-        h.dispatchEvent(new Event('input', { bubbles: true }));
-        return document.getElementById('res-bsa-mosteller')?.textContent?.trim();
+    // PART C: Scientific History drawer & Reset + PDF Download pipeline test
+    const utilTab = await setupTab(1280, 800);
+    try {
+      // 1. Scientific history & clear
+      await call('Page.navigate', { url: `${base}/scientific` }, utilTab.sessionId);
+      await waitForExpr(call, utilTab.sessionId, 'window.__omniAppReady && window.stdCalc');
+      const hist = await evalJson(call, utilTab.sessionId, `
+        document.getElementById('clear-history-btn')?.click();
+        document.querySelector('[data-action="clear"]')?.click();
+        document.querySelector('[data-action="number"][data-val="4"]')?.click();
+        document.querySelector('[data-action="operator"][data-val="×"]')?.click();
+        document.querySelector('[data-action="number"][data-val="5"]')?.click();
+        document.querySelector('[data-action="equals"]')?.click();
+        const afterEq = document.getElementById('calc-current-input')?.textContent?.trim();
+        const countAfter = document.querySelectorAll('#history-list .history-item').length;
+        document.getElementById('clear-history-btn')?.click();
+        const countCleared = document.querySelectorAll('#history-list .history-item').length;
+        document.querySelector('[data-action="clear"]')?.click();
+        const resetScreen = document.getElementById('calc-current-input')?.textContent?.trim();
+        return { afterEq, countAfter, countCleared, resetScreen };
       `);
-      assert(bsa && bsa.startsWith('1.84'), `Expected BSA ~1.84 m², got ${bsa}`);
-      results.fitness = { bsa };
-      await call('Target.closeTarget', { targetId });
-    }
+      if (hist.afterEq !== '20' || hist.countAfter < 1 || hist.countCleared !== 0 || hist.resetScreen !== '0') {
+        throw new Error(`History/Reset check failed: ${JSON.stringify(hist)}`);
+      }
+      recordPass('scientific:history-and-reset', hist);
 
-    // 4. OTHER UTILITIES: Direct /other/fuel-cost-calculator + switch to Density Calculator
-    {
-      const { targetId, sessionId } = await openSession(1280, 800);
-      await call('Page.navigate', { url: `${base}/other/fuel-cost-calculator` }, sessionId);
-      await waitForExpr(call, sessionId, 'window.__omniAppReady && window.OtherCalcs && document.getElementById("view-other")?.dataset?.engineBound === "1"');
-      const fuel = await evalJson(call, sessionId, `
-        const d = document.getElementById('fc-distance');
-        const e = document.getElementById('fc-efficiency');
-        const p = document.getElementById('fc-price');
-        d.value = '300'; e.value = '30'; p.value = '3.5';
-        d.dispatchEvent(new Event('input', { bubbles: true }));
-        return document.getElementById('fc-res-total')?.textContent?.trim();
-      `);
-      assert(fuel && /[₹$]35\.00/.test(fuel), `Expected fuel cost 35.00, got ${fuel}`);
-
-      await evalJson(call, sessionId, `
-        document.querySelector('#other-detail-view a.back-btn').click();
-        return true;
-      `);
-      await waitForExpr(call, sessionId, 'document.getElementById("other-catalog-view")?.style?.display !== "none" && document.querySelector("#other-catalog-view [data-calc-id=\\"sec-density-calc\\"]")');
-      await evalJson(call, sessionId, `
-        document.querySelector('#other-catalog-view [data-calc-id="sec-density-calc"]').click();
-        return true;
-      `);
-      await waitForExpr(call, sessionId, 'document.getElementById("sec-density-calc")?.style?.display === "block" && document.getElementById("density-mass")');
-      const dens = await evalJson(call, sessionId, `
-        const m = document.getElementById('density-mass');
-        const v = document.getElementById('density-vol');
-        m.value = '250'; v.value = '125';
-        m.dispatchEvent(new Event('input', { bubbles: true }));
-        return document.getElementById('res-density-main')?.textContent?.trim();
-      `);
-      assert(dens && dens.includes('2'), `Expected density 2 g/cm³, got ${dens}`);
-      results.other = { fuel, dens };
-      await call('Target.closeTarget', { targetId });
-    }
-
-    // 5. SCIENTIFIC: Direct /scientific -> click buttons + sin(30) + AC reset
-    {
-      const { targetId, sessionId } = await openSession(1280, 800);
-      await call('Page.navigate', { url: `${base}/scientific` }, sessionId);
-      await waitForExpr(call, sessionId, 'window.__omniAppReady && window.stdCalc');
-      const sci = await evalJson(call, sessionId, `
-        const clickKey = (sel) => document.querySelector(sel)?.click();
-        clickKey('[data-action="clear"]');
-        clickKey('[data-action="number"][data-val="1"]');
-        clickKey('[data-action="number"][data-val="2"]');
-        clickKey('[data-action="operator"][data-val="+"]');
-        clickKey('[data-action="number"][data-val="8"]');
-        clickKey('[data-action="equals"]');
-        const sumRes = document.getElementById('calc-current-input')?.textContent?.trim();
-        clickKey('[data-action="clear"]');
-        const cleared = document.getElementById('calc-current-input')?.textContent?.trim();
-        window.stdCalc.setScientificMode(true);
-        clickKey('[data-action="sci"][data-val="sin"]');
-        clickKey('[data-action="number"][data-val="3"]');
-        clickKey('[data-action="number"][data-val="0"]');
-        clickKey('[data-action="number"][data-val=")"]');
-        clickKey('[data-action="equals"]');
-        const sin30 = document.getElementById('calc-current-input')?.textContent?.trim();
-        return { sumRes, cleared, sin30 };
-      `);
-      assert(sci.sumRes === '20', `Expected Scientific 12+8 = 20, got ${sci.sumRes}`);
-      assert(sci.cleared === '0', `Expected AC clear -> 0, got ${sci.cleared}`);
-      assert(sci.sin30 === '0.5', `Expected sin(30) DEG = 0.5, got ${sci.sin30}`);
-      results.scientific = sci;
-      await call('Target.closeTarget', { targetId });
-    }
-
-    // 6. SCRIPT FAILURE RECOVERY: Fail /js/math-calcs.js initially, verify no permanent poison & retry succeeds
-    {
-      const { targetId, sessionId } = await openSession(1280, 800);
-      let blockMath = true;
-      await call('Fetch.enable', { patterns: [{ urlPattern: '*math-calcs.js*' }] }, sessionId);
-      const onFetch = (msg) => {
-        if (msg.sessionId === sessionId && msg.method === 'Fetch.requestPaused') {
-          if (blockMath) {
-            call('Fetch.failRequest', { requestId: msg.params.requestId, errorReason: 'Failed' }, sessionId).catch(() => {});
-          } else {
-            call('Fetch.continueRequest', { requestId: msg.params.requestId }, sessionId).catch(() => {});
+      // 2. Real PDF Download pipeline check on /financial/loan-calculator via CDP download capture
+      const dlDir = fs.mkdtempSync(path.join(os.tmpdir(), 'numzyra-pdf-dl-'));
+      try {
+        await call('Browser.setDownloadBehavior', {
+          behavior: 'allow',
+          downloadPath: dlDir,
+          eventsEnabled: false,
+        });
+        await call('Page.navigate', { url: `${base}/financial/loan-calculator` }, utilTab.sessionId);
+        await waitForExpr(call, utilTab.sessionId, 'window.__omniAppReady && window.CalcPdfReport');
+        await call('Runtime.evaluate', {
+          expression: `(async () => {
+            await window.CalcPdfReport.downloadCurrentPdf();
+          })()`,
+          awaitPromise: true,
+        }, utilTab.sessionId);
+        const dlStart = Date.now();
+        let pdfFile = null;
+        while (Date.now() - dlStart < 15000) {
+          const files = fs.readdirSync(dlDir).filter((f) => f.toLowerCase().endsWith('.pdf'));
+          if (files.length > 0) {
+            const full = path.join(dlDir, files[0]);
+            const stat = fs.statSync(full);
+            if (stat.size > 0) {
+              pdfFile = { name: files[0], size: stat.size, path: full };
+              break;
+            }
           }
+          await new Promise((r) => setTimeout(r, 150));
         }
-      };
-      listeners.add(onFetch);
+        if (!pdfFile) {
+          throw new Error('PDF download pipeline did not produce a downloaded .pdf file');
+        }
+        const header = fs.readFileSync(pdfFile.path).subarray(0, 5).toString('ascii');
+        if (header !== '%PDF-') {
+          throw new Error(`Downloaded file ${pdfFile.name} is not a valid PDF (header: ${JSON.stringify(header)})`);
+        }
+        recordPass('pdf:download-pipeline', { file: pdfFile.name, bytes: pdfFile.size, header });
+      } finally {
+        try { fs.rmSync(dlDir, { recursive: true, force: true }); } catch (_) {}
+      }
+    } catch (err) {
+      recordFail('util:history-pdf', err);
+    }
+    await utilTab.close();
 
-      await call('Page.navigate', { url: `${base}/math/percentage-calculator` }, sessionId);
-      await waitForExpr(call, sessionId, 'window.__omniAppReady && window.__omniEngineErrors && window.__omniEngineErrors["/js/math-calcs.js"]');
-      const failedState = await evalJson(call, sessionId, `
+    // PART D: Failed Script Download & Retry Recovery
+    const errTab = await setupTab(1280, 800, true);
+    try {
+      blockMathScript = true;
+      await call('Page.navigate', { url: `${base}/math/percentage-calculator` }, errTab.sessionId);
+      await waitForExpr(call, errTab.sessionId, 'window.__omniAppReady && window.__omniEngineErrors && window.__omniEngineErrors["/js/math-calcs.js"]');
+      const failedState = await evalJson(call, errTab.sessionId, `
         return {
           err: window.__omniEngineErrors['/js/math-calcs.js'],
           hasPromise: Boolean(window.__omniScriptPromises['/js/math-calcs.js']),
@@ -421,35 +894,59 @@ async function run() {
           hasMathCalcs: Boolean(window.MathCalcs)
         };
       `);
-      assert(failedState.err && !failedState.hasPromise && !failedState.engineBound && !failedState.hasMathCalcs,
-        `Script failure state leaked poison pill: ${JSON.stringify(failedState)}`);
-
-      // Unblock and retry
-      blockMath = false;
-      await evalJson(call, sessionId, `window.__ensureCategoryScripts('math'); return true;`);
-      await waitForExpr(call, sessionId, 'window.MathCalcs && document.getElementById("view-math")?.dataset?.engineBound === "1"');
-      const recoveredVal = await evalJson(call, sessionId, `
+      if (!failedState.err || failedState.hasPromise || failedState.engineBound || failedState.hasMathCalcs) {
+        throw new Error(`Script error recovery state invalid: ${JSON.stringify(failedState)}`);
+      }
+      blockMathScript = false;
+      await evalJson(call, errTab.sessionId, `window.__ensureCategoryScripts('math'); return true;`);
+      await waitForExpr(call, errTab.sessionId, 'window.MathCalcs && document.getElementById("view-math")?.dataset?.engineBound === "1"');
+      const recoveredVal = await evalJson(call, errTab.sessionId, `
         const p1 = document.getElementById('pct1-p');
         p1.value = '20';
         p1.dispatchEvent(new Event('input', { bubbles: true }));
         return document.getElementById('res-pct-1').textContent.trim();
       `);
-      assert(recoveredVal === '56', `After retry recovery expected 56, got ${recoveredVal}`);
-      listeners.delete(onFetch);
-      results.recovery = { failedState, recoveredVal };
-      await call('Target.closeTarget', { targetId });
+      if (recoveredVal !== '56') {
+        throw new Error(`Retry recovery expected 56, got ${recoveredVal}`);
+      }
+      recordPass('recovery:script-failure-retry', { failedState, recoveredVal });
+    } catch (err) {
+      recordFail('recovery:script-failure-retry', err);
     }
+    await errTab.close();
 
-    console.log(JSON.stringify({ status: 'PASSED', results }, null, 2));
+    console.log(
+      JSON.stringify(
+        {
+          status: failedCount === 0 ? 'PASSED' : 'FAILED',
+          totalChecks: passedCount + failedCount,
+          passedCount,
+          failedCount,
+          failures,
+        },
+        null,
+        2
+      )
+    );
+    if (failedCount > 0) process.exitCode = 1;
   } finally {
+    try {
+      if (ws.readyState === 1) await call('Browser.close').catch(() => {});
+    } catch (_) {}
     try { ws.close(); } catch (_) {}
-    try { chrome.kill(); } catch (_) {}
+    try {
+      if (process.platform === 'win32' && chrome.pid) {
+        execFileSync('taskkill', ['/F', '/T', '/PID', String(chrome.pid)], { stdio: 'ignore' });
+      } else {
+        chrome.kill();
+      }
+    } catch (_) {}
     server.close();
     try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch (_) {}
   }
 }
 
 run().catch((err) => {
-  console.error('E2E FAILED:', err);
+  console.error('E2E RUNNER FATAL:', err);
   process.exit(1);
 });

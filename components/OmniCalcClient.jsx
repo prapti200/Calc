@@ -142,7 +142,13 @@ function ensureRouteScriptsLoaded(pathname) {
     const batch = [];
     if (cat && suiteMap[cat]) batch.push(suiteMap[cat]);
     if (cat && cat !== 'all') batch.push(`/js/seo-guide.js?v=${ver}`);
-    return injectOrderedBatch(batch).then((res) => {
+    const filteredBatch = window.__omniSuppressAutoEngineRetry
+      ? batch.filter((src) => !(window.__omniEngineErrors && window.__omniEngineErrors[src.split('?')[0]]))
+      : batch;
+    if (filteredBatch.length === 0) {
+      return Promise.resolve([]);
+    }
+    return injectOrderedBatch(filteredBatch).then((res) => {
       if (typeof window.initSubEngines === 'function') {
         window.initSubEngines();
       }
@@ -151,12 +157,15 @@ function ensureRouteScriptsLoaded(pathname) {
   };
 
   const activeSuite = detectRouteSuite(pathname);
-  const initialBatch = [...getEssentialScripts(ver)];
-  if (activeSuite && suiteMap[activeSuite]) {
-    initialBatch.push(suiteMap[activeSuite]);
-  }
+  const essentialsPromise = injectOrderedBatch(getEssentialScripts(ver));
+  const suitePromise = activeSuite && suiteMap[activeSuite]
+    ? injectOrderedBatch([suiteMap[activeSuite]])
+    : Promise.resolve([]);
 
-  return injectOrderedBatch(initialBatch);
+  return {
+    essentialsPromise,
+    routePromise: Promise.all([essentialsPromise, suitePromise]),
+  };
 }
 
 export default function OmniCalcClient() {
@@ -166,7 +175,7 @@ export default function OmniCalcClient() {
     if (typeof window === 'undefined') return;
     let cancelled = false;
 
-    const syncRuntime = () => {
+    const syncRuntime = (suppressFailedRetry = false) => {
       if (cancelled) return;
       try {
         const storedTheme = localStorage.getItem('filezenith_theme') || 'light';
@@ -190,7 +199,13 @@ export default function OmniCalcClient() {
       } catch (_) {}
 
       if (window.AppRouter && typeof window.AppRouter.dispatch === 'function') {
-        window.AppRouter.dispatch();
+        const prevSuppress = Boolean(window.__omniSuppressAutoEngineRetry);
+        window.__omniSuppressAutoEngineRetry = suppressFailedRetry;
+        try {
+          window.AppRouter.dispatch();
+        } finally {
+          window.__omniSuppressAutoEngineRetry = prevSuppress;
+        }
       }
       try {
         if (typeof window.initSubEngines === 'function') {
@@ -202,12 +217,19 @@ export default function OmniCalcClient() {
       } catch (_) {}
     };
 
-    ensureRouteScriptsLoaded(pathname)
-      .then(syncRuntime)
+    const { essentialsPromise, routePromise } = ensureRouteScriptsLoaded(pathname);
+    routePromise
+      .then(() => syncRuntime(false))
       .catch((err) => {
         if (!cancelled) {
-          reportScriptLoadError(err);
-          syncRuntime();
+          essentialsPromise
+            .catch(() => {})
+            .finally(() => {
+              if (!cancelled) {
+                reportScriptLoadError(err);
+                syncRuntime(true);
+              }
+            });
         }
       });
 

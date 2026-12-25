@@ -486,14 +486,14 @@
     /**
      * Synchronize DOM according to a resolved route.
      */
-    applyRoute(route) {
+    applyRoute(route, fromEnsure = false) {
       this.isDispatching = true;
       try {
         if (route.type === 'page') {
           const targetPageId = `view-page-${route.pageKey}`;
-          if (!document.getElementById(targetPageId) && typeof window.ensureSectionLoaded === 'function') {
+          if (!fromEnsure && !document.getElementById(targetPageId) && typeof window.ensureSectionLoaded === 'function') {
             this.isDispatching = false;
-            window.ensureSectionLoaded(targetPageId).then(() => this.applyRoute(route));
+            window.ensureSectionLoaded(targetPageId).then(() => this.applyRoute(route, true)).catch((err) => console.error(err));
             return;
           }
           if (typeof window.navigateToPage === 'function') {
@@ -547,9 +547,9 @@
         }
 
         if (route.type === 'hub') {
-          if (!document.getElementById('view-zenith-hub') && typeof window.ensureSectionLoaded === 'function') {
+          if (!fromEnsure && !document.getElementById('view-zenith-hub') && typeof window.ensureSectionLoaded === 'function') {
             this.isDispatching = false;
-            window.ensureSectionLoaded('view-zenith-hub').then(() => this.applyRoute(route));
+            window.ensureSectionLoaded('view-zenith-hub').then(() => this.applyRoute(route, true)).catch((err) => console.error(err));
             return;
           }
           if (typeof window.backToZenithHub === 'function') {
@@ -585,9 +585,9 @@
             (route.category === 'fitness' && !window.FitnessCalcs) ||
             (route.category === 'math' && !window.MathCalcs) ||
             (route.category === 'other' && !window.OtherCalcs);
-          if (catMissing && typeof window.ensureSectionLoaded === 'function') {
+          if (!fromEnsure && catMissing && typeof window.ensureSectionLoaded === 'function') {
             this.isDispatching = false;
-            window.ensureSectionLoaded(catSecId, catCatalogId).then(() => this.applyRoute(route)).catch((err) => console.error(err));
+            window.ensureSectionLoaded(catSecId, catCatalogId).then(() => this.applyRoute(route, true)).catch((err) => console.error(err));
             return;
           }
           // Switch to category view
@@ -639,9 +639,9 @@
             (cat === 'fitness' && !window.FitnessCalcs) ||
             (cat === 'math' && !window.MathCalcs) ||
             (actualViewCat === 'other' && !window.OtherCalcs);
-          if (engineMissing && typeof window.ensureSectionLoaded === 'function') {
+          if (!fromEnsure && engineMissing && typeof window.ensureSectionLoaded === 'function') {
             this.isDispatching = false;
-            window.ensureSectionLoaded(calcSecId, actualViewCat !== 'standard' ? calcId : null).then(() => this.applyRoute(route)).catch((err) => console.error(err));
+            window.ensureSectionLoaded(calcSecId, actualViewCat !== 'standard' ? calcId : null).then(() => this.applyRoute(route, true)).catch((err) => console.error(err));
             return;
           }
 
