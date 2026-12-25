@@ -8986,3 +8986,533 @@ ins.adsbygoogle,
   }
 }
 
+
+/* ==========================================================================
+   NUMZYRA MOBILE-FIRST UI, TAP-TARGET, ACCESSIBILITY & DARK-MODE POLISH
+   Scope: Mobile layout (<=768px / <=560px / <=420px), Factor dark mode,
+          iOS zoom prevention, 44px tap targets, reduced motion.
+   No SEO text, routes, formulas, ads, or desktop light layout altered.
+   ========================================================================== */
+
+/* 1. Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 2. Accessible keyboard focus ring */
+:where(button, a, input, select, textarea, [role="button"]):focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+[data-theme="dark"] :where(button, a, input, select, textarea, [role="button"]):focus-visible {
+  outline-color: #60a5fa;
+}
+
+/* 3. Factor Calculator: genuine dark-mode surfaces (fixes white-card glare) */
+html[data-theme="dark"] #sec-factor-calc,
+html[data-theme="dark"] .factor-guide-root {
+  background: transparent !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] #sec-factor-calc .panel-header,
+html[data-theme="dark"] #sec-factor-calc .calc-inputs-side,
+html[data-theme="dark"] #sec-factor-calc .calc-results-side,
+html[data-theme="dark"] #sec-factor-calc .factor-props-card,
+html[data-theme="dark"] #sec-factor-calc .factor-tree-card,
+html[data-theme="dark"] #sec-factor-calc .factor-toggle-row,
+html[data-theme="dark"] #sec-factor-calc .stat-box,
+html[data-theme="dark"] .factor-guide-root .factor-formula-card,
+html[data-theme="dark"] .factor-guide-root .factor-guide-card,
+html[data-theme="dark"] .factor-guide-root .factor-class-card,
+html[data-theme="dark"] .factor-guide-root .factor-related-card,
+html[data-theme="dark"] .factor-guide-root .factor-example-card {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] #sec-factor-calc .result-card-primary {
+  background: linear-gradient(135deg, #172554 0%, #1e293b 100%) !important;
+  border-color: #3b82f6 !important;
+}
+
+html[data-theme="dark"] #sec-factor-calc .factor-prop-cell,
+html[data-theme="dark"] #sec-factor-calc .factor-pair-pill,
+html[data-theme="dark"] #sec-factor-calc .factor-tree-stage,
+html[data-theme="dark"] #sec-factor-calc .factor-prime-expanded-note {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] #sec-factor-calc .section-heading,
+html[data-theme="dark"] #sec-factor-calc .form-group label,
+html[data-theme="dark"] #sec-factor-calc #res-factor-type,
+html[data-theme="dark"] #sec-factor-calc .factor-prop-val,
+html[data-theme="dark"] #sec-factor-calc .factor-toggle-title,
+html[data-theme="dark"] #sec-factor-calc .factor-tree-title,
+html[data-theme="dark"] #sec-factor-calc .factor-props-title,
+html[data-theme="dark"] .factor-guide-root .factor-guide-card h2,
+html[data-theme="dark"] .factor-guide-root .factor-guide-card h3,
+html[data-theme="dark"] .factor-guide-root .factor-class-card h3,
+html[data-theme="dark"] .factor-guide-root .factor-example-card h3,
+html[data-theme="dark"] .factor-guide-root .factor-formula-card-title {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #sec-factor-calc .panel-subtitle,
+html[data-theme="dark"] #sec-factor-calc .factor-helper-msg,
+html[data-theme="dark"] #sec-factor-calc .factor-samples-label,
+html[data-theme="dark"] #sec-factor-calc .factor-toggle-sub,
+html[data-theme="dark"] #sec-factor-calc .factor-prop-label,
+html[data-theme="dark"] #sec-factor-calc .result-label,
+html[data-theme="dark"] .factor-guide-root .factor-guide-card p,
+html[data-theme="dark"] .factor-guide-root .factor-guide-card li,
+html[data-theme="dark"] .factor-guide-root .factor-example-card p {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] #sec-factor-calc #factor-n {
+  background: #0f172a !important;
+  border-color: #475569 !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #sec-factor-calc #factor-n:focus {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2) !important;
+}
+
+html[data-theme="dark"] #sec-factor-calc .factor-btn-secondary,
+html[data-theme="dark"] #sec-factor-calc .factor-sample-pill,
+html[data-theme="dark"] #sec-factor-calc .factor-copy-btn {
+  background: #0f172a !important;
+  border-color: #475569 !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] #sec-factor-calc .factor-sample-pill.active {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] #sec-factor-calc .factor-btn-secondary:hover,
+html[data-theme="dark"] #sec-factor-calc .factor-copy-btn:hover {
+  background: #334155 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] #sec-factor-calc .factor-sub-pill {
+  background: rgba(59, 130, 246, 0.18) !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+  color: #bfdbfe !important;
+}
+
+html[data-theme="dark"] #sec-factor-calc .factor-helper-msg.is-error {
+  color: #fca5a5 !important;
+}
+
+/* 4. Tablet & Mobile Core Layout (<= 768px) */
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  /* Safe-area aware compact header */
+  .app-header {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  .app-header-inner {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0.45rem 0.7rem !important;
+    gap: 0.45rem !important;
+  }
+
+  .brand-wrapper {
+    flex: 0 1 auto !important;
+    gap: 0.4rem !important;
+    min-width: 0;
+  }
+
+  .brand-logo-frame {
+    width: 30px !important;
+    height: 30px !important;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 1.02rem !important;
+    white-space: nowrap;
+  }
+
+  .header-actions {
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    gap: 0.25rem !important;
+    flex-wrap: nowrap !important;
+    flex-shrink: 0;
+  }
+
+  .app-header .zenith-nav-search-wrap,
+  .app-header .header-search-wrap,
+  .app-header .paw-header-search-wrap {
+    order: 3 !important;
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form focus */
+  main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  main select,
+  main textarea,
+  .app-header input,
+  #paw-hub-search,
+  #fin-currency-select,
+  .zenith-nav-search-input {
+    font-size: 16px !important;
+  }
+
+  /* Compact calculator detail hero card — keeps H1 visible, cuts wasted vertical chrome */
+  .calc-detail-header-card {
+    padding: 0.75rem 0.85rem !important;
+    gap: 0.55rem !important;
+    margin-bottom: 0.7rem !important;
+    border-radius: 14px !important;
+  }
+
+  .calc-badge-row {
+    margin-bottom: 0.25rem !important;
+    gap: 0.35rem !important;
+  }
+
+  .calc-active-main-title {
+    font-size: clamp(1.18rem, 4.6vw, 1.45rem) !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+  }
+
+  /* Single-row scrollable action bar (Math Suite, All Directory, PDF, Share) */
+  .calc-detail-header-right {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden;
+  }
+
+  .calc-header-action-group {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 0.4rem !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    width: 100%;
+  }
+
+  .calc-header-action-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .calc-nav-action-btn {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    min-height: 44px !important;
+    padding: 0.5rem 0.78rem !important;
+    font-size: 0.82rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Fix squished 2-column panel header bug on Volume, GCF, Area & all calculators */
+  .calc-panel .panel-header {
+    padding: 0.8rem 0.9rem !important;
+  }
+
+  .calc-panel .panel-title-group {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.3rem !important;
+    width: 100% !important;
+  }
+
+  .calc-panel .section-heading {
+    font-size: 1.18rem !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .calc-panel .panel-subtitle {
+    font-size: 0.84rem !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Input-first vertical spacing for every calculator split layout */
+  .calc-split-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.85rem !important;
+    padding: 0.85rem !important;
+  }
+
+  .calc-inputs-side,
+  .calc-results-side {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0.9rem !important;
+  }
+
+  #sec-factor-calc .calc-split-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.85rem !important;
+  }
+
+  #sec-factor-calc .calc-inputs-side,
+  #sec-factor-calc .calc-results-side {
+    padding: 0.9rem !important;
+  }
+
+  /* Readable inputs & clear numeric controls */
+  main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  main select {
+    min-height: 44px !important;
+  }
+
+  /* 44px minimum tap targets across mobile pills, tabs, and action buttons */
+  .paw-filter-pill,
+  .math-filter-pill,
+  .fin-filter-pill,
+  .fit-filter-pill,
+  .other-filter-pill,
+  .radio-pill-btn,
+  .calc-panel .radio-pill-btn,
+  .factor-btn-primary,
+  .factor-btn-secondary,
+  .factor-sample-pill,
+  .factor-copy-btn,
+  .factor-ref-num-btn,
+  .slope-example-pill,
+  .slope-mode-tab,
+  .slope-action-btn,
+  .slope-copy-btn,
+  .sal-mode-tab,
+  #sec-salary-calc .sal-mode-tab,
+  .sal-ctc-pill,
+  .sal-hra-pill,
+  .sal-epf-pill,
+  .bf-toggle-pill,
+  .bf-gender-pill,
+  #view-standard .switcher-pill,
+  .switcher-pill,
+  .view-mode-btn,
+  .btn-subtle,
+  .btn-copy-url,
+  .res-pdf-btn,
+  .res-pdf-preview-btn,
+  .mobile-nav-item,
+  .page-back-btn {
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .paw-card-icon-btn {
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+
+  #view-standard .calc-circle-back-btn,
+  .calc-circle-back-btn {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+
+  /* Standard / Scientific keypad buttons comfortable tap height */
+  #view-standard .calc-btn,
+  #view-standard [data-action] {
+    min-height: 46px;
+  }
+
+  /* Keep filter & switcher pill strips horizontally scrollable and compact */
+  .paw-filter-strip,
+  .math-filter-strip,
+  .fin-filter-strip,
+  .fit-filter-strip,
+  .other-filter-strip {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .paw-filter-strip::-webkit-scrollbar,
+  .math-filter-strip::-webkit-scrollbar,
+  .fin-filter-strip::-webkit-scrollbar,
+  .fit-filter-strip::-webkit-scrollbar,
+  .other-filter-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Responsive tables, SVG plots, canvases, and long result values */
+  .calc-panel table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .calc-panel svg,
+  .calc-panel canvas,
+  .factor-tree-stage,
+  .slope-graph-wrap {
+    max-width: 100% !important;
+  }
+
+  .factor-tree-stage {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .result-val,
+  .result-value,
+  .res-val,
+  .stat-val,
+  .factor-prop-val {
+    overflow-wrap: anywhere;
+  }
+
+  /* Percentage calculator compact vertical spacing for instant results */
+  #sec-pct-calc > div:last-child {
+    padding: 0.85rem !important;
+    gap: 0.9rem !important;
+  }
+
+  #sec-pct-calc .form-input,
+  #sec-pct-calc input[type="number"] {
+    min-height: 44px !important;
+    min-width: 84px !important;
+  }
+
+  /* Clear, prominent primary results on narrow viewports */
+  .result-card-primary {
+    padding: 0.9rem !important;
+  }
+}
+
+/* 5. Factor Calculator narrow screens (<= 560px): stack input ABOVE Calculate/Clear */
+@media (max-width: 560px) {
+  #sec-factor-calc .factor-input-action-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.5rem !important;
+  }
+
+  #sec-factor-calc #factor-n {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    font-size: 1.125rem !important;
+  }
+
+  #sec-factor-calc .factor-btn-primary,
+  #sec-factor-calc .factor-btn-secondary {
+    width: 100% !important;
+    min-height: 46px !important;
+    font-size: 0.94rem !important;
+  }
+
+  #sec-factor-calc .factor-samples-row {
+    flex-wrap: wrap !important;
+    gap: 0.4rem !important;
+  }
+
+  #sec-factor-calc .factor-sample-pill {
+    flex: 1 1 auto !important;
+    min-width: 52px !important;
+  }
+
+  #sec-factor-calc .factor-props-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.5rem !important;
+  }
+
+  #sec-factor-calc .factor-stat-head {
+    flex-wrap: wrap !important;
+    gap: 0.4rem !important;
+  }
+}
+
+/* 6. Ultra-narrow phones (<= 420px): keep logo + icons on row 1, search full-width on row 2 */
+@media (max-width: 420px) {
+  .app-header-inner {
+    flex-wrap: wrap !important;
+    padding: 0.4rem 0.55rem !important;
+    row-gap: 0.35rem !important;
+    column-gap: 0.25rem !important;
+  }
+
+  .brand-logo-frame {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  .brand-title {
+    font-size: 0.94rem !important;
+  }
+
+  .header-actions {
+    gap: 0.18rem !important;
+  }
+
+  .header-actions .header-icon-btn,
+  .header-actions button {
+    min-width: 36px !important;
+    min-height: 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+  }
+
+  .calc-detail-header-card {
+    padding: 0.65rem 0.72rem !important;
+  }
+
+  .calc-panel .panel-header {
+    padding: 0.7rem 0.75rem !important;
+  }
+
+  .calc-split-layout {
+    padding: 0.7rem !important;
+  }
+}
