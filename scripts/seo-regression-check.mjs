@@ -265,6 +265,37 @@ async function run() {
   const loanResp = await fetch(`${base}/financial/loan-calculator`, { redirect: 'manual' });
   if (loanResp.status !== 200) fail(`/financial/loan-calculator returned ${loanResp.status}`);
 
+  // 6. Verify every homepage pawora-calc-card & compact-calc-link data-calc-id matches its canonical href
+  const { CALC_REGISTRY, getCanonicalPathForCalc } = await import('../lib/registry.js');
+  const idToCanonical = new Map([['sec-sci-calc', '/scientific']]);
+  for (const item of CALC_REGISTRY) {
+    idToCanonical.set(item.id, getCanonicalPathForCalc(item));
+  }
+  const homeHtml = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  let cardParityChecked = 0;
+  for (const chunk of homeHtml.split(/class="zenith-card pawora-calc-card/).slice(1)) {
+    const seg = chunk.slice(0, 1500);
+    const id = (seg.match(/data-calc-id="([^"]+)"/) || [])[1];
+    const href = (seg.match(/<a\s+href="([^"]+)"/) || [])[1];
+    const expected = idToCanonical.get(id);
+    if (id && href && expected) {
+      cardParityChecked++;
+      if (href !== expected) {
+        fail(`Homepage card href mismatch for ${id}: got ${href}, expected ${expected}`);
+      }
+    }
+  }
+  for (const m of homeHtml.matchAll(/<a\s+class="compact-calc-link"\s+href="([^"]+)"\s+data-calc-id="([^"]+)"/g)) {
+    const [, href, id] = m;
+    const expected = idToCanonical.get(id);
+    if (expected) {
+      cardParityChecked++;
+      if (href !== expected) {
+        fail(`Compact link href mismatch for ${id}: got ${href}, expected ${expected}`);
+      }
+    }
+  }
+
   server.close();
   const avgKB = Math.round(sizesKB.reduce((a, b) => a + b, 0) / sizesKB.length);
   const maxKB = Math.round(Math.max(...sizesKB));
@@ -274,6 +305,7 @@ async function run() {
     avgHtmlKB: avgKB,
     maxHtmlKB: maxKB,
     internalLinksChecked: checkedInternalLinks.size,
+    cardParityChecked,
     singleHopRedirectsVerified: redirectMap.size
   }, null, 2));
 }

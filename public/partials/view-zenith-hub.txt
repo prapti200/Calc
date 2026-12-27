@@ -103,7 +103,7 @@
         <div class="paw-logo-emblem tone-financial" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 3.5"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/financial/loan-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Bike EMI Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/financial/bike-emi-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Bike EMI Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-loan-calc" onclick="window.toggleFavoriteCalc('sec-loan-calc', this, event)" title="Save calculator" aria-label="Save Bike EMI & Loan Calculator">
@@ -119,7 +119,7 @@
         <div class="paw-logo-emblem tone-financial" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/financial/bike-emi-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Inflation Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/financial/inflation-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Inflation Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-inflation-calc" onclick="window.toggleFavoriteCalc('sec-inflation-calc', this, event)" title="Save calculator" aria-label="Save Inflation Calculator">
@@ -135,7 +135,7 @@
         <div class="paw-logo-emblem tone-financial" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/financial/inflation-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">HELOC Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/financial/heloc-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">HELOC Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-heloc-calc" onclick="window.toggleFavoriteCalc('sec-heloc-calc', this, event)" title="Save calculator" aria-label="Save HELOC Calculator">
@@ -151,7 +151,7 @@
         <div class="paw-logo-emblem tone-financial" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 12h4"/><path d="M6 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/financial/heloc-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Salary Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/financial/salary-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Salary Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-salary-calc" onclick="window.toggleFavoriteCalc('sec-salary-calc', this, event)" title="Save calculator" aria-label="Save Salary Calculator">
@@ -167,7 +167,7 @@
         <div class="paw-logo-emblem tone-financial" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/financial/salary-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">ROI & Profit Margin Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/financial/roi-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">ROI & Profit Margin Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-roi-calc" onclick="window.toggleFavoriteCalc('sec-roi-calc', this, event)" title="Save calculator" aria-label="Save ROI & Profit Margin Calculator">
@@ -183,7 +183,7 @@
         <div class="paw-logo-emblem tone-financial" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-4 4 2 6-8"/><circle cx="19" cy="6" r="1.5"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/financial/roi-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">SIP Investment Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/financial/sip-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">SIP Investment Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-sip-calc" onclick="window.toggleFavoriteCalc('sec-sip-calc', this, event)" title="Save calculator" aria-label="Save SIP Investment Calculator">
@@ -199,7 +199,7 @@
         <div class="paw-logo-emblem tone-financial" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/financial/sip-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Sale Price Discount Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/financial/price-discount-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Sale Price Discount Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-disc-calc" onclick="window.toggleFavoriteCalc('sec-disc-calc', this, event)" title="Save calculator" aria-label="Save Sale Price Discount Calculator">
@@ -215,7 +215,7 @@
         <div class="paw-logo-emblem tone-fitness" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/financial/price-discount-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Body Fat % Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/fitness/body-fat-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Body Fat % Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-bf-calc" onclick="window.toggleFavoriteCalc('sec-bf-calc', this, event)" title="Save calculator" aria-label="Save Body Fat % Calculator">
@@ -231,7 +231,7 @@
         <div class="paw-logo-emblem tone-fitness" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/fitness/body-fat-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Pregnancy Weight Gain Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/fitness/pregnancy-weight-gain-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Pregnancy Weight Gain Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-pregnancy-weight-calc" onclick="window.toggleFavoriteCalc('sec-pregnancy-weight-calc', this, event)" title="Save calculator" aria-label="Save Pregnancy Weight Gain Calculator">
@@ -247,7 +247,7 @@
         <div class="paw-logo-emblem tone-fitness" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/fitness/pregnancy-weight-gain-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Ovulation Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/fitness/ovulation-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Ovulation Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-ovulation-calc" onclick="window.toggleFavoriteCalc('sec-ovulation-calc', this, event)" title="Save calculator" aria-label="Save Ovulation Calculator">
@@ -263,7 +263,7 @@
         <div class="paw-logo-emblem tone-fitness" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/fitness/ovulation-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Period Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/fitness/period-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Period Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-period-calc" onclick="window.toggleFavoriteCalc('sec-period-calc', this, event)" title="Save calculator" aria-label="Save Period Calculator">
@@ -279,7 +279,7 @@
         <div class="paw-logo-emblem tone-fitness" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/fitness/period-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Protein Intake Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/fitness/protein-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Protein Intake Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-protein-calc" onclick="window.toggleFavoriteCalc('sec-protein-calc', this, event)" title="Save calculator" aria-label="Save Protein Intake Calculator">
@@ -295,7 +295,7 @@
         <div class="paw-logo-emblem tone-fitness" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/fitness/protein-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Body Surface Area (BSA) Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/fitness/bsa-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Body Surface Area (BSA) Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-bsa-calc" onclick="window.toggleFavoriteCalc('sec-bsa-calc', this, event)" title="Save calculator" aria-label="Save Body Surface Area (BSA) Calculator">
@@ -311,7 +311,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/fitness/bsa-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Percentage Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/math/percentage-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Percentage Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-pct-calc" onclick="window.toggleFavoriteCalc('sec-pct-calc', this, event)" title="Save calculator" aria-label="Save Percentage Calculator">
@@ -327,7 +327,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M7 4v6M14 17h6M4 17l6-6M10 17l-6-6M14 7h6"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/percentage-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">GCD & LCM Solver</a></div>
+        <div class="paw-logo-card-name"><a href="/math/gcd-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">GCD & LCM Solver</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-gcd-calc" onclick="window.toggleFavoriteCalc('sec-gcd-calc', this, event)" title="Save calculator" aria-label="Save GCD & LCM Solver">
@@ -343,7 +343,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="17" y="9" width="4" height="11" rx="1"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/gcd-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Statistics Analyzer</a></div>
+        <div class="paw-logo-card-name"><a href="/math/statistics-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Statistics Analyzer</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-stats-calc" onclick="window.toggleFavoriteCalc('sec-stats-calc', this, event)" title="Save calculator" aria-label="Save Statistics Analyzer">
@@ -359,7 +359,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l7 8-7 8h12"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/statistics-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Scientific Equation Solver</a></div>
+        <div class="paw-logo-card-name"><a href="/scientific" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Scientific Equation Solver</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-sci-calc" onclick="window.toggleFavoriteCalc('sec-sci-calc', this, event)" title="Save calculator" aria-label="Save Scientific Equation Solver">
@@ -375,7 +375,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="7" rx="1.5"/><path d="M16 4v7"/><rect x="14" y="13" width="6" height="7" rx="1.5"/><path d="M6 13v7"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/scientific" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Binary Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/math/binary-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Binary Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-binary-calc" onclick="window.toggleFavoriteCalc('sec-binary-calc', this, event)" title="Save calculator" aria-label="Save Binary Calculator">
@@ -391,7 +391,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/binary-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Hexadecimal Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/math/hex-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Hexadecimal Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-hex-calc" onclick="window.toggleFavoriteCalc('sec-hex-calc', this, event)" title="Save calculator" aria-label="Save Hexadecimal Calculator">
@@ -407,7 +407,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4c2 10 6 14 18 16"/><path d="M3 20h18"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/hex-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Half-Life Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/math/half-life-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Half-Life Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-half-life-calc" onclick="window.toggleFavoriteCalc('sec-half-life-calc', this, event)" title="Save calculator" aria-label="Save Half-Life Calculator">
@@ -423,7 +423,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20C8 20 8 8 20 4"/><path d="M3 20h18"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/half-life-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Logarithm Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/math/log-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Logarithm Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-log-calc" onclick="window.toggleFavoriteCalc('sec-log-calc', this, event)" title="Save calculator" aria-label="Save Logarithm Calculator">
@@ -439,7 +439,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="10" r="1"/><circle cx="12" cy="14" r="1"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/log-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Ratio & Proportion Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/math/ratio-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Ratio & Proportion Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-ratio-calc" onclick="window.toggleFavoriteCalc('sec-ratio-calc', this, event)" title="Save calculator" aria-label="Save Ratio & Proportion Calculator">
@@ -455,7 +455,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l4 6 5-14h9"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/ratio-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Root & Radical Solver</a></div>
+        <div class="paw-logo-card-name"><a href="/math/root-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Root & Radical Solver</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-root-calc" onclick="window.toggleFavoriteCalc('sec-root-calc', this, event)" title="Save calculator" aria-label="Save Root & Radical Solver">
@@ -471,7 +471,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M7 4v6M14 17h6M4 17l6-6M10 17l-6-6M14 7h6"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/root-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Least Common Multiple (LCM)</a></div>
+        <div class="paw-logo-card-name"><a href="/math/least-common-multiple-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Least Common Multiple (LCM)</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-lcm-calc" onclick="window.toggleFavoriteCalc('sec-lcm-calc', this, event)" title="Save calculator" aria-label="Save Least Common Multiple (LCM)">
@@ -487,7 +487,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M7 4v6M14 17h6M4 17l6-6M10 17l-6-6M14 7h6"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/least-common-multiple-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Greatest Common Factor (GCF)</a></div>
+        <div class="paw-logo-card-name"><a href="/math/greatest-common-factor-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Greatest Common Factor (GCF)</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-gcf-calc" onclick="window.toggleFavoriteCalc('sec-gcf-calc', this, event)" title="Save calculator" aria-label="Save Greatest Common Factor (GCF)">
@@ -503,7 +503,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M7 4v6M14 17h6M4 17l6-6M10 17l-6-6M14 7h6"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/greatest-common-factor-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Factor & Prime Solver</a></div>
+        <div class="paw-logo-card-name"><a href="/math/factor-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Factor & Prime Solver</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-factor-calc" onclick="window.toggleFavoriteCalc('sec-factor-calc', this, event)" title="Save calculator" aria-label="Save Factor & Prime Solver">
@@ -519,7 +519,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l7 8-7 8h12"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/factor-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Scientific Notation Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/math/scientific-notation-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Scientific Notation Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-sci-notation-calc" onclick="window.toggleFavoriteCalc('sec-sci-notation-calc', this, event)" title="Save calculator" aria-label="Save Scientific Notation Calculator">
@@ -535,7 +535,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/scientific-notation-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">3D Volume Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/math/volume-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">3D Volume Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-volume-calc" onclick="window.toggleFavoriteCalc('sec-volume-calc', this, event)" title="Save calculator" aria-label="Save 3D Volume Calculator">
@@ -551,7 +551,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 6"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="9" r="1.5"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/volume-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Slope & Line Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/math/slope-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Slope & Line Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-slope-calc" onclick="window.toggleFavoriteCalc('sec-slope-calc', this, event)" title="Save calculator" aria-label="Save Slope & Line Calculator">
@@ -567,7 +567,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2" stroke-dasharray="3 2"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/slope-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Area Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/math/area-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Area Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-area-calc" onclick="window.toggleFavoriteCalc('sec-area-calc', this, event)" title="Save calculator" aria-label="Save Area Calculator">
@@ -583,7 +583,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M4 3v18"/><circle cx="9" cy="14" r="2"/><circle cx="17" cy="7" r="2"/><line x1="10.5" y1="12.5" x2="15.5" y2="8.5"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/area-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Distance Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/math/distance-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Distance Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-distance-calc" onclick="window.toggleFavoriteCalc('sec-distance-calc', this, event)" title="Save calculator" aria-label="Save Distance Calculator">
@@ -599,7 +599,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="1.5"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/distance-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Circle Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/math/circle-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Circle Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-circle-calc" onclick="window.toggleFavoriteCalc('sec-circle-calc', this, event)" title="Save calculator" aria-label="Save Circle Calculator">
@@ -615,7 +615,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/circle-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Surface Area Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/math/surface-area-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Surface Area Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-surface-area-calc" onclick="window.toggleFavoriteCalc('sec-surface-area-calc', this, event)" title="Save calculator" aria-label="Save Surface Area Calculator">
@@ -631,7 +631,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 20 4 5 20 20"/><path d="M4 16h4v4"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/surface-area-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Pythagorean Theorem Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/math/pythagorean-theorem-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Pythagorean Theorem Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-pythagorean-calc" onclick="window.toggleFavoriteCalc('sec-pythagorean-calc', this, event)" title="Save calculator" aria-label="Save Pythagorean Theorem Calculator">
@@ -647,7 +647,7 @@
         <div class="paw-logo-emblem tone-math" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 20 4 5 20 20"/><path d="M4 16h4v4"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/pythagorean-theorem-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Right Triangle Solver</a></div>
+        <div class="paw-logo-card-name"><a href="/math/right-triangle-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Right Triangle Solver</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-right-triangle-calc" onclick="window.toggleFavoriteCalc('sec-right-triangle-calc', this, event)" title="Save calculator" aria-label="Save Right Triangle Solver">
@@ -663,7 +663,7 @@
         <div class="paw-logo-emblem tone-other" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 2 9 12 15 22 9 12 3"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/math/right-triangle-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">College GPA Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/utility/gpa-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">College GPA Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-gpa-calc" onclick="window.toggleFavoriteCalc('sec-gpa-calc', this, event)" title="Save calculator" aria-label="Save College GPA Calculator">
@@ -679,7 +679,7 @@
         <div class="paw-logo-emblem tone-other" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/utility/gpa-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Staircase Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/other/stair-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Staircase Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-stair-calc" onclick="window.toggleFavoriteCalc('sec-stair-calc', this, event)" title="Save calculator" aria-label="Save Staircase Calculator">
@@ -695,7 +695,7 @@
         <div class="paw-logo-emblem tone-other" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/other/stair-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Gravel & Stone Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/other/gravel-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Gravel & Stone Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-gravel-calc" onclick="window.toggleFavoriteCalc('sec-gravel-calc', this, event)" title="Save calculator" aria-label="Save Gravel & Stone Calculator">
@@ -711,7 +711,7 @@
         <div class="paw-logo-emblem tone-other" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31L4.72 19.5A1.5 1.5 0 0 0 6.04 21.7h11.92a1.5 1.5 0 0 0 1.32-2.2L14 9.31V2"/><line x1="8" y1="2" x2="16" y2="2"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/other/gravel-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Density Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/other/density-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Density Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-density-calc" onclick="window.toggleFavoriteCalc('sec-density-calc', this, event)" title="Save calculator" aria-label="Save Density Calculator">
@@ -727,7 +727,7 @@
         <div class="paw-logo-emblem tone-other" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/other/density-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Course Grade Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/utility/grade-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Course Grade Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-grade-calc" onclick="window.toggleFavoriteCalc('sec-grade-calc', this, event)" title="Save calculator" aria-label="Save Course Grade Calculator">
@@ -743,7 +743,7 @@
         <div class="paw-logo-emblem tone-other" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8H3v8h18V8z"/><path d="M7 8v3M11 8v2M15 8v3M19 8v2"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/utility/grade-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Bra Size Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/utility/bra-size-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Bra Size Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-bra-size-calc" onclick="window.toggleFavoriteCalc('sec-bra-size-calc', this, event)" title="Save calculator" aria-label="Save Bra Size Calculator">
@@ -759,7 +759,7 @@
         <div class="paw-logo-emblem tone-other" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="11" height="16" rx="2"/><path d="M14 10h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0 2-2V9l-3-3"/><rect x="6" y="7" width="5" height="4"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/utility/bra-size-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Fuel Cost Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/other/fuel-cost-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Fuel Cost Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-fuel-cost-calc" onclick="window.toggleFavoriteCalc('sec-fuel-cost-calc', this, event)" title="Save calculator" aria-label="Save Fuel Cost Calculator">
@@ -775,7 +775,7 @@
         <div class="paw-logo-emblem tone-other" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/other/fuel-cost-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Mileage Reimbursement Calculator</a></div>
+        <div class="paw-logo-card-name"><a href="/other/mileage-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Mileage Reimbursement Calculator</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="sec-mileage-calc" onclick="window.toggleFavoriteCalc('sec-mileage-calc', this, event)" title="Save calculator" aria-label="Save Mileage Reimbursement Calculator">
@@ -791,7 +791,7 @@
         <div class="paw-logo-emblem tone-standard" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/other/mileage-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Scientific Keypad</a></div>
+        <div class="paw-logo-card-name"><a href="/scientific" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Scientific Keypad</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="box-sci-mode" onclick="window.toggleFavoriteCalc('box-sci-mode', this, event)" title="Save calculator" aria-label="Save Scientific Keypad">
@@ -807,7 +807,7 @@
         <div class="paw-logo-emblem tone-standard" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
         </div>
-        <div class="paw-logo-card-name"><a href="/scientific" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Standard Keypad</a></div>
+        <div class="paw-logo-card-name"><a href="/standard-calculator" style="color:inherit;text-decoration:none;" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Standard Keypad</a></div>
       </div>
       <div class="paw-logo-card-right">
         <button type="button" class="paw-card-icon-btn paw-fav-btn" data-calc-id="box-std-mode" onclick="window.toggleFavoriteCalc('box-std-mode', this, event)" title="Save calculator" aria-label="Save Standard Keypad">
