@@ -2,24 +2,18 @@ import { getAppHtml } from '@/lib/template';
 import { getAllStaticCalcParams, getCalc } from '@/lib/registry';
 import OmniCalcClient from '@/components/OmniCalcClient';
 import { buildCalculatorPageSchemas, getCalculatorSeo } from '@/lib/calculator-seo';
-import {
-  SLOPE_SEO_META,
-  SLOPE_SOFTWARE_SCHEMA,
-  SLOPE_FAQ_SCHEMA,
-  SLOPE_BREADCRUMB_SCHEMA,
-} from '@/lib/slope-guide';
 
 export async function generateStaticParams() {
   return getAllStaticCalcParams();
 }
 
 export async function generateMetadata({ params }) {
-  const { category, slug } = await params;
+  const { category, slug } = params;
   const calc = getCalc(category, slug);
 
   if (slug === 'inflation-calculator' || slug === 'inflation' || calc?.id === 'sec-inflation-calc') {
     return {
-      title: 'Inflation Calculator India – Purchasing Power',
+      title: 'Inflation Calculator India – Future Value & Purchasing Power',
       description: 'Free Inflation Calculator India to check future value of money, purchasing power loss, and real returns using RBI & MoSPI CPI rates. Fast, accurate & mobile-ready.',
       keywords: [
         'inflation calculator',
@@ -41,15 +35,30 @@ export async function generateMetadata({ params }) {
       },
       openGraph: {
         siteName: 'Numzyra',
-        title: 'Inflation Calculator India – Purchasing Power',
+        title: 'Inflation Calculator India – Future Value & Purchasing Power',
         description: 'Free Inflation Calculator India to check future value of money, purchasing power loss, and real returns using RBI & MoSPI CPI rates. Fast, accurate & mobile-ready.',
         url: 'https://numzyra.com/financial/inflation-calculator',
         type: 'website',
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'Inflation Calculator India – Purchasing Power',
+        title: 'Inflation Calculator India – Future Value & Purchasing Power',
         description: 'Free Inflation Calculator India to check future value of money, purchasing power loss, and real returns using RBI & MoSPI CPI rates. Fast, accurate & mobile-ready.',
+      keywords: [
+        'inflation calculator',
+        'inflation calculator india',
+        'future value of money calculator',
+        'purchasing power calculator',
+        'CPI inflation calculator India',
+        'rupee value over time',
+        'inflation adjusted return calculator',
+        'historical inflation rate in India',
+        'CAGR inflation formula',
+        'consumer price index',
+        'rbi inflation target',
+        'cpi inflation',
+        'mospi cpi'
+      ],
       },
     };
   }
@@ -80,14 +89,22 @@ export async function generateMetadata({ params }) {
         card: 'summary_large_image',
         title: 'Body Fat Calculator – Free US Navy & BMI Fat % Estimator',
         description: 'Calculate your body fat percentage, fat mass, and lean body mass instantly with our free Body Fat Calculator using the U.S. Navy tape method and BMI formula.',
+        keywords: [
+          'body fat calculator',
+          'body fat percentage calculator',
+          'us navy body fat calculator',
+          'body fat calculator men',
+          'body fat calculator women',
+          'lean body mass calculator'
+        ],
       },
     };
   }
 
 if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salary-calc') {
     return {
-      title: 'Salary Calculator – In-Hand & ADP Tax (2026)',
-      description: 'Free Salary Calculator to estimate monthly take-home pay, FY 2026-27 India tax slabs, ADP paycheck deductions, and 8th Pay Commission hike projections.',
+      title: 'Salary Calculator – In Hand, ADP & 8th Pay Commission (2026)',
+      description: 'Free online Salary Calculator to check monthly take-home pay. Use our In Hand Salary Calculator, ADP Salary Calculator paycheck estimator, and 8th Pay Commission Salary Calculator.',
       keywords: [
         'salary calculator',
         'in hand salary calculator',
@@ -106,22 +123,28 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
       },
       openGraph: {
         siteName: 'Numzyra',
-        title: 'Salary Calculator – In-Hand & ADP Tax (2026)',
-        description: 'Free Salary Calculator to estimate monthly take-home pay, FY 2026-27 India tax slabs, ADP paycheck deductions, and 8th Pay Commission hike projections.',
+        title: 'Salary Calculator – In Hand, ADP & 8th Pay Commission (2026)',
+        description: 'Free online Salary Calculator to check monthly take-home pay. Use our In Hand Salary Calculator, ADP Salary Calculator paycheck estimator, and 8th Pay Commission Salary Calculator.',
         url: 'https://numzyra.com/financial/salary-calculator',
         type: 'website',
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'Salary Calculator – In-Hand & ADP Tax (2026)',
-        description: 'Free Salary Calculator to estimate monthly take-home pay, FY 2026-27 India tax slabs, ADP paycheck deductions, and 8th Pay Commission hike projections.',
+        title: 'Salary Calculator – In Hand, ADP & 8th Pay Commission (2026)',
+        description: 'Free online Salary Calculator to check monthly take-home pay. Use our In Hand Salary Calculator, ADP Salary Calculator paycheck estimator, and 8th Pay Commission Salary Calculator.',
+        keywords: [
+          'salary calculator',
+          'in hand salary calculator',
+          'adp salary calculator',
+          '8th pay commission salary calculator'
+        ],
       },
     };
   }
 
   if (slug === 'heloc-calculator' || slug === 'heloc' || calc?.id === 'sec-heloc-calc') {
     return {
-      title: 'HELOC Calculator – Draw & Repayment Payment',
+      title: 'HELOC Calculator – Monthly Draw & Repayment Payment Estimator',
       description: 'Free HELOC Calculator to estimate your monthly payment during both the interest-only draw period and principal-and-interest repayment phase, plus max credit line.',
       keywords: [
         'heloc calculator',
@@ -141,22 +164,33 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
       },
       openGraph: {
         siteName: 'Numzyra',
-        title: 'HELOC Calculator – Draw & Repayment Payment',
+        title: 'HELOC Calculator – Monthly Draw & Repayment Payment Estimator',
         description: 'Free HELOC Calculator to estimate your monthly payment during both the interest-only draw period and principal-and-interest repayment phase, plus max credit line.',
         url: 'https://numzyra.com/financial/heloc-calculator',
         type: 'website',
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'HELOC Calculator – Draw & Repayment Payment',
+        title: 'HELOC Calculator – Monthly Draw & Repayment Payment Estimator',
         description: 'Free HELOC Calculator to estimate your monthly payment during both the interest-only draw period and principal-and-interest repayment phase, plus max credit line.',
+        keywords: [
+          'heloc calculator',
+          'heloc calculator payment',
+          'home equity line of credit calculator',
+          'heloc payment calculator',
+          'heloc interest only payment calculator',
+          'heloc draw period and repayment period calculator',
+          'combined loan to value (CLTV) calculator',
+          'how much equity can I borrow',
+          'heloc amortization schedule'
+        ],
       },
     };
   }
 
-    if (calc?.id === 'sec-loan-calc' || slug === 'bike-emi-calculator') {
-    const bikeTitle = 'Bike EMI Calculator – Monthly Payment & Interest | Numzyra';
-    const bikeDesc = 'Calculate monthly two-wheeler loan EMI instantly. Compare down payments, reducing-balance interest, loan tenure, and full repayment schedules for free.';
+    if (slug === 'bike-emi-calculator' || slug === 'loan-calculator' || calc?.id === 'sec-loan-calc') {
+    const bikeTitle = 'Bike EMI Calculator – Two-Wheeler Loan EMI & Interest Calculator | Numzyra';
+    const bikeDesc = 'Calculate your monthly two-wheeler loan EMI instantly with Numzyra’s free Bike EMI Calculator. Check down payment impact, reducing-balance interest, tenure comparison, and amortization schedule.';
     return {
       title: {
         absolute: bikeTitle,
@@ -187,8 +221,8 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
   }
 
   if (calc?.id === 'sec-factor-calc' || slug === 'factor-calculator' || slug === 'factor' || slug === 'factors' || slug === 'prime-factors' || slug === 'divisors') {
-    const factorTitle = 'Factor Calculator – Divisors, Pairs & Tree | Numzyra';
-    const factorDesc = 'Free Factor Calculator to instantly find all positive and negative factors, factor pairs, prime factorization, visual factor tree, and divisor count formulas.';
+    const factorTitle = 'Factor Calculator – Find All Factors, Factor Pairs & Factor Tree | Numzyra';
+    const factorDesc = 'Free online Factor Calculator to instantly find all positive and negative factors, factor pairs, prime factorization, visual factor tree, and divisor formulas for any integer.';
     return {
       title: {
         absolute: factorTitle,
@@ -225,56 +259,26 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
     };
   }
 
-  if (calc?.id === 'sec-slope-calc' || slug === 'slope-calculator' || slug === 'slope' || slug === 'gradient' || slug === 'slope-intercept-calculator') {
-    return {
-      title: {
-        absolute: SLOPE_SEO_META.title,
-      },
-      description: SLOPE_SEO_META.description,
-      keywords: [...SLOPE_SEO_META.keywords],
-      alternates: {
-        canonical: SLOPE_SEO_META.canonical,
-      },
-      openGraph: {
-        siteName: 'Numzyra',
-        type: 'website',
-        title: SLOPE_SEO_META.title,
-        description: SLOPE_SEO_META.description,
-        url: SLOPE_SEO_META.canonical,
-        images: ['/assets/numzyra-logo-full.jpg'],
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: SLOPE_SEO_META.title,
-        description: SLOPE_SEO_META.description,
-        images: ['/assets/numzyra-logo-full.jpg'],
-      },
-    };
-  }
-
   if (calc) {
     const calcSeo = getCalculatorSeo(calc);
     const calcCanonical = calcSeo?.canonicalPath || `/${calc.cat}/${calc.slug}`;
-    const calcTitle = calcSeo?.title || calc.title;
     const calcDesc = calcSeo?.description || `Use the free, interactive ${calc.title} on Numzyra - 100% client-side precision calculations, instantaneous results, and comprehensive benchmarks.`;
     return {
-      title: calcTitle,
+      title: calc.title,
       description: calcDesc,
       ...(calc.keywords ? { keywords: calc.keywords } : {}),
       alternates: { canonical: `https://numzyra.com${calcCanonical}` },
       openGraph: {
         siteName: 'Numzyra',
         type: 'website',
-        title: `${calcTitle} | Numzyra`,
+        title: `${calc.title} | Numzyra`,
         description: calcDesc,
         url: `https://numzyra.com${calcCanonical}`,
-        images: ['/assets/numzyra-logo-full.jpg'],
       },
       twitter: {
         card: 'summary_large_image',
-        title: `${calcTitle} | Numzyra`,
+        title: `${calc.title} | Numzyra`,
         description: calcDesc,
-        images: ['/assets/numzyra-logo-full.jpg'],
       },
     };
   }
@@ -284,15 +288,14 @@ if (slug === 'salary-calculator' || slug === 'salary' || calc?.id === 'sec-salar
   };
 }
 
-export default async function CalculatorPage({ params }) {
-  const { category, slug } = await params;
+export default function CalculatorPage({ params }) {
+  const { category, slug } = params;
   const calc = getCalc(category, slug);
   const html = getAppHtml(`${category}/${slug}`);
 
-  const isBikeCalc = calc?.id === 'sec-loan-calc' || slug === 'bike-emi-calculator';
+  const isBikeCalc = slug === 'bike-emi-calculator' || slug === 'loan-calculator' || calc?.id === 'sec-loan-calc';
   const isInflationCalc = slug === 'inflation-calculator' || slug === 'inflation' || calc?.id === 'sec-inflation-calc';
-  const isBfCalc = slug === 'body-fat-calculator' || slug === 'body-fat' || slug === 'bf' || calc?.id === 'sec-bf-calc';
-  const isSlopeCalc = calc?.id === 'sec-slope-calc' || slug === 'slope-calculator' || slug === 'slope' || slug === 'gradient' || slug === 'slope-intercept-calculator';
+    const isBfCalc = slug === 'body-fat-calculator' || slug === 'body-fat' || slug === 'bf' || calc?.id === 'sec-bf-calc';
 
   const bfSoftwareSchema = {
     "@context": "https://schema.org",
@@ -748,7 +751,7 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
     ]
   };
 
-  const hasCustomSchema = isInflationCalc || isBfCalc || isSalaryCalc || isHelocCalc || isBikeCalc || isSlopeCalc;
+  const hasCustomSchema = isInflationCalc || isBfCalc || isSalaryCalc || isHelocCalc || isBikeCalc;
   const genericCalcBundle = !hasCustomSchema && calc ? buildCalculatorPageSchemas(calc) : null;
   const genericCalcTitle = calc?.title || slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   const genericAppCat =
@@ -756,13 +759,11 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
     : (calc?.cat === 'fitness' || category === 'health' || category === 'fitness') ? 'HealthApplication'
     : (calc?.cat === 'math' || category === 'math') ? 'EducationalApplication'
     : 'UtilitiesApplication';
-  const fallbackCat = calc?.cat === 'utility' ? 'other' : (calc?.cat || category);
-  const canonicalUrl = `https://numzyra.com/${calc?.cat || category}/${calc?.slug || slug}`;
   const genericSoftwareSchema = !hasCustomSchema ? (genericCalcBundle?.softwareSchema || {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": genericCalcTitle,
-    "url": canonicalUrl,
+    "url": `https://numzyra.com/${category}/${slug}`,
     "operatingSystem": "Any",
     "applicationCategory": genericAppCat,
     "description": `Free 100% client-side ${genericCalcTitle} with mathematical formula reference, worked example, and local PDF export.`,
@@ -778,8 +779,8 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://numzyra.com/" },
-      { "@type": "ListItem", "position": 2, "name": fallbackCat.charAt(0).toUpperCase() + fallbackCat.slice(1), "item": `https://numzyra.com/${fallbackCat}` },
-      { "@type": "ListItem", "position": 3, "name": genericCalcTitle, "item": canonicalUrl }
+      { "@type": "ListItem", "position": 2, "name": category.charAt(0).toUpperCase() + category.slice(1), "item": `https://numzyra.com/${category}` },
+      { "@type": "ListItem", "position": 3, "name": genericCalcTitle, "item": `https://numzyra.com/${category}/${slug}` }
     ]
   }) : null;
 
@@ -881,22 +882,6 @@ const isSalaryCalc = slug === 'salary-calculator' || slug === 'salary' || calc?.
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(bikeBreadcrumbSchema) }}
-          />
-        </>
-      )}
-      {isSlopeCalc && (
-        <>
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(SLOPE_SOFTWARE_SCHEMA) }}
-          />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(SLOPE_FAQ_SCHEMA) }}
-          />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(SLOPE_BREADCRUMB_SCHEMA) }}
           />
         </>
       )}

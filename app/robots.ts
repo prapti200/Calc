@@ -14,20 +14,10 @@ export default function robots(): MetadataRoute.Robots {
   const baseUrl = getBaseUrl();
 
   return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-      },
-      {
-        userAgent: 'Mediapartners-Google',
-        allow: '/',
-      },
-      {
-        userAgent: 'Google-Display-Ads-Bot',
-        allow: '/',
-      },
-    ],
+    rules: {
+      userAgent: '*',
+      allow: '/',
+    },
     sitemap: `${baseUrl}/sitemap.xml`,
   };
 }
