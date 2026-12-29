@@ -1,19 +1,21 @@
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import '../public/css/style.css';
 import '../public/css/calculators.css';
 import '../public/css/pawora-theme.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+const inter = localFont({
+  src: './fonts/InterVariable.woff2',
+  weight: '400 800',
+  style: 'normal',
   variable: '--font-inter',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const jetbrainsMono = localFont({
+  src: './fonts/JetBrainsMono-Variable.woff2',
+  weight: '400 700',
+  style: 'normal',
   variable: '--font-jetbrains',
   display: 'swap',
   preload: false,
