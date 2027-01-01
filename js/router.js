@@ -7,6 +7,47 @@
 (function () {
   'use strict';
 
+  const initialPath = location.pathname;
+  let activePath = initialPath;
+  let sequence = 0;
+  const cache = new Map();
+  const meta = (selector, content) => document.querySelector(selector)?.setAttribute('content', content);
+  function syncMetadata() {
+    const path = location.pathname;
+    if (!/^\/[a-z0-9/-]*$/.test(path)) return;
+    if (path === initialPath && sequence === 0) return;
+    const ticket = ++sequence;
+    const url = 'https://numzyra.com' + path;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    meta('meta[property="og:url"]', url);
+    if (path !== activePath) {
+      document.querySelectorAll('script[type="application/ld+json"]').forEach(el=>el.remove());
+      activePath = path;
+    }
+    const key = path.slice(1).replaceAll('/', '_') || 'home';
+    if (!cache.has(path)) {
+      cache.set(path, fetch('/route-info/' + key + '.json?v=' + encodeURIComponent(window.__OMNI_ASSET_VER__ || '1'), {cache:'no-cache'})
+        .then(r=>{if(!r.ok)throw Error('Missing route data');return r.json()})
+        .then(data=>{if(data.url!==url)throw Error('Wrong route data');return data})
+        .catch(()=>{cache.delete(path);return null}));
+    }
+    cache.get(path).then(data=>{
+      if (!data || ticket !== sequence || path !== location.pathname) return;
+      document.title = data.title;
+      meta('meta[name="description"]', data.description);
+      for (const key of ['title','description']) {
+        meta('meta[property="og:'+key+'"]',data[key]);
+        meta('meta[name="twitter:'+key+'"]',data[key]);
+      }
+      document.querySelectorAll('script[type="application/ld+json"]').forEach(el=>el.remove());
+      for (const object of data.schema) {
+        const el=document.createElement('script');
+        el.type='application/ld+json'; el.textContent=JSON.stringify(object);
+        document.head.appendChild(el);
+      }
+    });
+  }
+
   // Master definition of all 104+ calculators with canonical slugs, aliases, and titles
   const CALC_REGISTRY = [
     // --- FINANCIAL CALCULATORS (8 Tools) ---
@@ -380,6 +421,7 @@
     setAddressUrl(targetPath, newTitle, replace = false) {
       if (typeof window === 'undefined') return;
       const cleanPath = targetPath.startsWith('/') ? targetPath : `/${targetPath}`;
+      queueMicrotask(syncMetadata);
       const currentFull = window.location.pathname + window.location.search;
 
       if (currentFull !== cleanPath) {
@@ -691,6 +733,7 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       } finally {
+        queueMicrotask(syncMetadata);
         this.isDispatching = false;
       }
     },

@@ -60,3 +60,8 @@ html[data-theme=light] #omnicalc-app-root .calc-nav-action-btn:hover {box-shadow
   }
   #omnicalc-app-root .calc-detail-main-content .calc-panel .form-input {font-size:16px !important}
 }
+
+/* A calculator hides optional fields inline. Never override that state with flex. */
+#omnicalc-app-root .calc-panel .form-group:is([hidden],[style*="display: none"],[style*="display:none"]) {
+  display:none !important;
+}
