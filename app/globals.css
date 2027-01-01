@@ -65,3 +65,76 @@ html[data-theme=light] #omnicalc-app-root .calc-nav-action-btn:hover {box-shadow
 #omnicalc-app-root .calc-panel .form-group:is([hidden],[style*="display: none"],[style*="display:none"]) {
   display:none !important;
 }
+
+/* Numzyra studio */
+#omnicalc-app-root .nz-studio{
+ position:relative;isolation:isolate;z-index:3;background:radial-gradient(ellipse at 82% 80%,#413c9b,transparent 49%),linear-gradient(115deg,#101735,#161f53 60%,#27235c);
+ color:white; padding:44px 6%;text-align:left
+}
+.nz-studio:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(#abc8ff44 1px,transparent 1.2px) 0 0/18px 18px;mask-image:linear-gradient(90deg,transparent 25%,#000)}
+.nz-wrap{margin:auto;max-width:1140px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.nz-heading{flex:1;min-width:0}
+.nz-kicker{display:flex;align-items:center;gap:9px;color:#b6c9ff;font:650 11px/1.5 var(--font-inter),sans-serif;letter-spacing:2px}
+.nz-kicker i{border-radius:100%;background:#69efce;width:7px;height:7px;box-shadow:0 0 0 4px #65e5cb1c}
+#omnicalc-app-root .nz-heading h1{font-size:clamp(42px,4.35vw,66px)!important;line-height:1.06!important;letter-spacing:-.052em!important;color:white!important;font-weight:650!important;margin:16px 0 26px!important;text-align:left}
+.nz-heading em{color:#83f2df;font-style:normal}
+#omnicalc-app-root .nz-heading #paw-inline-search-wrap{position:relative;display:flex!important;align-items:center;width:100%!important;max-width:560px!important;border:0!important;border-radius:15px!important;box-shadow:0 9px 30px #080a2638!important;background:white!important;padding:0 18px!important;height:57px!important;color:#536283!important;overflow:visible!important;box-sizing:border-box}
+#omnicalc-app-root .nz-heading #paw-hub-search{width:100%!important;min-width:0!important;border:none!important;box-shadow:none!important;background:none!important;color:#101835!important;font-size:16px!important;height:100%!important;padding:0 22px 0 12px!important}
+#omnicalc-app-root .nz-heading #paw-inline-search-wrap>svg{position:static!important;width:21px;height:21px;transform:none!important;color:#314586}
+#omnicalc-app-root .nz-heading #paw-hub-search-dropdown{position:absolute!important;left:0!important;top:calc(100% + 6px)!important;width:100%!important;max-width:100%!important;max-height:338px!important;overflow-y:auto!important;z-index:30}
+.nz-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#omnicalc-app-root .nz-chips a,.nz-demo-top a{display:flex;align-items:center;justify-content:center;background:#ffffff0e;color:#f5f8ff!important;border:1px solid #ffffff35;border-radius:22px;text-decoration:none!important;padding:8px 14px;font-size:13px;font-weight:500}
+#omnicalc-app-root .nz-chips a:hover,.nz-demo-top a:hover{background:#ffffff22}
+.nz-demo{padding:23px 28px;width:368px;box-sizing:border-box;border:1px solid #cadbff4d;border-radius:26px;background:linear-gradient(130deg,#ffffff1f,#ffffff08);box-shadow:0 20px 50px #040b322b;backdrop-filter:blur(8px);margin-right:3%}
+.nz-demo-top,.nz-demo-body,.nz-demo label{display:flex;align-items:center;justify-content:space-between;color:white!important;font-weight:600}
+.nz-demo-top a{height:34px;width:34px;font-size:18px;padding:0}
+.nz-demo-body svg{width:56%;overflow:visible;filter:drop-shadow(0 15px 16px #0e104c70)}
+.nz-demo-body{margin:5px 0 12px}.nz-demo-body>div{width:39%;color:#c5d7ff;font-size:16px}
+.nz-demo-body output{display:block;font-size:42px;font-weight:650;letter-spacing:-2px;color:#fff;line-height:1.22;font-variant-numeric:tabular-nums}
+.nz-demo-body small{color:#dbe8ff;font-size:13px;font-weight:400}
+.nz-demo label{font-size:13px!important;letter-spacing:0!important;text-transform:none!important}
+.nz-demo b{color:#87f5e2}
+#omnicalc-app-root #nz-edge{width:100%;margin:7px 0 0;appearance:auto;accent-color:#77f0d7;cursor:pointer}
+#omnicalc-app-root #paw-hub-catalog-section{padding-top:28px!important}
+#omnicalc-app-root .nz-tools-title{font-size:24px;letter-spacing:-.7px;font-weight:680;margin:0 0 16px}
+#omnicalc-app-root .paw-catalog-toolbar{padding-bottom:12px!important;margin-bottom:14px!important}
+#omnicalc-app-root .paw-catalog-toolbar+div:has(#paw-active-count-label){margin-bottom:13px!important}
+#omnicalc-app-root .paw-logo-card{border-radius:16px!important;min-height:78px!important;padding:15px!important;transition:transform .18s,box-shadow .18s!important}
+html[data-theme=light] #omnicalc-app-root .paw-logo-card{background:white!important;border-color:#dfe5f2!important;box-shadow:0 4px 12px #15254d06!important}
+html[data-theme=light] #omnicalc-app-root .paw-logo-card:hover{transform:translateY(-2px);border-color:#97acff!important;box-shadow:0 8px 20px #1d38851a!important}
+#omnicalc-app-root .paw-logo-emblem{width:44px!important;height:44px!important;border-radius:13px!important;box-shadow:none!important;border:0!important}
+#omnicalc-app-root .paw-logo-card[data-category=math] .paw-logo-emblem{background:#e5e8ff!important;color:#4f46ce!important}
+#omnicalc-app-root .paw-logo-card[data-category=fitness] .paw-logo-emblem{background:#dcf8ef!important;color:#027d67!important}
+#omnicalc-app-root .paw-logo-card[data-category=financial] .paw-logo-emblem{background:#fff1d5!important;color:#a46210!important}
+#omnicalc-app-root .paw-filter-pill.active{background:#243686!important;color:white!important;border-color:#243686!important}
+#paw-hub-products-grid [data-calc-id=sec-volume-calc]{order:-6}
+#paw-hub-products-grid [data-calc-id=sec-slope-calc]{order:-5}
+#paw-hub-products-grid [data-calc-id=sec-factor-calc]{order:-4}
+#paw-hub-products-grid [data-calc-id=sec-pct-calc]{order:-3}
+#paw-hub-products-grid [data-calc-id=sec-general-loan-calc]{order:-2}
+#paw-hub-products-grid [data-calc-id=health-bmi]{order:-1}
+#omnicalc-app-root .calc-detail-header-card:not(#standard-active-header){background:linear-gradient(116deg,#101735,#293778)!important;border:none!important;box-shadow:none!important;border-radius:19px!important;padding:22px!important}
+#omnicalc-app-root .calc-detail-header-card:not(#standard-active-header) :is(.calc-active-main-title,.calc-instant-badge){color:white!important}
+#omnicalc-app-root .calc-detail-header-card:not(#standard-active-header) .calc-category-badge{background:#96f5dd!important;color:#103c48!important;border:0!important}
+#omnicalc-app-root .calc-panel>.panel-header>.panel-title-group:has(.panel-subtitle)>.section-heading{display:none!important}
+#omnicalc-app-root .calc-panel>.panel-header:has(.panel-subtitle){padding:13px 18px!important}
+#omnicalc-app-root .calc-panel .result-card-primary{background:linear-gradient(120deg,#102046,#293884)!important;border:0!important;border-radius:16px!important}
+#omnicalc-app-root .calc-panel .result-card-primary :is(.result-label,.result-value-huge){color:#91ffe6!important}
+@media(max-width:900px){
+ .nz-demo{display:none}.nz-wrap{display:block}
+ #omnicalc-app-root .nz-studio{padding:30px 5%}
+ #omnicalc-app-root .nz-heading h1{font-size:clamp(34px,7.8vw,48px)!important;margin:12px 0 20px!important}
+ #omnicalc-app-root .nz-heading #paw-inline-search-wrap{height:49px!important}
+ #omnicalc-app-root .nz-chips a{font-size:12px;padding:8px 10px}
+ .nz-chips{gap:6px;margin-top:12px}
+ #omnicalc-app-root:has(#view-zenith-hub.active) #nav-search-wrapper{display:none!important}
+ #omnicalc-app-root .paw-filter-pills{flex-wrap:wrap!important;overflow:visible!important;gap:6px!important}
+ #omnicalc-app-root .paw-filter-pill{font-size:12px!important;padding:8px 11px!important}
+ #omnicalc-app-root .paw-catalog-toolbar{gap:8px!important;align-items:start!important}
+ #omnicalc-app-root .paw-catalog-controls-right{width:auto!important}
+ #omnicalc-app-root .nz-tools-title{font-size:21px;margin-bottom:10px}
+ #omnicalc-app-root #paw-hub-catalog-section{padding-top:20px!important}
+ #omnicalc-app-root .calc-detail-header-card:not(#standard-active-header){padding:16px!important}
+ #omnicalc-app-root .calc-detail-header-card .calc-active-main-title{font-size:23px!important}
+}
+@media(max-width:410px){#omnicalc-app-root .nz-chips a:last-child{display:none}}

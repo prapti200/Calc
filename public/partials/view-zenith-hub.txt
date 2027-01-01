@@ -10,47 +10,42 @@
         <div id="hub-search-no-results" style="display:none;"></div>
       </div>
 
-      <!-- 1. WARM CREAM HERO BANNER (Centered Scientific Showcase Only) -->
-      <div class="paw-hero">
-        <div class="paw-hero-inner">
-          <span class="paw-eyebrow">BUILT FOR CLARITY, SPEED &amp; PRIVACY</span>
-          <h1 class="paw-hero-title">Smart calculation,<br>for every moment.</h1>
-          <p class="paw-hero-subtitle">
-            Numzyra crafts thoughtfully designed calculators that bring speed, precision, and effortless clarity to everyday finance, health, math, and utility decisions.
-          </p>
-          <div class="paw-hero-cta-row">
-            <button type="button" class="paw-btn-obsidian" onclick="window.scrollToHubSection('paw-hub-catalog-section')">
-              <span>Explore all 49 calculators</span>
-              <span aria-hidden="true">→</span>
-            </button>
-            <button type="button" class="paw-btn-ghost" onclick="navigateToTab('standard')">
-              <span>Open Scientific Keypad</span>
-            </button>
-          </div>
-
-          <!-- Single Centered Scientific Calculator Preview -->
-          <div class="paw-hero-showcase">
-            <div class="paw-hero-stage-single">
-              <div class="paw-peek-card paw-peek-card-dark" onclick="openZenithCalc('standard', 'box-sci-mode')" title="Open Scientific Keypad">
-                <span class="paw-peek-pill">● Scientific • DEG</span>
-                <div class="paw-peek-metric">sin(45°) = 0.7071</div>
-                <div class="paw-peek-label">Trig, logs, powers &amp; history tape</div>
-                <div class="paw-peek-keys">
-                  <span class="paw-peek-key">sin</span>
-                  <span class="paw-peek-key">cos</span>
-                  <span class="paw-peek-key">ln</span>
-                  <span class="paw-peek-key accent">=</span>
-                </div>
-              </div>
+<section class="nz-studio" aria-label="Calculator finder">
+<div class="nz-wrap">
+<div class="nz-heading">
+<div class="nz-kicker"><i></i> 49 FREE CALCULATORS</div>
+<h1>What do you want<br>to <em>calculate?</em></h1>
+<div class="paw-inline-search" id="paw-inline-search-wrap" role="search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="paw-hub-search" placeholder="Try “percentage” or “loan”" autocomplete="off" spellcheck="false" aria-label="Search all 49 calculators">
+              <button type="button" id="paw-hub-search-clear" onclick="window.clearPaworaSearch()" style="display:none;position:absolute;right:10px;color:#71717A;font-size:0.8rem;z-index:2;" aria-label="Clear filter">✕</button>
+              <div class="zenith-nav-search-dropdown paw-search-dropdown" id="paw-hub-search-dropdown" style="display:none;" role="listbox"></div>
             </div>
-            <div class="paw-hero-ledge"></div>
-          </div>
-        </div>
-      </div>
-
+            
+<div class="nz-chips"><a href="/math/percentage-calculator">Percentage</a><a href="/math/volume-calculator">Volume</a><a href="/math/slope-calculator">Slope</a><a href="/scientific">Scientific ↗</a></div>
+</div>
+<div class="nz-demo">
+<div class="nz-demo-top"><span>Cube volume</span><a href="/math/volume-calculator" aria-label="Open Volume Calculator">↗</a></div>
+<div class="nz-demo-body">
+<svg viewBox="0 0 190 172" aria-hidden="true">
+<defs>
+<linearGradient id="nz-top" x2="1" y2="1"><stop stop-color="#e1ffff"/><stop offset="1" stop-color="#67efdf"/></linearGradient>
+<linearGradient id="nz-left" x2=".5" y2="1"><stop stop-color="#60e5ed"/><stop offset="1" stop-color="#697afa"/></linearGradient>
+<linearGradient id="nz-right" x2="1" y2="1"><stop stop-color="#6a99ff"/><stop offset="1" stop-color="#4e39cc"/></linearGradient>
+</defs>
+<g stroke="#b9caff" opacity=".45" fill="none" stroke-dasharray="3 5"><path d="M3 56L95 4 187 56 187 118 95 170 3 118Z M3 118L95 66 187 118 M95 4V66"/></g>
+<g id="nz-solid" stroke="#efffff" stroke-width="1" stroke-linejoin="round" style="transform-origin:95px 86px;transform:scale(.85)">
+<path fill="url(#nz-left)" d="M24 46L95 86V166L24 126Z"/><path fill="url(#nz-right)" d="M95 86L166 46V126L95 166Z"/><path fill="url(#nz-top)" d="M24 46L95 6L166 46L95 86Z"/>
+<path fill="none" opacity=".56" d="M24 72.7L95 112.7 166 72.7 M24 99.3L95 139.3 166 99.3 M47.7 139.3V59.3L118.7 19.3 M71.3 152.7V72.7L142.3 32.7 M118.7 152.7V72.7L47.7 32.7 M142.3 139.3V59.3L71.3 19.3"/>
+</g></svg>
+<div><span>V = s³</span><output id="nz-vol" for="nz-edge">125</output><small>cubic units</small></div>
+</div>
+<label for="nz-edge">Side length <b id="nz-size">5</b></label>
+<input id="nz-edge" type="range" min="1" max="10" value="5" oninput="document.getElementById('nz-size').textContent=this.value;document.getElementById('nz-vol').textContent=this.value**3;document.getElementById('nz-solid').style.transform='scale('+(0.45+0.08*this.value)+')'">
+</div></div></section>
       <!-- 2. ALL 49 CALCULATORS STUDIO CATALOG (Highlighted Logo + Name Only) -->
       <section class="paw-section" id="paw-hub-catalog-section">
-        <div class="paw-catalog-toolbar">
+        <div class="nz-tools-title">Calculator library</div><div class="paw-catalog-toolbar">
           <div class="paw-filter-pills" role="tablist" aria-label="Filter calculators by suite">
             <button type="button" class="paw-filter-pill active" data-filter="all" onclick="window.filterPaworaCatalog('all', this)">All (49)</button>
             <button type="button" class="paw-filter-pill" data-filter="financial" onclick="window.filterPaworaCatalog('financial', this)">Finance (8)</button>
@@ -62,12 +57,6 @@
           </div>
 
           <div class="paw-catalog-controls-right">
-            <div class="paw-inline-search" id="paw-inline-search-wrap" role="search">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="search" id="paw-hub-search" placeholder="Search tools…" autocomplete="off" spellcheck="false" aria-label="Search all 49 calculators">
-              <button type="button" id="paw-hub-search-clear" onclick="window.clearPaworaSearch()" style="display:none;position:absolute;right:10px;color:#71717A;font-size:0.8rem;z-index:2;" aria-label="Clear filter">✕</button>
-              <div class="zenith-nav-search-dropdown paw-search-dropdown" id="paw-hub-search-dropdown" style="display:none;" role="listbox"></div>
-            </div>
             <div class="view-mode-pill-group">
               <button type="button" class="view-mode-btn paw-view-btn active" data-mode="grid" onclick="window.setPawHubViewMode('grid', this)" title="Studio Card Grid">Grid</button>
               <button type="button" class="view-mode-btn paw-view-btn" data-mode="list" onclick="window.setPawHubViewMode('list', this)" title="Compact List">List</button>
