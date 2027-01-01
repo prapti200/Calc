@@ -175,3 +175,24 @@ html[data-theme=light] #omnicalc-app-root .paw-logo-card:hover{transform:transla
  #omnicalc-app-root .nz-keys [data-sci=DEG]{font-size:12px}
  .nz-directory{flex-direction:column;align-items:stretch;gap:10px}
 }
+/* Soft daylight keypad. Keep the dark theme available by explicit choice. */
+html:not([data-theme=dark]) #omnicalc-app-root .nz-studio{
+ background:linear-gradient(125deg,#f3f7ff 0%,#edf2ff 50%,#e3f9f6 100%);color:#172748
+}
+html:not([data-theme=dark]) .nz-studio::before{background:radial-gradient(#7a92bd38 1px,transparent 1.35px) 0 0/20px 20px}
+html:not([data-theme=dark]) .nz-scientific{background:white;border-color:#d5e2f6;box-shadow:0 12px 36px #415c981a,0 2px 5px #2c50800a}
+html:not([data-theme=dark]) #omnicalc-app-root .nz-top h1{color:#142650!important}
+html:not([data-theme=dark]) #omnicalc-app-root .nz-top a{color:#1d54be}
+html:not([data-theme=dark]) .nz-screen{background:linear-gradient(120deg,#f0f6ff,#ecf9f9);border-color:#d5e4f3}
+html:not([data-theme=dark]) #nz-history{color:#176359}
+html:not([data-theme=dark]) #omnicalc-app-root #nz-expression{color:#11254a!important}
+html:not([data-theme=dark]) #nz-expression::placeholder{color:#293d62}
+html:not([data-theme=dark]) #omnicalc-app-root .nz-keys button{color:#243f86;background:#eaf1ff;border:1px solid #dbe6fb;box-shadow:0 2px 2px #2c4c8a0d}
+html:not([data-theme=dark]) #omnicalc-app-root .nz-keys .sci-num{background:#f8faff;border-color:#dce4f2;color:#162442}
+html:not([data-theme=dark]) #omnicalc-app-root .nz-keys .sci-op{background:#d6e6ff;color:#134daa;border-color:#c8dcff}
+html:not([data-theme=dark]) #omnicalc-app-root .nz-keys .sci-clear{background:#ffefef;color:#aa3045;border-color:#ffdce2}
+html:not([data-theme=dark]) #omnicalc-app-root .nz-keys [data-sci=DEG]{background:#d7f8ee;color:#075f53;border-color:#c3ede3}
+html:not([data-theme=dark]) #omnicalc-app-root .nz-keys .sci-eq{color:white;background:#245ccc;border-color:#2054bb}
+html:not([data-theme=dark]) #omnicalc-app-root .nz-keys button:hover{filter:brightness(.955)}
+html:not([data-theme=dark]) #omnicalc-app-root .nz-keys button:active{filter:brightness(.89)}
+
