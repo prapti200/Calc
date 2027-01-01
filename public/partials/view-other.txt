@@ -62,7 +62,7 @@
           <!-- View Mode Toolbar -->
           <div class="view-mode-toolbar">
             <div class="view-mode-info">
-              <span class="view-mode-hint">Organized by topics &bull; 8 calculators</span>
+              <span class="view-mode-hint">8 calculators</span>
             </div>
             <div class="view-mode-pill-group">
               <button class="view-mode-btn active" data-mode="grid" onclick="setCatalogViewMode('grid', this)" title="Rich card boxes">

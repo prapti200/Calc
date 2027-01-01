@@ -61,3 +61,54 @@ html[data-theme=dark] #omnicalc-app-root #math-catalog-view .nz-math-card .box-o
  #omnicalc-app-root #math-catalog-view .topic-header-row{gap:6px!important}
 }
 #omnicalc-app-root #math-catalog-view .nz-math-card .box-footer-row{display:flex!important}
+
+/* Shared directory cards: flow across topic boundaries in grid mode only. */
+#omnicalc-app-root{--nz-cols:4;--nz-gap:16px}
+#omnicalc-app-root .nz-directory{scroll-margin-top:96px}
+#omnicalc-app-root #paw-hub-products-grid,
+#omnicalc-app-root :is(#fin-catalog-view,#fit-catalog-view,#other-catalog-view) :is(.calc-topics-container,.suite-search-results-grid){
+ grid-template-columns:repeat(var(--nz-cols),minmax(0,1fr))!important;gap:var(--nz-gap)!important;grid-auto-rows:1fr;align-items:stretch!important
+}
+html:not([data-catalog-mode=list]) #omnicalc-app-root :is(#fin-catalog-view,#fit-catalog-view,#other-catalog-view) .calc-topics-container{
+ display:grid!important;
+ & > *{grid-column:1/-1}
+ & > .calc-topic-section:not(.suite-search-results-section,.calc-search-hidden,[style*="display: none"],[style*="display:none"]){
+  display:contents!important;
+  & > .topic-header-row{display:none!important}
+  & > .topic-cards-grid{display:contents!important}
+ }
+}
+#omnicalc-app-root #paw-hub-products-grid .paw-logo-card,
+#omnicalc-app-root :is(#fin-catalog-view,#fit-catalog-view,#other-catalog-view) .topic-cards-grid .feature-big-box{
+ position:relative!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:148px!important;height:auto!important;margin:0!important;border-radius:16px!important;padding:18px!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:10px!important;text-align:center!important;overflow-wrap:anywhere;
+ & .paw-logo-card-left{display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important;width:100%!important}
+ & .paw-logo-card-right{position:absolute;top:5px;right:5px}
+ & :is(.paw-logo-arrow,.box-tags-row,.box-header-row > :not(.box-icon-container)){display:none!important}
+ & .box-header-row{justify-content:center!important;margin:0!important;padding:0!important;display:flex!important}
+ & :is(.paw-logo-emblem,.box-icon-container){display:grid!important;place-items:center!important;width:44px!important;height:44px!important;flex:none!important;border-radius:14px!important;margin:0!important;font-size:13px;font-weight:700}
+ & :is(.box-title,.paw-logo-card-name,.paw-logo-card-name a){font-size:16px!important;line-height:1.32!important;font-weight:650!important;text-align:center!important;white-space:normal!important;overflow:visible!important;display:block!important;margin:0!important;text-wrap:balance}
+ & .box-description{font-size:14px!important;line-height:1.45!important;min-height:0!important;margin:0!important;text-align:center!important;display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden!important}
+ & .box-footer-row{margin-top:auto!important;padding:6px 0 0!important;width:100%!important;justify-content:center!important}
+ & .box-open-btn{white-space:normal!important;line-height:1.35!important;font-size:13px!important;padding:7px 3px!important;text-align:center!important}
+ & .nz-direct{position:static!important;transform:none!important}
+ & .nz-direct:after{content:"";position:absolute;inset:0}
+ &:focus-within{outline:2px solid #487ce8;outline-offset:2px}
+}
+@media(max-width:960px){#omnicalc-app-root{--nz-cols:3;--nz-gap:12px}}
+@media(max-width:720px){
+ #omnicalc-app-root{--nz-cols:2;--nz-gap:10px}
+ #omnicalc-app-root #paw-hub-products-grid .paw-logo-card,
+ #omnicalc-app-root :is(#fin-catalog-view,#fit-catalog-view,#other-catalog-view) .topic-cards-grid .feature-big-box{
+  padding:14px 8px!important;min-height:138px!important;gap:8px!important;
+  & .box-description{display:none!important}
+  & :is(.box-title,.paw-logo-card-name,.paw-logo-card-name a){font-size:14px!important}
+  & .paw-logo-card-right{right:0;top:0}
+  & .box-footer-row{padding:0!important}
+ }
+}
+#omnicalc-app-root #fit-catalog-view .feature-big-box .box-footer-row:has(.nz-direct){position:static!important;overflow:visible!important}
+#omnicalc-app-root #fit-catalog-view .feature-big-box .nz-direct:after{z-index:3;display:block!important;transform:none!important}
+@media(max-width:960px){
+ #omnicalc-app-root #fit-catalog-view .feature-big-box .box-footer-row:has(.nz-direct){display:contents!important}
+ #omnicalc-app-root #fit-catalog-view .feature-big-box a.nz-direct{display:block!important;position:absolute!important;inset:0!important;opacity:0!important;width:100%!important;height:100%!important;z-index:3}
+}

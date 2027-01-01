@@ -3,14 +3,14 @@
 
         <!-- 1. FITNESS FEATURE BIG BOX CATALOG GRID (Shown initially) -->
         <div id="fit-catalog-view">
-<nav aria-label="More fitness tools" style="display:flex;flex-wrap:wrap;gap:16px;margin:18px 0"><a href="/bmi-calculator">BMI Calculator</a><a href="/fitness/ideal-weight-calculator">Ideal Weight Calculator</a><a href="/fitness/bmr-calculator">BMR Calculator</a><a href="/fitness/calorie-calculator">Calorie Calculator</a></nav>
+
 
           <!-- Top Header & Fitness Calculators Selector -->
         <div class="financial-selector-header">
           <div>
             <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.35rem;">
               <h2 class="section-heading" style="font-size:1.35rem; margin-bottom:0;">Fitness & Health Calculators Suite</h2>
-              <span class="zenith-count-capsule" id="fit-count-badge" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 0 0 2px rgba(37,99,235,0.25), 0 2px 6px rgba(37,99,235,0.3);">6 Clinical, Maternal & Fitness Tools</span>
+              <span class="zenith-count-capsule" id="fit-count-badge" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 0 0 2px rgba(37,99,235,0.25), 0 2px 6px rgba(37,99,235,0.3);">10 Clinical, Maternal & Fitness Tools</span>
             </div>
             <p class="section-subtext">Precision calculations for Body Fat % (US Navy Method), Pregnancy Weight Gain, Ovulation peak, Period cycle forecasting, Daily Protein targets, and Body Surface Area (BSA).</p>
           </div>
@@ -46,10 +46,10 @@
         <!-- Health & Fitness Filter Bar -->
         <div class="fin-catalog-controls fit-catalog-controls">
           <div class="fin-category-filter-bar fit-category-filter-bar">
-            <button class="fit-filter-pill active" data-filter="all" onclick="FitnessCalcs.filterCatalog('all', this)">All (6 Tools)</button>
-            <button class="fit-filter-pill" data-filter="body" onclick="FitnessCalcs.filterCatalog('body', this)">Body & Metrics (2)</button>
+            <button class="fit-filter-pill active" data-filter="all" onclick="FitnessCalcs.filterCatalog('all', this)">All (10 Tools)</button>
+            <button class="fit-filter-pill" data-filter="body" onclick="FitnessCalcs.filterCatalog('body', this)">Body & Metrics (4)</button>
             <button class="fit-filter-pill" data-filter="pregnancy" onclick="FitnessCalcs.filterCatalog('pregnancy', this)">Pregnancy (3)</button>
-            <button class="fit-filter-pill" data-filter="nutrition" onclick="FitnessCalcs.filterCatalog('nutrition', this)">Nutrition (1)</button>
+            <button class="fit-filter-pill" data-filter="nutrition" onclick="FitnessCalcs.filterCatalog('nutrition', this)">Nutrition (3)</button>
           </div>
         </div>
 
@@ -61,7 +61,7 @@
           <!-- View Mode Toolbar -->
           <div class="view-mode-toolbar">
             <div class="view-mode-info">
-              <span class="view-mode-hint">Organized by topics &bull; 6 calculators</span>
+              <span class="view-mode-hint">10 calculators</span>
             </div>
             <div class="view-mode-pill-group">
               <button class="view-mode-btn active" data-mode="grid" onclick="setCatalogViewMode('grid', this)" title="Rich card boxes">
@@ -113,11 +113,13 @@
               </div>
               <h3 class="topic-heading">Body Composition & Metrics</h3>
             </div>
-            <span class="topic-count-pill">2 Calculators</span>
+            <span class="topic-count-pill">4 Calculators</span>
           </div>
 
           <!-- Card Grid View -->
-          <div class="feature-big-box-grid topic-cards-grid">
+          <div class="feature-big-box-grid topic-cards-grid"><div class="feature-big-box" data-fit-group="fitness body" data-calc-id="health-bmi"><div class="box-header-row"><div class="box-icon-container">BMI</div></div><h3 class="box-title">BMI Calculator</h3><p class="box-description">Body mass index from height and weight.</p><div class="box-footer-row"><a class="box-open-btn nz-direct" href="/bmi-calculator">Open Calculator →</a></div></div>
+<div class="feature-big-box" data-fit-group="fitness body" data-calc-id="health-ideal"><div class="box-header-row"><div class="box-icon-container">IDE</div></div><h3 class="box-title">Ideal Weight Calculator</h3><p class="box-description">Compare weight estimates by height.</p><div class="box-footer-row"><a class="box-open-btn nz-direct" href="/fitness/ideal-weight-calculator">Open Calculator →</a></div></div>
+
 <div class="feature-big-box" data-fit-group="fitness body" data-keywords="body fat navy method adipose lean mass circumference neck waist hip composition percentage" onclick="FitnessCalcs.openCalculator('sec-bf-calc')">
               <div class="box-header-row">
                 <div class="box-icon-container">
@@ -162,7 +164,9 @@
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" href="/fitness/body-fat-calculator" data-calc-id="sec-bf-calc" data-fit-group="fitness body" data-keywords="body fat navy method adipose lean mass circumference neck waist hip composition percentage" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FitnessCalcs.openCalculator('sec-bf-calc')}" title="Body Fat % (US Navy Method)">
+            <a class="compact-calc-link" data-fit-group="fitness body" data-calc-id="health-bmi" href="/bmi-calculator"><span class="compact-calc-title">BMI Calculator</span><span>→</span></a>
+<a class="compact-calc-link" data-fit-group="fitness body" data-calc-id="health-ideal" href="/fitness/ideal-weight-calculator"><span class="compact-calc-title">Ideal Weight Calculator</span><span>→</span></a>
+<a class="compact-calc-link" href="/fitness/body-fat-calculator" data-calc-id="sec-bf-calc" data-fit-group="fitness body" data-keywords="body fat navy method adipose lean mass circumference neck waist hip composition percentage" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FitnessCalcs.openCalculator('sec-bf-calc')}" title="Body Fat % (US Navy Method)">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Body Fat % (US Navy Method)</span>
@@ -191,11 +195,13 @@
               </div>
               <h3 class="topic-heading">Diet, Nutrition & Hydration</h3>
             </div>
-            <span class="topic-count-pill">1 Calculator</span>
+            <span class="topic-count-pill">3 Calculators</span>
           </div>
 
           <!-- Card Grid View -->
-          <div class="feature-big-box-grid topic-cards-grid">
+          <div class="feature-big-box-grid topic-cards-grid"><div class="feature-big-box" data-fit-group="fitness nutrition" data-calc-id="health-bmr"><div class="box-header-row"><div class="box-icon-container">BMR</div></div><h3 class="box-title">BMR Calculator</h3><p class="box-description">Estimate energy use at rest.</p><div class="box-footer-row"><a class="box-open-btn nz-direct" href="/fitness/bmr-calculator">Open Calculator →</a></div></div>
+<div class="feature-big-box" data-fit-group="fitness nutrition" data-calc-id="health-calorie"><div class="box-header-row"><div class="box-icon-container">CAL</div></div><h3 class="box-title">Calorie Calculator</h3><p class="box-description">Estimate daily energy needs by activity.</p><div class="box-footer-row"><a class="box-open-btn nz-direct" href="/fitness/calorie-calculator">Open Calculator →</a></div></div>
+
                                                 <div class="feature-big-box" data-fit-group="fitness nutrition" data-keywords="protein calculator protein intake muscle building hypertrophy rda issn athlete" onclick="FitnessCalcs.openCalculator('sec-protein-calc')">
               <div class="box-header-row">
                 <div class="box-icon-container">
@@ -222,7 +228,9 @@
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" href="/fitness/protein-calculator" data-calc-id="sec-protein-calc" data-fit-group="fitness nutrition" data-keywords="protein calculator protein intake muscle building hypertrophy rda issn athlete" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FitnessCalcs.openCalculator('sec-protein-calc')}" title="Protein Calculator">
+            <a class="compact-calc-link" data-fit-group="fitness nutrition" data-calc-id="health-bmr" href="/fitness/bmr-calculator"><span class="compact-calc-title">BMR Calculator</span><span>→</span></a>
+<a class="compact-calc-link" data-fit-group="fitness nutrition" data-calc-id="health-calorie" href="/fitness/calorie-calculator"><span class="compact-calc-title">Calorie Calculator</span><span>→</span></a>
+<a class="compact-calc-link" href="/fitness/protein-calculator" data-calc-id="sec-protein-calc" data-fit-group="fitness nutrition" data-keywords="protein calculator protein intake muscle building hypertrophy rda issn athlete" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FitnessCalcs.openCalculator('sec-protein-calc')}" title="Protein Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Protein Calculator</span>

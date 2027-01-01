@@ -9,7 +9,7 @@
           <div>
             <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.35rem;">
               <h2 class="section-heading" style="font-size:1.35rem; margin-bottom:0;">Financial Calculators Suite</h2>
-              <span class="zenith-count-capsule" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 0 0 2px rgba(37,99,235,0.25), 0 2px 6px rgba(37,99,235,0.3);">7 Precision Financial Tools</span>
+              <span class="zenith-count-capsule" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 0 0 2px rgba(37,99,235,0.25), 0 2px 6px rgba(37,99,235,0.3);">8 Precision Financial Tools</span>
             </div>
             <p class="section-subtext">Institutional financial suite: Loan & EMI, HELOC, Salary & Wage conversion, Inflation, ROI & Profit Margin, SIP Investment, and Sale Price Discount.</p>
           </div>
@@ -57,11 +57,11 @@
         <!-- Financial Filter Bar -->
         <div class="fin-catalog-controls">
           <div class="fin-category-filter-bar">
-            <button class="fin-filter-pill active" data-filter="all" onclick="FinancialCalcs.filterCatalog('all', this)">All (7 Tools)</button>
-            <button class="fin-filter-pill" data-filter="loans" onclick="FinancialCalcs.filterCatalog('loans', this)">Loans & Credit (3)</button>
-            <button class="fin-filter-pill" data-filter="investments" onclick="FinancialCalcs.filterCatalog('investments', this)">Investment & Wealth (1)</button>
+            <button class="fin-filter-pill active" data-filter="all" onclick="FinancialCalcs.filterCatalog('all', this)">All (8 Tools)</button>
+            <button class="fin-filter-pill" data-filter="loans" onclick="FinancialCalcs.filterCatalog('loans', this)">Loans & Credit (2)</button>
+            <button class="fin-filter-pill" data-filter="investments" onclick="FinancialCalcs.filterCatalog('investments', this)">Investment & Wealth (3)</button>
             <button class="fin-filter-pill" data-filter="real-estate" onclick="FinancialCalcs.filterCatalog('real-estate', this)">Real Estate (1)</button>
-            <button class="fin-filter-pill" data-filter="tax-sales" onclick="FinancialCalcs.filterCatalog('tax-sales', this)">Tax & Salary (1)</button>
+            <button class="fin-filter-pill" data-filter="tax-sales" onclick="FinancialCalcs.filterCatalog('tax-sales', this)">Tax & Salary (2)</button>
           </div>
         </div>
 
@@ -73,7 +73,7 @@
           <!-- View Mode Toolbar -->
           <div class="view-mode-toolbar">
             <div class="view-mode-info">
-              <span class="view-mode-hint">Organized by topics &bull; 7 calculators</span>
+              <span class="view-mode-hint">8 calculators</span>
             </div>
             <div class="view-mode-pill-group">
               <button class="view-mode-btn active" data-mode="grid" onclick="setCatalogViewMode('grid', this)" title="Rich card boxes">
@@ -133,7 +133,7 @@
 
           <!-- Card Grid View -->
           <div class="feature-big-box-grid topic-cards-grid">
-                        <div class="feature-big-box" data-fin-group="new tax-salary tax-sales loans" onclick="FinancialCalcs.openCalculator('sec-salary-calc')">
+                        <div class="feature-big-box" data-fin-group="new tax-salary tax-sales" onclick="FinancialCalcs.openCalculator('sec-salary-calc')">
               <div class="box-header-row">
                 <div class="box-icon-container">
                   <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
@@ -159,7 +159,7 @@
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" href="/financial/salary-calculator" data-calc-id="sec-salary-calc" data-fin-group="new tax-salary tax-sales loans"  onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FinancialCalcs.openCalculator('sec-salary-calc')}" title="Salary Calculator">
+            <a class="compact-calc-link" href="/financial/salary-calculator" data-calc-id="sec-salary-calc" data-fin-group="new tax-salary tax-sales"  onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FinancialCalcs.openCalculator('sec-salary-calc')}" title="Salary Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Salary Calculator</span>
@@ -190,7 +190,7 @@
 
             
 
-                                                                                                            <div class="feature-big-box" data-fin-group="new loans real-estate" onclick="FinancialCalcs.openCalculator('sec-heloc-calc')">
+                                                                                                            <div class="feature-big-box" data-fin-group="new real-estate" onclick="FinancialCalcs.openCalculator('sec-heloc-calc')">
               <div class="box-header-row">
                 <div class="box-icon-container">
                   <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
@@ -216,7 +216,7 @@
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-heloc-calc" href="/financial/heloc-calculator" data-fin-group="new loans real-estate"  onclick="FinancialCalcs.openCalculator('sec-heloc-calc')" title="HELOC Calculator – Monthly Draw &amp; Repayment Payment Estimator">
+            <a class="compact-calc-link" data-calc-id="sec-heloc-calc" href="/financial/heloc-calculator" data-fin-group="new real-estate"  onclick="FinancialCalcs.openCalculator('sec-heloc-calc')" title="HELOC Calculator – Monthly Draw &amp; Repayment Payment Estimator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">HELOC Calculator</span>
@@ -325,7 +325,7 @@
 
             
 
-            <div class="feature-big-box" data-fin-group="currency other" onclick="FinancialCalcs.openCalculator('sec-inflation-calc')">
+            <div class="feature-big-box" data-fin-group="currency other investments" onclick="FinancialCalcs.openCalculator('sec-inflation-calc')">
               <div class="box-header-row">
                 <div class="box-icon-container">
                   <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline><polyline points="16 17 22 17 22 11"></polyline></svg>
@@ -408,7 +408,7 @@
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-inflation-calc" data-fin-group="currency other" href="/financial/inflation-calculator" data-keywords="inflation calculator, inflation calculator india, future value of money calculator, purchasing power calculator, CPI inflation calculator India, rupee value over time, inflation adjusted return calculator, historical inflation rate in India, CAGR inflation formula, consumer price index, rbi inflation target, cpi inflation, mospi cpi" onclick="FinancialCalcs.openCalculator('sec-inflation-calc')" title="Inflation Calculator India – Future Value &amp; Purchasing Power">
+            <a class="compact-calc-link" data-calc-id="sec-inflation-calc" data-fin-group="currency other investments" href="/financial/inflation-calculator" data-keywords="inflation calculator, inflation calculator india, future value of money calculator, purchasing power calculator, CPI inflation calculator India, rupee value over time, inflation adjusted return calculator, historical inflation rate in India, CAGR inflation formula, consumer price index, rbi inflation target, cpi inflation, mospi cpi" onclick="FinancialCalcs.openCalculator('sec-inflation-calc')" title="Inflation Calculator India – Future Value &amp; Purchasing Power">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Inflation Calculator</span>

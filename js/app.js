@@ -1306,6 +1306,16 @@
       item.classList.toggle('active', !!isMatch);
     });
 
+    // Only explicit directory navigation skips the home keypad.
+    if (navKey === 'all' && btnEl) {
+      window.setPawHubViewMode?.('grid');
+      window.searchPaworaCatalog?.('');
+      const field = document.getElementById('paw-hub-search');
+      if (field) field.value = '';
+      window.filterPaworaCatalog?.('all', document.querySelector('.paw-filter-pill[data-filter=all]'));
+      requestAnimationFrame(() => document.querySelector('.nz-directory')?.scrollIntoView({block:'start',behavior:'instant'}));
+      return;
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -2156,7 +2166,8 @@
       if (validMode === 'list') {
         grid.style.setProperty('display', 'none', 'important');
       } else {
-        grid.style.setProperty('display', 'grid', 'important');
+        if (grid.closest('#fin-catalog-view,#fit-catalog-view,#other-catalog-view') && !grid.classList.contains('suite-search-results-grid')) grid.style.removeProperty('display');
+        else grid.style.setProperty('display', 'grid', 'important');
       }
     });
 
