@@ -45,7 +45,34 @@ for(const [shape,expected] of Object.entries({
   const value = Number(result('vol-value').replace(',','.'));
   assert.ok(Math.abs(value-expected)<0.000051,shape);
 }
-enter('vol',{shape:'cube',p1:'1e120'});
+// Every shape must retain its own cubic-unit result and convert capacity correctly.
+for (const [unit, metres] of Object.entries({m:1, cm:0.01, mm:0.001, ft:0.3048, in:0.0254})) {
+  for (const [shape, expected] of Object.entries({
+    sphere:32*Math.PI/3, cylinder:12*Math.PI, cone:4*Math.PI,
+    cube:8, cuboid:24, pyramid:4, ellipsoid:32*Math.PI, capsule:68*Math.PI/3
+  })) {
+    enter('vol',{shape,unit,p1:2,p2:3,p3:4});
+    math.calcVolume();
+    const value = id => parseFloat(result(id).replaceAll(',',''));
+    const approx = (actual, target) => assert.ok(Math.abs(actual-target) <= Math.max(0.000051, target*0.000051), `${shape} ${unit}: ${actual} != ${target}`);
+    approx(value('vol-value'), expected);
+    approx(value('vol-liters'), expected*metres**3*1000);
+    approx(value('vol-gallons'), expected*metres**3/0.003785411784);
+    approx(value('vol-cm3'), expected*metres**3*1e6);
+    approx(value('vol-ft3'), expected*metres**3/0.3048**3);
+    assert.equal(getElementById('vol-result-unit').textContent, unit+'³');
+  }
+}
+enter('vol',{shape:'cylinder',unit:'cm',p1:3,p2:5});
+math.calcVolume();
+assert.match(getElementById('vol-diagram').innerHTML,/r = 3 cm/);
+assert.match(getElementById('vol-diagram').innerHTML,/h = 5 cm/);
+assert.match(getElementById('vol-formula-banner').innerHTML,/π × 3² × 5/);
+enter('vol',{shape:'cylinder',p2:0});
 math.calcVolume();
 assert.equal(result('vol-value'),'—');
-console.log('Math edge tests passed: ratio, roots, all 8 volume shapes, overflow.');
+assert.equal(result('vol-liters'),'—');
+enter('vol',{shape:'cube',unit:'m',p1:'1e120'});
+math.calcVolume();
+assert.equal(result('vol-value'),'—');
+console.log('Math edge tests passed: ratio, roots, all 8 volume shapes × 5 units, cylinder diagram, invalid dimensions, overflow.');

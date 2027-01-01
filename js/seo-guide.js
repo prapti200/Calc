@@ -451,13 +451,13 @@
     },
 
     'sec-pct-calc': {
-      title: 'Percentage Calculator & Delta Solver',
+      title: 'Percentage Calculator: Change, Difference & More',
       category: 'Financial & Mathematical Analysis',
       badge: 'Percentage & Ratio Benchmark',
       tagline: 'Calculate percentage of numbers, percentage increase or decrease, discount markdowns, and relative proportions.',
       overview: 'The <strong>Percentage Calculator</strong> solves all common percentage relationships: what is X% of Y, finding what percent X is of Y, calculating percentage increase/decrease, and finding the base value before a percentage change.',
       steps: [
-        { title: 'Choose Percentage Mode', desc: 'Select standard percentage, percentage change, or proportional ratio.' },
+        { title: 'Choose Percentage Mode', desc: 'Choose one of 16 calculations, including reverse percentage, marks, discounts and percentage difference.' },
         { title: 'Enter Input Values', desc: 'Enter baseline numbers and target percentage or final comparison amounts.' },
         { title: 'View Immediate Results', desc: 'Inspect the resulting value, percentage delta, and step-by-step arithmetic breakdown.' }
       ],
@@ -786,7 +786,7 @@
         { id: 'sec-pregnancy-weight-calc', cat: 'fitness', slug: 'pregnancy-weight-gain-calculator', title: 'Pregnancy Weight Gain', desc: 'IOM clinical gestational targets.' }
       ],
       math: [
-        { id: 'sec-pct-calc', cat: 'math', slug: 'percentage-calculator', title: 'Percentage Calculator', desc: '3-in-1 percent change & proportion solver.' },
+        { id: 'sec-pct-calc', cat: 'math', slug: 'percentage-calculator', title: 'Percentage Calculator', desc: 'Percentage change, differences and reverse percentages.' },
         { id: 'sec-area-calc', cat: 'math', slug: 'area-calculator', title: 'Area Calculator', desc: 'Instant 2D plane area geometry.' },
         { id: 'sec-volume-calc', cat: 'math', slug: 'volume-calculator', title: 'Volume Calculator', desc: '3D cylinder, sphere, cone & prism solver.' },
         { id: 'sec-stats-calc', cat: 'math', slug: 'statistics-calculator', title: 'Statistics Calculator', desc: 'Mean, median, variance & SD analyzer.' },

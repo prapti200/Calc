@@ -21,55 +21,63 @@ const MathCalcs = {
     return Math.abs(a / this.gcd(a, b)) * Math.abs(b);
   },
 
-  // 1. PERCENTAGE CALCULATORS (3 IN 1)
+    // All modes use the same controls on direct visits and in the lazy-loaded math view.
   calcPercentages() {
-    // Case 1: What is X% of Y?
-    const p1 = parseFloat(document.getElementById('pct1-p')?.value);
-    const y1 = parseFloat(document.getElementById('pct1-y')?.value);
-    const res1 = document.getElementById('res-pct-1');
-    if (res1) {
-      if (!isNaN(p1) && !isNaN(y1)) {
-        const val = (p1 / 100) * y1;
-        res1.textContent = Math.round(val * 1e6) / 1e6;
-      } else {
-        res1.textContent = '-';
-      }
+    const root=document.querySelector('#sec-pct-calc .pct-studio');
+    if(!root)return;
+    const chooser=root.querySelector('#pct-mode');
+    if(!root.dataset.ready){
+      root.dataset.ready='1';
+      root.addEventListener('input',()=>this.calcPercentages());
+      chooser.addEventListener('change',()=>this.calcPercentages());
+      root.addEventListener('click',async event=>{
+        const button=event.target.closest('button');if(!button)return;
+        if(button.dataset.pctMode){chooser.value=button.dataset.pctMode;this.calcPercentages();return}
+        const card=button.closest('.pct-case');if(!card)return;
+        const action=button.dataset.pctAction;
+        if(action==='copy'){
+          try {await navigator.clipboard.writeText(card.querySelector('output').textContent);button.textContent='Copied'}
+          catch{button.textContent='Select result to copy'}
+          setTimeout(()=>button.textContent='Copy result',1800);return;
+        }
+        card.querySelectorAll('input').forEach(x=>x.value=action==='sample'?x.defaultValue:'');
+        this.calcPercentages();card.querySelector('input').focus();
+      });
     }
-
-    // Case 2: X is what % of Y?
-    const x2 = parseFloat(document.getElementById('pct2-x')?.value);
-    const y2 = parseFloat(document.getElementById('pct2-y')?.value);
-    const res2 = document.getElementById('res-pct-2');
-    if (res2) {
-      if (!isNaN(x2) && !isNaN(y2) && y2 !== 0) {
-        const val = (x2 / y2) * 100;
-        res2.textContent = `${(Math.round(val * 100) / 100)}%`;
-      } else {
-        res2.textContent = '-';
+    root.querySelectorAll('[data-pct-mode]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.pctMode===chooser.value)));
+    for(const card of root.querySelectorAll('.pct-case')){
+      const n=Number(card.dataset.case);
+      card.hidden=n!==Number(chooser.value);
+      const [a,b]=Array.from(card.querySelectorAll('input'),i=>i.valueAsNumber);
+      const out=card.querySelector('output'),note=card.querySelector('.pct-note'),steps=card.querySelector('.pct-steps'),copy=card.querySelector('[data-pct-action=copy]');
+      const f=v=>String(Number(v.toPrecision(12)));
+      function error(msg){out.textContent='—';steps.textContent='';note.textContent=msg;copy.disabled=true}
+      if(!Number.isFinite(a)||!Number.isFinite(b)){error('Enter both values.');continue}
+      if([2,4,11,15,16].includes(n)&&!b||n===3&&!a){error('A percentage cannot be calculated with a zero base.');continue}
+      if([5,6,7,8,9,11,12,13].includes(n)&&(a<0||b<0)){error('Use non-negative values.');continue}
+      if(n===5&&!a&&!b){error('The average is zero, so percentage difference is undefined.');continue}
+      if([7,12].includes(n)&&b>100||n===9&&b>=100){error(n===9?'The decrease must be below 100% to recover the original.':'Use a reduction between 0 and 100%.');continue}
+      if(n===14&&(a< -100||b< -100)){error('Each change must be at least −100%.');continue}
+      let v,unit='',extra='',eq;
+      const A=f(a),B=f(b),rate=b/100;
+      switch(n){
+        case 1:v=a/100*b;eq=A+' ÷ 100 × '+B;extra=A+'% of '+B;break;
+        case 2:case 11:case 15:v=a/b*100;unit='%';eq=A+' ÷ '+B+' × 100';extra=n===11?'Score as a percentage':A+' out of '+B;break;
+        case 3:v=(b-a)/Math.abs(a)*100;unit='%';eq='('+B+' − '+A+') ÷ '+f(Math.abs(a))+' × 100';extra=(v>0?'Increase':v<0?'Decrease':'No change')+' · absolute gap '+f(Math.abs(b-a));break;
+        case 4:v=a/b*100;eq=A+' × 100 ÷ '+B;extra='Original total';break;
+        case 5:{const avg=a/2+b/2;v=Math.abs(a-b)/avg*100;unit='%';eq=f(Math.abs(a-b))+' ÷ '+f(avg)+' × 100';extra='Average of both values: '+f(avg);break}
+        case 6:case 13:v=a*(1+rate);eq=A+' × (1 + '+f(rate)+')';extra='Added amount: '+f(a*rate);break;
+        case 7:case 12:v=a*(1-rate);eq=A+' × (1 − '+f(rate)+')';extra='Amount saved: '+f(a*rate);break;
+        case 8:case 9:v=a/(n===8?1+rate:1-rate);eq=A+' ÷ (1 '+(n===8?'+':'−')+' '+f(rate)+')';extra='Original amount';break;
+        case 10:v=b-a;unit=' percentage point'+(Math.abs(v)===1?'':'s');eq=B+' − '+A;extra=a?'Relative change: '+f((b-a)/Math.abs(a)*100)+'%':'Relative change from zero is undefined.';break;
+        case 14:v=a+b+a*rate;eq=A+' + ('+B+') + ('+A+' × '+B+' ÷ 100)';unit='%';extra='Use a negative number for a decrease.';break;
+        case 16:v=Math.abs(a-b)/Math.abs(b)*100;eq=f(Math.abs(a-b))+' ÷ '+f(Math.abs(b))+' × 100';unit='%';extra='Absolute error: '+f(Math.abs(a-b));break;
       }
-    }
-
-    // Case 3: % Increase/Decrease from X to Y
-    const x3 = parseFloat(document.getElementById('pct3-x')?.value);
-    const y3 = parseFloat(document.getElementById('pct3-y')?.value);
-    const res3 = document.getElementById('res-pct-3');
-    if (res3) {
-      if (!isNaN(x3) && !isNaN(y3) && x3 !== 0) {
-        const diff = y3 - x3;
-        const pctDiff = (diff / Math.abs(x3)) * 100;
-        const rounded = Math.round(pctDiff * 100) / 100;
-        const sign = rounded > 0 ? '+' : '';
-        const direction = rounded > 0 ? 'Increase ↗' : rounded < 0 ? 'Decrease ↘' : 'No Change';
-        res3.textContent = `${sign}${rounded}% (${direction})`;
-      } else {
-        res3.textContent = '-';
-      }
+      if(!Number.isFinite(v)||/Infinity|NaN/.test(eq+extra)){error('Values are outside the supported range.');continue}
+      copy.disabled=false;out.textContent=f(v)+unit;note.textContent=extra;
+      steps.textContent=eq+(Number(f(v))===v?' = ':' ≈ ')+out.textContent;
     }
   },
-
-  
-
-  
 
   // 4. GCD & LCM SOLVER
   calcGcdLcm() {
@@ -1233,7 +1241,7 @@ const MathCalcs = {
       if (w3) w3.style.display = 'none';
     } else if (shape === 'cylinder' || shape === 'cone' || shape === 'capsule') {
       if (l1) l1.textContent = 'Radius (r):';
-      if (l2) l2.textContent = 'Height (h):';
+      if (l2) l2.textContent = shape === 'capsule' ? 'Straight-height (h), excluding rounded ends:' : 'Height (h):';
       if (w2) w2.style.display = 'block';
       if (w3) w3.style.display = 'none';
     } else if (shape === 'cube') {
@@ -1267,6 +1275,39 @@ const MathCalcs = {
     const p2 = parseFloat(document.getElementById('vol-p2')?.value) || 0;
     const p3 = parseFloat(document.getElementById('vol-p3')?.value) || 0;
 
+    const selected = document.getElementById('vol-unit')?.value;
+    const factors = { m: 1, cm: 0.01, mm: 0.001, ft: 0.3048, in: 0.0254 };
+    const unit = Object.hasOwn(factors, selected) ? selected : 'm';
+    const cubicUnit = unit + '³';
+    const format = (n, digits = 4) => n && (Math.abs(n) < 10 ** -digits || Math.abs(n) >= 1e12)
+      ? n.toExponential(4) : n.toLocaleString(undefined, { maximumFractionDigits: digits });
+    const unitLabel = document.getElementById('vol-result-unit');
+    if (unitLabel) unitLabel.textContent = cubicUnit;
+    const diagram = document.getElementById('vol-diagram');
+    if (diagram) {
+      const measure = (val) => Number.isFinite(val) && val > 0 ? format(val) + ' ' + unit : '—';
+      const r = measure(p1), h = measure(p2), d = measure(p3);
+      // Keep diagram readable even for very tall or very flat cylinders.
+      const body = Math.max(30, Math.min(120, 80 * (p2 / p1 || 1)));
+      const bottom = 38 + body;
+      const cylinder = `<path d="M64 38 V${bottom} A56 16 0 0 0 176 ${bottom} V38" fill="#60a5fa" fill-opacity=".15" stroke="currentColor" stroke-width="2"/>
+        <ellipse cx="120" cy="38" rx="56" ry="16" fill="#60a5fa" fill-opacity=".24" stroke="currentColor" stroke-width="2"/>
+        <path d="M120 38 H176 M120 35 V41 M176 35 V41 M195 38 V${bottom} M191 38 H199 M191 ${bottom} H199" stroke="#0ea5e9" stroke-width="2" fill="none"/>
+        <text x="143" y="13" text-anchor="middle">r = ${r}</text><text x="210" y="${(38+bottom)/2}" text-anchor="start">h = ${h}</text>`;
+      const shapeArt = {
+        sphere: '<circle cx="140" cy="92" r="65"/><ellipse cx="140" cy="92" rx="65" ry="18" stroke-dasharray="5 4"/><path d="M140 92H205"/>',
+        cone: '<path d="M140 18L75 144M140 18L205 144"/><ellipse cx="140" cy="144" rx="65" ry="18"/><path d="M140 144V18M140 144H205" stroke-dasharray="5 4"/>',
+        cube: '<path d="M92 64L140 34 205 64 157 94 92 64V137L157 167 205 137V64M157 94V167"/>',
+        cuboid: '<path d="M70 58L140 29 218 58 148 87 70 58V137L148 166 218 137V58M148 87V166"/>',
+        pyramid: '<path d="M140 22L62 133 140 170 218 133Z M140 22V170 M62 133L140 96 218 133" />',
+        ellipsoid: '<ellipse cx="140" cy="92" rx="80" ry="57"/><ellipse cx="140" cy="92" rx="80" ry="17" stroke-dasharray="5 4"/><path d="M140 92H220M140 92V35"/>',
+        capsule: '<rect x="87" y="12" width="106" height="160" rx="53"/><path d="M87 65H193M87 119H193" stroke-dasharray="5 4"/>'
+      };
+      const captions = {sphere:'Radius: '+r, cone:'Radius: '+r+' · Height: '+h, cube:'Side: '+r, cuboid:'Length: '+r+' · Width: '+h+' · Height: '+d, pyramid:'Base side: '+r+' · Height: '+h, ellipsoid:'Semi-axes: '+r+' / '+h+' / '+d, capsule:'Radius: '+r+' · Straight height: '+h};
+      diagram.innerHTML = `<svg viewBox="0 0 330 190" role="img" aria-label="${shape} dimension illustration" style="width:100%;max-width:360px;height:auto;font:12px system-ui;fill:currentColor">${shape === 'cylinder' ? cylinder : '<g stroke="currentColor" fill="#60a5fa" fill-opacity=".15" stroke-width="2" stroke-linejoin="round">'+(shapeArt[shape] || '')+'</g>'}</svg>
+          <div style="font-size:.85rem;overflow-wrap:anywhere;">${shape === 'cylinder' ? 'Radius is half the diameter. Height is measured straight up.' : (captions[shape] || '')}</div><small>Illustration (not to scale)</small>`;
+    }
+
     const banner = document.getElementById('vol-formula-banner');
     const stepBox = document.getElementById('vol-step-box');
     const elVol = document.getElementById('res-vol-value');
@@ -1298,37 +1339,38 @@ const MathCalcs = {
 
     if (shape === 'sphere') {
       v = (4 / 3) * Math.PI * Math.pow(p1, 3);
-      formula = `V = ⁴⁄₃ π r³ = ⁴⁄₃ × π × ${p1}³ = <strong>${v.toFixed(4)}</strong>`;
+      formula = `V = ⁴⁄₃ π r³ = ⁴⁄₃ × π × ${p1}³ = <strong>${format(v)} ${cubicUnit}</strong>`;
     } else if (shape === 'cylinder') {
       if (p2 <= 0) { clearOutputs('⚠️ Height (h) must be greater than zero.'); return; }
       v = Math.PI * Math.pow(p1, 2) * p2;
-      formula = `V = π r² h = π × ${p1}² × ${p2} = <strong>${v.toFixed(4)}</strong>`;
+      formula = `V = π r² h = π × ${p1}² × ${p2} = <strong>${format(v)} ${cubicUnit}</strong>`;
     } else if (shape === 'cone') {
       if (p2 <= 0) { clearOutputs('⚠️ Height (h) must be greater than zero.'); return; }
       v = (1 / 3) * Math.PI * Math.pow(p1, 2) * p2;
-      formula = `V = ⅓ π r² h = ⅓ × π × ${p1}² × ${p2} = <strong>${v.toFixed(4)}</strong>`;
+      formula = `V = ⅓ π r² h = ⅓ × π × ${p1}² × ${p2} = <strong>${format(v)} ${cubicUnit}</strong>`;
     } else if (shape === 'cube') {
       v = Math.pow(p1, 3);
-      formula = `V = s³ = ${p1}³ = <strong>${v.toFixed(4)}</strong>`;
+      formula = `V = s³ = ${p1}³ = <strong>${format(v)} ${cubicUnit}</strong>`;
     } else if (shape === 'cuboid') {
       if (p2 <= 0 || p3 <= 0) { clearOutputs('⚠️ Width and height must be greater than zero.'); return; }
       v = p1 * p2 * p3;
-      formula = `V = l × w × h = ${p1} × ${p2} × ${p3} = <strong>${v.toFixed(4)}</strong>`;
+      formula = `V = l × w × h = ${p1} × ${p2} × ${p3} = <strong>${format(v)} ${cubicUnit}</strong>`;
     } else if (shape === 'pyramid') {
       if (p2 <= 0) { clearOutputs('⚠️ Height (h) must be greater than zero.'); return; }
       v = (1 / 3) * Math.pow(p1, 2) * p2;
-      formula = `V = ⅓ s² h = ⅓ × ${p1}² × ${p2} = <strong>${v.toFixed(4)}</strong>`;
+      formula = `V = ⅓ s² h = ⅓ × ${p1}² × ${p2} = <strong>${format(v)} ${cubicUnit}</strong>`;
     } else if (shape === 'ellipsoid') {
       if (p2 <= 0 || p3 <= 0) { clearOutputs('⚠️ Semi-axes b and c must be greater than zero.'); return; }
       v = (4 / 3) * Math.PI * p1 * p2 * p3;
-      formula = `V = ⁴⁄₃ π a b c = ⁴⁄₃ × π × ${p1} × ${p2} × ${p3} = <strong>${v.toFixed(4)}</strong>`;
+      formula = `V = ⁴⁄₃ π a b c = ⁴⁄₃ × π × ${p1} × ${p2} × ${p3} = <strong>${format(v)} ${cubicUnit}</strong>`;
     } else if (shape === 'capsule') {
       if (p2 <= 0) { clearOutputs('⚠️ Height (h) must be greater than zero.'); return; }
       v = Math.PI * Math.pow(p1, 2) * p2 + (4 / 3) * Math.PI * Math.pow(p1, 3);
-      formula = `V = πr²h + ⁴⁄₃πr³ = <strong>${v.toFixed(4)}</strong>`;
+      formula = `V = πr²h + ⁴⁄₃πr³ = π × ${p1}² × ${p2} + ⁴⁄₃ × π × ${p1}³ = <strong>${format(v)} ${cubicUnit}</strong>`;
     }
 
-    if (!(v > 0) || !Number.isFinite(v * 1e6)) {
+    const m3 = v * factors[unit] ** 3;
+    if (!(m3 > 0) || !Number.isFinite(v) || !Number.isFinite(m3 * 1e6)) {
       clearOutputs('Dimensions outside the supported numeric range.');
       return;
     }
@@ -1336,13 +1378,13 @@ const MathCalcs = {
       banner.className = 'equation-preview-box';
       banner.innerHTML = formula;
     }
-    if (elVol) elVol.textContent = v.toLocaleString(undefined, { maximumFractionDigits: 4 });
-    if (elLiters) elLiters.textContent = (v * 1000).toLocaleString(undefined, { maximumFractionDigits: 2 }) + ' L';
-    if (elGallons) elGallons.textContent = (v * 264.172).toLocaleString(undefined, { maximumFractionDigits: 2 }) + ' gal';
-    if (elCm3) elCm3.textContent = (v * 1e6).toLocaleString(undefined, { maximumFractionDigits: 0 }) + ' cm³';
-    if (elFt3) elFt3.textContent = (v * 35.3147).toLocaleString(undefined, { maximumFractionDigits: 2 }) + ' ft³';
+    if (elVol) elVol.textContent = format(v);
+    if (elLiters) elLiters.textContent = format(m3 * 1000, 4) + ' L';
+    if (elGallons) elGallons.textContent = format(m3 / 0.003785411784, 4) + ' gal';
+    if (elCm3) elCm3.textContent = format(m3 * 1e6, 4) + ' cm³';
+    if (elFt3) elFt3.textContent = format(m3 / 0.3048 ** 3, 4) + ' ft³';
     if (stepBox) {
-      stepBox.innerHTML = `Computed 3D volume: <strong>${v.toFixed(4)} m³</strong> (dimensions in metres). Equivalent to <strong>${(v * 1000).toLocaleString(undefined, { maximumFractionDigits: 2 })} Liters</strong> or <strong>${(v * 264.172).toLocaleString(undefined, { maximumFractionDigits: 2 })} US Gallons</strong>.`;
+      stepBox.innerHTML = `Volume = <strong>${format(v)} ${cubicUnit}</strong> = ${format(m3)} m³. Multiply cubic metres by 1,000 to get <strong>${format(m3 * 1000)} liters</strong>.`;
     }
   },
 
@@ -2982,9 +3024,7 @@ const MathCalcs = {
 
     init() {
     // 1. Percentage
-    ['pct1-p', 'pct1-y', 'pct2-x', 'pct2-y', 'pct3-x', 'pct3-y'].forEach(id => {
-      document.getElementById(id)?.addEventListener('input', () => this.calcPercentages());
-    });
+    this.calcPercentages();
 
     // 4. GCD & LCM
     document.getElementById('gcd-input')?.addEventListener('input', () => this.calcGcdLcm());
@@ -3092,6 +3132,7 @@ const MathCalcs = {
       document.getElementById(id)?.addEventListener('input', () => this.calcVolume());
     });
     document.getElementById('vol-shape')?.addEventListener('change', () => this.updateVolumeFields());
+    document.getElementById('vol-unit')?.addEventListener('change', () => this.calcVolume());
 
     // 24. Slope
     ['slope-x1', 'slope-y1', 'slope-x2', 'slope-y2'].forEach(id => {
@@ -3192,16 +3233,18 @@ const MathCalcs = {
       window.ensureSectionLoaded('view-math', 'math-catalog-view').then(() => this.filterCatalog(filterKey, btnEl)).catch(() => {});
       return;
     }
-    this.currentFilter = filterKey || 'all';
+    filterKey = filterKey || 'all';
+    this.currentFilter = filterKey;
 
-    // Reset any active search query
+    // Reset search through its own engine so cloned results and hidden topic states are cleared.
     const searchInp = document.getElementById('math-catalog-search');
-    if (searchInp && searchInp.value) {
-      searchInp.value = '';
-      const clearBtn = document.getElementById('math-catalog-search-clear');
-      if (clearBtn) clearBtn.style.display = 'none';
-      const secEl = document.getElementById('math-search-results-section');
-      if (secEl) secEl.style.display = 'none';
+    const searchSection = document.getElementById('math-search-results-section');
+    if (searchInp?.value || (searchSection && searchSection.style.display !== 'none')) {
+      if (window.SuiteSearchEngine) window.SuiteSearchEngine.reset('math');
+      else {
+        if (searchInp) searchInp.value = '';
+        if (searchSection) searchSection.style.display = 'none';
+      }
     }
 
     // Update active filter pill
@@ -3217,18 +3260,26 @@ const MathCalcs = {
       if (catalogView) catalogView.style.display = 'block';
     }
 
-    const boxes = document.querySelectorAll('#math-catalog-view .feature-big-box');
+    const boxes = document.querySelectorAll('#math-catalog-view .calc-topic-section:not(#math-search-results-section) .feature-big-box');
     let visibleCount = 0;
     boxes.forEach(box => {
       const groups = (box.dataset.mathGroup || 'math algebra').split(' ');
       const match = filterKey === 'all' || groups.includes(filterKey);
+      box.classList.remove('calc-search-hidden');
       box.style.display = match ? 'flex' : 'none';
       if (match) visibleCount++;
+    });
+
+    document.querySelectorAll('#math-catalog-view .calc-topic-section:not(#math-search-results-section) .compact-calc-link').forEach(link => {
+      const groups = (link.dataset.mathGroup || 'math algebra').split(' ');
+      link.classList.remove('calc-search-hidden');
+      link.style.display = filterKey === 'all' || groups.includes(filterKey) ? 'flex' : 'none';
     });
 
     // Toggle topic sections so empty ones are hidden
     document.querySelectorAll('#math-catalog-view .calc-topic-section').forEach(sec => {
       if (sec.id === 'math-search-results-section') return;
+      sec.classList.remove('calc-search-hidden');
       if (filterKey === 'all') {
         sec.style.display = '';
       } else {
@@ -3280,9 +3331,7 @@ const MathCalcs = {
     if (searchInput && searchInput.value) {
       this.searchCatalog(searchInput.value);
     } else {
-      document.querySelectorAll('#math-catalog-view .feature-big-box').forEach(b => b.style.display = 'flex');
-      const noResults = document.getElementById('math-no-results');
-      if (noResults) noResults.style.display = 'none';
+      this.filterCatalog(this.currentFilter || 'all');
     }
     if (window.AppRouter && !window.AppRouter.isDispatching) {
       window.AppRouter.onCatalogOpened('math');
@@ -3304,12 +3353,12 @@ const MathCalcs = {
   },
 
   resetSearch() {
-    if (window.SuiteSearchEngine) {
-      window.SuiteSearchEngine.reset('math');
-    } else {
+    if (window.SuiteSearchEngine) window.SuiteSearchEngine.reset('math');
+    else {
       const input = document.getElementById('math-catalog-search');
       if (input) input.value = '';
     }
+    this.filterCatalog('all');
   },
 
   openCalculator(calcId) {

@@ -1,0 +1,115 @@
+/* Daylight workspace: all calculator detail views share the same visual grammar.
+   Explicit dark mode is preserved. The catalog/homepage is intentionally untouched. */
+#omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view,#view-standard) {
+  --tool-border:#dbe5f1; --tool-ink:#162d4f; --tool-muted:#52647d;
+  --tool-blue:#245bbb; --tool-soft:#edf4ff; --tool-green:#176d60;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view,#view-standard) .calc-detail-header-card {
+  background:linear-gradient(115deg,#f0f5ff,#edf9f7) !important;
+  border:1px solid #dbe7f4 !important; border-radius:20px !important;
+  box-shadow:0 5px 20px #243d7208 !important; padding:clamp(16px,3vw,26px) !important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view,#view-standard) .calc-active-main-title {
+  color:var(--tool-ink) !important; font-size:clamp(24px,3vw,34px) !important;
+  font-weight:700 !important; letter-spacing:-.04em !important; line-height:1.2 !important;
+  text-wrap:balance;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view,#view-standard) .calc-category-badge {
+  background:#dce8ff !important;color:#244e98 !important;border:1px solid #d2e0f8 !important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view,#view-standard) .calc-instant-badge {
+  color:var(--tool-green) !important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view,#view-standard) .calc-nav-action-btn {
+  background:#fff !important; color:#274e85 !important;border:1px solid #d4e3f5 !important;
+  border-radius:11px !important; min-height:42px; font-weight:600 !important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view,#view-standard) .calc-nav-action-btn:hover {
+  background:#deebff !important; border-color:#9ab7e3 !important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view,#view-standard) .calc-panel {
+  background:#fff !important; border:1px solid var(--tool-border) !important;
+  box-shadow:0 12px 36px #2138640b !important;
+  border-radius:22px !important; color:var(--tool-ink) !important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel .panel-header {
+  background:#f8faff !important; border-color:#e4ebf6 !important;
+  padding:18px 24px !important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel .panel-subtitle {
+  color:var(--tool-muted) !important; font-size:15px !important;
+  line-height:1.6 !important; margin:0 !important; max-width:80ch;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel .section-heading {
+  color:var(--tool-ink) !important; font-size:1.25rem !important; line-height:1.35 !important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel .calc-inputs-side {
+  padding:clamp(18px,3vw,30px) !important; background:#fff !important;
+  border-color:#e2eaf5 !important; gap:18px !important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel .calc-results-side {
+  padding:clamp(18px,3vw,30px) !important; background:#f5f9ff !important; gap:14px !important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel :is(.form-group>label,.form-label-row label,.input-label) {
+  font-size:14px !important; line-height:1.45 !important; color:#324763 !important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel :is(.form-input,.form-select,.calc-input,.bf-field-input,input[type=number],input[type=text],input[type=date],select):not(:disabled) {
+  background:#fff !important; color:var(--tool-ink) !important; border:1px solid #c8d7ec !important;
+  border-radius:11px !important; font-size:16px !important; min-height:46px !important;
+  line-height:1.2 !important; box-shadow:0 2px 6px #14306505 !important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel .input-with-affix {
+  background:#fff !important;border-color:#c8d7ec !important;border-radius:11px !important;
+  min-height:46px !important;height:auto !important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel .input-with-affix :is(input,.form-input) {
+  border:none !important; background:transparent !important; box-shadow:none !important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel :is(.form-input,.form-select,input,select,textarea):focus-visible {
+  outline:2px solid #4f83d5 !important;outline-offset:1px;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel :is(.btn-primary,.factor-btn-primary,.slope-btn-primary) {
+  color:white!important;background:#245bbb!important;border:1px solid #245bbb!important;border-radius:11px!important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel :is(.btn-primary,.factor-btn-primary,.slope-btn-primary):hover {
+  background:#194794!important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel .result-card-primary {
+  background:linear-gradient(125deg,#e3f6f2,#e9f1ff) !important;
+  border:1px solid #cfe7e7 !important; border-radius:17px !important;
+  box-shadow:none!important; padding:clamp(16px,2.5vw,24px)!important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel .result-card-primary .result-label {
+  color:#1b655a!important;font-size:13px!important; font-weight:650!important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel .result-card-primary .result-value-huge {
+  color:#153d4c!important; font-size:clamp(26px,3.4vw,42px)!important;
+  font-weight:700!important; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel :is(.stat-box,.equation-preview-box,.step-box) {
+  background:#fff!important;border:1px solid #d9e5f3!important;border-radius:12px!important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel .stat-box-label {
+  color:var(--tool-muted)!important;text-transform:none!important;font-size:13px!important;line-height:1.35!important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel .stat-box-val {
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel :is(.equation-preview-box,.step-box) {
+  color:#274b76!important;line-height:1.55!important;
+}
+html:not([data-theme=dark]) #omnicalc-app-root #view-standard :is(.calc-controls-bar,.calc-keypad) {background:#f4f7fd!important;border-color:#dde7f5!important}
+html:not([data-theme=dark]) #omnicalc-app-root #view-standard .calc-screen {background:linear-gradient(120deg,#eef5ff,#e5f8f3)!important;border-color:#d5e8e8!important}
+html:not([data-theme=dark]) #omnicalc-app-root #view-standard :is(.calc-current-input,.calc-expression,.calc-memory-indicator) {color:#173b56!important}
+html:not([data-theme=dark]) #omnicalc-app-root #view-standard .calc-mode-indicator {background:#d9eee8!important;color:#1b655a!important;border-color:#cee7df!important}
+html:not([data-theme=dark]) #omnicalc-app-root #view-standard :is(.key-btn.sci,.mem-btn) {background:#e7efff!important;color:#274b85!important;border-color:#d2e0f6!important}
+html:not([data-theme=dark]) #omnicalc-app-root #view-standard .key-btn.operator {background:#dce9ff!important;color:#1b4c97!important;border-color:#ccdff9!important}
+html:not([data-theme=dark]) #omnicalc-app-root #view-standard .key-btn.num-key {background:#fff!important;color:#172f4c!important;border-color:#d6e2f4!important}
+html:not([data-theme=dark]) #omnicalc-app-root #view-standard .key-btn[data-action=equals] {background:#245bbb!important;color:white!important;border-color:#245bbb!important}
+html:not([data-theme=dark]) #omnicalc-app-root #view-standard .key-btn:hover {filter:brightness(.95)}
+@media(max-width:860px){
+ html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel .calc-split-layout {grid-template-columns:minmax(0,1fr)!important}
+ html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel :is(.calc-inputs-side,.calc-results-side) {padding:16px!important;min-width:0}
+ html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view) .calc-panel .panel-header {padding:14px 16px!important}
+ html:not([data-theme=dark]) #omnicalc-app-root :is(#math-detail-view,#fit-detail-view,#fin-detail-view,#other-detail-view,#view-standard) .calc-active-main-title {font-size:clamp(21px,6.3vw,28px)!important}
+}

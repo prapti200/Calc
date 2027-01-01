@@ -1,3 +1,4 @@
+import { withHelp } from '../lib/quick-help.js';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -152,7 +153,7 @@ function resolveStaticHtml(urlPath) {
 }
 
 function extractExpectedPartials() {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const html = withHelp(fs.readFileSync(path.join(root, 'index.html'), 'utf8'));
   const bodyStart = html.indexOf('<body>') + '<body>'.length;
   const scriptsStart = html.indexOf('<!-- Scripts -->');
   if (bodyStart < 6 || scriptsStart === -1) {

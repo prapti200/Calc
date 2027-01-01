@@ -387,7 +387,7 @@
 
           <!-- 2. BMR & TDEE -->
                 <!-- 3. Body Fat % -->
-        <div class="calc-panel fit-calc-unit" id="sec-bf-calc" style="display:none; width:100%; max-width:1100px; margin:0 auto; padding:0 0.5rem;">
+        <div class="calc-panel fit-calc-unit" id="sec-bf-calc" style="display:none; width:100%; max-width:1100px; margin:0 auto; padding:0 0.5rem;"><aside class="nz-explain"><p>Use the same measurement system for all circumferences.</p><details><summary>Example: Navy estimate</summary><p>For the male metric equation, height 175 cm, waist 85 cm and neck 38 cm give a waist–neck difference of 47 cm and about 16.9% body fat. This is an estimate.</p></details></aside>
   <!-- Header Section -->
   <div class="panel-header" style="margin-bottom:1.5rem; text-align:left;">
     <div class="panel-title-group" style="display:flex; flex-direction:column; align-items:flex-start; gap:0.4rem; width:100%;">
@@ -679,7 +679,7 @@
                 <!-- 13. Target Heart Rate Calculator (Karvonen & Tanaka) -->
                 <!-- 14. Pregnancy Calculator -->
                 <!-- 15. Pregnancy Weight Gain Calculator -->
-        <div class="calc-panel fit-calc-unit" id="sec-pregnancy-weight-calc" style="display:none;">
+        <div class="calc-panel fit-calc-unit" id="sec-pregnancy-weight-calc" style="display:none;"><aside class="nz-explain"><p>Compare current weight with pre-pregnancy weight in the same units.</p><details><summary>Example: Weight change</summary><p>If you started at 60 kg and now weigh 66 kg, the change is 66 − 60 = 6 kg. A clinician can interpret the result for your pregnancy.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Pregnancy Weight Gain Calculator (IOM & ACOG)</h2>
@@ -848,7 +848,7 @@
         <!-- 16. Pregnancy Conception Calculator -->
                 <!-- 17. Due Date Calculator -->
                 <!-- 18. Ovulation Calculator -->
-        <div class="calc-panel fit-calc-unit" id="sec-ovulation-calc" style="display:none;">
+        <div class="calc-panel fit-calc-unit" id="sec-ovulation-calc" style="display:none;"><aside class="nz-explain"><p>Use the first day of bleeding, not the last day.</p><details><summary>Example: Date estimate</summary><p>With a 28-day cycle and a 14-day luteal phase, the estimate is 14 days after the start: May 1 → May 15. Dates can vary. Do not rely on this for contraception.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Ovulation Calculator & Fertile Window</h2>
@@ -931,7 +931,7 @@
 
         <!-- 19. Conception Calculator -->
                 <!-- 20. Period Calculator -->
-        <div class="calc-panel fit-calc-unit" id="sec-period-calc" style="display:none;">
+        <div class="calc-panel fit-calc-unit" id="sec-period-calc" style="display:none;"><aside class="nz-explain"><p>Cycle length runs from one period start to the next.</p><details><summary>Example: Next start date</summary><p>May 1 plus a 28-day cycle gives May 29. Bleeding duration describes how long a period lasts, not the gap between periods.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Period Calculator & Menstrual Tracker</h2>
@@ -1043,7 +1043,7 @@
                 <!-- ======================================================================
              CALCULATOR 23: PROTEIN CALCULATOR
              ====================================================================== -->
-        <div class="calc-panel fit-calc-unit" id="sec-protein-calc" style="display:none;">
+        <div class="calc-panel fit-calc-unit" id="sec-protein-calc" style="display:none;"><aside class="nz-explain"><p>Select the weight unit and goal before reading grams per day.</p><details><summary>Example: Reading the estimate</summary><p>For a factor of 2 g/kg, a weight of 75 kg gives 75 × 2 = 150 g/day. The multiplier depends on your selection and is not a personal prescription.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Protein Calculator (ISSN Hypertrophy & Satiety Standards)</h2>
@@ -1164,7 +1164,7 @@
                 <!-- ======================================================================
              CALCULATOR 28: BODY SURFACE AREA (BSA) CALCULATOR
              ====================================================================== -->
-        <div class="calc-panel fit-calc-unit" id="sec-bsa-calc" style="display:none;">
+        <div class="calc-panel fit-calc-unit" id="sec-bsa-calc" style="display:none;"><aside class="nz-explain"><p>Check your height and weight units before comparing formulas.</p><details><summary>Example: Mosteller formula</summary><p>For 175 cm and 70 kg, take the square root of (175 × 70 ÷ 3,600) to get 1.84 m². Do not use this estimate to set a medication dose.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Body Surface Area (BSA) Calculator</h2>

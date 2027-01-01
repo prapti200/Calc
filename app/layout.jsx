@@ -4,6 +4,10 @@ import './globals.css';
 import '../public/css/style.css';
 import '../public/css/calculators.css';
 import '../public/css/pawora-theme.css';
+import './tool-design.css';
+import './quick-help.css';
+import './percentage.css';
+import './math-hub.css';
 
 const inter = Inter({
   subsets: ['latin'],

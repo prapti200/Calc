@@ -513,7 +513,7 @@
 
 
           <!-- 3. GPA Calculator -->
-        <div class="calc-panel other-calc-unit" id="sec-gpa-calc" style="display:none;">
+        <div class="calc-panel other-calc-unit" id="sec-gpa-calc" style="display:none;"><aside class="nz-explain"><p>Enter credits and the grade for each course using one grading scale.</p><details><summary>Example: Weighted grade points</summary><p>Three credits at 4.0 and two at 3.0 give (3 × 4 + 2 × 3) ÷ 5 = 3.6.</p></details></aside>
           <div class="panel-header">
             <h2 class="section-heading" style="font-size:1.65rem;">College & School GPA Calculator (4.0 Scale)</h2>
             <button class="btn-primary" id="add-course-btn" style="padding:0.4rem 0.85rem; font-size:0.85rem;">+ Add Course</button>
@@ -554,7 +554,7 @@
           
 
           <!-- 16. Stair Calculator -->
-          <div class="calc-panel other-calc-unit" id="sec-stair-calc" style="display:none;">
+          <div class="calc-panel other-calc-unit" id="sec-stair-calc" style="display:none;"><aside class="nz-explain"><p>Use the full floor-to-floor height for total rise.</p><details><summary>Example: Height per riser</summary><p>If the design uses 14 equal risers for 108 inches, each rises 108 ÷ 14 ≈ 7.71 inches. Verify applicable building rules before construction.</p></details></aside>
             <div class="panel-header">
               <div class="panel-title-group">
                 <h2 class="section-heading" style="font-size:1.65rem;">Stair Calculator</h2>
@@ -607,7 +607,7 @@
           </div>
 
           <!-- 20. Gravel Calculator -->
-          <div class="calc-panel other-calc-unit" id="sec-gravel-calc" style="display:none;">
+          <div class="calc-panel other-calc-unit" id="sec-gravel-calc" style="display:none;"><aside class="nz-explain"><p>Check the units: depth is often in inches, not feet.</p><details><summary>Example: Volume before waste</summary><p>For a 20 ft × 10 ft bed, 3 inches equals 0.25 ft. Volume = 50 ft³, or 50 ÷ 27 ≈ 1.85 yd³.</p></details></aside>
             <div class="panel-header">
               <div class="panel-title-group">
                 <h2 class="section-heading" style="font-size:1.65rem;">Gravel Calculator</h2>
@@ -665,7 +665,7 @@
           </div>
 
           <!-- 24. Density Calculator -->
-          <div class="calc-panel other-calc-unit" id="sec-density-calc" style="display:none;">
+          <div class="calc-panel other-calc-unit" id="sec-density-calc" style="display:none;"><aside class="nz-explain"><p>Choose what to solve for and supply the other two values.</p><details><summary>Example: Mass divided by volume</summary><p>A mass of 250 g in 125 cm³ has density 250 ÷ 125 = 2 g/cm³.</p></details></aside>
             <div class="panel-header">
               <div class="panel-title-group">
                 <h2 class="section-heading" style="font-size:1.65rem;">Density Calculator (ρ = m / V)</h2>
@@ -737,7 +737,7 @@
           <!-- ==================================================================
              TOOL 40: GRADE CALCULATOR (Finals & Weighted Syllabus)
              ================================================================== -->
-        <div class="calc-panel other-calc-unit" id="sec-grade-calc" style="display:none;">
+        <div class="calc-panel other-calc-unit" id="sec-grade-calc" style="display:none;"><aside class="nz-explain"><p>Current grade excludes the final. Enter its weight as a percentage.</p><details><summary>Example: Required exam score</summary><p>For an 86% current grade, an 88% target and a 20% final, solve (88 − 86 × 0.8) ÷ 0.2 = 96%.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Course & Final Exam Grade Calculator</h2>
@@ -844,7 +844,7 @@
         <!-- ==================================================================
              TOOL 41: BRA SIZE CALCULATOR (International ABTF Standards)
              ================================================================== -->
-        <div class="calc-panel other-calc-unit" id="sec-bra-size-calc" style="display:none;">
+        <div class="calc-panel other-calc-unit" id="sec-bra-size-calc" style="display:none;"><aside class="nz-explain"><p>Keep the tape level. Choose the correct region and measurement unit.</p><details><summary>Example: Interpreting the estimate</summary><p>With a calculated band of 32 inches and a 35-inch bust, the difference is 3 inches. This can suggest 32C in US sizing. Fit varies by brand.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">International Bra Size Calculator</h2>
@@ -925,7 +925,7 @@
         <!-- ==================================================================
              TOOL 48: FUEL COST CALCULATOR (Road Trip & Expense Splitter)
              ================================================================== -->
-        <div class="calc-panel other-calc-unit" id="sec-fuel-cost-calc" style="display:none;">
+        <div class="calc-panel other-calc-unit" id="sec-fuel-cost-calc" style="display:none;"><aside class="nz-explain"><p>Match the fuel price unit to your economy setting.</p><details><summary>Example: Cost of a drive</summary><p>300 miles at 30 US mpg requires 10 US gallons. At $3.50 per gallon that costs $35 before other expenses.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Fuel Cost & Trip Expense Calculator</h2>
@@ -1026,7 +1026,7 @@
         <!-- ==================================================================
              TOOL 52: MILEAGE CALCULATOR (IRS Reimbursement & Commute Expense)
              ================================================================== -->
-        <div class="calc-panel other-calc-unit" id="sec-mileage-calc" style="display:none;">
+        <div class="calc-panel other-calc-unit" id="sec-mileage-calc" style="display:none;"><aside class="nz-explain"><p>Enter the trip distance and the rate that applies to you.</p><details><summary>Example: Distance plus expenses</summary><p>100 miles at an example rate of $0.70 per mile gives $70. Add $10 in tolls for $80 total.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Mileage Reimbursement & Commute Calculator</h2>

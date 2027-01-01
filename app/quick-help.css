@@ -1,0 +1,18 @@
+.nz-explain{display:block;box-sizing:border-box;width:100%;text-align:left;background:#f1f7ff;color:#243c5c;border-inline-start:4px solid #638cef;padding:13px 18px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.nz-explain>p,.nz-explain details p{font-size:14px!important;line-height:1.55!important;margin:0!important;color:inherit!important}
+.nz-explain details{margin-top:5px}
+.nz-explain summary{cursor:pointer;color:#154fab;font-weight:650;padding:4px 0;font-size:14px}
+.nz-explain details[open] summary{margin-bottom:5px}
+.nz-explain summary:focus-visible{outline:2px solid currentColor}
+html[data-theme=dark] .nz-explain{background:#142742;color:#dceafa}
+html[data-theme=dark] .nz-explain summary{color:#8fe8d5}
+@media(max-width:600px){.nz-explain{padding:10px 13px}.nz-explain summary{padding:6px 0}}
+
+/* Keep the worked examples and guidance as readable as the controls. */
+#omnicalc-app-root .calc-seo-guide-container :is(p,li,td,summary,dd){
+ font-size:clamp(15px,1.05vw,17px)!important;line-height:1.7!important;overflow-wrap:anywhere
+}
+#omnicalc-app-root .calc-seo-guide-container :is(h2,h3){line-height:1.35!important;letter-spacing:-.02em!important}
+#omnicalc-app-root .calc-seo-guide-container :is(pre,table){max-width:100%;overflow:auto}
+#omnicalc-app-root .calc-seo-guide-container :is(p,li) code{white-space:normal}
+html:not([data-theme=dark]) #omnicalc-app-root .calc-seo-guide-container :is(p,li,td,summary,dd){color:#31435a!important}

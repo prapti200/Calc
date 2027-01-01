@@ -26,6 +26,15 @@ export default function HealthTool({kind}){
    {kind==='calorie'&&<label>Activity estimate<select name="activity"><option value="1.2">Sedentary × 1.2</option><option value="1.375">Light × 1.375</option><option value="1.55">Moderate × 1.55</option><option value="1.725">Very active × 1.725</option></select></label>}
    <button type="submit">Calculate</button><output aria-live="polite">{result}</output>
   </form>
+  <aside className="nz-explain">
+   <p>{energy?'Use centimetres and kilograms. The estimate is in kilocalories per day.':'Use height in centimetres, not metres.'}</p>
+   <details><summary>Example: {title.replace(' Calculator','')}</summary><p>{{
+     bmi:'175 cm = 1.75 m. For 70 kg, BMI = 70 ÷ (1.75 × 1.75) ≈ 22.9 kg/m².',
+     ideal:'For 175 cm, multiply 1.75² by 18.5 and 25. The reference boundaries are about 56.7 and 76.6 kg. These are not personal targets.',
+     bmr:'For a 30-year-old male, 175 cm and 70 kg, 700 + 1,093.75 − 150 + 5 = 1,648.75 kcal/day at rest.',
+     calorie:'For a 30-year-old male, 175 cm and 70 kg, the resting estimate is 1,648.75 kcal/day. With a 1.2 multiplier, maintenance is about 1,979 kcal/day.'
+   }[kind]}</p></details>
+  </aside>
   {energy&&<p>Resting kcal/day ≈ 10 × kg + 6.25 × cm − 5 × age in years, plus 5 for males or minus 161 for females.</p>}
   <p>For adults aged 20 and over. Not for pregnancy or individual treatment decisions. Estimates only, not medical advice. <a href={energy?'https://pubmed.ncbi.nlm.nih.gov/2305711/':'https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html'}>{energy?'Resting energy study':'CDC BMI categories'}</a></p>
   <nav>{Object.values(tools).filter(x=>x[1]!==title).map(([url,name])=><a key={url} href={url}>{name}</a>)}</nav>

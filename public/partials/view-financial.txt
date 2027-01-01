@@ -495,7 +495,7 @@
           
 
         <!-- 2a. General Loan & EMI Calculator -->
-        <div class="calc-panel fin-calc-unit" id="sec-general-loan-calc" style="display:none;">
+        <div class="calc-panel fin-calc-unit" id="sec-general-loan-calc" style="display:none;"><aside class="nz-explain"><p>Enter the amount borrowed, annual rate and term in years.</p><details><summary>Example: Monthly payment</summary><p>For 100,000 at 12% for one year, the monthly rate is 1%. Using 12 equal payments gives 8,884.88 a month before fees.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
               <h2 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Loan &amp; EMI Calculator</h2>
@@ -590,7 +590,7 @@
         </div>
 
         <!-- 2. Loan / EMI -->
-        <div class="calc-panel fin-calc-unit" id="sec-loan-calc" style="display:none;">
+        <div class="calc-panel fin-calc-unit" id="sec-loan-calc" style="display:none;"><aside class="nz-explain"><p>Use the financed amount after any down payment.</p><details><summary>Example: Bike instalments</summary><p>A 120,000 bike with 20,000 paid upfront leaves 100,000 to finance. At 12% annually over 12 months the EMI is 8,884.88, excluding fees.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
               <h2 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Bike EMI Calculator</h2>
@@ -690,7 +690,7 @@
              ================================================================== -->
                 <!-- 4. Compound Interest -->
                 <!-- 5. SIP (Systematic Investment Plan) -->
-        <div class="calc-panel fin-calc-unit" id="sec-sip-calc" style="display:none;">
+        <div class="calc-panel fin-calc-unit" id="sec-sip-calc" style="display:none;"><aside class="nz-explain"><p>Enter a monthly contribution and an assumed annual return.</p><details><summary>Example: Contributions vs growth</summary><p>At zero return, 1,000 a month for one year is 12 × 1,000 = 12,000. A positive return is an assumption, not a guaranteed payout.</p></details></aside>
           <div class="panel-header">
             <h2 class="section-heading" style="font-size:1.65rem;">SIP Wealth Calculator (Mutual Funds & Equities)</h2>
           </div>
@@ -743,7 +743,7 @@
         </div>
 
         <!-- 6. Discount & Sales Tax -->
-        <div class="calc-panel fin-calc-unit" id="sec-disc-calc" style="display:none;">
+        <div class="calc-panel fin-calc-unit" id="sec-disc-calc" style="display:none;"><aside class="nz-explain"><p>Use the original price. Each discount applies to the reduced price.</p><details><summary>Example: Discount then tax</summary><p>120 less 25% is 90. With no coupon and 8% tax, the total is 90 × 1.08 = 97.20.</p></details></aside>
           <div class="panel-header">
             <h2 class="section-heading" style="font-size:1.65rem;">Discount & US State Sales Tax Calculator</h2>
           </div>
@@ -816,7 +816,7 @@
         
 
         <!-- 8. ROI & Profit Margin -->
-        <div class="calc-panel fin-calc-unit" id="sec-roi-calc" style="display:none;">
+        <div class="calc-panel fin-calc-unit" id="sec-roi-calc" style="display:none;"><aside class="nz-explain"><p>Enter your original cost and the total returned, including principal.</p><details><summary>Example: Return on investment</summary><p>10,000 invested and 12,500 returned gives 2,500 profit. Divide by the cost: 2,500 ÷ 10,000 × 100 = 25%.</p></details></aside>
           <div class="panel-header">
             <h2 class="section-heading" style="font-size:1.65rem;">Return on Investment (ROI) & Profit Margin</h2>
           </div>
@@ -877,7 +877,7 @@
         
 
         <!-- 16. Inflation Calculator -->
-                <div class="calc-panel fin-calc-unit" id="sec-inflation-calc" style="display:none;">
+                <div class="calc-panel fin-calc-unit" id="sec-inflation-calc" style="display:none;"><aside class="nz-explain"><p>Use an annual rate, not the sum of several years.</p><details><summary>Example: Compounding</summary><p>At 10% per year, 100 grows to 110 after year one. In year two, 110 × 1.10 = 121.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
               <h2 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Inflation Calculator India – Calculate Future Value &amp; Purchasing Power</h2>
@@ -1101,7 +1101,7 @@
                 <!-- ==================================================================
              CALCULATOR 31: HELOC CALCULATOR
              ================================================================== -->
-                <div class="calc-panel fin-calc-unit" id="sec-heloc-calc" style="display:none;">
+                <div class="calc-panel fin-calc-unit" id="sec-heloc-calc" style="display:none;"><aside class="nz-explain"><p>Keep the credit limit separate from what you actually draw.</p><details><summary>Example: Interest-only period</summary><p>A constant 50,000 balance at 7.5% costs 50,000 × 0.075 ÷ 12 = 312.50 in monthly interest. Repaying principal increases the payment.</p></details></aside>
           <div class="panel-header" style="margin-bottom:1.5rem;">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.4rem;">
               <h2 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">HELOC Calculator – Estimate Your Monthly Draw &amp; Repayment Payments</h2>
@@ -1384,7 +1384,7 @@
                 <!-- ==================================================================
              CALCULATOR 35: SALARY & WAGE CONVERSION CALCULATOR
              ================================================================== -->
-        <div class="calc-panel fin-calc-unit" id="sec-salary-calc" style="display:none;">
+        <div class="calc-panel fin-calc-unit" id="sec-salary-calc" style="display:none;"><aside class="nz-explain"><p>Start with annual CTC. Select the applicable tax settings.</p><details><summary>Example: Annual vs monthly</summary><p>An annual CTC of ₹12,00,000 averages ₹1,00,000 a month before employer costs, taxes and deductions. It is not the amount deposited in your account.</p></details></aside>
   <div class="panel-header" style="margin-bottom:1.5rem;">
     <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.4rem;">
       <h2 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">

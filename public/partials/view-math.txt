@@ -8,15 +8,15 @@
         <div class="financial-selector-header">
           <div>
             <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.35rem;">
-              <h2 class="section-heading" style="font-size:1.35rem; margin-bottom:0;">Math Tools & Solvers Suite</h2>
+              <h1 class="section-heading">Math Solvers</h1>
               <span class="zenith-count-capsule" id="math-count-badge" style="background:linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color:#ffffff; font-weight:700; font-size:0.75rem; padding:3px 10px; border-radius:20px; box-shadow:0 0 0 2px rgba(37,99,235,0.25), 0 2px 6px rgba(37,99,235,0.3);">22 Math & Geometry Solvers</span>
             </div>
-            <p class="section-subtext">Advanced solvers for Scientific formulas, Percentages, Binary & Hex arithmetic, Half-Life decay, Logarithms, Ratios, Roots, LCM, GCF, Factors, Scientific Notation, and Statistics.</p>
+            <p class="section-subtext">Find the right calculator by topic, or search for a formula or problem. Free, interactive tools for everyday math and study.</p>
           </div>
         </div>
 
         <!-- Centered Hero Search Bar (Math Tools & Solvers Suite - Matches All Calculators style) -->
-        <div class="zenith-hero-search-container suite-search-container" style="display:none;">
+        <div class="zenith-hero-search-container suite-search-container">
           <div class="zenith-hero-search-wrapper">
             <span class="zenith-search-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -26,9 +26,9 @@
             </span>
             <input 
               type="search" 
-              id="math-catalog-search" 
+              id="math-catalog-search" aria-label="Search math calculators" 
               class="zenith-hero-search-input" 
-              placeholder="Search across 21 math solvers (e.g. Percentage, Statistics, Log)..." 
+              placeholder="Search math calculators…" 
               autocomplete="off"
               autocapitalize="none"
               autocorrect="off"
@@ -45,13 +45,13 @@
         <!-- Math Category Filter Bar -->
         <div class="fin-catalog-controls fit-catalog-controls">
           <div class="fin-category-filter-bar fit-category-filter-bar">
-            <button class="math-filter-pill active" data-filter="all" onclick="MathCalcs.filterCatalog('all', this)">All (22 Solvers)</button>
-            <button class="math-filter-pill" data-filter="algebra" onclick="MathCalcs.filterCatalog('algebra', this)">Algebra & Equations (4)</button>
-            <button class="math-filter-pill" data-filter="arithmetic" onclick="MathCalcs.filterCatalog('arithmetic', this)">Arithmetic & Numbers (6)</button>
-            <button class="math-filter-pill" data-filter="cs" onclick="MathCalcs.filterCatalog('cs', this)">Computer Science & Bases (3)</button>
-            <button class="math-filter-pill" data-filter="scientific" onclick="MathCalcs.filterCatalog('scientific', this)">Scientific & Decay (4)</button>
-            <button class="math-filter-pill" data-filter="theory" onclick="MathCalcs.filterCatalog('theory', this)">Number Theory & Analysis (3)</button>
-            <button class="math-filter-pill" data-filter="geometry" onclick="MathCalcs.filterCatalog('geometry', this)">Geometry & Trigonometry (9)</button>
+            <button class="math-filter-pill active" data-filter="all" onclick="MathCalcs.filterCatalog('all', this)">All (22)</button>
+            <button class="math-filter-pill" data-filter="algebra" onclick="MathCalcs.filterCatalog('algebra', this)">Algebra & Equations (2)</button>
+            <button class="math-filter-pill" data-filter="arithmetic" onclick="MathCalcs.filterCatalog('arithmetic', this)">Arithmetic & Percentages (2)</button>
+            <button class="math-filter-pill" data-filter="cs" onclick="MathCalcs.filterCatalog('cs', this)">Computer Science & Bases (2)</button>
+            <button class="math-filter-pill" data-filter="scientific" onclick="MathCalcs.filterCatalog('scientific', this)">Scientific & Decay (3)</button>
+            <button class="math-filter-pill" data-filter="theory" onclick="MathCalcs.filterCatalog('theory', this)">Numbers & Statistics (5)</button>
+            <button class="math-filter-pill" data-filter="geometry" onclick="MathCalcs.filterCatalog('geometry', this)">Geometry & Trigonometry (8)</button>
           </div>
         </div>
 
@@ -104,706 +104,265 @@
             </div>
           </div>
 
-        <!-- Topic Section: Algebra, Numbers & Arithmetic -->
-        <div class="calc-topic-section" id="topic-math-algebra-arithmetic">
-          <div class="topic-header-row">
-            <div class="topic-title-wrap">
-              <div class="topic-logo-box topic-logo-math" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="4" y1="9" x2="20" y2="9"></line>
-                  <line x1="4" y1="15" x2="20" y2="15"></line>
-                  <line x1="10" y1="3" x2="8" y2="21"></line>
-                  <line x1="16" y1="3" x2="14" y2="21"></line>
-                </svg>
-              </div>
-              <h3 class="topic-heading">Algebra, Numbers & Arithmetic</h3>
-            </div>
-            <span class="topic-count-pill">10 Calculators</span>
-          </div>
-
-          <!-- Card Grid View -->
+        <div class="calc-topic-section nz-math-topic" id="topic-math-algebra-arithmetic" data-topic="arithmetic">
+          <div class="topic-header-row"><div class="topic-title-wrap"><span class="nz-math-topic-icon" aria-hidden="true">%</span><div><h3 class="topic-heading">Arithmetic & Percentages</h3><p class="nz-math-topic-desc">Everyday percentages, ratios and proportions.</p></div></div><span class="topic-count-pill">2 calculators</span></div>
           <div class="feature-big-box-grid topic-cards-grid">
-            <div class="feature-big-box" data-math-group="math arithmetic" data-keywords="percentage percent ratio increase decrease difference discount what is x of y arithmetic formulas" onclick="MathCalcs.openCalculator('sec-pct-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
-                </div>
-                <span class="box-region-badge">Arithmetic</span>
-              </div>
-              <h3 class="box-title">Percentage Calculator (3-in-1 Suite)</h3>
-              <p class="box-description">Instant 3-in-1 percentage ratios, what is X% of Y, what percentage is X of Y, and percentage increase or decrease differences.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">3-in-1 Formulas</span>
-                <span class="box-tag">% Increase / Decrease</span>
-                <span class="box-tag">Real-Time</span>
-              </div>
-              <div class="box-footer-row">
-                <a class="box-open-btn" href="/math/percentage-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
-              </div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math theory" data-keywords="gcd lcm greatest common divisor least common multiple prime factorization euclidean algorithm numbers factors" onclick="MathCalcs.openCalculator('sec-gcd-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                </div>
-                <span class="box-region-badge">Number Theory</span>
-              </div>
-              <h3 class="box-title">GCD & LCM Solver</h3>
-              <p class="box-description">Find the Greatest Common Divisor and Least Common Multiple across comma-separated sets of integers with prime factorization trees.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Euclidean Algorithm</span>
-                <span class="box-tag">Multi-Number GCD</span>
-                <span class="box-tag">Prime Factors</span>
-              </div>
-              <div class="box-footer-row">
-                <a class="box-open-btn" href="/math/gcd-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
-              </div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math scientific" data-keywords="scientific calculator trig sin cos tan log ln sqrt radians degrees functions" onclick="openZenithCalc('standard', 'box-sci-mode')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="10" y2="14"></line><line x1="14" y1="14" x2="16" y2="14"></line><line x1="8" y1="18" x2="10" y2="18"></line><line x1="14" y1="18" x2="16" y2="18"></line></svg>
-                </div>
-                <div style="display:flex; align-items:center; gap:0.35rem;">
-                  <span class="box-new-badge">NEW</span>
-                  <span class="box-region-badge">Advanced Functions</span>
-                </div>
-              </div>
-              <h3 class="box-title">Scientific Calculator</h3>
-              <p class="box-description">Evaluate complex mathematical expressions: trigonometry, hyperbolic functions, logarithms, roots, permutations, and factorials.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Trig DEG/RAD</span>
-                <span class="box-tag">Hyperbolic</span>
-                <span class="box-tag">Formula Tape</span>
-              </div>
-              <div class="box-footer-row">
-                <a class="box-open-btn" href="/scientific" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
-              </div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math algebra" data-keywords="log calculator logarithm natural log ln common log log10 binary log log2 base" onclick="MathCalcs.openCalculator('sec-log-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="20" x2="20" y2="20"></line><path d="M4 20c4-14 8-16 16-16"></path></svg>
-                </div>
-                <div style="display:flex; align-items:center; gap:0.35rem;">
-                  <span class="box-new-badge">NEW</span>
-                  <span class="box-region-badge">Logarithms</span>
-                </div>
-              </div>
-              <h3 class="box-title">Log Calculator</h3>
-              <p class="box-description">Solve natural logarithms (ln), common logarithms (log₁₀), binary logarithms (log₂), and custom base logs with antilog verification.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Natural Log (ln)</span>
-                <span class="box-tag">Common Log (log10)</span>
-                <span class="box-tag">Arbitrary Base</span>
-              </div>
-              <div class="box-footer-row">
-                <a class="box-open-btn" href="/math/log-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
-              </div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math arithmetic" data-keywords="ratio calculator proportion aspect ratio 16:9 scale simplify lowest terms golden ratio" onclick="MathCalcs.openCalculator('sec-ratio-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="2"></circle><circle cx="18" cy="12" r="2"></circle></svg>
-                </div>
-                <div style="display:flex; align-items:center; gap:0.35rem;">
-                  <span class="box-new-badge">NEW</span>
-                  <span class="box-region-badge">Proportions</span>
-                </div>
-              </div>
-              <h3 class="box-title">Ratio Calculator</h3>
-              <p class="box-description">Solve proportions A : B = C : D, simplify ratios to lowest terms, scale ratios up/down, and compute display aspect ratios (16:9, 4:3).</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Proportions Solver</span>
-                <span class="box-tag">Lowest Terms</span>
-                <span class="box-tag">Aspect Ratios</span>
-              </div>
-              <div class="box-footer-row">
-                <a class="box-open-btn" href="/math/ratio-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
-              </div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math algebra" data-keywords="root calculator square root cube root radical simplification nth root" onclick="MathCalcs.openCalculator('sec-root-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h3l3 8 4-16h6"></path></svg>
-                </div>
-                <div style="display:flex; align-items:center; gap:0.35rem;">
-                  <span class="box-new-badge">NEW</span>
-                  <span class="box-region-badge">Radicals</span>
-                </div>
-              </div>
-              <h3 class="box-title">Root Calculator</h3>
-              <p class="box-description">Compute square roots, cube roots, and general n-th roots with automatic simplified radical form extraction (√72 = 6√2).</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Square & Cube Root</span>
-                <span class="box-tag">N-th Root Degree</span>
-                <span class="box-tag">Radical Simplification</span>
-              </div>
-              <div class="box-footer-row">
-                <a class="box-open-btn" href="/math/root-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
-              </div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math theory" data-keywords="lcm calculator least common multiple lowest common multiple prime factors numbers" onclick="MathCalcs.openCalculator('sec-lcm-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                </div>
-                <div style="display:flex; align-items:center; gap:0.35rem;">
-                  <span class="box-new-badge">NEW</span>
-                  <span class="box-region-badge">Number Theory</span>
-                </div>
-              </div>
-              <h3 class="box-title">Least Common Multiple (LCM)</h3>
-              <p class="box-description">Find the Least Common Multiple (LCM) across 2 or more integers with prime factorization trees and common multiples listings.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Multi-Number LCM</span>
-                <span class="box-tag">Prime Factorization</span>
-                <span class="box-tag">Multiples Table</span>
-              </div>
-              <div class="box-footer-row">
-                <a class="box-open-btn" href="/math/least-common-multiple-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
-              </div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math theory" data-keywords="gcf calculator hcf greatest common factor divisor euclidean algorithm prime" onclick="MathCalcs.openCalculator('sec-gcf-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v12M6 12h12"></path></svg>
-                </div>
-                <div style="display:flex; align-items:center; gap:0.35rem;">
-                  <span class="box-new-badge">NEW</span>
-                  <span class="box-region-badge">Number Theory</span>
-                </div>
-              </div>
-              <h3 class="box-title">Greatest Common Factor (GCF / HCF)</h3>
-              <p class="box-description">Calculate Greatest Common Factor (GCF / HCF / GCD) using Euclidean division steps and prime factor intersection sets.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Euclidean Algorithm</span>
-                <span class="box-tag">Common Divisors</span>
-                <span class="box-tag">Factor Sets</span>
-              </div>
-              <div class="box-footer-row">
-                <a class="box-open-btn" href="/math/greatest-common-factor-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
-              </div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math theory" data-keywords="factor calculator all factors divisors prime factorization perfect abundant composite" onclick="MathCalcs.openCalculator('sec-factor-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                </div>
-                <div style="display:flex; align-items:center; gap:0.35rem;">
-                  <span class="box-new-badge">NEW</span>
-                  <span class="box-region-badge">Divisors</span>
-                </div>
-              </div>
-              <h3 class="box-title">Factor Calculator</h3>
-              <p class="box-description">Find all integer divisors, factor pairs, prime factorizations, divisor counts, and prime vs. composite classifications.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">All Divisors</span>
-                <span class="box-tag">Factor Pairs</span>
-                <span class="box-tag">Prime Factorization</span>
-              </div>
-              <div class="box-footer-row">
-                <a class="box-open-btn" href="/math/factor-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
-              </div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math scientific" data-keywords="scientific notation calculator standard form engineering notation e-notation powers of ten" onclick="MathCalcs.openCalculator('sec-sci-notation-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
-                </div>
-                <div style="display:flex; align-items:center; gap:0.35rem;">
-                  <span class="box-new-badge">NEW</span>
-                  <span class="box-region-badge">Scientific Form</span>
-                </div>
-              </div>
-              <h3 class="box-title">Scientific Notation Calculator</h3>
-              <p class="box-description">Convert decimals to standard scientific notation (a × 10ᵇ), engineering notation, E-notation, and metric SI prefixes.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Standard Form</span>
-                <span class="box-tag">Engineering Notation</span>
-                <span class="box-tag">Metric Prefixes</span>
-              </div>
-              <div class="box-footer-row">
-                <a class="box-open-btn" href="/math/scientific-notation-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
-              </div>
-            </div>
-
-            </div>
-
-          <!-- Compact List View -->
-          <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" href="/math/percentage-calculator" data-calc-id="sec-pct-calc" data-math-group="math arithmetic" data-keywords="percentage percent ratio increase decrease difference discount what is x of y arithmetic formulas" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-pct-calc')}" title="Percentage Calculator (3-in-1 Suite)">
+          <div class="feature-big-box nz-math-card" data-math-group="math arithmetic" data-keywords="percentage percent ratio increase decrease difference discount reverse marks points error what is x of y arithmetic formulas" data-calc-id="sec-pct-calc" onclick="MathCalcs.openCalculator('sec-pct-calc')">
+            <h3 class="box-title">Percentage Calculator</h3><p class="box-description">Find a percentage, compare values or work backwards from a discount. Includes 16 calculations with steps.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/percentage-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math arithmetic" data-keywords="ratio calculator proportion aspect ratio 16:9 scale simplify lowest terms golden ratio" data-calc-id="sec-ratio-calc" onclick="MathCalcs.openCalculator('sec-ratio-calc')">
+            <h3 class="box-title">Ratio Calculator</h3><p class="box-description">Solve proportions A : B = C : D, simplify ratios to lowest terms, scale ratios up/down, and compute display aspect ratios (16:9, 4:3).</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/ratio-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          </div>
+<div class="topic-compact-list" style="display:none;">
+          <a class="compact-calc-link" href="/math/percentage-calculator" data-calc-id="sec-pct-calc" data-math-group="math arithmetic" data-keywords="percentage percent ratio increase decrease difference discount reverse marks points error what is x of y arithmetic formulas" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-pct-calc')}" title="Percentage Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Percentage Calculator (3-in-1 Suite)</span>
+                <span class="compact-calc-title">Percentage Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" href="/math/gcd-calculator" data-calc-id="sec-gcd-calc" data-math-group="math theory" data-keywords="gcd lcm greatest common divisor least common multiple prime factorization euclidean algorithm numbers factors" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-gcd-calc')}" title="GCD & LCM Solver">
-              <div class="compact-calc-left">
-                <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">GCD & LCM Solver</span>
-              </div>
-              <span class="compact-calc-arrow">→</span>
-            </a>
-            <a class="compact-calc-link" href="/scientific" data-calc-id="sec-sci-calc" data-math-group="math scientific" data-keywords="scientific calculator trig sin cos tan log ln sqrt radians degrees functions" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();openZenithCalc('standard', 'box-sci-mode')}" title="Scientific Calculator">
-              <div class="compact-calc-left">
-                <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Scientific Calculator</span>
-              </div>
-              <span class="compact-calc-arrow">→</span>
-            </a>
-            <a class="compact-calc-link" href="/math/log-calculator" data-calc-id="sec-log-calc" data-math-group="math algebra" data-keywords="log calculator logarithm natural log ln common log log10 binary log log2 base" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-log-calc')}" title="Log Calculator">
-              <div class="compact-calc-left">
-                <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Log Calculator</span>
-              </div>
-              <span class="compact-calc-arrow">→</span>
-            </a>
-            <a class="compact-calc-link" href="/math/ratio-calculator" data-calc-id="sec-ratio-calc" data-math-group="math arithmetic" data-keywords="ratio calculator proportion aspect ratio 16:9 scale simplify lowest terms golden ratio" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-ratio-calc')}" title="Ratio Calculator">
+          <a class="compact-calc-link" href="/math/ratio-calculator" data-calc-id="sec-ratio-calc" data-math-group="math arithmetic" data-keywords="ratio calculator proportion aspect ratio 16:9 scale simplify lowest terms golden ratio" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-ratio-calc')}" title="Ratio Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Ratio Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" href="/math/root-calculator" data-calc-id="sec-root-calc" data-math-group="math algebra" data-keywords="root calculator square root cube root radical simplification nth root" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-root-calc')}" title="Root Calculator">
+          </div></div>
+          <div class="calc-topic-section nz-math-topic" id="topic-math-algebra" data-topic="algebra">
+          <div class="topic-header-row"><div class="topic-title-wrap"><span class="nz-math-topic-icon" aria-hidden="true">x²</span><div><h3 class="topic-heading">Algebra & Equations</h3><p class="nz-math-topic-desc">Roots, powers and logarithmic calculations.</p></div></div><span class="topic-count-pill">2 calculators</span></div>
+          <div class="feature-big-box-grid topic-cards-grid">
+          <div class="feature-big-box nz-math-card" data-math-group="math algebra" data-keywords="log calculator logarithm natural log ln common log log10 binary log log2 base" data-calc-id="sec-log-calc" onclick="MathCalcs.openCalculator('sec-log-calc')">
+            <h3 class="box-title">Log Calculator</h3><p class="box-description">Solve natural logarithms (ln), common logarithms (log₁₀), binary logarithms (log₂), and custom base logs with antilog verification.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/log-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math algebra" data-keywords="root calculator square root cube root radical simplification nth root" data-calc-id="sec-root-calc" onclick="MathCalcs.openCalculator('sec-root-calc')">
+            <h3 class="box-title">Root Calculator</h3><p class="box-description">Compute square roots, cube roots, and general n-th roots with automatic simplified radical form extraction (√72 = 6√2).</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/root-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          </div>
+<div class="topic-compact-list" style="display:none;">
+          <a class="compact-calc-link" href="/math/log-calculator" data-calc-id="sec-log-calc" data-math-group="math algebra" data-keywords="log calculator logarithm natural log ln common log log10 binary log log2 base" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-log-calc')}" title="Log Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Log Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          <a class="compact-calc-link" href="/math/root-calculator" data-calc-id="sec-root-calc" data-math-group="math algebra" data-keywords="root calculator square root cube root radical simplification nth root" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-root-calc')}" title="Root Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Root Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" href="/math/least-common-multiple-calculator" data-calc-id="sec-lcm-calc" data-math-group="math theory" data-keywords="lcm calculator least common multiple lowest common multiple prime factors numbers" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-lcm-calc')}" title="Least Common Multiple (LCM)">
+          </div></div>
+          <div class="calc-topic-section nz-math-topic" id="topic-math-stats-science" data-topic="theory">
+          <div class="topic-header-row"><div class="topic-title-wrap"><span class="nz-math-topic-icon" aria-hidden="true">#</span><div><h3 class="topic-heading">Numbers & Statistics</h3><p class="nz-math-topic-desc">Factors, common multiples and data analysis.</p></div></div><span class="topic-count-pill">5 calculators</span></div>
+          <div class="feature-big-box-grid topic-cards-grid">
+          <div class="feature-big-box nz-math-card" data-math-group="math theory" data-keywords="gcd lcm greatest common divisor least common multiple prime factorization euclidean algorithm numbers factors" data-calc-id="sec-gcd-calc" onclick="MathCalcs.openCalculator('sec-gcd-calc')">
+            <h3 class="box-title">GCD & LCM Solver</h3><p class="box-description">Find the greatest common divisor and least common multiple.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/gcd-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math theory" data-keywords="lcm calculator least common multiple lowest common multiple prime factors numbers" data-calc-id="sec-lcm-calc" onclick="MathCalcs.openCalculator('sec-lcm-calc')">
+            <h3 class="box-title">Least Common Multiple (LCM)</h3><p class="box-description">Find the Least Common Multiple (LCM) across 2 or more integers with prime factorization trees and common multiples listings.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/least-common-multiple-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math theory" data-keywords="gcf calculator hcf greatest common factor divisor euclidean algorithm prime" data-calc-id="sec-gcf-calc" onclick="MathCalcs.openCalculator('sec-gcf-calc')">
+            <h3 class="box-title">Greatest Common Factor (GCF / HCF)</h3><p class="box-description">Calculate Greatest Common Factor (GCF / HCF / GCD) using Euclidean division steps and prime factor intersection sets.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/greatest-common-factor-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math theory" data-keywords="factor calculator all factors divisors prime factorization perfect abundant composite" data-calc-id="sec-factor-calc" onclick="MathCalcs.openCalculator('sec-factor-calc')">
+            <h3 class="box-title">Factor Calculator</h3><p class="box-description">Find divisors, factor pairs and prime factorization.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/factor-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math theory" data-keywords="statistics stats mean median mode range sum sample variance standard deviation population data analysis" data-calc-id="sec-stats-calc" onclick="MathCalcs.openCalculator('sec-stats-calc')">
+            <h3 class="box-title">Statistics Calculator</h3><p class="box-description">Find mean, median, mode, range and standard deviation.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/statistics-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          </div>
+<div class="topic-compact-list" style="display:none;">
+          <a class="compact-calc-link" href="/math/gcd-calculator" data-calc-id="sec-gcd-calc" data-math-group="math theory" data-keywords="gcd lcm greatest common divisor least common multiple prime factorization euclidean algorithm numbers factors" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-gcd-calc')}" title="GCD & LCM Solver">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">GCD & LCM Solver</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          <a class="compact-calc-link" href="/math/least-common-multiple-calculator" data-calc-id="sec-lcm-calc" data-math-group="math theory" data-keywords="lcm calculator least common multiple lowest common multiple prime factors numbers" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-lcm-calc')}" title="Least Common Multiple (LCM)">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Least Common Multiple (LCM)</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" href="/math/greatest-common-factor-calculator" data-calc-id="sec-gcf-calc" data-math-group="math theory" data-keywords="gcf calculator hcf greatest common factor divisor euclidean algorithm prime" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-gcf-calc')}" title="Greatest Common Factor (GCF / HCF)">
+          <a class="compact-calc-link" href="/math/greatest-common-factor-calculator" data-calc-id="sec-gcf-calc" data-math-group="math theory" data-keywords="gcf calculator hcf greatest common factor divisor euclidean algorithm prime" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-gcf-calc')}" title="Greatest Common Factor (GCF / HCF)">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Greatest Common Factor (GCF / HCF)</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" href="/math/factor-calculator" data-calc-id="sec-factor-calc" data-math-group="math theory" data-keywords="factor calculator all factors divisors prime factorization perfect abundant composite" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-factor-calc')}" title="Factor Calculator">
+          <a class="compact-calc-link" href="/math/factor-calculator" data-calc-id="sec-factor-calc" data-math-group="math theory" data-keywords="factor calculator all factors divisors prime factorization perfect abundant composite" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-factor-calc')}" title="Factor Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Factor Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" href="/math/scientific-notation-calculator" data-calc-id="sec-sci-notation-calc" data-math-group="math scientific" data-keywords="scientific notation calculator standard form engineering notation e-notation powers of ten" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-sci-notation-calc')}" title="Scientific Notation Calculator">
-              <div class="compact-calc-left">
-                <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Scientific Notation Calculator</span>
-              </div>
-              <span class="compact-calc-arrow">→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Topic Section: Geometry & Trigonometry Solvers -->
-        <div class="calc-topic-section" id="topic-math-geometry-trig">
-          <div class="topic-header-row">
-            <div class="topic-title-wrap">
-              <div class="topic-logo-box topic-logo-math" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 21l18 0"></path>
-                  <path d="M3 21l0 -18"></path>
-                  <path d="M3 3l18 18"></path>
-                  <path d="M3 17l4 0"></path>
-                  <path d="M3 13l3 0"></path>
-                  <path d="M3 9l4 0"></path>
-                </svg>
-              </div>
-              <h3 class="topic-heading">Geometry & Trigonometry Solvers</h3>
-            </div>
-            <span class="topic-count-pill">8 Calculators</span>
-          </div>
-
-          <!-- Card Grid View -->
-          <div class="feature-big-box-grid topic-cards-grid">
-            <div class="feature-big-box" data-math-group="math geometry" data-keywords="volume 3d sphere cylinder cone cube cuboid pyramid ellipsoid cubic capacity liters gallons" onclick="MathCalcs.openCalculator('sec-volume-calc')">
-              <div class="box-icon" style="background: rgba(99, 102, 241, 0.15); color: #6366f1;">🧊</div>
-              <div class="box-content">
-                <div class="box-badge-row">
-                  <span class="box-badge" style="background: rgba(99, 102, 241, 0.2); color: #6366f1;">3D SOLIDS</span>
-                  <span class="box-formula">V = 4/3πr³, πr²h, lwh, 1/3s²h</span>
-                </div>
-                <h3 class="box-title">Volume Calculator</h3>
-                <p class="box-description">Calculates 3D cubic volume for Spheres, Cylinders, Cones, Cuboids, Pyramids, and Ellipsoids with metric and US capacity units.</p>
-                <div class="box-tags-row">
-                  <span class="box-tag">7 Solid Shapes</span>
-                  <span class="box-tag">Liters / Gallons</span>
-                  <span class="box-tag">Metric & Imperial</span>
-                </div>
-              </div>
-              <div class="box-arrow">→</div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math geometry" data-keywords="slope gradient point slope intercept rise run delta x delta y inclination grade perpendicular" onclick="MathCalcs.openCalculator('sec-slope-calc')">
-              <div class="box-icon" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">📈</div>
-              <div class="box-content">
-                <div class="box-badge-row">
-                  <span class="box-badge" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b;">COORDINATE GEOMETRY</span>
-                  <span class="box-formula">m = (y₂ - y₁) / (x₂ - x₁)</span>
-                </div>
-                <h3 class="box-title">Slope Calculator</h3>
-                <p class="box-description">Finds line slope, y-intercept, slope-intercept equation (y = mx + b), angle of inclination, grade percentage, and perpendicular slope.</p>
-                <div class="box-tags-row">
-                  <span class="box-tag">Slope-Intercept (y = mx + b)</span>
-                  <span class="box-tag">Grade % & Angle θ</span>
-                  <span class="box-tag">Perpendicular m⊥</span>
-                </div>
-              </div>
-              <div class="box-arrow">→</div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math geometry" data-keywords="area 2d rectangle circle triangle trapezoid polygon regular ellipse sector square feet acres" onclick="MathCalcs.openCalculator('sec-area-calc')">
-              <div class="box-icon" style="background: rgba(14, 165, 233, 0.15); color: #0ea5e9;">🟩</div>
-              <div class="box-content">
-                <div class="box-badge-row">
-                  <span class="box-badge" style="background: rgba(14, 165, 233, 0.2); color: #0ea5e9;">2D PLANAR</span>
-                  <span class="box-formula">A = lw, πr², 1/2bh, (a+b)h/2</span>
-                </div>
-                <h3 class="box-title">Area Calculator</h3>
-                <p class="box-description">Calculates 2D planar surface area and perimeters for Rectangles, Circles, Triangles, Trapezoids, Polygons, Ellipses, and Sectors.</p>
-                <div class="box-tags-row">
-                  <span class="box-tag">8 Planar Shapes</span>
-                  <span class="box-tag">Perimeter / Circumference</span>
-                  <span class="box-tag">Acres / Sq Ft</span>
-                </div>
-              </div>
-              <div class="box-arrow">→</div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math geometry" data-keywords="distance 2d 3d coordinates euclidean manhattan midpoint cartesian vector length" onclick="MathCalcs.openCalculator('sec-distance-calc')">
-              <div class="box-icon" style="background: rgba(236, 72, 153, 0.15); color: #ec4899;">📏</div>
-              <div class="box-content">
-                <div class="box-badge-row">
-                  <span class="box-badge" style="background: rgba(236, 72, 153, 0.2); color: #ec4899;">CARTESIAN SPACE</span>
-                  <span class="box-formula">d = √[(Δx)² + (Δy)² + (Δz)²]</span>
-                </div>
-                <h3 class="box-title">Distance Calculator</h3>
-                <p class="box-description">Computes Euclidean straight-line distance, midpoint coordinates, displacement vectors, and taxicab Manhattan distance in 2D and 3D space.</p>
-                <div class="box-tags-row">
-                  <span class="box-tag">2D Plane & 3D Space</span>
-                  <span class="box-tag">Midpoint Coordinates</span>
-                  <span class="box-tag">Manhattan Distance</span>
-                </div>
-              </div>
-              <div class="box-arrow">→</div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math geometry" data-keywords="circle radius diameter circumference area sector arc length chord segment angle" onclick="MathCalcs.openCalculator('sec-circle-calc')">
-              <div class="box-icon" style="background: rgba(168, 85, 247, 0.15); color: #a855f7;">⭕</div>
-              <div class="box-content">
-                <div class="box-badge-row">
-                  <span class="box-badge" style="background: rgba(168, 85, 247, 0.2); color: #a855f7;">CIRCULAR GEOMETRY</span>
-                  <span class="box-formula">C = 2πr | A = πr² | d = 2r</span>
-                </div>
-                <h3 class="box-title">Circle Calculator</h3>
-                <p class="box-description">Multi-way solver: enter radius, diameter, circumference, or area to solve all metrics, plus sector area, arc length, and chord length.</p>
-                <div class="box-tags-row">
-                  <span class="box-tag">Multi-way Instant Sync</span>
-                  <span class="box-tag">Sector & Arc Length</span>
-                  <span class="box-tag">Chord & Segment</span>
-                </div>
-              </div>
-              <div class="box-arrow">→</div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math geometry" data-keywords="surface area total lateral base sphere cylinder cone cube cuboid pyramid capsule" onclick="MathCalcs.openCalculator('sec-surface-area-calc')">
-              <div class="box-icon" style="background: rgba(20, 184, 166, 0.15); color: #14b8a6;">📦</div>
-              <div class="box-content">
-                <div class="box-badge-row">
-                  <span class="box-badge" style="background: rgba(20, 184, 166, 0.2); color: #14b8a6;">3D SURFACES</span>
-                  <span class="box-formula">Total Area = Lateral + Base(s)</span>
-                </div>
-                <h3 class="box-title">Surface Area Calculator</h3>
-                <p class="box-description">Determines total surface area, lateral curved area, and base areas for Spheres, Cylinders, Cones, Cuboids, Pyramids, and Capsules.</p>
-                <div class="box-tags-row">
-                  <span class="box-tag">Total & Lateral Area</span>
-                  <span class="box-tag">7 Solid Geometries</span>
-                  <span class="box-tag">Slant Height Analysis</span>
-                </div>
-              </div>
-              <div class="box-arrow">→</div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math geometry" data-keywords="pythagorean theorem pythagoras a2 b2 c2 hypotenuse legs right triangle triple primitive" onclick="MathCalcs.openCalculator('sec-pythagorean-calc')">
-              <div class="box-icon" style="background: rgba(239, 68, 68, 0.15); color: #ef4444;">🔺</div>
-              <div class="box-content">
-                <div class="box-badge-row">
-                  <span class="box-badge" style="background: rgba(239, 68, 68, 0.2); color: #ef4444;">RIGHT TRIANGLES</span>
-                  <span class="box-formula">a² + b² = c²</span>
-                </div>
-                <h3 class="box-title">Pythagorean Theorem Calculator</h3>
-                <p class="box-description">Solves for hypotenuse (c) or missing leg (a, b). Outputs exact square roots, altitude, acute angles, and detects Pythagorean triples.</p>
-                <div class="box-tags-row">
-                  <span class="box-tag">Exact Radicals & Decimals</span>
-                  <span class="box-tag">Pythagorean Triples</span>
-                  <span class="box-tag">Altitude & Acute Angles</span>
-                </div>
-              </div>
-              <div class="box-arrow">→</div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math geometry" data-keywords="right triangle trigonometry hypotenuse sine cosine tangent alpha beta altitude area perimeter" onclick="MathCalcs.openCalculator('sec-right-triangle-calc')">
-              <div class="box-icon" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6;">📐</div>
-              <div class="box-content">
-                <div class="box-badge-row">
-                  <span class="box-badge" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6;">TRIGONOMETRY</span>
-                  <span class="box-formula">sin, cos, tan, α + β = 90°</span>
-                </div>
-                <h3 class="box-title">Right Triangle Calculator</h3>
-                <p class="box-description">Solves right triangles from any 2 known values (legs, hypotenuse, or acute angles) with complete trigonometric function values.</p>
-                <div class="box-tags-row">
-                  <span class="box-tag">Trigonometric Ratios</span>
-                  <span class="box-tag">Hypotenuse & Legs</span>
-                  <span class="box-tag">Altitude to Hypotenuse</span>
-                </div>
-              </div>
-              <div class="box-arrow">→</div>
-            </div>
-          </div>
-
-          <!-- Compact List View -->
-          <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" href="/math/volume-calculator" data-calc-id="sec-volume-calc" data-math-group="math geometry" data-keywords="volume 3d sphere cylinder cone cube cuboid pyramid ellipsoid cubic capacity liters gallons" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-volume-calc')}" title="Volume Calculator">
-              <div class="compact-calc-left">
-                <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Volume Calculator</span>
-              </div>
-              <span class="compact-calc-arrow">→</span>
-            </a>
-            <a class="compact-calc-link" href="/math/slope-calculator" data-calc-id="sec-slope-calc" data-math-group="math geometry" data-keywords="slope gradient point slope intercept rise run delta x delta y inclination grade perpendicular" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-slope-calc')}" title="Slope Calculator">
-              <div class="compact-calc-left">
-                <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Slope Calculator</span>
-              </div>
-              <span class="compact-calc-arrow">→</span>
-            </a>
-            <a class="compact-calc-link" href="/math/area-calculator" data-calc-id="sec-area-calc" data-math-group="math geometry" data-keywords="area 2d rectangle circle triangle trapezoid polygon regular ellipse sector square feet acres" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-area-calc')}" title="Area Calculator">
-              <div class="compact-calc-left">
-                <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Area Calculator</span>
-              </div>
-              <span class="compact-calc-arrow">→</span>
-            </a>
-            <a class="compact-calc-link" href="/math/distance-calculator" data-calc-id="sec-distance-calc" data-math-group="math geometry" data-keywords="distance 2d 3d coordinates euclidean manhattan midpoint cartesian vector length" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-distance-calc')}" title="Distance Calculator">
-              <div class="compact-calc-left">
-                <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Distance Calculator</span>
-              </div>
-              <span class="compact-calc-arrow">→</span>
-            </a>
-            <a class="compact-calc-link" href="/math/circle-calculator" data-calc-id="sec-circle-calc" data-math-group="math geometry" data-keywords="circle radius diameter circumference area sector arc length chord segment angle" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-circle-calc')}" title="Circle Calculator">
-              <div class="compact-calc-left">
-                <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Circle Calculator</span>
-              </div>
-              <span class="compact-calc-arrow">→</span>
-            </a>
-            <a class="compact-calc-link" href="/math/surface-area-calculator" data-calc-id="sec-surface-area-calc" data-math-group="math geometry" data-keywords="surface area total lateral base sphere cylinder cone cube cuboid pyramid capsule" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-surface-area-calc')}" title="Surface Area Calculator">
-              <div class="compact-calc-left">
-                <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Surface Area Calculator</span>
-              </div>
-              <span class="compact-calc-arrow">→</span>
-            </a>
-            <a class="compact-calc-link" href="/math/pythagorean-theorem-calculator" data-calc-id="sec-pythagorean-calc" data-math-group="math geometry" data-keywords="pythagorean theorem pythagoras a2 b2 c2 hypotenuse legs right triangle triple primitive" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-pythagorean-calc')}" title="Pythagorean Theorem Calculator">
-              <div class="compact-calc-left">
-                <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Pythagorean Theorem Calculator</span>
-              </div>
-              <span class="compact-calc-arrow">→</span>
-            </a>
-            <a class="compact-calc-link" href="/math/right-triangle-calculator" data-calc-id="sec-right-triangle-calc" data-math-group="math geometry" data-keywords="right triangle trigonometry hypotenuse sine cosine tangent alpha beta altitude area perimeter" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-right-triangle-calc')}" title="Right Triangle Calculator">
-              <div class="compact-calc-left">
-                <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Right Triangle Calculator</span>
-              </div>
-              <span class="compact-calc-arrow">→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Topic Section: Computer Math & Binary -->
-        <div class="calc-topic-section" id="topic-math-computer-math">
-          <div class="topic-header-row">
-            <div class="topic-title-wrap">
-              <div class="topic-logo-box topic-logo-math" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                  <line x1="8" y1="21" x2="16" y2="21"></line>
-                  <line x1="12" y1="17" x2="12" y2="21"></line>
-                </svg>
-              </div>
-              <h3 class="topic-heading">Computer Math & Binary</h3>
-            </div>
-            <span class="topic-count-pill">2 Calculators</span>
-          </div>
-
-          <!-- Card Grid View -->
-          <div class="feature-big-box-grid topic-cards-grid">
-            <div class="feature-big-box" data-math-group="math cs" data-keywords="binary calculator base 2 bitwise and or xor not shift two complement bit logic computer science" onclick="MathCalcs.openCalculator('sec-binary-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                </div>
-                <div style="display:flex; align-items:center; gap:0.35rem;">
-                  <span class="box-new-badge">NEW</span>
-                  <span class="box-region-badge">Base 2 Math</span>
-                </div>
-              </div>
-              <h3 class="box-title">Binary Calculator</h3>
-              <p class="box-description">Perform base-2 binary arithmetic (+, -, ×, ÷) and bitwise operations (AND, OR, XOR, NOT, Bit-shift) with hex and decimal sync.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Bitwise Logic</span>
-                <span class="box-tag">Hex & Decimal Sync</span>
-                <span class="box-tag">Bit Shifts</span>
-              </div>
-              <div class="box-footer-row">
-                <a class="box-open-btn" href="/math/volume-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
-              </div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math cs" data-keywords="hex calculator hexadecimal base 16 hex math memory addresses color codes" onclick="MathCalcs.openCalculator('sec-hex-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"></path></svg>
-                </div>
-                <div style="display:flex; align-items:center; gap:0.35rem;">
-                  <span class="box-new-badge">NEW</span>
-                  <span class="box-region-badge">Base 16 Math</span>
-                </div>
-              </div>
-              <h3 class="box-title">Hex Calculator</h3>
-              <p class="box-description">Hexadecimal calculator solving arithmetic and bitwise operations between base-16 values with instantaneous decimal and binary conversion.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Hex Arithmetic</span>
-                <span class="box-tag">Modulo & Logic</span>
-                <span class="box-tag">Tri-Base Display</span>
-              </div>
-              <div class="box-footer-row">
-                <a class="box-open-btn" href="/math/hex-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Compact List View -->
-          <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" href="/math/binary-calculator" data-calc-id="sec-binary-calc" data-math-group="math cs" data-keywords="binary calculator base 2 bitwise and or xor not shift two complement bit logic computer science" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-binary-calc')}" title="Binary Calculator">
-              <div class="compact-calc-left">
-                <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Binary Calculator</span>
-              </div>
-              <span class="compact-calc-arrow">→</span>
-            </a>
-            <a class="compact-calc-link" href="/math/hex-calculator" data-calc-id="sec-hex-calc" data-math-group="math cs" data-keywords="hex calculator hexadecimal base 16 hex math memory addresses color codes" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-hex-calc')}" title="Hex Calculator">
-              <div class="compact-calc-left">
-                <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Hex Calculator</span>
-              </div>
-              <span class="compact-calc-arrow">→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Topic Section: Statistics & Analysis -->
-        <div class="calc-topic-section" id="topic-math-stats-science">
-          <div class="topic-header-row">
-            <div class="topic-title-wrap">
-              <div class="topic-logo-box topic-logo-math" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="20" x2="18" y2="10"></line>
-                  <line x1="12" y1="20" x2="12" y2="4"></line>
-                  <line x1="6" y1="20" x2="6" y2="14"></line>
-                </svg>
-              </div>
-              <h3 class="topic-heading">Statistics & Analysis</h3>
-            </div>
-            <span class="topic-count-pill">2 Calculators</span>
-          </div>
-
-          <!-- Card Grid View -->
-          <div class="feature-big-box-grid topic-cards-grid">
-            <div class="feature-big-box" data-math-group="math theory" data-keywords="statistics stats mean median mode range sum sample variance standard deviation population data analysis" onclick="MathCalcs.openCalculator('sec-stats-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                </div>
-                <span class="box-region-badge">Data Analysis</span>
-              </div>
-              <h3 class="box-title">Statistics & Data Analyzer</h3>
-              <p class="box-description">Enter comma-separated numerical datasets to calculate Mean, Median, Mode, Range, Sum, Sample Variance, and Standard Deviation.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Mean / Median / Mode</span>
-                <span class="box-tag">Sample & Population</span>
-                <span class="box-tag">Standard Deviation</span>
-              </div>
-              <div class="box-footer-row">
-                <a class="box-open-btn" href="/math/statistics-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
-              </div>
-            </div>
-
-            <div class="feature-big-box" data-math-group="math scientific" data-keywords="half life calculator radioactive decay isotope carbon 14 kinetics pharmacology elimination" onclick="MathCalcs.openCalculator('sec-half-life-calc')">
-              <div class="box-header-row">
-                <div class="box-icon-container">
-                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                </div>
-                <div style="display:flex; align-items:center; gap:0.35rem;">
-                  <span class="box-new-badge">NEW</span>
-                  <span class="box-region-badge">Nuclear & Pharmacology</span>
-                </div>
-              </div>
-              <h3 class="box-title">Half-Life Calculator</h3>
-              <p class="box-description">Model exponential decay and solve for remaining amount, initial quantity, half-life, or elapsed time across radioactive isotopes and pharmacology.</p>
-              <div class="box-tags-row">
-                <span class="box-tag">Decay Constant λ</span>
-                <span class="box-tag">Elapsed Cycles</span>
-                <span class="box-tag">Common Presets</span>
-              </div>
-              <div class="box-footer-row">
-                <a class="box-open-btn" href="/math/half-life-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Compact List View -->
-          <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" href="/math/statistics-calculator" data-calc-id="sec-stats-calc" data-math-group="math theory" data-keywords="statistics stats mean median mode range sum sample variance standard deviation population data analysis" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-stats-calc')}" title="Statistics & Data Analyzer">
+          <a class="compact-calc-link" href="/math/statistics-calculator" data-calc-id="sec-stats-calc" data-math-group="math theory" data-keywords="statistics stats mean median mode range sum sample variance standard deviation population data analysis" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-stats-calc')}" title="Statistics & Data Analyzer">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Statistics & Data Analyzer</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" href="/math/half-life-calculator" data-calc-id="sec-half-life-calc" data-math-group="math scientific" data-keywords="half life calculator radioactive decay isotope carbon 14 kinetics pharmacology elimination" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-half-life-calc')}" title="Half-Life Calculator">
+          </div></div>
+          <div class="calc-topic-section nz-math-topic" id="topic-math-geometry-trig" data-topic="geometry">
+          <div class="topic-header-row"><div class="topic-title-wrap"><span class="nz-math-topic-icon" aria-hidden="true">△</span><div><h3 class="topic-heading">Geometry & Trigonometry</h3><p class="nz-math-topic-desc">Shapes, angles, areas, volume and coordinates.</p></div></div><span class="topic-count-pill">8 calculators</span></div>
+          <div class="feature-big-box-grid topic-cards-grid">
+          <div class="feature-big-box nz-math-card" data-math-group="math geometry" data-keywords="volume 3d sphere cylinder cone cube cuboid pyramid ellipsoid cubic capacity liters gallons" data-calc-id="sec-volume-calc" onclick="MathCalcs.openCalculator('sec-volume-calc')">
+            <h3 class="box-title">Volume Calculator</h3><p class="box-description">Calculate the volume of common 3D shapes and convert capacity.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/volume-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math geometry" data-keywords="slope gradient point slope intercept rise run delta x delta y inclination grade perpendicular" data-calc-id="sec-slope-calc" onclick="MathCalcs.openCalculator('sec-slope-calc')">
+            <h3 class="box-title">Slope Calculator</h3><p class="box-description">Find slope, rise, run and line equations from points.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/slope-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math geometry" data-keywords="area 2d rectangle circle triangle trapezoid polygon regular ellipse sector square feet acres" data-calc-id="sec-area-calc" onclick="MathCalcs.openCalculator('sec-area-calc')">
+            <h3 class="box-title">Area Calculator</h3><p class="box-description">Calculates 2D planar surface area and perimeters for Rectangles, Circles, Triangles, Trapezoids, Polygons, Ellipses, and Sectors.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/area-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math geometry" data-keywords="distance 2d 3d coordinates euclidean manhattan midpoint cartesian vector length" data-calc-id="sec-distance-calc" onclick="MathCalcs.openCalculator('sec-distance-calc')">
+            <h3 class="box-title">Distance Calculator</h3><p class="box-description">Computes Euclidean straight-line distance, midpoint coordinates, displacement vectors, and taxicab Manhattan distance in 2D and 3D space.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/distance-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math geometry" data-keywords="circle radius diameter circumference area sector arc length chord segment angle" data-calc-id="sec-circle-calc" onclick="MathCalcs.openCalculator('sec-circle-calc')">
+            <h3 class="box-title">Circle Calculator</h3><p class="box-description">Multi-way solver: enter radius, diameter, circumference, or area to solve all metrics, plus sector area, arc length, and chord length.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/circle-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math geometry" data-keywords="surface area total lateral base sphere cylinder cone cube cuboid pyramid capsule" data-calc-id="sec-surface-area-calc" onclick="MathCalcs.openCalculator('sec-surface-area-calc')">
+            <h3 class="box-title">Surface Area Calculator</h3><p class="box-description">Determines total surface area, lateral curved area, and base areas for Spheres, Cylinders, Cones, Cuboids, Pyramids, and Capsules.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/surface-area-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math geometry" data-keywords="pythagorean theorem pythagoras a2 b2 c2 hypotenuse legs right triangle triple primitive" data-calc-id="sec-pythagorean-calc" onclick="MathCalcs.openCalculator('sec-pythagorean-calc')">
+            <h3 class="box-title">Pythagorean Theorem Calculator</h3><p class="box-description">Solves for hypotenuse (c) or missing leg (a, b). Outputs exact square roots, altitude, acute angles, and detects Pythagorean triples.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/pythagorean-theorem-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math geometry" data-keywords="right triangle trigonometry hypotenuse sine cosine tangent alpha beta altitude area perimeter" data-calc-id="sec-right-triangle-calc" onclick="MathCalcs.openCalculator('sec-right-triangle-calc')">
+            <h3 class="box-title">Right Triangle Calculator</h3><p class="box-description">Solves right triangles from any 2 known values (legs, hypotenuse, or acute angles) with complete trigonometric function values.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/right-triangle-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          </div>
+<div class="topic-compact-list" style="display:none;">
+          <a class="compact-calc-link" href="/math/volume-calculator" data-calc-id="sec-volume-calc" data-math-group="math geometry" data-keywords="volume 3d sphere cylinder cone cube cuboid pyramid ellipsoid cubic capacity liters gallons" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-volume-calc')}" title="Volume Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Volume Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          <a class="compact-calc-link" href="/math/slope-calculator" data-calc-id="sec-slope-calc" data-math-group="math geometry" data-keywords="slope gradient point slope intercept rise run delta x delta y inclination grade perpendicular" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-slope-calc')}" title="Slope Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Slope Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          <a class="compact-calc-link" href="/math/area-calculator" data-calc-id="sec-area-calc" data-math-group="math geometry" data-keywords="area 2d rectangle circle triangle trapezoid polygon regular ellipse sector square feet acres" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-area-calc')}" title="Area Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Area Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          <a class="compact-calc-link" href="/math/distance-calculator" data-calc-id="sec-distance-calc" data-math-group="math geometry" data-keywords="distance 2d 3d coordinates euclidean manhattan midpoint cartesian vector length" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-distance-calc')}" title="Distance Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Distance Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          <a class="compact-calc-link" href="/math/circle-calculator" data-calc-id="sec-circle-calc" data-math-group="math geometry" data-keywords="circle radius diameter circumference area sector arc length chord segment angle" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-circle-calc')}" title="Circle Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Circle Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          <a class="compact-calc-link" href="/math/surface-area-calculator" data-calc-id="sec-surface-area-calc" data-math-group="math geometry" data-keywords="surface area total lateral base sphere cylinder cone cube cuboid pyramid capsule" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-surface-area-calc')}" title="Surface Area Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Surface Area Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          <a class="compact-calc-link" href="/math/pythagorean-theorem-calculator" data-calc-id="sec-pythagorean-calc" data-math-group="math geometry" data-keywords="pythagorean theorem pythagoras a2 b2 c2 hypotenuse legs right triangle triple primitive" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-pythagorean-calc')}" title="Pythagorean Theorem Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Pythagorean Theorem Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          <a class="compact-calc-link" href="/math/right-triangle-calculator" data-calc-id="sec-right-triangle-calc" data-math-group="math geometry" data-keywords="right triangle trigonometry hypotenuse sine cosine tangent alpha beta altitude area perimeter" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-right-triangle-calc')}" title="Right Triangle Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Right Triangle Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          </div></div>
+          <div class="calc-topic-section nz-math-topic" id="topic-math-scientific" data-topic="scientific">
+          <div class="topic-header-row"><div class="topic-title-wrap"><span class="nz-math-topic-icon" aria-hidden="true">∑</span><div><h3 class="topic-heading">Scientific & Decay</h3><p class="nz-math-topic-desc">Scientific functions, notation and half-life.</p></div></div><span class="topic-count-pill">3 calculators</span></div>
+          <div class="feature-big-box-grid topic-cards-grid">
+          <div class="feature-big-box nz-math-card" data-math-group="math scientific" data-keywords="scientific calculator trig sin cos tan log ln sqrt radians degrees functions" data-calc-id="sec-sci-calc" onclick="openZenithCalc('standard', 'box-sci-mode')">
+            <h3 class="box-title">Scientific Calculator</h3><p class="box-description">Evaluate complex mathematical expressions: trigonometry, hyperbolic functions, logarithms, roots, permutations, and factorials.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/scientific" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math scientific" data-keywords="scientific notation calculator standard form engineering notation e-notation powers of ten" data-calc-id="sec-sci-notation-calc" onclick="MathCalcs.openCalculator('sec-sci-notation-calc')">
+            <h3 class="box-title">Scientific Notation Calculator</h3><p class="box-description">Convert decimals to standard scientific notation (a × 10ᵇ), engineering notation, E-notation, and metric SI prefixes.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/scientific-notation-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math scientific" data-keywords="half life calculator radioactive decay isotope carbon 14 kinetics pharmacology elimination" data-calc-id="sec-half-life-calc" onclick="MathCalcs.openCalculator('sec-half-life-calc')">
+            <h3 class="box-title">Half-Life Calculator</h3><p class="box-description">Model exponential decay and solve for remaining amount, initial quantity, half-life, or elapsed time across radioactive isotopes and pharmacology.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/half-life-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          </div>
+<div class="topic-compact-list" style="display:none;">
+          <a class="compact-calc-link" href="/scientific" data-calc-id="sec-sci-calc" data-math-group="math scientific" data-keywords="scientific calculator trig sin cos tan log ln sqrt radians degrees functions" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();openZenithCalc('standard', 'box-sci-mode')}" title="Scientific Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Scientific Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          <a class="compact-calc-link" href="/math/scientific-notation-calculator" data-calc-id="sec-sci-notation-calc" data-math-group="math scientific" data-keywords="scientific notation calculator standard form engineering notation e-notation powers of ten" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-sci-notation-calc')}" title="Scientific Notation Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Scientific Notation Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          <a class="compact-calc-link" href="/math/half-life-calculator" data-calc-id="sec-half-life-calc" data-math-group="math scientific" data-keywords="half life calculator radioactive decay isotope carbon 14 kinetics pharmacology elimination" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-half-life-calc')}" title="Half-Life Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Half-Life Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
+          </div></div>
+          <div class="calc-topic-section nz-math-topic" id="topic-math-computer-math" data-topic="cs">
+          <div class="topic-header-row"><div class="topic-title-wrap"><span class="nz-math-topic-icon" aria-hidden="true">01</span><div><h3 class="topic-heading">Computer Science & Bases</h3><p class="nz-math-topic-desc">Binary and hexadecimal calculations.</p></div></div><span class="topic-count-pill">2 calculators</span></div>
+          <div class="feature-big-box-grid topic-cards-grid">
+          <div class="feature-big-box nz-math-card" data-math-group="math cs" data-keywords="binary calculator base 2 bitwise and or xor not shift two complement bit logic computer science" data-calc-id="sec-binary-calc" onclick="MathCalcs.openCalculator('sec-binary-calc')">
+            <h3 class="box-title">Binary Calculator</h3><p class="box-description">Perform base-2 binary arithmetic (+, -, ×, ÷) and bitwise operations (AND, OR, XOR, NOT, Bit-shift) with hex and decimal sync.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/binary-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
+          <div class="feature-big-box nz-math-card" data-math-group="math cs" data-keywords="hex calculator hexadecimal base 16 hex math memory addresses color codes" data-calc-id="sec-hex-calc" onclick="MathCalcs.openCalculator('sec-hex-calc')">
+            <h3 class="box-title">Hex Calculator</h3><p class="box-description">Hexadecimal calculator solving arithmetic and bitwise operations between base-16 values with instantaneous decimal and binary conversion.</p>
+            <div class="box-footer-row"><a class="box-open-btn" href="/math/hex-calculator" onclick="if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();}else{event.stopPropagation();}">Open calculator <span aria-hidden="true">→</span></a></div></div>
           </div>
-        </div>
+<div class="topic-compact-list" style="display:none;">
+          <a class="compact-calc-link" href="/math/binary-calculator" data-calc-id="sec-binary-calc" data-math-group="math cs" data-keywords="binary calculator base 2 bitwise and or xor not shift two complement bit logic computer science" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-binary-calc')}" title="Binary Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Binary Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          <a class="compact-calc-link" href="/math/hex-calculator" data-calc-id="sec-hex-calc" data-math-group="math cs" data-keywords="hex calculator hexadecimal base 16 hex math memory addresses color codes" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();MathCalcs.openCalculator('sec-hex-calc')}" title="Hex Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Hex Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+          </div></div>
           </div>
 
-        </div> <!-- /.calc-directory-main -->
+          </div> <!-- /.calc-directory-main -->
 
       </div> <!-- /.calc-page-layout -->
     </div>
@@ -817,7 +376,7 @@
                 <span class="calc-status-dot"></span>
                 <span class="calc-instant-badge">Live Calculator</span>
               </div>
-              <h1 class="calc-active-main-title" id="math-active-calc-title">Percentage Calculator (3-in-1 Suite)</h1>
+              <h1 class="calc-active-main-title" id="math-active-calc-title">Percentage Calculator</h1>
             </div>
             <div class="calc-detail-header-right">
               <div class="calc-header-action-group">
@@ -852,56 +411,9 @@
             <main class="calc-detail-main-content">
 
 
-          <!-- 1. Percentage 3-in-1 -->
-          <div class="calc-panel math-calc-unit" id="sec-pct-calc" style="display:none;">
-            <div class="panel-header">
-              <div class="panel-title-group">
-                <h2 class="section-heading" style="font-size:1.65rem;">Percentage Calculator (3-in-1 Suite)</h2>
-              </div>
-          </div>
-          <div style="padding:1.5rem; display:flex; flex-direction:column; gap:1.75rem;">
-            <!-- Formula 1 -->
-            <div style="background:var(--bg-secondary); padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--card-border);">
-              <div style="font-weight:700; margin-bottom:0.75rem; color:var(--accent-secondary);">1. What is X% of Y?</div>
-              <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-                <span>What is</span>
-                <input type="number" id="pct1-p" class="form-input" style="width:90px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="15">
-                <span>% of</span>
-                <input type="number" id="pct1-y" class="form-input" style="width:110px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="280">
-                <span>=</span>
-                <span class="stat-box-val" id="res-pct-1" style="color:var(--accent-green); font-size:1.35rem;" data-copyable="true">42</span>
-              </div>
-            </div>
-
-            <!-- Formula 2 -->
-            <div style="background:var(--bg-secondary); padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--card-border);">
-              <div style="font-weight:700; margin-bottom:0.75rem; color:var(--accent-secondary);">2. X is what % of Y?</div>
-              <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-                <input type="number" id="pct2-x" class="form-input" style="width:90px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="45">
-                <span>is what % of</span>
-                <input type="number" id="pct2-y" class="form-input" style="width:110px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="180">
-                <span>=</span>
-                <span class="stat-box-val" id="res-pct-2" style="color:var(--accent-primary); font-size:1.35rem;" data-copyable="true">25%</span>
-              </div>
-            </div>
-
-            <!-- Formula 3 -->
-            <div style="background:var(--bg-secondary); padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--card-border);">
-              <div style="font-weight:700; margin-bottom:0.75rem; color:var(--accent-secondary);">3. Percentage Increase / Decrease from X to Y</div>
-              <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-                <span>Change from</span>
-                <input type="number" id="pct3-x" class="form-input" style="width:100px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="50">
-                <span>to</span>
-                <input type="number" id="pct3-y" class="form-input" style="width:100px; background:var(--bg-tertiary); border-radius:6px; padding:0.4rem 0.6rem;" value="75">
-                <span>=</span>
-                <span class="stat-box-val" id="res-pct-3" style="color:var(--accent-amber); font-size:1.35rem;" data-copyable="true">+50% (Increase ↗)</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
+          <div class="calc-panel math-calc-unit" id="sec-pct-calc" style="display:none;"><div class="pct-studio"><span hidden class="panel-title">Percentage Calculator</span><div class="pct-select"><label for="pct-mode">Choose your calculation</label><select id="pct-mode"><option value="1">Percent of a number</option><option value="2">What percent?</option><option value="3">Percent change</option><option value="4">Find the whole</option><option value="5">Percent difference</option><option value="6">Increase by %</option><option value="7">Decrease by %</option><option value="8">Before increase</option><option value="9">Before decrease</option><option value="10">Percentage points</option><option value="11">Marks percentage</option><option value="12">Discount</option><option value="13">Add tax or tip</option><option value="14">Successive changes</option><option value="15">Fraction to %</option><option value="16">Percent error</option></select></div><div class="pct-shortcuts"><button type="button" data-pct-mode="1" aria-pressed="true">Percent of a number</button><button type="button" data-pct-mode="2" aria-pressed="false">What percent?</button><button type="button" data-pct-mode="3" aria-pressed="false">Percent change</button><button type="button" data-pct-mode="4" aria-pressed="false">Find the whole</button><button type="button" data-pct-mode="5" aria-pressed="false">Percent difference</button></div><section class="pct-case" data-case="1"><h2>What is a percentage of a number?</h2><div class="pct-pair"><label for="pct1-p">Percentage (%)<input class="form-input" id="pct1-p" type="number" step="any" value="20" required></label><label for="pct1-y">Number<input class="form-input" id="pct1-y" type="number" step="any" value="280" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-1" data-copyable="true">56</output><span class="pct-note"></span></div><h3>How it works</h3><p>Percentage ÷ 100 × number</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section><section class="pct-case" data-case="2" hidden><h2>What percent is one number of another?</h2><div class="pct-pair"><label for="pct2-x">Part<input class="form-input" id="pct2-x" type="number" step="any" value="30" required></label><label for="pct2-y">Whole<input class="form-input" id="pct2-y" type="number" step="any" value="120" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-2" data-copyable="true">—</output><span class="pct-note"></span></div><h3>How it works</h3><p>Part ÷ whole × 100</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section><section class="pct-case" data-case="3" hidden><h2>How much did the value increase or decrease?</h2><div class="pct-pair"><label for="pct3-x">Original value<input class="form-input" id="pct3-x" type="number" step="any" value="20000" required></label><label for="pct3-y">New value<input class="form-input" id="pct3-y" type="number" step="any" value="18000" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-3" data-copyable="true">—</output><span class="pct-note"></span></div><h3>How it works</h3><p>(New − original) ÷ |original| × 100</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section><section class="pct-case" data-case="4" hidden><h2>If you know a part and its percentage, what is the total?</h2><div class="pct-pair"><label for="pct4-x">Known part<input class="form-input" id="pct4-x" type="number" step="any" value="30" required></label><label for="pct4-y">Percentage (%)<input class="form-input" id="pct4-y" type="number" step="any" value="15" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-4" data-copyable="true">—</output><span class="pct-note"></span></div><h3>How it works</h3><p>Part × 100 ÷ percentage</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section><section class="pct-case" data-case="5" hidden><h2>How different are two non-negative values?</h2><div class="pct-pair"><label for="pct5-x">First value<input class="form-input" id="pct5-x" type="number" step="any" value="80" required></label><label for="pct5-y">Second value<input class="form-input" id="pct5-y" type="number" step="any" value="100" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-5" data-copyable="true">—</output><span class="pct-note"></span></div><h3>How it works</h3><p>Absolute gap ÷ average × 100</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section><section class="pct-case" data-case="6" hidden><h2>What is the new value after a raise?</h2><div class="pct-pair"><label for="pct6-x">Starting amount<input class="form-input" id="pct6-x" type="number" step="any" value="800" required></label><label for="pct6-y">Increase (%)<input class="form-input" id="pct6-y" type="number" step="any" value="15" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-6" data-copyable="true">—</output><span class="pct-note"></span></div><h3>How it works</h3><p>Amount × (1 + rate ÷ 100)</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section><section class="pct-case" data-case="7" hidden><h2>What remains after a percentage reduction?</h2><div class="pct-pair"><label for="pct7-x">Starting amount<input class="form-input" id="pct7-x" type="number" step="any" value="800" required></label><label for="pct7-y">Decrease (%)<input class="form-input" id="pct7-y" type="number" step="any" value="15" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-7" data-copyable="true">—</output><span class="pct-note"></span></div><h3>How it works</h3><p>Amount × (1 − rate ÷ 100)</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section><section class="pct-case" data-case="8" hidden><h2>What was the original value before an increase?</h2><div class="pct-pair"><label for="pct8-x">Final amount<input class="form-input" id="pct8-x" type="number" step="any" value="115" required></label><label for="pct8-y">Increase (%)<input class="form-input" id="pct8-y" type="number" step="any" value="15" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-8" data-copyable="true">—</output><span class="pct-note"></span></div><h3>How it works</h3><p>Final ÷ (1 + rate ÷ 100)</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section><section class="pct-case" data-case="9" hidden><h2>What was the original value before a decrease?</h2><div class="pct-pair"><label for="pct9-x">Final amount<input class="form-input" id="pct9-x" type="number" step="any" value="85" required></label><label for="pct9-y">Decrease (%)<input class="form-input" id="pct9-y" type="number" step="any" value="15" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-9" data-copyable="true">—</output><span class="pct-note"></span></div><h3>How it works</h3><p>Final ÷ (1 − rate ÷ 100)</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section><section class="pct-case" data-case="10" hidden><h2>How far apart are two rates?</h2><div class="pct-pair"><label for="pct10-x">Old rate (%)<input class="form-input" id="pct10-x" type="number" step="any" value="5" required></label><label for="pct10-y">New rate (%)<input class="form-input" id="pct10-y" type="number" step="any" value="7" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-10" data-copyable="true">—</output><span class="pct-note"></span></div><h3>How it works</h3><p>New rate − old rate</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section><section class="pct-case" data-case="11" hidden><h2>What percentage did you score?</h2><div class="pct-pair"><label for="pct11-x">Marks earned<input class="form-input" id="pct11-x" type="number" step="any" value="432" required></label><label for="pct11-y">Maximum marks<input class="form-input" id="pct11-y" type="number" step="any" value="500" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-11" data-copyable="true">—</output><span class="pct-note"></span></div><h3>How it works</h3><p>Marks earned ÷ maximum marks × 100</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section><section class="pct-case" data-case="12" hidden><h2>What is the sale price after a discount?</h2><div class="pct-pair"><label for="pct12-x">List price<input class="form-input" id="pct12-x" type="number" step="any" value="120" required></label><label for="pct12-y">Discount (%)<input class="form-input" id="pct12-y" type="number" step="any" value="25" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-12" data-copyable="true">—</output><span class="pct-note"></span></div><h3>How it works</h3><p>List price − (list price × discount ÷ 100)</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section><section class="pct-case" data-case="13" hidden><h2>What is the total with tax or a tip?</h2><div class="pct-pair"><label for="pct13-x">Bill before charge<input class="form-input" id="pct13-x" type="number" step="any" value="640" required></label><label for="pct13-y">Tax or tip (%)<input class="form-input" id="pct13-y" type="number" step="any" value="18" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-13" data-copyable="true">—</output><span class="pct-note"></span></div><h3>How it works</h3><p>Bill + (bill × rate ÷ 100)</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section><section class="pct-case" data-case="14" hidden><h2>What is the combined percentage change?</h2><div class="pct-pair"><label for="pct14-x">First change (%)<input class="form-input" id="pct14-x" type="number" step="any" value="20" required></label><label for="pct14-y">Second change (%)<input class="form-input" id="pct14-y" type="number" step="any" value="-20" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-14" data-copyable="true">—</output><span class="pct-note"></span></div><h3>How it works</h3><p>First + second + (first × second ÷ 100)</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section><section class="pct-case" data-case="15" hidden><h2>What is this fraction as a percentage?</h2><div class="pct-pair"><label for="pct15-x">Numerator<input class="form-input" id="pct15-x" type="number" step="any" value="3" required></label><label for="pct15-y">Denominator<input class="form-input" id="pct15-y" type="number" step="any" value="8" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-15" data-copyable="true">—</output><span class="pct-note"></span></div><h3>How it works</h3><p>Numerator ÷ denominator × 100</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section><section class="pct-case" data-case="16" hidden><h2>How far is a measurement from the reference?</h2><div class="pct-pair"><label for="pct16-x">Measured value<input class="form-input" id="pct16-x" type="number" step="any" value="98" required></label><label for="pct16-y">Reference value<input class="form-input" id="pct16-y" type="number" step="any" value="100" required></label></div><div class="pct-output" aria-live="polite"><small>Result</small><output id="res-pct-16" data-copyable="true">—</output><span class="pct-note"></span></div><h3>How it works</h3><p>Absolute error ÷ |reference| × 100</p><div class="pct-steps"></div><div class="pct-buttons"><button type="button" data-pct-action="sample">Use example</button><button type="button" data-pct-action="clear">Clear</button><button type="button" data-pct-action="copy">Copy result</button></div></section></div></div>
         <!-- 4. GCD & LCM -->
-        <div class="calc-panel math-calc-unit" id="sec-gcd-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-gcd-calc" style="display:none;"><aside class="nz-explain"><p>Separate whole numbers with commas.</p><details><summary>Example: Largest shared divisor</summary><p>24, 36 and 60 divide evenly by 12, giving 2, 3 and 5. Those share no factor above 1, so the GCD is 12.</p></details></aside>
           <div class="panel-header">
             <h2 class="section-heading" style="font-size:1.65rem;">GCD & LCM Solver (Greatest Common Divisor & Least Common Multiple)</h2>
           </div>
@@ -934,7 +446,7 @@
         </div>
 
         <!-- 5. Statistics -->
-        <div class="calc-panel math-calc-unit" id="sec-stats-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-stats-calc" style="display:none;"><aside class="nz-explain"><p>Enter one list of numbers. Repeated values count separately.</p><details><summary>Example: Mean vs median</summary><p>For 2, 4 and 15, the mean is 21 ÷ 3 = 7. The sorted middle value is 4, so the median is 4.</p></details></aside>
           <div class="panel-header">
             <h2 class="section-heading" style="font-size:1.65rem;">Statistics & Data Analyzer</h2>
           </div>
@@ -1056,7 +568,7 @@
         <!-- ======================================================================
              CALCULATOR: BINARY CALCULATOR
              ====================================================================== -->
-        <div class="calc-panel math-calc-unit" id="sec-binary-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-binary-calc" style="display:none;"><aside class="nz-explain"><p>Use only 0 and 1. Check which operation is selected.</p><details><summary>Example: Binary addition</summary><p>1010₂ is 10 and 0110₂ is 6 in decimal. Their sum is 16, written 10000₂.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Binary Calculator (Base 2 Math & Bitwise Logic)</h2>
@@ -1116,7 +628,7 @@
         <!-- ======================================================================
              CALCULATOR: HEX CALCULATOR
              ====================================================================== -->
-        <div class="calc-panel math-calc-unit" id="sec-hex-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-hex-calc" style="display:none;"><aside class="nz-explain"><p>Use digits 0–9 and letters A–F. A represents 10.</p><details><summary>Example: Hex addition</summary><p>1A is 16 + 10 = 26. Add 06 to get 32 in decimal, or 20 in hexadecimal.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Hexadecimal Calculator (Base 16 Math & Logic)</h2>
@@ -1174,7 +686,7 @@
         <!-- ======================================================================
              CALCULATOR: HALF-LIFE CALCULATOR
              ====================================================================== -->
-        <div class="calc-panel math-calc-unit" id="sec-half-life-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-half-life-calc" style="display:none;"><aside class="nz-explain"><p>Use the same time unit for elapsed time and half-life.</p><details><summary>Example: Repeated halving</summary><p>After 15 years with a half-life of 5 years, three halvings have passed: 100 → 50 → 25 → 12.5.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Half-Life Calculator (Exponential Decay & Isotopes)</h2>
@@ -1230,7 +742,7 @@
         <!-- ======================================================================
              CALCULATOR: LOG CALCULATOR
              ====================================================================== -->
-        <div class="calc-panel math-calc-unit" id="sec-log-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-log-calc" style="display:none;"><aside class="nz-explain"><p>The argument must be positive. The base cannot be 1.</p><details><summary>Example: A logarithm is an exponent</summary><p>With base 10 and argument 1,000, the answer is 3 because 10³ = 1,000.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Logarithm Calculator (Natural, Common & Custom Base)</h2>
@@ -1288,7 +800,7 @@
         <!-- ======================================================================
              CALCULATOR: RATIO CALCULATOR
              ====================================================================== -->
-        <div class="calc-panel math-calc-unit" id="sec-ratio-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-ratio-calc" style="display:none;"><aside class="nz-explain"><p>Keep both ratios in the same order, such as width : height.</p><details><summary>Example: Match a 16:9 screen</summary><p>For a width of 1,920 pixels, calculate the height as 1,920 × 9 ÷ 16 = 1,080 pixels.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Ratio & Proportion Calculator</h2>
@@ -1342,7 +854,7 @@
         <!-- ======================================================================
              CALCULATOR: ROOT CALCULATOR
              ====================================================================== -->
-        <div class="calc-panel math-calc-unit" id="sec-root-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-root-calc" style="display:none;"><aside class="nz-explain"><p>Use degree 2 for square roots and 3 for cube roots.</p><details><summary>Example: Check the answer</summary><p>The cube root of −27 is −3 because (−3) × (−3) × (−3) = −27. Even roots of negative numbers are not real.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Root & Radical Calculator</h2>
@@ -1385,7 +897,7 @@
         <!-- ======================================================================
              CALCULATOR: LEAST COMMON MULTIPLE (LCM)
              ====================================================================== -->
-        <div class="calc-panel math-calc-unit" id="sec-lcm-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-lcm-calc" style="display:none;"><aside class="nz-explain"><p>Use whole numbers for repeating intervals.</p><details><summary>Example: First shared multiple</summary><p>12, 24, 36 and 18, 36 first meet at 36. Two events repeating every 12 and 18 minutes line up after 36 minutes.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Least Common Multiple (LCM) Calculator</h2>
@@ -1423,7 +935,7 @@
         <!-- ======================================================================
              CALCULATOR: GREATEST COMMON FACTOR (GCF)
              ====================================================================== -->
-        <div class="calc-panel math-calc-unit" id="sec-gcf-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-gcf-calc" style="display:none;"><aside class="nz-explain"><p>Enter at least two positive whole numbers.</p><details><summary>Example: Equal groups</summary><p>48 and 180 can form 12 identical groups of 4 and 15. No larger group count divides both totals evenly.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Greatest Common Factor (GCF / HCF / GCD) Calculator</h2>
@@ -1461,7 +973,7 @@
         <!-- ======================================================================
              CALCULATOR: FACTOR CALCULATOR
              ====================================================================== -->
-        <div class="calc-panel math-calc-unit" id="sec-factor-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-factor-calc" style="display:none;"><aside class="nz-explain"><p>Enter a whole number. Each factor divides it without a remainder.</p><details><summary>Example: Pair factors</summary><p>For 12, the positive pairs are 1 × 12, 2 × 6 and 3 × 4. The prime factorization is 2² × 3.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
               <h2 class="section-heading" style="font-size:1.55rem; margin:0;">Factor Calculator &ndash; All Divisors, Factor Pairs &amp; Prime Factor Tree</h2>
@@ -1709,7 +1221,7 @@
         <!-- ======================================================================
              CALCULATOR: SCIENTIFIC NOTATION CALCULATOR
              ====================================================================== -->
-        <div class="calc-panel math-calc-unit" id="sec-sci-notation-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-sci-notation-calc" style="display:none;"><aside class="nz-explain"><p>Move the decimal until the first number is at least 1 and below 10 in magnitude.</p><details><summary>Example: Powers of ten</summary><p>1,234,500 becomes 1.2345 × 10⁶ because the decimal moves six places to the left.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">Scientific Notation Calculator</h2>
@@ -1746,11 +1258,11 @@
         </div>
 
         <!-- 22. VOLUME CALCULATOR UNIT -->
-        <div class="calc-panel math-calc-unit" id="sec-volume-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-volume-calc" style="display:none;"><aside class="nz-explain"><p>Select the shape and unit. Radius is half the diameter.</p><details><summary>Example: Cylinder: radius 3 cm, height 10 cm</summary><p>The base area is π × 3² = 9π cm². Multiply by 10 cm to get 90π ≈ 282.74 cm³. Divide by 1,000 for 0.28274 L.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">🧊 Volume Calculator (3D Shapes &amp; Capacity)</h2>
-              <span class="panel-subtitle">Calculate cubic volume and capacity (liters, gallons, ft³, cm³) for sphere, cylinder, cone, cuboid, cube, pyramid, and ellipsoid.</span>
+              <span class="panel-subtitle">Calculate cubic volume and capacity (liters, gallons, ft³, cm³) for sphere, cylinder, cone, cuboid, cube, pyramid, ellipsoid, and capsule.</span>
             </div>
           </div>
           <div class="calc-split-layout">
@@ -1769,24 +1281,36 @@
                 </select>
               </div>
 
+              <div class="form-group">
+                <label for="vol-unit">Dimension unit (all measurements)</label>
+                <select id="vol-unit" class="form-input" onchange="MathCalcs.calcVolume()">
+                  <option value="m">Metres (m)</option>
+                  <option value="cm">Centimetres (cm)</option>
+                  <option value="mm">Millimetres (mm)</option>
+                  <option value="ft">Feet (ft)</option>
+                  <option value="in">Inches (in)</option>
+                </select>
+                <small style="display:block;margin-top:0.4rem;color:var(--text-secondary);">Choose the units of the dimensions you enter. All fields use the same unit.</small>
+              </div>
+              <div id="vol-diagram" style="margin:0.7rem 0;padding:0.5rem;border:1px solid var(--card-border);border-radius:12px;text-align:center;color:var(--text-primary);"></div>
               <div class="form-group" id="vol-wrap-1">
                 <label id="vol-label-1" for="vol-p1">Radius (r)</label>
-                <input type="number" id="vol-p1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="3" step="any" min="0.0001" oninput="MathCalcs.calcVolume()">
+                <input type="number" id="vol-p1" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="3" step="any" min="0" oninput="MathCalcs.calcVolume()">
               </div>
               <div class="form-group" id="vol-wrap-2" style="display:none;">
                 <label id="vol-label-2" for="vol-p2">Height (h)</label>
-                <input type="number" id="vol-p2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="5" step="any" min="0.0001" oninput="MathCalcs.calcVolume()">
+                <input type="number" id="vol-p2" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="5" step="any" min="0" oninput="MathCalcs.calcVolume()">
               </div>
               <div class="form-group" id="vol-wrap-3" style="display:none;">
                 <label id="vol-label-3" for="vol-p3">Depth / Height</label>
-                <input type="number" id="vol-p3" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="4" step="any" min="0.0001" oninput="MathCalcs.calcVolume()">
+                <input type="number" id="vol-p3" class="form-input" style="background:var(--bg-secondary); border:1px solid var(--card-border); border-radius:var(--radius-md);" value="4" step="any" min="0" oninput="MathCalcs.calcVolume()">
               </div>
             </div>
 
             <div class="calc-results-side">
               <div class="equation-preview-box" id="vol-formula-banner">V = 4/3 × π × r³</div>
               <div class="result-card-primary">
-                <div class="result-label">Total 3D Volume (V)</div>
+                <div class="result-label">Total 3D Volume (V) · <span id="vol-result-unit">m³</span></div>
                 <div class="result-value-huge" id="res-vol-value" data-copyable="true">113.0973</div>
               </div>
               <div class="result-stat-grid">
@@ -1807,13 +1331,13 @@
                   <div class="stat-box-val" id="res-vol-ft3" data-copyable="true">3,993.99 ft³</div>
                 </div>
               </div>
-              <div class="step-box" id="vol-step-box">Computed cubic capacity with standard metric and imperial liquid conversions.</div>
+              <div class="step-box" id="vol-step-box" aria-live="polite">Computed cubic capacity with standard metric and imperial liquid conversions.</div>
             </div>
           </div>
         </div>
 
         <!-- 23. SLOPE CALCULATOR UNIT -->
-        <div class="calc-panel math-calc-unit" id="sec-slope-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-slope-calc" style="display:none;"><aside class="nz-explain"><p>Enter each point as an x and y pair. Keep the point order consistent.</p><details><summary>Example: Rise divided by run</summary><p>From (1, 2) to (5, 10), rise = 10 − 2 = 8 and run = 5 − 1 = 4. Slope = 8 ÷ 4 = 2. A vertical line has undefined slope.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
               <h2 class="section-heading" style="font-size:1.55rem; margin:0;">Slope Calculator (Gradient, Line Equations &amp; Interactive Graph)</h2>
@@ -2083,7 +1607,7 @@
         </div>
 
         <!-- 24. AREA CALCULATOR UNIT -->
-        <div class="calc-panel math-calc-unit" id="sec-area-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-area-calc" style="display:none;"><aside class="nz-explain"><p>Measure all sides in the same unit. The answer uses square units.</p><details><summary>Example: Rectangle</summary><p>A 7 m by 6 m floor covers 7 × 6 = 42 m². This measures the floor, not the length of its border.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">🟩 Area Calculator (2D Planar Shapes &amp; Conversions)</h2>
@@ -2151,7 +1675,7 @@
         </div>
 
         <!-- 25. DISTANCE CALCULATOR UNIT -->
-        <div class="calc-panel math-calc-unit" id="sec-distance-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-distance-calc" style="display:none;"><aside class="nz-explain"><p>Choose 2D for a plane or 3D if you also have a z coordinate.</p><details><summary>Example: Straight-line distance</summary><p>From (1, 2) to (4, 6), the differences are 3 and 4. The distance is √(3² + 4²) = 5 units.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">📏 Distance Calculator (2D &amp; 3D Euclidean &amp; Vector Metrics)</h2>
@@ -2229,7 +1753,7 @@
         </div>
 
         <!-- 26. CIRCLE CALCULATOR UNIT -->
-        <div class="calc-panel math-calc-unit" id="sec-circle-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-circle-calc" style="display:none;"><aside class="nz-explain"><p>Select the measurement you know. A diameter spans the full circle.</p><details><summary>Example: Radius of 7 cm</summary><p>Diameter = 14 cm. Circumference = 14π ≈ 43.98 cm. Area = 49π ≈ 153.94 cm².</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">⭕ Circle Calculator (Radius, Diameter, Circumference &amp; Sector)</h2>
@@ -2305,7 +1829,7 @@
         </div>
 
         <!-- 27. SURFACE AREA CALCULATOR UNIT -->
-        <div class="calc-panel math-calc-unit" id="sec-surface-area-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-surface-area-calc" style="display:none;"><aside class="nz-explain"><p>Surface area measures the outside, not the space inside.</p><details><summary>Example: Six faces of a cube</summary><p>With a 4 cm edge, one face covers 16 cm². All six faces cover 6 × 16 = 96 cm².</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">📦 Surface Area Calculator (Total, Lateral &amp; Base Areas)</h2>
@@ -2371,7 +1895,7 @@
         </div>
 
         <!-- 28. PYTHAGOREAN THEOREM CALCULATOR UNIT -->
-        <div class="calc-panel math-calc-unit" id="sec-pythagorean-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-pythagorean-calc" style="display:none;"><aside class="nz-explain"><p>The hypotenuse is the longest side, opposite the right angle.</p><details><summary>Example: Find the hypotenuse</summary><p>For legs 5 and 12, the squared lengths total 25 + 144 = 169. Their square root is 13.</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">🔺 Pythagorean Theorem Calculator (a² + b² = c²)</h2>
@@ -2437,7 +1961,7 @@
         </div>
 
         <!-- 29. RIGHT TRIANGLE CALCULATOR UNIT -->
-        <div class="calc-panel math-calc-unit" id="sec-right-triangle-calc" style="display:none;">
+        <div class="calc-panel math-calc-unit" id="sec-right-triangle-calc" style="display:none;"><aside class="nz-explain"><p>Select the pair of measurements you know. The legs meet at 90°.</p><details><summary>Example: Area from the legs</summary><p>Legs of 3 cm and 4 cm form half a 3 × 4 rectangle. Area = 3 × 4 ÷ 2 = 6 cm².</p></details></aside>
           <div class="panel-header">
             <div class="panel-title-group">
               <h2 class="section-heading" style="font-size:1.65rem;">📐 Right Triangle Calculator (Trigonometric &amp; Geometric Solver)</h2>

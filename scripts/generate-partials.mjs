@@ -1,3 +1,4 @@
+import { withHelp } from '../lib/quick-help.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getAllLegacyRedirects } from '../lib/registry.js';
@@ -6,7 +7,7 @@ const root = process.cwd();
 const indexPath = path.join(root, 'index.html');
 const partialsDir = path.join(root, 'public', 'partials');
 
-const html = fs.readFileSync(indexPath, 'utf8');
+const html = withHelp(fs.readFileSync(indexPath, 'utf8'));
 const bodyStart = html.indexOf('<body>') + '<body>'.length;
 const scriptsStart = html.indexOf('<!-- Scripts -->');
 if (bodyStart < 6 || scriptsStart === -1) {

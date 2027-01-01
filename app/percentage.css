@@ -1,0 +1,29 @@
+#sec-pct-calc .pct-studio{padding:clamp(14px,3vw,30px);color:#152c50;background:white;line-height:1.5}
+#sec-pct-calc .pct-select{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-bottom:14px}
+#sec-pct-calc .pct-select label{font-size:15px!important;letter-spacing:0!important;text-transform:none!important;color:inherit!important}
+#sec-pct-calc .pct-select select{flex:1;min-width:min(240px,100%);border:1px solid #94b8e4;font:600 16px/1.35 var(--font-inter),sans-serif;color:#123b88;border-radius:12px;background:#eff6ff;padding:13px}
+#sec-pct-calc .pct-shortcuts,#sec-pct-calc .pct-buttons{display:flex;flex-wrap:wrap;gap:7px}
+#sec-pct-calc .pct-studio button{font:600 13px/1.35 var(--font-inter),sans-serif;padding:10px 13px;border:1px solid #cedef3;color:#174886;background:#f8fbff;border-radius:10px;cursor:pointer;min-height:40px}
+#sec-pct-calc .pct-studio button:is(:hover,[aria-pressed=true],[data-pct-action=copy]){background:#2059c5;color:white;border-color:#2059c5}
+#sec-pct-calc .pct-studio button:disabled{opacity:.5;cursor:default}
+#sec-pct-calc .pct-case[hidden]{display:none!important}
+#sec-pct-calc .pct-case h2{font-size:clamp(19px,2.2vw,25px)!important;color:inherit!important;margin:22px 0 16px;letter-spacing:-.022em}
+#sec-pct-calc .pct-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#sec-pct-calc .pct-pair label{display:flex;flex-direction:column;justify-content:space-between;color:inherit!important;text-transform:none!important;font-size:14px!important;gap:7px;letter-spacing:0!important}
+#sec-pct-calc .pct-pair input.form-input{font:600 19px var(--font-inter),sans-serif!important;border-radius:12px!important;min-width:0;width:100%;height:51px;padding:10px!important}
+#sec-pct-calc .pct-output{margin:17px 0;padding:16px 20px;background:linear-gradient(110deg,#ddf7f1,#eff7ff);border:1px solid #bbe9df;border-radius:16px;color:#09554e}
+#sec-pct-calc .pct-output small{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700}
+#sec-pct-calc .pct-output output{display:block;font-size:clamp(29px,3.6vw,39px);font-weight:700;letter-spacing:-.035em;overflow-wrap:anywhere}
+#sec-pct-calc .pct-note{font-size:14px}
+#sec-pct-calc .pct-case h3{font-size:16px;margin:0 0 4px;color:inherit}
+#sec-pct-calc .pct-case p{margin:0 0 6px;font-size:14px;color:inherit}
+#sec-pct-calc .pct-steps{font:600 15px/1.55 var(--font-jetbrains,monospace);overflow-wrap:anywhere;margin-bottom:17px}
+html[data-theme=dark] #sec-pct-calc .pct-studio{background:#19253c;color:#ebf5ff}
+html[data-theme=dark] #sec-pct-calc .pct-output{background:#113942;color:#dcfff5;border-color:#305d60}
+@media(max-width:450px){#sec-pct-calc .pct-studio button{font-size:12px;padding:10px 9px}#sec-pct-calc .pct-select select{flex-basis:100%}}
+#sec-pct-calc .pct-studio .panel-title[hidden]{display:none!important}
+@media(max-width:600px){
+ #sec-pct-calc .pct-shortcuts{display:none}
+ #sec-pct-calc .pct-case h2{margin:12px 0}
+ #sec-pct-calc .pct-select{gap:6px;margin-bottom:8px}
+}
