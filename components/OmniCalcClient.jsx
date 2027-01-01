@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { bindScientific } from './bindScientific';
 import { usePathname } from 'next/navigation';
 
 function getAssetVer() {
@@ -170,6 +171,7 @@ function ensureRouteScriptsLoaded(pathname) {
 
 export default function OmniCalcClient() {
   const pathname = usePathname();
+  useEffect(bindScientific, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;

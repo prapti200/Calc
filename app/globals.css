@@ -138,3 +138,40 @@ html[data-theme=light] #omnicalc-app-root .paw-logo-card:hover{transform:transla
  #omnicalc-app-root .calc-detail-header-card .calc-active-main-title{font-size:23px!important}
 }
 @media(max-width:410px){#omnicalc-app-root .nz-chips a:last-child{display:none}}
+
+/* First screen: operable scientific keypad, not a link or marketing tile. */
+#omnicalc-app-root .nz-studio{padding:22px 4% 28px}
+.nz-direct{width:min(100%,740px);margin:auto}
+.nz-scientific{padding:19px 24px 24px;background:linear-gradient(155deg,#222f5c,#101934);border:1px solid #8499d34d;box-shadow:0 16px 35px #0002;border-radius:25px}
+.nz-top,.nz-directory{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#omnicalc-app-root .nz-top h1{font-size:clamp(19px,2vw,25px)!important;line-height:1.25;font-weight:650;letter-spacing:-.04em;margin:0!important;color:white!important}
+#omnicalc-app-root .nz-top a{font-size:14px;font-weight:550;color:#91ffea;text-decoration:none;white-space:nowrap}
+.nz-screen{border-radius:15px;background:#0d1430;margin:14px 0;padding:12px 18px;border:1px solid #ffffff16;text-align:right}
+#nz-history{font:500 13px/18px var(--font-jetbrains,monospace),monospace;color:#9eeddc;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#omnicalc-app-root #nz-expression{display:block;width:100%;height:54px;min-width:0;border:none!important;background:transparent!important;color:#fff!important;box-shadow:none!important;text-align:right;font-size:clamp(29px,4vw,42px)!important;font-family:var(--font-jetbrains,monospace),monospace;letter-spacing:-1px;padding:0!important}
+#nz-expression::placeholder{color:#fff;opacity:1}
+.nz-keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#omnicalc-app-root .nz-keys button{font:560 17px/1 var(--font-inter),sans-serif;letter-spacing:0;display:grid;place-items:center;min-width:0;height:48px;color:#dde5ff;background:#2a3862;border:1px solid #ffffff0e;box-shadow:0 2px 2px #070d2750;border-radius:12px;cursor:pointer;padding:0;touch-action:manipulation}
+#omnicalc-app-root .nz-keys .sci-num{color:#fff;background:#40507d;font-size:21px}
+#omnicalc-app-root .nz-keys .sci-op{background:#5155aa;color:#fff;font-size:24px}
+#omnicalc-app-root .nz-keys .sci-clear{color:#ffb8bb;background:#4b324c}
+#omnicalc-app-root .nz-keys .sci-eq{grid-column:span 2;background:#78ebd4;color:#092945;font-size:25px}
+#omnicalc-app-root .nz-keys button:hover{filter:brightness(1.2)}
+#omnicalc-app-root .nz-keys button:active{transform:translateY(2px)}
+#omnicalc-app-root .nz-keys [data-sci=DEG]{color:#79f4d9;font-size:14px}
+#omnicalc-app-root .nz-directory{margin-bottom:20px}
+#omnicalc-app-root .nz-directory .nz-tools-title{margin:0}
+#omnicalc-app-root .nz-directory #paw-inline-search-wrap{border:1px solid #dce3ef!important;height:48px!important}
+#paw-hub-products-grid [data-calc-id=box-sci-mode],#paw-hub-compact-list [data-calc-id=box-sci-mode]{order:-10}
+@media(max-width:760px){
+ #omnicalc-app-root .nz-studio{padding:13px 8px 17px}
+ .nz-scientific{padding:13px 9px 11px;border-radius:18px}
+ .nz-top{padding:0 4px;gap:4px}
+ #omnicalc-app-root .nz-top a{font-size:12px}
+ .nz-screen{margin:10px 0;padding:9px 12px}
+ #omnicalc-app-root #nz-expression{height:41px}
+ .nz-keys{gap:5px}
+ #omnicalc-app-root .nz-keys button{height:clamp(42px,6vh,52px);font-size:15px;border-radius:10px}
+ #omnicalc-app-root .nz-keys [data-sci=DEG]{font-size:12px}
+ .nz-directory{flex-direction:column;align-items:stretch;gap:10px}
+}
