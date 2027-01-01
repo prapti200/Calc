@@ -288,29 +288,21 @@ const FitnessCalcs = {
     const alertEl = document.getElementById('bf-validation-alert');
     const msgEl = document.getElementById('bf-validation-msg');
 
-    if (heightCm <= 50 || weightKg <= 10) {
-      if (alertEl && msgEl) {
-        msgEl.textContent = 'Please enter realistic height and weight values.';
-        alertEl.style.display = 'block';
-      }
-      return;
-    }
-
+    const invalid = message => {
+      if (msgEl) msgEl.textContent = message;
+      if (alertEl) alertEl.style.display = 'block';
+      // Do not keep showing previous results for an incomplete measurement.
+      document.querySelectorAll('[id^="res-bf-"]').forEach(el => {
+        if (!el.children.length && el.id !== 'res-bf-marker') el.textContent = '—';
+      });
+    };
+    if (heightCm <= 50 || weightKg <= 10) return invalid('Please enter realistic height and weight values.');
     if (this.bfMethod === 'navy') {
-      if (this.bfGender === 'male' && (waistCm - neckCm <= 0)) {
-        if (alertEl && msgEl) {
-          msgEl.textContent = 'Waist circumference must be greater than neck circumference.';
-          alertEl.style.display = 'block';
-        }
-        return;
+      if (neckCm <= 0 || waistCm <= 0 || (this.bfGender === 'female' && hipCm <= 0)) {
+        return invalid('Please enter all required circumference measurements.');
       }
-      if (this.bfGender === 'female' && ((waistCm + hipCm - neckCm) <= 0)) {
-        if (alertEl && msgEl) {
-          msgEl.textContent = 'Waist + Hip measurements must be greater than neck circumference.';
-          alertEl.style.display = 'block';
-        }
-        return;
-      }
+      if (this.bfGender === 'male' && waistCm <= neckCm) return invalid('Waist circumference must be greater than neck circumference.');
+      if (this.bfGender === 'female' && waistCm + hipCm <= neckCm) return invalid('Waist + Hip measurements must be greater than neck circumference.');
     }
 
     if (alertEl) alertEl.style.display = 'none';
@@ -609,10 +601,15 @@ const FitnessCalcs = {
   calcOvulation() {
     const lmpVal = document.getElementById('ov-lmp-date')?.value;
     const lmpDate = this.parseLocalDate(lmpVal);
-    const cycleLen = parseInt(document.getElementById('ov-cycle-len')?.value) || 28;
-    const lutealLen = parseInt(document.getElementById('ov-luteal-len')?.value) || 14;
-
-    if (!lmpDate || isNaN(lmpDate.getTime())) return;
+    const cycleLen = Number(document.getElementById('ov-cycle-len')?.value);
+    const lutealLen = Number(document.getElementById('ov-luteal-len')?.value);
+    if (!lmpVal || isNaN(lmpDate.getTime()) || !Number.isInteger(cycleLen) || cycleLen < 20 || cycleLen > 45 ||
+        !Number.isInteger(lutealLen) || lutealLen < 10 || lutealLen > 17) {
+      document.querySelectorAll('[id^="res-ov-"]').forEach(el => {
+        el.textContent = el.tagName === 'TBODY' ? '' : '—';
+      });
+      return;
+    }
 
     const ovDayOfCycle = cycleLen - lutealLen;
     const nextOvulation = this.addDays(lmpDate, ovDayOfCycle);
@@ -667,12 +664,20 @@ const FitnessCalcs = {
     const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     const lmpVal = document.getElementById('period-lmp-date')?.value;
     const lmpDate = this.parseLocalDate(lmpVal);
-    const cycleLen = parseInt(document.getElementById('period-cycle-len')?.value) || 28;
-    const bleedLen = parseInt(document.getElementById('period-bleed-len')?.value) || 5;
+    const cycleLen = Number(document.getElementById('period-cycle-len')?.value);
+    const bleedLen = Number(document.getElementById('period-bleed-len')?.value);
+    if (!lmpVal || isNaN(lmpDate.getTime()) || !Number.isInteger(cycleLen) || cycleLen < 20 || cycleLen > 45 ||
+        !Number.isInteger(bleedLen) || bleedLen < 2 || bleedLen > 10) {
+      document.querySelectorAll('[id^="res-period-"]').forEach(el => {
+        el.textContent = el.tagName === 'TBODY' ? '' : '—';
+      });
+      document.querySelectorAll('.cycle-phase-pill').forEach(el => el.classList.remove('active'));
+      return;
+    }
 
-    if (!lmpDate || isNaN(lmpDate.getTime())) return;
-
-    const diffDaysTotal = Math.floor((todayMid - lmpDate) / 86400000);
+    // Count calendar days independent of DST transitions.
+    const dayIndex = date => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
+    const diffDaysTotal = dayIndex(todayMid) - dayIndex(lmpDate);
     const cycleDay = (diffDaysTotal >= 0 ? (diffDaysTotal % cycleLen) : 0) + 1;
 
     let phaseName = 'Follicular Phase';
@@ -695,7 +700,7 @@ const FitnessCalcs = {
       nextPeriodStart = this.addDays(nextPeriodStart, cycleLen);
     }
 
-    const daysUntilNext = Math.max(0, Math.ceil((nextPeriodStart - todayMid) / 86400000));
+    const daysUntilNext = Math.max(0, dayIndex(nextPeriodStart) - dayIndex(todayMid));
     const pmsStart = this.addDays(nextPeriodStart, -7);
     const pmsEnd = this.addDays(nextPeriodStart, -1);
 
@@ -1013,6 +1018,8 @@ const FitnessCalcs = {
 
     // Switcher pills inside detail view
     document.querySelectorAll('#fit-detail-view .switcher-pill').forEach(pill => {
+      if (pill.dataset.pillBound === '1') return;
+      pill.dataset.pillBound = '1';
       pill.addEventListener('click', () => {
         const target = pill.dataset.target;
         if (target) this.openCalculator(target);
@@ -1034,6 +1041,10 @@ const FitnessCalcs = {
   currentFilter: 'all',
 
   filterCatalog(filterKey, btnEl) {
+    if (!document.getElementById('fit-catalog-view') && typeof window.ensureSectionLoaded === 'function') {
+      window.ensureSectionLoaded('view-fitness', 'fit-catalog-view').then(() => this.filterCatalog(filterKey, btnEl)).catch(() => {});
+      return;
+    }
     this.currentFilter = filterKey || 'all';
 
     // Reset any active search query
@@ -1111,6 +1122,10 @@ const FitnessCalcs = {
   },
 
   showCatalog() {
+    if (!document.getElementById('fit-catalog-view') && typeof window.ensureSectionLoaded === 'function') {
+      window.ensureSectionLoaded('view-fitness', 'fit-catalog-view').then(() => this.showCatalog()).catch(() => {});
+      return;
+    }
     const catalogView = document.getElementById('fit-catalog-view');
     const detailView = document.getElementById('fit-detail-view');
     if (catalogView) catalogView.style.display = 'block';
@@ -1128,6 +1143,16 @@ const FitnessCalcs = {
   },
 
   openCalculator(calcId) {
+    if (calcId && !document.getElementById(calcId) && typeof window.ensureSectionLoaded === 'function') {
+      window.ensureSectionLoaded('view-fitness', calcId).then(() => {
+        window.__omniSwitchedCalc = true;
+        this.openCalculator(calcId);
+      }).catch(() => {});
+      return;
+    }
+    if (!window.AppRouter || !window.AppRouter.isDispatching) {
+      window.__omniSwitchedCalc = true;
+    }
     const catalogView = document.getElementById('fit-catalog-view');
     const detailView = document.getElementById('fit-detail-view');
     if (catalogView) catalogView.style.display = 'none';
@@ -1200,3 +1225,6 @@ const FitnessCalcs = {
 };
 
 window.FitnessCalcs = FitnessCalcs;
+if (typeof window !== 'undefined' && typeof window.initSubEngines === 'function') {
+  window.initSubEngines();
+}

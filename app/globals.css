@@ -4,3 +4,59 @@ html, body {
   padding: 0;
 }
 
+/* Use the width of larger displays to bring the catalog above the fold. */
+#omnicalc-app-root .paw-hero .paw-hero-ledge { display:none }
+#omnicalc-app-root .paw-peek-card-dark {
+  border-radius:22px;
+  background:linear-gradient(125deg,#102246,#143d81 72%,#11599b) !important;
+  box-shadow:0 16px 32px -14px #183e7b77;
+}
+#omnicalc-app-root .paw-peek-card-dark .accent {background:#8dece4;color:#0d324c}
+#omnicalc-app-root .paw-hero-title {text-wrap:balance;font-weight:600}
+html[data-theme=light] #omnicalc-app-root .paw-hero {
+  background:radial-gradient(ellipse at 90% 25%,#dcf8fa,transparent 48%),linear-gradient(125deg,#eef6ff,#e6f0ff) !important;
+}
+html[data-theme=light] #omnicalc-app-root .paw-eyebrow {color:#1757a5}
+html[data-theme=light] #omnicalc-app-root .paw-hero-subtitle {color:#445673}
+html[data-theme=light] #omnicalc-app-root .paw-hero-title {color:#12294d}
+html[data-theme=light] #omnicalc-app-root .paw-btn-obsidian {
+  background:#1555ca !important;color:white !important;box-shadow:0 6px 18px -5px #2054aa77
+}
+html[data-theme=light] #omnicalc-app-root .paw-btn-obsidian:hover {background:#103f9c !important}
+html[data-theme=light] #omnicalc-app-root .calc-detail-header-card .calc-nav-action-btn,
+html[data-theme=light] #omnicalc-app-root .calc-panel .form-input:not(:disabled){
+  border-color:#c5d6e9 !important;background-color:white !important;color:#18304d !important
+}
+html[data-theme=light] #omnicalc-app-root .calc-nav-action-btn:hover {box-shadow:0 0 0 2px #72a9e7}
+#omnicalc-app-root :is(button,a,input,select,textarea):focus-visible {
+  outline:3px solid #3687eb !important;outline-offset:2px
+}
+@media(min-width:1040px){
+  #omnicalc-app-root .paw-hero {padding:clamp(36px,4vw,72px) 5vw !important}
+  #omnicalc-app-root .paw-hero-inner {
+    display:grid;grid-template-columns:1.24fr 1fr;max-width:1120px;gap:0 28px;text-align:left
+  }
+  #omnicalc-app-root .paw-hero-inner > :not(.paw-hero-showcase){grid-column:1}
+  #omnicalc-app-root .paw-hero-title {font-size:clamp(42px,4.6vw,60px);margin-inline:0}
+  #omnicalc-app-root .paw-hero-subtitle {margin-inline:0}
+  #omnicalc-app-root .paw-hero-cta-row {justify-content:flex-start;margin-bottom:0}
+  #omnicalc-app-root .paw-hero-showcase {grid-area:1 / 2 / 5 / 3;align-self:center;width:100%}
+}
+@media(max-width:680px){
+  #omnicalc-app-root .paw-hero {padding:24px 16px !important}
+  #omnicalc-app-root .paw-hero-title {font-size:clamp(26px,8.8vw,38px)}
+  #omnicalc-app-root .paw-hero-subtitle {font-size:15px;margin-block:12px 18px;line-height:1.5}
+  #omnicalc-app-root .paw-hero-cta-row {margin-bottom:0;gap:10px}
+  #omnicalc-app-root .paw-hero-cta-row button {width:min(100%,320px)}
+  /* This decorative preview duplicates the Open Scientific Keypad button. */
+  #omnicalc-app-root .paw-hero-showcase {display:none}
+  #omnicalc-app-root .calc-detail-header-card {padding:14px !important}
+  #omnicalc-app-root .calc-active-main-title {font-size:1.3rem !important;text-wrap:balance}
+  #omnicalc-app-root .calc-header-action-group {
+    display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible !important;gap:8px !important
+  }
+  #omnicalc-app-root .calc-header-action-group .calc-nav-action-btn {
+    width:100% !important;min-width:0;white-space:normal !important;padding:6px !important;text-align:center
+  }
+  #omnicalc-app-root .calc-detail-main-content .calc-panel .form-input {font-size:16px !important}
+}

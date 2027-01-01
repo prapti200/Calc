@@ -151,7 +151,7 @@
                 <span class="box-tag">1099 Contractor Rate</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/financial/salary-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -159,7 +159,7 @@
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-salary-calc" data-fin-group="new tax-salary tax-sales loans"  onclick="FinancialCalcs.openCalculator('sec-salary-calc')" title="Salary Calculator">
+            <a class="compact-calc-link" href="/financial/salary-calculator" data-calc-id="sec-salary-calc" data-fin-group="new tax-salary tax-sales loans"  onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FinancialCalcs.openCalculator('sec-salary-calc')}" title="Salary Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">Salary Calculator</span>
@@ -208,7 +208,7 @@
                 <span class="box-tag">Line of Credit</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/financial/heloc-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -243,22 +243,41 @@
 
           <!-- Card Grid View -->
           <div class="feature-big-box-grid topic-cards-grid">
-            <div class="feature-big-box" data-fin-group="loans other" onclick="FinancialCalcs.openCalculator('sec-loan-calc')">
+            <div class="feature-big-box" data-fin-group="loans other" onclick="FinancialCalcs.openCalculator('sec-general-loan-calc')">
               <div class="box-header-row">
                 <div class="box-icon-container">
                   <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="21" x2="21" y2="21"></line><line x1="3" y1="10" x2="21" y2="10"></line><polyline points="5 6 12 3 19 6"></polyline><line x1="4" y1="10" x2="4" y2="21"></line><line x1="20" y1="10" x2="20" y2="21"></line><line x1="8" y1="14" x2="8" y2="17"></line><line x1="12" y1="14" x2="12" y2="17"></line><line x1="16" y1="14" x2="16" y2="17"></line></svg>
                 </div>
-                <span class="box-region-badge">Personal & Bank</span>
+                <span class="box-region-badge">Personal &amp; Bank</span>
+              </div>
+              <h3 class="box-title">Loan &amp; EMI Calculator</h3>
+              <p class="box-description">Monthly installments for personal, auto, and bank loans with interactive tenure sliders, total interest, and principal-to-interest share.</p>
+              <div class="box-tags-row">
+                <span class="box-tag">Personal &amp; Auto</span>
+                <span class="box-tag">Interactive Sliders</span>
+                <span class="box-tag">EMI Breakdown</span>
+              </div>
+              <div class="box-footer-row">
+                <a class="box-open-btn" href="/financial/loan-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
+              </div>
+            </div>
+
+            <div class="feature-big-box" data-fin-group="loans other" onclick="FinancialCalcs.openCalculator('sec-loan-calc')">
+              <div class="box-header-row">
+                <div class="box-icon-container">
+                  <svg class="box-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v9l6.5 3.5"></path></svg>
+                </div>
+                <span class="box-region-badge">Two-Wheeler</span>
               </div>
               <h3 class="box-title">Bike EMI Calculator</h3>
-              <p class="box-description">Calculate two-wheeler, car, and personal loan installments with real-time amortization modeling, interactive tenure sliders, and interest liability.</p>
+              <p class="box-description">Calculate two-wheeler, scooter, car, and personal loan installments with real-time amortization modeling and interest liability.</p>
               <div class="box-tags-row">
-                <span class="box-tag">EMI Amortization</span>
+                <span class="box-tag">Bike &amp; EV Loan</span>
                 <span class="box-tag">Interactive Sliders</span>
                 <span class="box-tag">Interest Liability</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/financial/bike-emi-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -268,10 +287,17 @@
 
           <!-- Compact List View -->
           <div class="topic-compact-list" style="display:none;">
-            <a class="compact-calc-link" data-calc-id="sec-loan-calc" data-fin-group="loans other"  onclick="FinancialCalcs.openCalculator('sec-loan-calc')" title="Loan Calculator">
+            <a class="compact-calc-link" href="/financial/loan-calculator" data-calc-id="sec-general-loan-calc" data-fin-group="loans other" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FinancialCalcs.openCalculator('sec-general-loan-calc'); return false;}" title="Loan &amp; EMI Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
-                <span class="compact-calc-title">Loan Calculator</span>
+                <span class="compact-calc-title">Loan &amp; EMI Calculator</span>
+              </div>
+              <span class="compact-calc-arrow">→</span>
+            </a>
+            <a class="compact-calc-link" href="/financial/bike-emi-calculator" data-calc-id="sec-loan-calc" data-fin-group="loans other" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FinancialCalcs.openCalculator('sec-loan-calc'); return false;}" title="Bike EMI Calculator">
+              <div class="compact-calc-left">
+                <span class="compact-calc-bullet"></span>
+                <span class="compact-calc-title">Bike EMI Calculator</span>
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
@@ -314,7 +340,7 @@
                 <span class="box-tag">Loss Percentage</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/financial/inflation-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -337,7 +363,7 @@
                 <span class="box-tag">Profit Margin</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/financial/roi-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
             <div class="feature-big-box" data-fin-group="investments" onclick="FinancialCalcs.openCalculator('sec-sip-calc')">
@@ -354,7 +380,7 @@
                 <span class="box-tag">Compounding</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/financial/sip-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -372,7 +398,7 @@
                 <span class="box-tag">State Sales Tax</span>
               </div>
               <div class="box-footer-row">
-                <span class="box-open-btn">Open Calculator →</span>
+                <a class="box-open-btn" href="/financial/price-discount-calculator" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();}">Open Calculator →</a>
               </div>
             </div>
 
@@ -389,7 +415,7 @@
               </div>
               <span class="compact-calc-arrow">→</span>
             </a>
-            <a class="compact-calc-link" data-calc-id="sec-roi-calc" data-fin-group="investments"  onclick="FinancialCalcs.openCalculator('sec-roi-calc')" title="ROI Calculator">
+            <a class="compact-calc-link" href="/financial/roi-calculator" data-calc-id="sec-roi-calc" data-fin-group="investments"  onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FinancialCalcs.openCalculator('sec-roi-calc')}" title="ROI Calculator">
               <div class="compact-calc-left">
                 <span class="compact-calc-bullet"></span>
                 <span class="compact-calc-title">ROI Calculator</span>
@@ -423,14 +449,14 @@
             </div>
             <div class="calc-detail-header-right">
               <div class="calc-header-action-group">
-                <button class="calc-nav-action-btn back-btn" onclick="FinancialCalcs.closeCalculator()" type="button" title="Back to Finance Catalog">
+                <a class="calc-nav-action-btn back-btn" href="/financial" style="text-decoration:none;" title="Back to Finance Catalog" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();FinancialCalcs.closeCalculator();}">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
                   <span>Finance Catalog</span>
-                </button>
-                <button class="calc-nav-action-btn directory-btn" onclick="backToZenithHub()" type="button" title="Back to All Calculators Directory">
+                </a>
+                <a class="calc-nav-action-btn directory-btn" href="/" style="text-decoration:none;" title="Back to All Calculators Directory" onclick="if(!event.metaKey&&!event.ctrlKey){event.preventDefault();backToZenithHub();}">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
                   <span>All Directory</span>
-                </button>
+                </a>
                 <button class="calc-nav-action-btn pdf-btn" onclick="CalcPdfReport.downloadCurrentPdf()" type="button" title="Download official calculation report as PDF">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -468,11 +494,106 @@
           <!-- CALCULATOR 1: US MORTGAGE CALCULATOR -->
           
 
+        <!-- 2a. General Loan & EMI Calculator -->
+        <div class="calc-panel fin-calc-unit" id="sec-general-loan-calc" style="display:none;">
+          <div class="panel-header">
+            <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
+              <h2 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Loan &amp; EMI Calculator</h2>
+              <p class="panel-subtitle" style="font-size:0.88rem; line-height:1.55; color:var(--text-secondary); margin:0.25rem 0 0 0;">
+                Calculate monthly loan installments, total interest charges, and principal repayment ratios across personal, auto, and fixed-rate bank loans.
+              </p>
+            </div>
+          </div>
+          <div class="calc-split-layout">
+            <div class="calc-inputs-side">
+              <div class="radio-pill-group loan-preset-group" style="margin-bottom: 1.25rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button type="button" class="radio-pill-btn gen-loan-preset-btn active" data-amt="25000" data-rate="7.5" data-years="5">Personal Loan</button>
+                <button type="button" class="radio-pill-btn gen-loan-preset-btn" data-amt="35000" data-rate="6.2" data-years="6">Auto Loan</button>
+                <button type="button" class="radio-pill-btn gen-loan-preset-btn" data-amt="250000" data-rate="6.5" data-years="15">Mortgage / Bank</button>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="gen-loan-amount">Loan Amount</label>
+                  <span class="unit-hint">Principal (<span class="curr-symbol">$</span>)</span>
+                </div>
+                <div class="input-with-affix">
+                  <span class="affix curr-symbol">$</span>
+                  <input type="number" id="gen-loan-amount" class="form-input" inputmode="decimal" value="25000" min="1000" step="1000">
+                </div>
+                <div class="slider-wrap">
+                  <input type="range" id="gen-loan-amount-range" class="custom-range" min="1000" max="1000000" step="1000" value="25000">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="gen-loan-rate">Annual Interest Rate</label>
+                  <span class="unit-hint">Percentage (%)</span>
+                </div>
+                <div class="input-with-affix">
+                  <input type="number" id="gen-loan-rate" class="form-input" inputmode="decimal" value="7.5" min="0" max="30" step="0.1">
+                  <span class="affix">%</span>
+                </div>
+                <div class="slider-wrap">
+                  <input type="range" id="gen-loan-rate-range" class="custom-range" min="0" max="25" step="0.1" value="7.5">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="gen-loan-years">Loan Tenure</label>
+                  <span class="unit-hint">Duration (Years)</span>
+                </div>
+                <div class="input-with-affix">
+                  <input type="number" id="gen-loan-years" class="form-input" inputmode="decimal" value="5" min="0.5" max="40" step="0.5">
+                  <span class="affix">Yrs</span>
+                </div>
+                <div class="slider-wrap">
+                  <input type="range" id="gen-loan-years-range" class="custom-range" min="0.5" max="35" step="0.5" value="5">
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-results-side">
+              <div class="result-card-primary">
+                <div class="result-label">Monthly Loan Payment (EMI)</div>
+                <div class="result-value-huge" id="res-gen-loan-emi" data-copyable="true" title="Click to copy">$500.95</div>
+              </div>
+
+              <div>
+                <div class="form-label-row">
+                  <span>Breakdown of Total Payment</span>
+                </div>
+                <div class="ratio-progress-bar">
+                  <div class="ratio-seg-principal" id="gen-loan-bar-principal" style="width: 83%;"></div>
+                  <div class="ratio-seg-interest" id="gen-loan-bar-interest" style="width: 17%;"></div>
+                </div>
+                <div class="donut-legend" style="justify-content: space-between;">
+                  <div class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> Principal (<span id="gen-loan-pct-principal">83%</span>)</div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> Interest (<span id="gen-loan-pct-interest">17%</span>)</div>
+                </div>
+              </div>
+
+              <div class="result-stat-grid">
+                <div class="stat-box">
+                  <div class="stat-box-label">Total Interest Payable</div>
+                  <div class="stat-box-val" id="res-gen-loan-interest" data-copyable="true">$5,056.92</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-box-label">Total Payment (P + I)</div>
+                  <div class="stat-box-val" id="res-gen-loan-total" data-copyable="true">$30,056.92</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- 2. Loan / EMI -->
         <div class="calc-panel fin-calc-unit" id="sec-loan-calc" style="display:none;">
           <div class="panel-header">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
-              <h1 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Bike EMI Calculator</h1>
+              <h2 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Bike EMI Calculator</h2>
               <p class="panel-subtitle" style="font-size:0.88rem; line-height:1.55; color:var(--text-secondary); margin:0.25rem 0 0 0;">
                 Calculate your monthly two-wheeler installments instantly with our free Bike EMI Calculator and two-wheeler loan EMI calculator. Estimate scooter loan EMI, interest breakdown, and total repayment across car and personal loans in seconds.
               </p>
@@ -759,7 +880,7 @@
                 <div class="calc-panel fin-calc-unit" id="sec-inflation-calc" style="display:none;">
           <div class="panel-header">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.35rem;">
-              <h1 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Inflation Calculator India – Calculate Future Value &amp; Purchasing Power</h1>
+              <h2 class="section-heading" style="font-size:1.65rem; margin:0; font-weight:800;">Inflation Calculator India – Calculate Future Value &amp; Purchasing Power</h2>
               <p class="panel-subtitle" style="font-size:0.88rem; line-height:1.55; color:var(--text-secondary); margin:0.25rem 0 0 0;">
                 Calculate how rising consumer prices erode your rupee purchasing power over time. Use this free inflation calculator for India and global planning to project future living costs, estimate real investment returns, and protect long-term financial goals against CPI inflation.
               </p>
@@ -983,7 +1104,7 @@
                 <div class="calc-panel fin-calc-unit" id="sec-heloc-calc" style="display:none;">
           <div class="panel-header" style="margin-bottom:1.5rem;">
             <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.4rem;">
-              <h1 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">HELOC Calculator – Estimate Your Monthly Draw &amp; Repayment Payments</h1>
+              <h2 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">HELOC Calculator – Estimate Your Monthly Draw &amp; Repayment Payments</h2>
               <p class="panel-subtitle" style="font-size:0.925rem; line-height:1.6; color:var(--text-secondary); max-width:880px; margin:0.25rem 0 0 0;">
                 Estimate your exact monthly payments across both the interest-only draw period and principal-and-interest repayment phase with our free HELOC calculator. Compare variable APR scenarios indexed to the U.S. Prime Rate, evaluate combined loan-to-value (CLTV) limits on your home equity, calculate payment shock jump, and model early principal payoff savings.
               </p>
@@ -1266,9 +1387,9 @@
         <div class="calc-panel fin-calc-unit" id="sec-salary-calc" style="display:none;">
   <div class="panel-header" style="margin-bottom:1.5rem;">
     <div class="panel-title-group" style="flex-direction:column; align-items:flex-start; gap:0.4rem;">
-      <h1 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">
+      <h2 class="section-heading" style="font-size:1.75rem; margin:0; font-weight:800; color:var(--text-primary);">
         Salary Calculator: In Hand, Payroll &amp; 8th Pay Commission Estimator
-      </h1>
+      </h2>
       <p class="panel-subtitle" style="font-size:0.925rem; line-height:1.6; color:var(--text-secondary); max-width:880px; margin:0.25rem 0 0 0;">
         Calculate your exact monthly take-home pay using our free Salary Calculator with dedicated modes for CTC breakdown, payroll deductions, and central government pay revision.
       </p>
@@ -2013,6 +2134,21 @@
                     <p>Two-wheeler and bike loan interest rates in India typically range from 9.5% to 18% per annum, depending on the lender, loan amount, your credit score (CIBIL), and whether the vehicle is new or pre-owned.</p>
                   </div>
                 </details>
+              </div>
+            </article>
+
+            <article class="seo-card" style="margin-top:1.25rem;">
+              <div class="seo-card-header">
+                <div class="seo-card-icon-wrap">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                </div>
+                <h2 class="seo-card-title" style="font-size:1.15rem; margin:0;">Related Financial Calculators</h2>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:0.75rem;">
+                <a href="/financial/loan-calculator" style="display:block; padding:0.75rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc;"><strong>Loan &amp; EMI Calculator</strong><div style="font-size:0.78rem; color:#64748b;">Personal, auto &amp; fixed-rate loan EMIs</div></a>
+                <a href="/financial/salary-calculator" style="display:block; padding:0.75rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc;"><strong>In-Hand Salary Calculator</strong><div style="font-size:0.78rem; color:#64748b;">Monthly take-home &amp; paycheck split</div></a>
+                <a href="/financial/heloc-calculator" style="display:block; padding:0.75rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc;"><strong>HELOC Calculator</strong><div style="font-size:0.78rem; color:#64748b;">Draw vs. repayment estimator</div></a>
+                <a href="/financial/inflation-calculator" style="display:block; padding:0.75rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc;"><strong>Inflation Calculator</strong><div style="font-size:0.78rem; color:#64748b;">CPI purchasing power &amp; real returns</div></a>
               </div>
             </article>
           </section>

@@ -1,0 +1,23 @@
+.page{max-width:660px;margin:auto;padding:32px 20px 60px;font:16px/1.6 system-ui;color:#18304d;background:white;min-height:100vh}
+.page nav{display:flex;gap:12px;flex-wrap:wrap}.page a{color:#185eb8;text-decoration:underline}.page h1{font-size:clamp(26px,5vw,40px);line-height:1.2;margin:28px 0 16px}.page p{margin:16px 0}
+.page .card{display:grid!important;gap:16px;background:#edf5ff;border-radius:20px;padding:24px;position:static;visibility:visible;opacity:1}
+.card input,.card select,.card button{display:block;width:100%;padding:12px;border:1px solid #91abc6;border-radius:10px;background:white;color:#18304d;font:inherit;box-sizing:border-box}
+.card button{background:#164ca1;color:white;cursor:pointer}.card output{font-weight:700;font-size:21px}.card output:empty{display:none}
+
+.page {box-sizing:border-box;max-width:760px;padding:clamp(18px,4vw,48px);font-family:var(--font-inter),system-ui,sans-serif;background:linear-gradient(#f3f9ff,#fff 45%);line-height:1.6}
+.page nav:first-child {align-items:center;font-size:14px}
+.page nav:first-child a:first-child {font-size:20px;font-weight:800;color:#123b82;text-decoration:none;letter-spacing:-.04em}
+.page h1 {text-wrap:balance;letter-spacing:-.035em}
+.page .card {background:white;border:1px solid #cbdff6;box-shadow:0 10px 34px -16px #23598b55;padding:clamp(16px,4vw,32px)}
+.page .card label {font-weight:600;font-size:14px;min-width:0}
+.page .card :is(input,select) {margin-top:6px;font-size:16px;font-weight:400;min-height:48px;border-color:#bacce3}
+.page .card :is(input,button,select):focus-visible {outline:3px solid #478ef3;outline-offset:2px}
+.page .card button {background:#1555ca;font-weight:600;border:none;min-height:48px}
+.page .card button:hover {background:#103f9c}
+.page .card output {color:#064b43;background:#dcf7ef;border-radius:12px;padding:14px;font-variant-numeric:tabular-nums}
+.page nav:last-child a {display:flex;align-items:center;background:#edf5ff;border-radius:10px;min-height:44px;padding:0 12px;font-size:14px;text-decoration:none}
+.page nav:last-child a:hover {text-decoration:underline}
+@media(min-width:640px){
+ .page .card {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .page .card :is(button,output),.page .card label:last-of-type:nth-child(odd){grid-column:1/-1}
+}

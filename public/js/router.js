@@ -9,8 +9,9 @@
 
   // Master definition of all 104+ calculators with canonical slugs, aliases, and titles
   const CALC_REGISTRY = [
-    // --- FINANCIAL CALCULATORS (73 Tools) ---
-    { id: 'sec-loan-calc', cat: 'financial', slug: 'bike-emi-calculator', aliases: ['bike-loan', 'bike-loan-calculator', 'bike-emi', 'two-wheeler-loan', 'loan-calculator', 'loan', 'emi', 'loan-calc', 'emi-calculator', 'gold-loan', 'gold-loan-calculator', 'gold-loan-calc'], title: 'Bike EMI Calculator – Two-Wheeler, Car & Loan EMI Calculator' },
+    // --- FINANCIAL CALCULATORS (8 Tools) ---
+    { id: 'sec-general-loan-calc', cat: 'financial', slug: 'loan-calculator', aliases: ['loan', 'emi', 'loan-calc', 'emi-calculator', 'gold-loan', 'gold-loan-calculator', 'gold-loan-calc'], title: 'Loan & EMI Calculator' },
+    { id: 'sec-loan-calc', cat: 'financial', slug: 'bike-emi-calculator', aliases: ['bike-loan', 'bike-loan-calculator', 'bike-emi', 'two-wheeler-loan'], title: 'Bike EMI Calculator – Two-Wheeler Loan EMI & Interest Calculator' },
     { id: 'sec-inflation-calc', cat: 'financial', slug: 'inflation-calculator', aliases: ['inflation', 'inflation-calculator-india', 'cpi', 'purchasing-power', 'future-value-of-money', 'cpi-inflation-calculator-india', 'rupee-value-over-time', 'inflation-adjusted-return', 'cagr-inflation-formula'], keywords: 'inflation calculator, inflation calculator india, future value of money calculator, purchasing power calculator, CPI inflation calculator India, rupee value over time, inflation adjusted return calculator, historical inflation rate in India, CAGR inflation formula, consumer price index, rbi inflation target, cpi inflation, mospi cpi', title: 'Inflation Calculator India – Future Value & Purchasing Power' },
     { id: 'sec-heloc-calc', cat: 'financial', slug: 'heloc-calculator', aliases: ['heloc', 'home-equity-line-of-credit', 'heloc-payment-calculator', 'home-equity-calculator', 'cltv-calculator', 'heloc-interest-only-calculator', 'heloc-amortization-schedule'], keywords: 'heloc calculator, heloc calculator payment, home equity line of credit calculator, heloc payment calculator, heloc interest only payment calculator, heloc draw period and repayment period calculator, combined loan to value (CLTV) calculator, how much equity can I borrow, heloc amortization schedule', title: 'HELOC Calculator – Monthly Draw & Repayment Payment Estimator' },
     { id: 'sec-salary-calc', cat: 'financial', slug: 'salary-calculator', aliases: ['salary', 'wage-conversion', 'hourly-to-salary', 'wage-calculator', 'in-hand-salary-calculator', 'adp-salary-calculator', '8th-pay-commission-salary-calculator'], title: 'Salary Calculator – In Hand, ADP & 8th Pay Commission (2026)', keywords: 'salary calculator, in hand salary calculator, adp salary calculator, 8th pay commission salary calculator' },
@@ -34,8 +35,7 @@
     { id: 'sec-gcd-calc', cat: 'math', slug: 'gcd-calculator', aliases: ['gcd', 'gcd-lcm', 'greatest-common-divisor', 'gcd-lcm-calculator'], title: 'GCD & LCM Integer Solver' },
     { id: 'sec-stats-calc', cat: 'math', slug: 'statistics-calculator', aliases: ['statistics', 'stats', 'mean-median-mode'], title: 'Statistics & Data Analyzer' },
 
-    // 15 New Math Solvers
-    { id: 'sec-sci-calc', cat: 'math', slug: 'scientific-calculator', aliases: ['scientific-calc', 'scientific', 'trig-calc'], title: 'Scientific Calculator' },
+    // 14 Math Solvers
     { id: 'sec-binary-calc', cat: 'math', slug: 'binary-calculator', aliases: ['binary', 'bitwise', 'binary-converter', 'base2'], title: 'Binary Calculator' },
     { id: 'sec-hex-calc', cat: 'math', slug: 'hex-calculator', aliases: ['hex', 'hexadecimal', 'hexadecimal-calculator', 'base16'], title: 'Hex Calculator' },
     { id: 'sec-half-life-calc', cat: 'math', slug: 'half-life-calculator', aliases: ['half-life', 'radioactive-decay', 'decay', 'half-life-calc'], title: 'Half-Life Calculator' },
@@ -49,7 +49,7 @@
 
     // --- 9 NEW GEOMETRY & TRIGONOMETRY CALCULATORS ---
     { id: 'sec-volume-calc', cat: 'math', slug: 'volume-calculator', aliases: ['volume', '3d-volume', 'volume-solver'], title: 'Volume Calculator' },
-    { id: 'sec-slope-calc', cat: 'math', slug: 'slope-calculator', aliases: ['slope', 'gradient', 'slope-intercept-calculator'], title: 'Slope Calculator' },
+    { id: 'sec-slope-calc', cat: 'math', slug: 'slope-calculator', aliases: ['slope', 'gradient', 'slope-intercept-calculator'], title: 'Slope Calculator – Find Gradient, Line Equations & Graph' },
     { id: 'sec-area-calc', cat: 'math', slug: 'area-calculator', aliases: ['area', '2d-area', 'surface-area-2d'], title: 'Area Calculator' },
     { id: 'sec-distance-calc', cat: 'math', slug: 'distance-calculator', aliases: ['distance', '2d-distance', '3d-distance', 'euclidean-distance'], title: 'Distance Calculator' },
     { id: 'sec-circle-calc', cat: 'math', slug: 'circle-calculator', aliases: ['circle', 'circumference', 'circle-solver'], title: 'Circle Calculator' },
@@ -84,7 +84,7 @@
 
     // --- STANDARD & SCIENTIFIC KEYPAD (2 Modes) ---
     { id: 'box-std-mode', cat: 'standard', slug: 'standard-calculator', aliases: ['standard', 'standard-keypad', 'keypad', 'calc'], title: 'Standard Calculator' },
-    { id: 'box-sci-mode', cat: 'standard', slug: 'scientific-calculator', aliases: ['scientific', 'sci', 'scientific-keypad', 'scientific-calc'], title: 'Scientific Calculator' }
+    { id: 'box-sci-mode', cat: 'standard', slug: 'scientific-calculator', aliases: ['scientific', 'sci', 'scientific-keypad', 'scientific-calc', 'math/scientific-calculator'], title: 'Scientific Keypad Calculator' }
   ];
 
   // Lookup fast indexes
@@ -118,15 +118,15 @@
     'privacy-policy': { key: 'privacy', slug: 'privacy-policy', title: 'Privacy Policy • Numzyra' },
     'privacy': { key: 'privacy', slug: 'privacy-policy', title: 'Privacy Policy • Numzyra' },
     'about': { key: 'about', slug: 'about', title: 'About Numzyra • Free Modern Online Calculator Suite (45+ Tools)' },
-    'about-us': { key: 'about', slug: 'about-us', title: 'About Numzyra • Free Modern Online Calculator Suite (45+ Tools)' },
+    'about-us': { key: 'about', slug: 'about', title: 'About Numzyra • Free Modern Online Calculator Suite (45+ Tools)' },
     'methodology': { key: 'methodology', slug: 'methodology', title: 'Formula & Accuracy Standards • Verified Calculator Math | Numzyra' },
     'formula-standards': { key: 'methodology', slug: 'methodology', title: 'Formula & Accuracy Standards • Verified Calculator Math | Numzyra' },
     'contact': { key: 'contact', slug: 'contact', title: 'Contact & Tool Requests • Numzyra Support | Numzyra' },
     'contact-us': { key: 'contact', slug: 'contact', title: 'Contact & Tool Requests • Numzyra Support | Numzyra' },
     'support': { key: 'contact', slug: 'contact', title: 'Contact & Tool Requests • Numzyra Support | Numzyra' },
     'terms': { key: 'terms', slug: 'terms', title: 'Terms of Service • Numzyra' },
-    'terms-of-service': { key: 'terms', slug: 'terms-of-service', title: 'Terms of Service • Numzyra' },
-    'tos': { key: 'terms', slug: 'terms-of-service', title: 'Terms of Service • Numzyra' },
+    'terms-of-service': { key: 'terms', slug: 'terms', title: 'Terms of Service • Numzyra' },
+    'tos': { key: 'terms', slug: 'terms', title: 'Terms of Service • Numzyra' },
     'disclaimer': { key: 'disclaimer', slug: 'disclaimer', title: 'Financial & Medical Disclaimer • Numzyra' },
     'cookie-policy': { key: 'cookie', slug: 'cookie-policy', title: 'Cookie Policy • Numzyra' },
     'cookies': { key: 'cookie', slug: 'cookie-policy', title: 'Cookie Policy • Numzyra' },
@@ -254,7 +254,7 @@
         // Keypad modes
         if (single === 'scientific' || single === 'scientific-calculator') {
           const sci = byId.get('box-sci-mode');
-          return { type: 'calc', category: 'standard', id: sci.id, slug: 'scientific-calculator', path: '/scientific-calculator', title: 'Scientific Calculator', calc: sci };
+          return { type: 'calc', category: 'standard', id: sci.id, slug: 'scientific', path: '/scientific', title: 'Scientific Keypad Calculator', calc: sci };
         }
         if (single === 'standard' || single === 'standard-calculator') {
           const std = byId.get('box-std-mode');
@@ -369,7 +369,7 @@
       }
       if (!calc) return '/';
       if (calc.cat === 'standard') {
-        return calc.slug.includes('scientific') ? '/scientific-calculator' : '/standard-calculator';
+        return calc.id === 'box-sci-mode' ? '/scientific' : '/standard-calculator';
       }
       return `/${calc.cat}/${calc.slug}`;
     },
@@ -422,6 +422,8 @@
                 metaDesc.setAttribute('content', 'Numzyra cookie policy explaining localStorage calculation history and favorites on your device versus Google AdSense advertising cookies and how to opt out.');
               } else if (newTitle && newTitle.includes('Interest Calculator From Date to Date')) {
                 metaDesc.setAttribute('content', 'Calculate exact simple and compound returns with our interest calculator from date to date. Use this free simple interest calculator from date to date, bank interest calculator, and compound interest calculator India to compute exact interest, APY, and maturity value for loans, fixed deposits, and investments.');
+              } else if (cleanPath === '/math/slope-calculator' || (newTitle && newTitle.includes('Slope Calculator'))) {
+                metaDesc.setAttribute('content', 'Free online Slope Calculator & Gradient Calculator to find slope (m), slope-intercept form (y = mx + b), standard form, angle of incline, percentage grade, and an interactive coordinate graph.');
               } else {
                 metaDesc.setAttribute('content', `Use the free, interactive ${newTitle} on Numzyra - 100% client-side precision calculations, instantaneous results, and comprehensive benchmarks.`);
               }
@@ -484,14 +486,14 @@
     /**
      * Synchronize DOM according to a resolved route.
      */
-    applyRoute(route) {
+    applyRoute(route, fromEnsure = false) {
       this.isDispatching = true;
       try {
         if (route.type === 'page') {
           const targetPageId = `view-page-${route.pageKey}`;
-          if (!document.getElementById(targetPageId) && typeof window.ensureSectionLoaded === 'function') {
+          if (!fromEnsure && !document.getElementById(targetPageId) && typeof window.ensureSectionLoaded === 'function') {
             this.isDispatching = false;
-            window.ensureSectionLoaded(targetPageId).then(() => this.applyRoute(route));
+            window.ensureSectionLoaded(targetPageId).then(() => this.applyRoute(route, true)).catch((err) => console.error(err));
             return;
           }
           if (typeof window.navigateToPage === 'function') {
@@ -545,9 +547,9 @@
         }
 
         if (route.type === 'hub') {
-          if (!document.getElementById('view-zenith-hub') && typeof window.ensureSectionLoaded === 'function') {
+          if (!fromEnsure && !document.getElementById('view-zenith-hub') && typeof window.ensureSectionLoaded === 'function') {
             this.isDispatching = false;
-            window.ensureSectionLoaded('view-zenith-hub').then(() => this.applyRoute(route));
+            window.ensureSectionLoaded('view-zenith-hub').then(() => this.applyRoute(route, true)).catch((err) => console.error(err));
             return;
           }
           if (typeof window.backToZenithHub === 'function') {
@@ -570,14 +572,22 @@
 
         if (route.type === 'catalog') {
           const catSecId = `view-${route.category}`;
+          const catCatalogMap = {
+            financial: 'fin-catalog-view',
+            fitness: 'fit-catalog-view',
+            math: 'math-catalog-view',
+            other: 'other-catalog-view',
+          };
+          const catCatalogId = catCatalogMap[route.category] || null;
           const catMissing = !document.getElementById(catSecId) ||
+            (catCatalogId && !document.getElementById(catCatalogId)) ||
             (route.category === 'financial' && !window.FinancialCalcs) ||
             (route.category === 'fitness' && !window.FitnessCalcs) ||
             (route.category === 'math' && !window.MathCalcs) ||
             (route.category === 'other' && !window.OtherCalcs);
-          if (catMissing && typeof window.ensureSectionLoaded === 'function') {
+          if (!fromEnsure && catMissing && typeof window.ensureSectionLoaded === 'function') {
             this.isDispatching = false;
-            window.ensureSectionLoaded(catSecId).then(() => this.applyRoute(route));
+            window.ensureSectionLoaded(catSecId, catCatalogId).then(() => this.applyRoute(route, true)).catch((err) => console.error(err));
             return;
           }
           // Switch to category view
@@ -623,14 +633,15 @@
           const calcId = route.id;
           const actualViewCat = (cat === 'internet' || cat === 'utility' || cat === 'everyday' || cat === 'weather' || cat === 'transportation' || cat === 'entertainment') ? 'other' : cat;
           const calcSecId = `view-${actualViewCat}`;
-          const engineMissing = !document.getElementById(calcSecId) ||
+          const panelMissing = !!(calcId && actualViewCat !== 'standard' && !document.getElementById(calcId));
+          const engineMissing = !document.getElementById(calcSecId) || panelMissing ||
             (cat === 'financial' && !window.FinancialCalcs) ||
             (cat === 'fitness' && !window.FitnessCalcs) ||
             (cat === 'math' && !window.MathCalcs) ||
             (actualViewCat === 'other' && !window.OtherCalcs);
-          if (engineMissing && typeof window.ensureSectionLoaded === 'function') {
+          if (!fromEnsure && engineMissing && typeof window.ensureSectionLoaded === 'function') {
             this.isDispatching = false;
-            window.ensureSectionLoaded(calcSecId).then(() => this.applyRoute(route));
+            window.ensureSectionLoaded(calcSecId, actualViewCat !== 'standard' ? calcId : null).then(() => this.applyRoute(route, true)).catch((err) => console.error(err));
             return;
           }
 

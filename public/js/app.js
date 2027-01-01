@@ -1051,32 +1051,52 @@
 
   // --- ON-DEMAND SECTION PARTIAL & ENGINE LOADER (Speed Optimization) ---
   const __partialPromises = {};
-  window.ensureSectionLoaded = function (sectionId) {
+  window.ensureSectionLoaded = function (sectionId, requiredChildId) {
     if (!sectionId) return Promise.resolve();
     const isPage = sectionId.startsWith('view-page-');
     const partialKey = isPage ? 'view-pages' : sectionId;
     const cat = sectionId.startsWith('view-') ? sectionId.slice(5) : null;
 
     const existingEl = document.getElementById(sectionId);
-    const scriptReadyPromise = (cat && typeof window.__ensureCategoryScripts === 'function' && (cat === 'financial' || cat === 'fitness' || cat === 'math' || cat === 'other'))
+    const isTrimmed = existingEl && existingEl.getAttribute('data-partial-trimmed') === '1';
+    const childMissing = requiredChildId && !document.getElementById(requiredChildId);
+
+    const scriptReadyPromise = (cat && typeof window.__ensureCategoryScripts === 'function' && (cat === 'standard' || cat === 'financial' || cat === 'fitness' || cat === 'math' || cat === 'other'))
       ? window.__ensureCategoryScripts(cat)
       : Promise.resolve();
 
-    if (existingEl) {
+    if (existingEl && (!isTrimmed || !childMissing)) {
       return scriptReadyPromise.then(() => {
         if (typeof window.initSubEngines === 'function') window.initSubEngines();
+      }).catch((err) => {
+        console.error('Engine load error:', err);
+        if (window.showToast) window.showToast('Failed to load calculator engine. Please try again.', '⚠️');
+        throw err;
       });
     }
 
     if (!__partialPromises[partialKey]) {
       __partialPromises[partialKey] = Promise.all([
-        fetch(`/partials/${partialKey}.txt`).then((r) => (r.ok ? r.text() : '')),
+        fetch(`/partials/${partialKey}.txt`).then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status} loading /partials/${partialKey}.txt`);
+          return r.text();
+        }),
         scriptReadyPromise
       ]).then(([htmlText]) => {
         if (htmlText) {
-          const mainEl = document.querySelector('main.main-wrapper');
-          if (mainEl && !document.getElementById(sectionId)) {
-            mainEl.insertAdjacentHTML('beforeend', htmlText);
+          const currentEl = document.getElementById(sectionId);
+          if (!currentEl) {
+            const mainEl = document.querySelector('main.main-wrapper');
+            if (mainEl) {
+              mainEl.insertAdjacentHTML('beforeend', htmlText);
+            }
+          } else if (currentEl.getAttribute('data-partial-trimmed') === '1' || (requiredChildId && !document.getElementById(requiredChildId))) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = htmlText;
+            const fullSec = tmp.querySelector(`#${sectionId}`) || tmp.firstElementChild;
+            if (fullSec) {
+              currentEl.replaceWith(fullSec);
+            }
           }
         }
         if (typeof window.initSubEngines === 'function') window.initSubEngines();
@@ -1084,17 +1104,27 @@
         if (typeof window.setupAllGlassSearches === 'function') window.setupAllGlassSearches();
         if (typeof window.syncFavoriteUI === 'function') window.syncFavoriteUI();
       }).catch((err) => {
-        console.error('Partial load error:', err);
+        delete __partialPromises[partialKey];
+        console.error('Partial/engine load error:', err);
+        if (window.showToast) window.showToast('Could not load calculator module. Please retry.', '⚠️');
+        throw err;
       });
     }
     return __partialPromises[partialKey];
   };
 
-  // Deferred PDF lazy stub until /js/pdf-report.js finishes idle load
+  // Deferred PDF lazy stub: load html2pdf + pdf-report ONLY when user clicks PDF export
   if (!window.CalcPdfReport) {
+    const loadPdfEngine = () => {
+      const ver = window.__OMNI_ASSET_VER__ || '20261225_v1';
+      return Promise.all([
+        window.__ensureLegacyScript?.('/js/html2pdf.bundle.min.js'),
+        window.__ensureLegacyScript?.(`/js/pdf-report.js?v=${ver}`)
+      ]);
+    };
     window.CalcPdfReport = {
-      downloadCurrentPdf: () => window.__ensureLegacyScript?.('/js/pdf-report.js?v=20261211_v18').then(() => window.CalcPdfReport?.downloadCurrentPdf?.()),
-      openReportModal: () => window.__ensureLegacyScript?.('/js/pdf-report.js?v=20261211_v18').then(() => window.CalcPdfReport?.openReportModal?.())
+      downloadCurrentPdf: () => loadPdfEngine().then(() => window.CalcPdfReport?.downloadCurrentPdf?.()),
+      openReportModal: () => loadPdfEngine().then(() => window.CalcPdfReport?.openReportModal?.())
     };
   }
 
@@ -1108,7 +1138,9 @@
       if (category === 'health') category = 'fitness';
     }
     const targetSecId = `view-${category}`;
-    const hasSection = !!document.getElementById(targetSecId);
+    const existingSection = document.getElementById(targetSecId);
+    const hasPanel = !!(calcId && document.getElementById(calcId));
+    const hasSection = !!existingSection && (category === 'standard' || hasPanel || existingSection.getAttribute('data-partial-trimmed') !== '1');
     const engineLoaded = (category === 'standard') ||
       (category === 'financial' && !!window.FinancialCalcs) ||
       (category === 'fitness' && !!window.FitnessCalcs) ||
@@ -1116,7 +1148,7 @@
       (category === 'other' && !!window.OtherCalcs);
 
     if (!hasSection || !engineLoaded) {
-      return window.ensureSectionLoaded(targetSecId).then(() => window.openZenithCalc(category, calcId));
+      return window.ensureSectionLoaded(targetSecId, calcId).then(() => window.openZenithCalc(category, calcId));
     }
     // Clear and close any open detail search suggestions dropdowns
     ['fin', 'fit', 'math', 'other'].forEach(p => {
@@ -1140,6 +1172,10 @@
     document.querySelectorAll('.zenith-nav-dropdown').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('onclick')?.includes(`'${category}'`));
     });
+
+    if (!window.AppRouter || !window.AppRouter.isDispatching) {
+      window.__omniSwitchedCalc = true;
+    }
 
     // Call sub-engine calculator activator
     if (category === 'financial' && window.FinancialCalcs) {
@@ -1201,13 +1237,22 @@
     );
 
     const targetSecId = (navKey === 'all') ? 'view-zenith-hub' : `view-${navKey}`;
+    const catViewIdMap = {
+      financial: 'fin-catalog-view',
+      fitness: 'fit-catalog-view',
+      math: 'math-catalog-view',
+      other: 'other-catalog-view',
+    };
+    const requiredCatElId = catViewIdMap[navKey] || null;
+    const targetSecEl = document.getElementById(targetSecId);
+    const hasFullCat = !!targetSecEl && (!requiredCatElId || !!document.getElementById(requiredCatElId));
     const engineLoaded = (navKey === 'all' || navKey === 'standard') ||
       (navKey === 'financial' && !!window.FinancialCalcs) ||
       (navKey === 'fitness' && !!window.FitnessCalcs) ||
       (navKey === 'math' && !!window.MathCalcs) ||
       (navKey === 'other' && !!window.OtherCalcs);
-    if (!document.getElementById(targetSecId) || !engineLoaded) {
-      return window.ensureSectionLoaded(targetSecId).then(() => window.navigateToTab(navKey, btnEl));
+    if (!hasFullCat || !engineLoaded) {
+      return window.ensureSectionLoaded(targetSecId, requiredCatElId).then(() => window.navigateToTab(navKey, btnEl));
     }
 
     // Update active state on upper ribbon navigation buttons
@@ -2188,13 +2233,45 @@
   };
 
   // --- 10. INITIALIZE SUB-ENGINES ---
+  const __omniBoundMap = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+  window.__omniBindOnce = function (el, evt, handler, key) {
+    if (!el || typeof el.addEventListener !== 'function' || typeof handler !== 'function') return;
+    if (__omniBoundMap) {
+      let set = __omniBoundMap.get(el);
+      if (!set) {
+        set = new Set();
+        __omniBoundMap.set(el, set);
+      }
+      const sig = `${evt}:${key || ''}`;
+      if (set.has(sig)) return;
+      set.add(sig);
+    }
+    el.addEventListener(evt, handler);
+  };
+
   function initSubEngines() {
     const bindSec = (id, getEngine) => {
       const el = document.getElementById(id);
       const engine = typeof getEngine === 'function' ? getEngine() : null;
-      if (el && el.dataset.engineBound !== '1' && engine && typeof engine.init === 'function') {
+      if (!el || !engine || typeof engine.init !== 'function') {
+        return false;
+      }
+      const panelCount = el.querySelectorAll('.calc-panel').length;
+      const boundCount = Number(el.dataset.enginePanelCount || '-1');
+      if (el.dataset.engineBound === '1' && boundCount === panelCount) {
+        return true;
+      }
+      try {
+        const ok = engine.init();
+        if (ok === false) return false;
         el.dataset.engineBound = '1';
-        try { engine.init(); } catch (e) { console.error(id + ' init error:', e); }
+        el.dataset.enginePanelCount = String(panelCount);
+        return true;
+      } catch (e) {
+        delete el.dataset.engineBound;
+        delete el.dataset.enginePanelCount;
+        console.error(id + ' init error:', e);
+        return false;
       }
     };
     bindSec('view-financial', () => window.FinancialCalcs);
@@ -2224,7 +2301,14 @@
   // --- 11. COMPANY & LEGAL MODAL CONTROLLER ---
   window.openLegalModal = function (tabKey = 'about') {
     const modal = document.getElementById('legal-modal');
-    if (!modal) return;
+    if (!modal) {
+      if (typeof window.navigateToPage === 'function') {
+        window.navigateToPage(tabKey, true);
+      } else {
+        window.location.href = `/${tabKey === 'privacy' ? 'privacy-policy' : tabKey}`;
+      }
+      return;
+    }
     window.switchLegalTab(tabKey);
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -2261,9 +2345,7 @@
   window.handleContactSubmit = function (e) {
     if (e && e.preventDefault) e.preventDefault();
     if (window.showToast) {
-      window.showToast('✓ Message sent! Our engineering team will respond within 24 hours.', '✉️');
-    } else {
-      alert('✓ Message sent! Our engineering team will respond within 24 hours.');
+      window.showToast('✓ Feedback formatted in your browser.', '✉️');
     }
     if (e && e.target && typeof e.target.reset === 'function') {
       e.target.reset();
@@ -2280,7 +2362,6 @@
     const errEl = document.getElementById('contact-form-error');
     const confirmBox = document.getElementById('contact-confirmation-box');
     const summaryEl = document.getElementById('contact-confirm-summary');
-    const mailtoEl = document.getElementById('contact-mailto-fallback');
 
     const reqType = (document.getElementById('contact-req-type')?.value || 'General Feedback').trim();
     const name = (document.getElementById('contact-name')?.value || '').trim();
@@ -2296,14 +2377,13 @@
     };
 
     if (!name || name.length < 2) return showErr('Please enter your name (at least 2 characters).');
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr('Please enter a valid email address so we can reply.');
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr('Please enter a valid email address.');
     if (!message || message.length < 10) return showErr('Please enter a brief description (at least 10 characters).');
 
     if (errEl) errEl.style.display = 'none';
 
-    const subject = encodeURIComponent(`[Numzyra ${reqType}] ${calcName ? calcName + ' — ' : ''}${name}`);
-    const bodyLines = [
-      `Request Type: ${reqType}`,
+    const formattedSummary = [
+      `[Numzyra ${reqType}]`,
       `Name: ${name}`,
       `Reply Email: ${email}`,
       calcName ? `Calculator / Category: ${calcName}` : null,
@@ -2311,17 +2391,17 @@
       'Details:',
       message
     ].filter(v => v !== null).join('\n');
-    if (mailtoEl) {
-      mailtoEl.setAttribute('href', `mailto:support@calcstudio.app?subject=${subject}&body=${encodeURIComponent(bodyLines)}`);
-    }
+
+    window.__lastFormattedContactRequest = formattedSummary;
+
     if (summaryEl) {
-      summaryEl.textContent = `Logged locally for "${reqType}" from ${name} (${email}). Use the button below if you also want to send a direct copy via your mail app.`;
+      summaryEl.textContent = `Formatted locally for "${reqType}" from ${name} (${email}). Click below to copy the ready-to-paste summary to your clipboard.`;
     }
     if (form) form.style.display = 'none';
     if (confirmBox) confirmBox.style.display = 'block';
 
     if (window.showToast) {
-      window.showToast('✓ Request logged! Thank you for your feedback.', '✉️');
+      window.showToast('✓ Request formatted! Ready to copy.', '✉️');
     }
     return false;
   };
@@ -2330,6 +2410,7 @@
     const form = document.getElementById('contact-request-form');
     const confirmBox = document.getElementById('contact-confirmation-box');
     const errEl = document.getElementById('contact-form-error');
+    window.__lastFormattedContactRequest = '';
     if (form) {
       form.reset();
       form.style.display = '';
@@ -2339,21 +2420,34 @@
   };
 
   window.copySupportEmail = function () {
-    const addr = 'support@calcstudio.app';
+    const textToCopy = window.__lastFormattedContactRequest || [
+      '[Numzyra Formula / Tool Request]',
+      'Calculator / Page URL: ',
+      'Sample Inputs: ',
+      'Expected Output vs Observed Output: ',
+      'Reference / Notes: '
+    ].join('\n');
     const btn = document.getElementById('contact-copy-email-btn');
+    const sumBtn = document.getElementById('contact-copy-summary-btn');
     const markCopied = () => {
       if (btn) {
         btn.textContent = 'Copied!';
         btn.classList.add('copied');
         setTimeout(() => {
-          btn.textContent = 'Copy Email';
+          btn.textContent = 'Copy Template';
           btn.classList.remove('copied');
         }, 2000);
       }
-      if (window.showToast) window.showToast('Copied support@calcstudio.app', '📋');
+      if (sumBtn) {
+        sumBtn.textContent = 'Copied to Clipboard!';
+        setTimeout(() => {
+          sumBtn.textContent = 'Copy Formatted Request →';
+        }, 2000);
+      }
+      if (window.showToast) window.showToast('Copied request text to clipboard', '📋');
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(addr).then(markCopied).catch(markCopied);
+      navigator.clipboard.writeText(textToCopy).then(markCopied).catch(markCopied);
     } else {
       markCopied();
     }
@@ -2437,7 +2531,7 @@
         });
       });
 
-      // Enrich with all 45 DOM cards so every hub tool & keyword is searchable
+      // Enrich with all available DOM cards so every hub tool & keyword is searchable
       document.querySelectorAll('#paw-hub-products-grid .pawora-calc-card').forEach(card => {
         const cid = card.getAttribute('data-calc-id') || '';
         const cat = (card.getAttribute('data-category') || 'other').toLowerCase();
@@ -2458,7 +2552,7 @@
             title: domTitle || cid,
             cleanTitle: domTitle || cid,
             keywords: domKw,
-            targetUrl: ''
+            targetUrl: card.dataset.direct || ''
           });
         }
       });
@@ -2512,6 +2606,9 @@
     }
 
     window.onNavSearchResultClick = function (event, calcId, targetUrl, cat) {
+      if (String(calcId).startsWith('health-') && /^\/(fitness\/)?[a-z-]+-calculator$/.test(targetUrl)) {
+        event?.preventDefault(); window.location.assign(targetUrl); return;
+      }
       if (event) event.preventDefault();
       document.querySelectorAll('.zenith-nav-search-dropdown, .paw-search-dropdown').forEach(d => {
         d.style.display = 'none';
@@ -2619,7 +2716,7 @@
         if (isPopular) {
           html += `
             <div class="zenith-nav-search-footer">
-              <span>45 calculators ready</span>
+              <span>49 calculators ready</span>
               <span>Type to filter • ↑↓ ↵</span>
             </div>
           `;
@@ -2857,7 +2954,7 @@
           if (msg) {
             msg.textContent = currentFilter === 'saved' && !q
               ? 'No saved calculators yet. Click the heart icon on any calculator to save it here.'
-              : 'No matching calculators found. Try another keyword or switch back to All (45).';
+              : 'No matching calculators found. Try another keyword or switch back to All (49).';
           }
         } else {
           noRes.style.display = 'none';
@@ -2866,7 +2963,7 @@
 
       const countPill = document.getElementById('paw-active-count-label');
       if (countPill) {
-        countPill.textContent = `Showing ${visible} of 45 tools`;
+        countPill.textContent = `Showing ${visible} of ${cards.length} tools`;
       }
     }
 
@@ -2962,6 +3059,79 @@
       initPaworaHubReady();
     }
   })();
+
+  // ── Google Consent Mode v2 & Non-Blocking Cookie Preferences Bar ──────────
+  window.setNumzyraConsent = function (mode) {
+    const granted = mode === 'granted';
+    const gpcOn = !!(typeof navigator !== 'undefined' && navigator.globalPrivacyControl);
+    try {
+      localStorage.setItem('numzyra_consent_v1', granted ? 'granted' : 'denied');
+    } catch (_) {}
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        ad_storage: granted ? 'granted' : 'denied',
+        ad_user_data: granted && !gpcOn ? 'granted' : 'denied',
+        ad_personalization: granted && !gpcOn ? 'granted' : 'denied',
+        analytics_storage: granted ? 'granted' : 'denied',
+      });
+    }
+    const bar = document.getElementById('numzyra-consent-bar');
+    if (bar) bar.remove();
+    if (window.showToast) {
+      window.showToast(
+        granted ? 'Cookie preferences saved (analytics & ads allowed).' : 'Cookie preferences saved (essential storage only).',
+        '✓'
+      );
+    }
+  };
+
+  window.openPrivacyPreferences = function () {
+    // If Google Funding Choices certified TCF CMP API is loaded, trigger it first
+    if (typeof window.__tcfapi === 'function' && window.googlefc && window.googlefc.callbackQueue) {
+      try {
+        window.googlefc.showRevocationMessage();
+        return;
+      } catch (_) {}
+    }
+    renderConsentBar(true);
+  };
+
+  function renderConsentBar(forceOpen) {
+    if (!forceOpen) {
+      try {
+        if (localStorage.getItem('numzyra_consent_v1')) return;
+      } catch (_) {}
+      // Avoid overlapping Google's certified TCF CMP banner if active from AdSense Privacy & Messaging
+      if (typeof window.__tcfapi === 'function' || document.querySelector('.fc-consent-root')) return;
+    }
+    if (document.getElementById('numzyra-consent-bar')) return;
+
+    const bar = document.createElement('aside');
+    bar.id = 'numzyra-consent-bar';
+    bar.className = 'numzyra-consent-bar';
+    bar.setAttribute('aria-label', 'Privacy and Cookie Preferences');
+    bar.innerHTML = `
+      <div class="numzyra-consent-copy">
+        <strong>Privacy &amp; Cookie Notice</strong>
+        <p>Calculations run 100% locally in your browser. Optional cookies support analytics and Google AdSense. <a href="/cookie-policy" onclick="if(window.navigateToPage){navigateToPage('cookie');return false;}">Cookie Policy</a></p>
+      </div>
+      <div class="numzyra-consent-actions">
+        <button type="button" class="numzyra-consent-btn is-secondary" onclick="window.setNumzyraConsent('denied')">Essential Only</button>
+        <button type="button" class="numzyra-consent-btn is-primary" onclick="window.setNumzyraConsent('granted')">Accept All</button>
+      </div>
+    `;
+    document.body.appendChild(bar);
+  }
+
+  function scheduleConsentNotice() {
+    if (typeof window === 'undefined') return;
+    setTimeout(() => renderConsentBar(false), 900);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleConsentNotice);
+  } else {
+    scheduleConsentNotice();
+  }
 
   window.__omniAppReady = true;
 })();

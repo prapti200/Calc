@@ -5,22 +5,22 @@ export const metadata = {
   title: {
     absolute: 'Numzyra — Free Online Financial, Health & Math Calculators',
   },
-  description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
+  description: 'Explore 49 free calculators for math, money, health and everyday tasks. Find factors, graph a slope or estimate loan payments without signing up.',
   alternates: {
-    canonical: 'https://numzyra.com',
+    canonical: 'https://numzyra.com/',
   },
   openGraph: {
     siteName: 'Numzyra',
     title: 'Numzyra — Free Online Financial, Health & Math Calculators',
-    description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
-    url: 'https://numzyra.com',
+    description: 'Explore 49 free calculators for math, money, health and everyday tasks. Find factors, graph a slope or estimate loan payments without signing up.',
+    url: 'https://numzyra.com/',
     type: 'website',
     images: ['/assets/numzyra-logo-full.jpg'],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Numzyra — Free Online Financial, Health & Math Calculators',
-    description: '100% Client-Side Calculation Suite for Finance, Health, Math, and Daily Utilities. 45 verified interactive calculators.',
+    description: 'Explore 49 free calculators for math, money, health and everyday tasks. Find factors, graph a slope or estimate loan payments without signing up.',
     images: ['/assets/numzyra-logo-full.jpg'],
   },
 };
@@ -44,7 +44,7 @@ const homeWebSiteSchema = {
   '@type': 'WebSite',
   name: 'Numzyra',
   alternateName: 'numzyra.com',
-  url: 'https://numzyra.com',
+  url: 'https://numzyra.com/',
   publisher: {
     '@type': 'Organization',
     name: 'Numzyra',
@@ -64,7 +64,7 @@ const homeWebAppSchema = {
   url: 'https://numzyra.com/',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Any',
-  description: '45 free, audited, 100% client-side calculators for finance, health, mathematics, and daily decisions with PDF export and local history.',
+  description: '49 free, 100% client-side calculators for finance, health, mathematics, and daily decisions with PDF export and local history.',
   offers: {
     '@type': 'Offer',
     price: '0',
@@ -97,7 +97,7 @@ const homeFaqSchema = {
       name: 'Is Numzyra completely free without creating an account?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. All 45 calculators, interactive charts, amortization schedules, favorites, and PDF exports are 100% free with zero registration, sign-up walls, or paywalls.',
+        text: 'Yes. All 49 calculators, interactive charts, amortization schedules, favorites, and PDF exports are 100% free with zero registration, sign-up walls, or paywalls.',
       },
     },
     {

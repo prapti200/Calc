@@ -114,6 +114,28 @@
         }
       ]
     },
+    'sec-general-loan-calc': {
+      id: 'sec-general-loan-calc',
+      title: 'Loan & EMI Calculator – Monthly Payment & Interest Estimator',
+      category: 'Financial Planning & Banking',
+      badge: 'Banking Standard Amortization',
+      tagline: 'Calculate monthly loan payments, total interest liability, and principal repayment ratio across personal, auto, and fixed-rate loans.',
+      overview: 'Use Numzyra’s free Loan & EMI Calculator to evaluate personal loans, auto financing, student loans, and general fixed-rate loans with reducing-balance amortization.',
+      steps: [
+        { title: 'Select Personal, Auto or Mortgage Preset', desc: 'Pick a realistic starting benchmark or adjust the inputs to your exact borrowing amount.' },
+        { title: 'Enter Loan Principal & APR', desc: 'Specify the total loan principal and annual interest rate (supports 0% APR financing).' },
+        { title: 'Set Repayment Tenure (Years)', desc: 'Compare shorter vs. longer terms to balance monthly cash flow against total interest cost.' }
+      ],
+      formulaName: 'Reducing Balance Loan Amortization Formula (EMI)',
+      formulaExpr: 'EMI = P × r × (1 + r)^n / [(1 + r)^n − 1]',
+      formulaExplanation: 'Where P is Loan Principal, r is Monthly Interest Rate (Annual APR ÷ 12 ÷ 100), and n is Total Payments in Months (Years × 12).',
+      example: '<strong>Worked Example:</strong> Borrowing <strong>$25,000</strong> at <strong>7.5% APR</strong> over <strong>5 years (60 months)</strong> yields a monthly payment of <strong>$500.95/mo</strong> and <strong>$5,056.92</strong> total interest.',
+      faqs: [
+        { q: 'How is a monthly loan payment (EMI) calculated?', a: 'Monthly payments for amortizing personal, auto, and bank loans use the standard annuity formula EMI = [P × r × (1 + r)^n] / [(1 + r)^n - 1], where P is the loan principal, r is the monthly interest rate, and n is the total months of the term.' },
+        { q: 'Does shortening the loan term save money?', a: 'Yes. A shorter repayment period increases your monthly payment slightly while dramatically cutting total interest paid over the life of the loan.' },
+        { q: 'Can I calculate 0% APR financing or gold loans?', a: 'Yes. Setting the interest rate to 0% divides principal evenly across your chosen number of months, and switching the currency selector supports USD, INR, EUR, GBP, CAD, AUD, and JPY.' }
+      ]
+    },
     'sec-loan-calc': {
       id: 'sec-loan-calc',
       title: 'Bike EMI Calculator – Two-Wheeler Loan EMI & Interest Calculator',
@@ -222,6 +244,37 @@
         {
           q: 'How are negative factors calculated?',
           a: 'Every positive divisor a of an integer N also has a negative counterpart −a. For a positive N, negative pairs (−a × −b) multiply to +N; for a negative N, signed pairs (−a × b) and (a × −b) multiply to N.'
+        }
+      ]
+    },
+    'sec-slope-calc': {
+      id: 'sec-slope-calc',
+      title: 'Slope Calculator – Find Gradient, Line Equations & Graph',
+      category: 'Coordinate Geometry',
+      badge: 'Exact Fractions & IEEE 754 Precision',
+      tagline: 'Calculate slope (m), slope-intercept form (y = mx + b), standard form, angle of incline, percentage grade, and an interactive coordinate graph.',
+      keywords: 'slope calculator, gradient calculator, slope intercept form, angle of incline, rise over run calculator, slope between two points, percentage grade calculator',
+      overview: 'Free online Slope Calculator & Gradient Calculator to find slope (m), slope-intercept form (y = mx + b), standard form, angle of incline, percentage grade, and an interactive coordinate graph.',
+      formulaName: 'Slope, Slope-Intercept & Displacement Equations',
+      formulaExpr: 'm = (y₂ − y₁) / (x₂ − x₁)  |  y = mx + b  |  Δx = d / √(1 + m²)',
+      formulaExplanation: 'Computes rise-over-run gradient m, line equations, angle of inclination θ = arctan(m), percentage grade, and forward/backward coordinates along a line.',
+      example: 'Between (2, 3) and (6, 11), m = (11 − 3)/(6 − 2) = 2, y = 2x − 1, θ ≈ 63.43°, and d ≈ 8.9443.',
+      faqs: [
+        {
+          q: 'How do you find the slope between two points?',
+          a: 'To find the slope (m) between two points (x₁, y₁) and (x₂, y₂), subtract the y-coordinates to get the vertical rise (Δy = y₂ − y₁) and subtract the x-coordinates to get the horizontal run (Δx = x₂ − x₁), then divide: m = (y₂ − y₁) / (x₂ − x₁). Once you have m, substitute one point into y = mx + b to solve for the y-intercept b = y₁ − m·x₁.'
+        },
+        {
+          q: 'What is the difference between slope and percentage grade?',
+          a: 'Slope (m) expresses steepness as a unitless ratio of vertical rise divided by horizontal run (rise / run), whereas percentage grade expresses that same ratio as a percentage: Grade (%) = m × 100%. For example, an ADA wheelchair ramp with a 1:12 ratio has a slope of m = 1/12 ≈ 0.0833 and a percentage grade of 8.33%.'
+        },
+        {
+          q: 'How do you find a second point if you know one point, slope, and distance?',
+          a: 'When you know a starting point (x₁, y₁), slope m, and straight-line distance d, compute the horizontal and vertical displacements using Δx = d / √(1 + m²) and Δy = m · Δx (or Δx = d · cos θ and Δy = d · sin θ if using angle θ). Adding (+Δx, +Δy) gives the forward Point 2, and subtracting (−Δx, −Δy) gives the backward Point 2 along the same line.'
+        },
+        {
+          q: 'Why is the slope of a vertical line undefined?',
+          a: 'A vertical line has identical x-coordinates at every point (x₁ = x₂), which makes the horizontal run Δx = x₂ − x₁ = 0. Because the slope formula m = Δy / Δx requires dividing by Δx, and division by zero is mathematically undefined, a vertical line has an undefined slope and is written simply as x = x₁.'
         }
       ]
     },
@@ -445,141 +498,16 @@
 
   };
 
-  function ensureEightFaqs(faqs, title, category) {
-    if (title && (title.includes('Bike EMI') || title.includes('Loan & EMI') || title.includes('Two-Wheeler'))) {
-      return (faqs || []).slice(0, 6);
+  function ensureEightFaqs(faqs) {
+    const out = [];
+    const seen = new Set();
+    for (const f of (faqs || [])) {
+      const qLower = (f?.q || '').toLowerCase().trim();
+      if (!qLower || seen.has(qLower)) continue;
+      seen.add(qLower);
+      out.push(f);
     }
-    if (title && (title.includes('Inflation') || title.includes('Purchasing Power'))) {
-      return (faqs || []).slice(0, 7);
-    }
-    if (title && (title.includes('HELOC') || title.includes('Home Equity Line'))) {
-      return (faqs || []).slice(0, 7);
-    }
-    const existingQuestions = new Set((faqs || []).map(f => (f.q || '').toLowerCase().trim()));
-    const isFin = category === 'financial' || category === 'finance';
-    const isFit = category === 'fitness' || category === 'health';
-    const isMath = category === 'math';
-    const isOther = !isFin && !isFit && !isMath;
-    const domainPool = [];
-
-    if (isFin) {
-      domainPool.push(
-        {
-          q: `What is the difference between APR and interest rate in the ${title}?`,
-          a: `The nominal interest rate reflects purely the cost of borrowing principal. The Annual Percentage Rate (APR) incorporates mandatory lender origination fees, closing points, and administrative charges, providing a true comparison metric of overall borrowing expense.`
-        },
-        {
-          q: `How do inflation and macroeconomic changes impact these figures?`,
-          a: `Purchasing power diminishes over time due to inflation. For long-term loans or savings horizons, evaluating both nominal and real (inflation-adjusted) values ensures realistic planning and prevents underestimating future capital needs.`
-        },
-        {
-          q: `Can making bi-weekly or lump-sum payments accelerate my goal?`,
-          a: `Yes! Switching to an accelerated bi-weekly payment schedule produces 26 half-payments per year—equating to 13 full monthly payments. This extra payment directly reduces principal, shaving years off your tenure and saving thousands in cumulative interest.`
-        }
-      );
-    } else if (isFit) {
-      domainPool.push(
-        {
-          q: `How frequently should I recalculate my metrics with the ${title}?`,
-          a: `Body composition, basal metabolic rate, and caloric targets shift as your weight, body fat percentage, and activity levels change. Recalculating every 3 to 4 weeks ensures your caloric intake, macro splits, and training targets remain aligned with your physiological progress.`
-        },
-        {
-          q: `Does the ${title} account for individual metabolic differences?`,
-          a: `Calculators provide standardized estimations based on validated clinical equations (e.g., Mifflin-St Jeor, Katch-McArdle, or CDC guidelines). Genetic variance, hormone balance, thyroid function, and lean muscle mass create individual adjustments of approximately 5-10%.`
-        },
-        {
-          q: `What is the best way to track progress using this calculator?`,
-          a: `Combine numerical estimates with objective bio-markers: weekly scale weight averages, body circumference measurements, progress photographs, and physical performance benchmarks rather than relying on a single daily scale reading.`
-        },
-        {
-          q: `Are these health and fitness metrics medically diagnostic?`,
-          a: `No. Calculations are designed for fitness tracking, nutritional planning, and athletic conditioning. They should never replace specialized clinical diagnostic evaluations or individualized medical treatment prescribed by a licensed physician or registered dietitian.`
-        }
-      );
-    } else if (isMath) {
-      domainPool.push(
-        {
-          q: `What precision standards does the ${title} utilize?`,
-          a: `Our mathematical calculation engines utilize IEEE 754 double-precision 64-bit floating-point arithmetic with built-in epsilon rounding guards, ensuring accuracy up to 15 significant decimal digits without accumulating binary truncation errors.`
-        },
-        {
-          q: `How does the ${title} handle undefined values or edge boundaries?`,
-          a: `The algorithm contains rigorous sanity checks that flag division by zero, negative square roots in real-number mode, and overflow constraints, displaying clear explanatory warnings rather than silent calculation crashes.`
-        },
-        {
-          q: `Can I input fractional or decimal values into the calculation fields?`,
-          a: `Yes! All input controls support fractional numbers, multi-digit decimals, and scientific standard notation, allowing seamless execution across standard, engineering, and academic problems.`
-        },
-        {
-          q: `How can I verify the step-by-step mathematical working?`,
-          a: `Refer to the Mathematical Foundation section above, which details the exact algebraic formulas, variable definitions, and substitution steps applied to produce the final computed result.`
-        }
-      );
-    }
-
-    // Universal fallback questions to guarantee 8 FAQs
-    const universalPool = [
-      {
-        q: `What is the primary purpose and utility of the ${title}?`,
-        a: `The <strong>${title}</strong> delivers instantaneous, mathematically verified estimations designed to assist users in evaluating scenarios, comparing options, and making data-backed decisions with complete precision.`
-      },
-      {
-        q: `What formulas and computational principles govern the ${title}?`,
-        a: `Calculations follow established mathematical, engineering, or clinical reference models with verified rounding rules, ensuring reliable results across standard, edge-case, and boundary scenarios.`
-      },
-      {
-        q: `How accurate are the results produced by this calculator?`,
-        a: `The computational engine runs double-precision floating-point logic verified against institutional reference models. In real-world applications, minor variations may occur due to external institution policies, local tax laws, or specialized fees.`
-      },
-      {
-        q: `How can I optimize my inputs to achieve the most favorable outcome?`,
-        a: `Experiment with our real-time interactive sliders and presets. Testing slight adjustments reveals sensitivity thresholds, optimal cost-saving points, and the most efficient allocation strategy.`
-      },
-      {
-        q: `What common mistakes should users avoid when using the ${title}?`,
-        a: `Frequent errors include confusing annual with monthly rates, neglecting auxiliary fees or local sales taxes, failing to adjust for timeline variations, and assuming fixed returns on variable investments.`
-      },
-      {
-        q: `Can I export, save, or share my calculation results?`,
-        a: `Yes! You can instantly generate a verified, publication-grade single-page PDF report with dynamic charts, copy individual numbers directly to your clipboard, or share a direct link with your exact parameters.`
-      },
-      {
-        q: `Is the ${title} fully functional on mobile devices?`,
-        a: `Yes! The entire calculator is 100% mobile-friendly with touch-optimized sliders, compact result displays, and rapid sub-millisecond calculation response on all smartphones and tablets.`
-      },
-      {
-        q: `Is my financial or personal data kept completely private?`,
-        a: `<strong>100% Private.</strong> All calculations run strictly inside your web browser. Zero personal numbers, salary figures, health data, or inputs are ever transmitted over the internet or saved to remote databases.`
-      }
-    ];
-
-    const combinedPool = [...domainPool, ...universalPool];
-
-    for (const item of combinedPool) {
-      if (faqs.length >= 8) break;
-      const qLower = item.q.toLowerCase().trim();
-      let exists = false;
-      for (const eq of existingQuestions) {
-        if (eq.includes(qLower.slice(0, 20)) || qLower.includes(eq.slice(0, 20))) {
-          exists = true;
-          break;
-        }
-      }
-      if (!exists) {
-        faqs.push(item);
-        existingQuestions.add(qLower);
-      }
-    }
-
-    // Safety fallback: if somehow still under 8
-    while (faqs.length < 8) {
-      faqs.push({
-        q: `Can I perform unlimited calculations on the ${title}?`,
-        a: `Yes, Numzyra provides 100% free, unrestricted access with unlimited calculations, zero subscription paywalls, and zero forced registration.`
-      });
-    }
-
-    return faqs.slice(0, 8);
+    return out;
   }
 
 
@@ -842,7 +770,8 @@
   function buildRelatedCalcsHtml(calcId, category) {
     const fallbackItems = {
       financial: [
-        { id: 'sec-loan-calc', cat: 'financial', slug: 'bike-emi-calculator', title: 'Bike & Loan EMI Calculator', desc: 'Monthly installment & amortization table.' },
+        { id: 'sec-general-loan-calc', cat: 'financial', slug: 'loan-calculator', title: 'Loan & EMI Calculator', desc: 'Monthly loan payment & interest ratio.' },
+        { id: 'sec-loan-calc', cat: 'financial', slug: 'bike-emi-calculator', title: 'Bike EMI Calculator', desc: 'Two-wheeler installment & down payment.' },
         { id: 'sec-salary-calc', cat: 'financial', slug: 'salary-calculator', title: 'In-Hand Salary Calculator', desc: 'CTC-to-net pay, ADP & 8th CPC projections.' },
         { id: 'sec-inflation-calc', cat: 'financial', slug: 'inflation-calculator', title: 'Inflation Calculator', desc: 'CPI-adjusted purchasing power estimator.' },
         { id: 'sec-heloc-calc', cat: 'financial', slug: 'heloc-calculator', title: 'HELOC Calculator', desc: 'Interest-only draw vs. repayment shock.' },
@@ -958,20 +887,7 @@
       }
     }
 
-    const initialFaqs = [
-      {
-        q: `What is the primary purpose and utility of the ${title}?`,
-        a: `The <strong>${title}</strong> provides fast, reliable, and mathematically verified answers. Engineered for precision and ease of use, it features real-time dynamic inputs, interactive range sliders, and instant result computation designed to assist users in making informed, data-driven decisions.`
-      },
-      {
-        q: `How accurate are the results produced by the ${title}?`,
-        a: `Our calculation engines use high-precision IEEE 754 floating-point arithmetic verified against industry and clinical standard reference models with strict rounding safeguards.`
-      },
-      {
-        q: 'Is my data transmitted or logged on any external server?',
-        a: '<strong>No.</strong> This tool runs 100% client-side directly within your web browser. Your inputs, calculations, and personal numbers are completely private, confidential, and safe.'
-      }
-    ];
+    const initialFaqs = [];
 
     const extra = EXTRA_CALC_GUIDES[calcId] || null;
     return {
@@ -979,20 +895,18 @@
       catKey: category || 'financial',
       title: title,
       category: extra?.category || `${catName} Suite`,
-      badge: 'Audited Client-Side Formula',
-      tagline: `Instant, accurate computation for ${title} with interactive controls and verified mathematical logic.`,
-      overview: `The <strong>${title}</strong> is a dedicated calculation utility providing fast, reliable, and mathematically verified answers. Engineered for precision and ease of use, it features real-time dynamic inputs, interactive range sliders, and instant result computation designed to assist users in making informed decisions.`,
+      badge: 'Verified Client-Side Formula',
+      tagline: `Calculate ${title} results directly in your browser.`,
+      overview: `Use the <strong>${title}</strong> to evaluate inputs immediately inside your browser without server uploads.`,
       steps: [
-        { title: 'Configure Calculation Inputs', desc: `Provide your initial parameters and values into the designated input fields.` },
-        { title: 'Adjust Settings or Sliders', desc: `Fine-tune your calculation parameters using interactive sliders or dropdown selectors for real-time adjustments.` },
-        { title: 'Review Real-Time Results', desc: `Inspect immediate visual results, breakdown summaries, and comparative statistics generated instantaneously.` },
-        { title: 'Save History or Export PDF', desc: `Bookmark to Favorites, view saved History, or export a formatted PDF summary locally in your browser.` }
+        { title: 'Configure Inputs', desc: `Enter your values in the input fields above.` },
+        { title: 'Review Live Output', desc: `Results update automatically as parameters change.` }
       ],
-      formulaName: extra?.formulaName || 'Standard Computational Methodology',
-      formulaExpr: extra?.formulaExpr || 'Result = f(Input Parameters)',
-      formulaExplanation: extra?.formulaExplanation || `All calculations follow established mathematical, engineering, or clinical standards with verified rounding rules and IEEE 754 floating-point precision.`,
-      example: extra?.example || `<strong>Usage Example:</strong> Enter your baseline figures into the inputs above; the engine recalculates instantaneously on every keystroke with zero server delay.`,
-      faqs: ensureEightFaqs(initialFaqs, title, catName)
+      formulaName: extra?.formulaName || 'Verified Formula',
+      formulaExpr: extra?.formulaExpr || 'Result = f(Inputs)',
+      formulaExplanation: extra?.formulaExplanation || `Computed in double-precision IEEE 754 JavaScript directly in your browser.`,
+      example: extra?.example || '',
+      faqs: ensureEightFaqs(initialFaqs)
     };
   }
 
@@ -1001,27 +915,33 @@
    */
   function updateFaqSchema(data) {
     try {
+      const hasSsrSchema = document.querySelectorAll('head script[type="application/ld+json"]:not([id^="calc-"])').length > 0;
+      if (hasSsrSchema && !window.__omniSwitchedCalc) {
+        return;
+      }
       // 1. FAQPage Schema
       let scriptEl = document.getElementById('calc-faq-schema-ld');
-      if (!scriptEl) {
-        scriptEl = document.createElement('script');
-        scriptEl.id = 'calc-faq-schema-ld';
-        scriptEl.type = 'application/ld+json';
-        document.head.appendChild(scriptEl);
+      if (data.faqs && data.faqs.length > 0) {
+        if (!scriptEl) {
+          scriptEl = document.createElement('script');
+          scriptEl.id = 'calc-faq-schema-ld';
+          scriptEl.type = 'application/ld+json';
+          document.head.appendChild(scriptEl);
+        }
+        const schemaData = {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": data.faqs.map(f => ({
+            "@type": "Question",
+            "name": (f.q || '').replace(/<[^>]+>/g, '').trim(),
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": (f.a || '').replace(/<[^>]+>/g, '').trim()
+            }
+          }))
+        };
+        scriptEl.textContent = JSON.stringify(schemaData);
       }
-      const schemaData = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": (data.faqs || []).map(f => ({
-          "@type": "Question",
-          "name": (f.q || '').replace(/<[^>]+>/g, '').trim(),
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": (f.a || '').replace(/<[^>]+>/g, '').trim()
-          }
-        }))
-      };
-      scriptEl.textContent = JSON.stringify(schemaData);
 
       // 2. SoftwareApplication Schema
       let appScriptEl = document.getElementById('calc-software-schema-ld');
@@ -1031,7 +951,7 @@
         appScriptEl.type = 'application/ld+json';
         document.head.appendChild(appScriptEl);
       }
-      const isBike = (data.id === 'sec-loan-calc' || (data.title && (data.title.includes('Bike EMI') || data.title.includes('Loan'))));
+      const isBike = (data.id === 'sec-loan-calc');
       const isInflation = (data.id === 'sec-inflation-calc' || (data.title && data.title.includes('Inflation')));
                   const isBf = (data.id === 'sec-bf-calc' || (data.title && data.title.includes('Body Fat')));
       if (isBf) {
@@ -1067,10 +987,17 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
           metaKw.setAttribute('content', 'factor calculator, factoring calculator, find all factors of a number, factor pairs calculator, prime factorization calculator, factor tree calculator, all divisors calculator, positive and negative factors, divisor count formula');
         }
       }
+      const isSlope = (data.id === 'sec-slope-calc');
+      if (isSlope) {
+        const metaKw = document.querySelector('meta[name="keywords"]');
+        if (metaKw) {
+          metaKw.setAttribute('content', 'slope calculator, gradient calculator, slope intercept form, angle of incline, rise over run calculator, slope between two points, percentage grade calculator');
+        }
+      }
       const appSchema = {
         "@context": "https://schema.org",
         "@type": isFactor ? "WebApplication" : "SoftwareApplication",
-        "name": isInflation ? "Inflation Calculator India" : (isHeloc ? "HELOC Calculator" : (isBike ? "Bike EMI Calculator" : (isFactor ? "Factor Calculator" : (data.title || "Numzyra")))),
+        "name": isInflation ? "Inflation Calculator India" : (isHeloc ? "HELOC Calculator" : (isBike ? "Bike EMI Calculator" : (isFactor ? "Factor Calculator" : (isSlope ? "Slope Calculator – Find Gradient, Line Equations & Graph" : (data.title || "Numzyra"))))),
         "operatingSystem": "Any",
         "applicationCategory": getAppCategoryForSchema(data.category),
         "description": isInflation
@@ -1081,11 +1008,13 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
           ? "Calculate your monthly installments instantly with our free Bike EMI Calculator. Check exact interest and repayment schedules for two-wheeler, car, and personal loans."
           : isFactor
           ? "Free online Factor Calculator to instantly find all positive and negative factors, factor pairs, prime factorization, visual factor tree, and divisor formulas for any integer."
+          : isSlope
+          ? "Free online Slope Calculator & Gradient Calculator to find slope (m), slope-intercept form (y = mx + b), standard form, angle of incline, percentage grade, and an interactive coordinate graph."
           : (data.overview ? data.overview.replace(/<[^>]+>/g, '').trim() : "Precision online calculator"),
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": (isHeloc || isFactor) ? "USD" : "INR"
+          "priceCurrency": (isHeloc || isFactor || isSlope) ? "USD" : "INR"
         }
       };
       appScriptEl.textContent = JSON.stringify(appSchema);
@@ -1098,6 +1027,220 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
    * Builds the complete HTML string for the SEO & Informational Guide
    */
   function buildGuideHtml(data) {
+    if (data.id === 'sec-slope-calc') {
+      const slopeFaqsHtml = (data.faqs || []).map((faq, idx) => `
+          <details class="slope-faq-item"${idx === 0 ? ' open' : ''}>
+            <summary>
+              <span>${faq.q}</span>
+              <span class="slope-faq-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <div class="slope-faq-answer">
+              ${faq.a}
+            </div>
+          </details>`).join('');
+      return `
+    <section class="slope-guide-root" id="slope-seo-guide" aria-label="Slope Formulas, Types of Slope, Worked Example &amp; FAQ">
+      <div class="slope-guide-banner">
+        <div class="slope-guide-banner-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="slope-guide-banner-title">
+            <span>100% Client-Side Coordinate Geometry Engine</span>
+            <span class="slope-guide-badge">Exact Fractions &amp; IEEE 754 Precision</span>
+          </div>
+          <p class="slope-guide-banner-sub">
+            All coordinate plotting, rational fraction reduction, trigonometric angle conversions, and line equations execute instantaneously in your browser.
+          </p>
+        </div>
+      </div>
+
+      <article class="slope-guide-card">
+        <h2>How to Calculate Slope (Formulas &amp; Rules)</h2>
+        <p>
+          In coordinate geometry, the <strong>slope</strong> (also called the <strong>gradient</strong>, denoted by <code>m</code>) measures the steepness and direction of a straight line. Whether you are graphing linear equations in algebra, checking ADA wheelchair ramp compliance, or calculating roof pitch, five core formulas govern every line:
+        </p>
+
+        <div class="slope-formula-grid">
+          <div class="slope-formula-item">
+            <div class="slope-formula-tag">1. Rise Over Run Formula</div>
+            <div class="slope-formula-math">m = (y&#8322; &minus; y&#8321;) / (x&#8322; &minus; x&#8321;) = &Delta;y / &Delta;x</div>
+            <p>
+              <strong>Rise (&Delta;y)</strong> is the vertical change between two points, and <strong>Run (&Delta;x)</strong> is the horizontal change. Positive <code>m</code> slopes upward left-to-right; negative <code>m</code> slopes downward.
+            </p>
+          </div>
+
+          <div class="slope-formula-item">
+            <div class="slope-formula-tag">2. Slope-Intercept Form</div>
+            <div class="slope-formula-math">y = mx + b &nbsp;|&nbsp; b = y&#8321; &minus; m&middot;x&#8321;</div>
+            <p>
+              Here <code>m</code> is the slope and <code>b</code> is the y-intercept where the line crosses the vertical y-axis at <code>(0, b)</code>. Standard form rearranges this into <code>Ax + By = C</code>.
+            </p>
+          </div>
+
+          <div class="slope-formula-item">
+            <div class="slope-formula-tag">3. Angle of Incline (&theta;)</div>
+            <div class="slope-formula-math">&theta; = arctan(m) = atan((y&#8322; &minus; y&#8321;) / (x&#8322; &minus; x&#8321;))</div>
+            <p>
+              Converts the slope ratio into an angle relative to the horizontal axis. Multiply radians by <code>180 / &pi;</code> to obtain degrees (from <code>&minus;90&deg;</code> to <code>+90&deg;</code>).
+            </p>
+          </div>
+
+          <div class="slope-formula-item">
+            <div class="slope-formula-tag">4. Percentage Grade (%)</div>
+            <div class="slope-formula-math">Grade (%) = m &times; 100% = (&Delta;y / &Delta;x) &times; 100%</div>
+            <p>
+              Commonly used in road engineering, railways, and accessibility ramps. A 1:12 wheelchair ramp has <code>m = 1/12 &asymp; 0.0833</code>, which equals an <strong>8.33% grade</strong>.
+            </p>
+          </div>
+
+          <div class="slope-formula-item is-wide">
+            <div class="slope-formula-tag">5. Parallel &amp; Perpendicular Slope Rules</div>
+            <div class="slope-formula-math">Parallel: m&#8346; = m &nbsp;&nbsp;|&nbsp;&nbsp; Perpendicular: m&#8869; = &minus;1 / m &nbsp;(m &middot; m&#8869; = &minus;1)</div>
+            <p>
+              <strong>Parallel lines</strong> have identical slopes and never intersect. <strong>Perpendicular lines</strong> intersect at a 90&deg; right angle and have slopes that are negative reciprocals (flip the fraction and reverse the sign). For example, a line with slope <code>2/3</code> is perpendicular to a line with slope <code>&minus;3/2</code>. A horizontal line (<code>m = 0</code>) is perpendicular to a vertical line (<code>undefined</code>).
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="slope-guide-card">
+        <h2>The 4 Types of Slope (Visual Guide)</h2>
+        <p>
+          Reading a line from left to right immediately reveals which of the four slope categories it belongs to:
+        </p>
+
+        <div class="slope-types-grid">
+          <div class="slope-type-card">
+            <div class="slope-type-svg" aria-hidden="true">
+              <svg viewBox="0 0 140 90" width="140" height="90">
+                <line x1="16" y1="74" x2="128" y2="74" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="22" y1="12" x2="22" y2="80" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="30" y1="64" x2="114" y2="20" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+                <polygon points="114,20 103,21 108,29" fill="#2563EB"/>
+                <circle cx="46" cy="55.6" r="4" fill="#2563EB"/>
+                <circle cx="96" cy="29.4" r="4" fill="#0EA5E9"/>
+              </svg>
+            </div>
+            <span class="slope-type-pill is-pos">m &gt; 0</span>
+            <h3>Positive Slope</h3>
+            <p>Line rises upward from left to right. Both <code>x</code> and <code>y</code> increase together.</p>
+            <div class="slope-type-example"><strong>Real-world:</strong> Wheelchair ramp ascent, climbing stairs, pitched roof side.</div>
+          </div>
+
+          <div class="slope-type-card">
+            <div class="slope-type-svg" aria-hidden="true">
+              <svg viewBox="0 0 140 90" width="140" height="90">
+                <line x1="16" y1="74" x2="128" y2="74" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="22" y1="12" x2="22" y2="80" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="30" y1="22" x2="114" y2="66" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+                <polygon points="114,66 108,57 103,65" fill="#DC2626"/>
+                <circle cx="46" cy="30.4" r="4" fill="#DC2626"/>
+                <circle cx="96" cy="56.6" r="4" fill="#F97316"/>
+              </svg>
+            </div>
+            <span class="slope-type-pill is-neg">m &lt; 0</span>
+            <h3>Negative Slope</h3>
+            <p>Line falls downward from left to right. As <code>x</code> increases, <code>y</code> decreases.</p>
+            <div class="slope-type-example"><strong>Real-world:</strong> Ski slope descent, downhill mountain road, drainage pipe.</div>
+          </div>
+
+          <div class="slope-type-card">
+            <div class="slope-type-svg" aria-hidden="true">
+              <svg viewBox="0 0 140 90" width="140" height="90">
+                <line x1="16" y1="74" x2="128" y2="74" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="22" y1="12" x2="22" y2="80" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="30" y1="45" x2="116" y2="45" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="48" cy="45" r="4" fill="#059669"/>
+                <circle cx="98" cy="45" r="4" fill="#10B981"/>
+              </svg>
+            </div>
+            <span class="slope-type-pill is-zero">m = 0</span>
+            <h3>Zero Slope</h3>
+            <p>Perfectly flat horizontal line (<code>&Delta;y = 0</code>). Equation simplifies to <code>y = b</code>.</p>
+            <div class="slope-type-example"><strong>Real-world:</strong> Level house floor, flat bridge deck, calm water surface.</div>
+          </div>
+
+          <div class="slope-type-card">
+            <div class="slope-type-svg" aria-hidden="true">
+              <svg viewBox="0 0 140 90" width="140" height="90">
+                <line x1="16" y1="74" x2="128" y2="74" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="22" y1="12" x2="22" y2="80" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="76" y1="16" x2="76" y2="68" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="76" cy="28" r="4" fill="#7C3AED"/>
+                <circle cx="76" cy="56" r="4" fill="#A855F7"/>
+              </svg>
+            </div>
+            <span class="slope-type-pill is-undef">m = Undefined</span>
+            <h3>Undefined Slope</h3>
+            <p>Straight vertical line (<code>&Delta;x = 0</code>). Division by zero is undefined; equation is <code>x = a</code>.</p>
+            <div class="slope-type-example"><strong>Real-world:</strong> Vertical wall, elevator shaft, plumb line or cliff drop.</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="slope-guide-card">
+        <h2>Worked Example</h2>
+        <p>
+          Find the slope, slope-intercept equation, angle of incline, percentage grade, and distance between the points <strong>(2, 3)</strong> and <strong>(6, 11)</strong>:
+        </p>
+
+        <div class="slope-worked-box">
+          <ol class="slope-worked-steps">
+            <li>
+              <strong>Find Rise (&Delta;y) and Run (&Delta;x):</strong>
+              <div class="slope-worked-math">&Delta;y = y&#8322; &minus; y&#8321; = 11 &minus; 3 = <strong>8</strong> &nbsp;|&nbsp; &Delta;x = x&#8322; &minus; x&#8321; = 6 &minus; 2 = <strong>4</strong></div>
+            </li>
+            <li>
+              <strong>Calculate Slope (m):</strong>
+              <div class="slope-worked-math">m = &Delta;y / &Delta;x = 8 / 4 = <strong>2</strong> (simplified fraction: 2/1)</div>
+            </li>
+            <li>
+              <strong>Solve Slope-Intercept &amp; Standard Form:</strong>
+              <div class="slope-worked-math">b = y&#8321; &minus; m&middot;x&#8321; = 3 &minus; 2(2) = &minus;1 &nbsp;&rArr;&nbsp; Slope-Intercept: <strong>y = 2x &minus; 1</strong> &nbsp;|&nbsp; Standard Form: <strong>2x &minus; y = 1</strong></div>
+            </li>
+            <li>
+              <strong>Compute Angle of Incline, Grade &amp; Distance:</strong>
+              <div class="slope-worked-math">&theta; = arctan(2) &asymp; <strong>63.43&deg;</strong> &nbsp;|&nbsp; Grade = 2 &times; 100% = <strong>200%</strong> &nbsp;|&nbsp; d = &radic;(4&sup2; + 8&sup2;) = &radic;80 &asymp; <strong>8.9443</strong></div>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="slope-guide-card">
+        <h2>Frequently Asked Questions (FAQ)</h2>
+        <div class="slope-faq-list">
+          ${slopeFaqsHtml}
+        </div>
+      </article>
+
+      <article class="slope-guide-card">
+        <h2>Related Geometry &amp; Math Calculators</h2>
+        <div class="slope-related-grid">
+          <a class="slope-related-card" href="/math/distance-calculator" onclick="MathCalcs.openCalculator('sec-distance-calc'); return false;">
+            <span class="slope-related-title">Distance Calculator &rarr;</span>
+            <span class="slope-related-desc">Compute 2D &amp; 3D Euclidean distance, displacement, and Manhattan metrics.</span>
+          </a>
+          <a class="slope-related-card" href="/math/pythagorean-theorem-calculator" onclick="MathCalcs.openCalculator('sec-pythagorean-calc'); return false;">
+            <span class="slope-related-title">Pythagorean Theorem &rarr;</span>
+            <span class="slope-related-desc">Solve right triangle legs and hypotenuse using a&sup2; + b&sup2; = c&sup2;.</span>
+          </a>
+          <a class="slope-related-card" href="/math/right-triangle-calculator" onclick="MathCalcs.openCalculator('sec-right-triangle-calc'); return false;">
+            <span class="slope-related-title">Right Triangle Calculator &rarr;</span>
+            <span class="slope-related-desc">Find missing angles, sides, altitude, and area of any right triangle.</span>
+          </a>
+          <a class="slope-related-card" href="/math/area-calculator" onclick="MathCalcs.openCalculator('sec-area-calc'); return false;">
+            <span class="slope-related-title">Area Calculator &rarr;</span>
+            <span class="slope-related-desc">Calculate 2D planar areas and perimeters with instant unit conversions.</span>
+          </a>
+        </div>
+      </article>
+    </section>`;
+    }
+
     if (data.id === 'sec-factor-calc') {
       return `
     <section class="factor-guide-root" id="factor-seo-guide" aria-label="Universal Factoring Guide, Worked Examples &amp; FAQ">
@@ -1637,38 +1780,6 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
             </p>
             <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:0.85rem;">
               
-              <a href="/bmi-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
-                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#dbeafe; color:#1d4ed8; font-weight:800; font-size:0.85rem;">BMI</span>
-                <div>
-                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">BMI Calculator</div>
-                  <div style="font-size:0.75rem; color:#64748b;">Body Mass Index &amp; Healthy Weight</div>
-                </div>
-              </a>
-
-              <a href="/fitness/calorie-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
-                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#fef3c7; color:#d97706; font-weight:800; font-size:0.85rem;">CAL</span>
-                <div>
-                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">Calorie / TDEE Calculator</div>
-                  <div style="font-size:0.75rem; color:#64748b;">Daily Energy &amp; Deficit Targets</div>
-                </div>
-              </a>
-
-              <a href="/fitness/ideal-weight-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
-                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#dcfce7; color:#15803d; font-weight:800; font-size:0.85rem;">IBW</span>
-                <div>
-                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">Ideal Weight Calculator</div>
-                  <div style="font-size:0.75rem; color:#64748b;">Hamwi, Devine &amp; Robinson Formulas</div>
-                </div>
-              </a>
-
-              <a href="/fitness/bmr-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
-                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#f3e8ff; color:#7e22ce; font-weight:800; font-size:0.85rem;">BMR</span>
-                <div>
-                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">BMR Calculator</div>
-                  <div style="font-size:0.75rem; color:#64748b;">Basal Metabolic Rate Estimator</div>
-                </div>
-              </a>
-
               <a href="/fitness/protein-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
                 <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#fae8ff; color:#a21caf; font-weight:800; font-size:0.85rem;">PRO</span>
                 <div>
@@ -1682,6 +1793,38 @@ const isHeloc = (data.id === 'sec-heloc-calc' || (data.title && data.title.inclu
                 <div>
                   <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">Body Surface Area (BSA)</div>
                   <div style="font-size:0.75rem; color:#64748b;">Mosteller &amp; Du Bois Methods</div>
+                </div>
+              </a>
+
+              <a href="/fitness/pregnancy-weight-gain-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
+                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#dcfce7; color:#15803d; font-weight:800; font-size:0.85rem;">PWG</span>
+                <div>
+                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">Pregnancy Weight Gain</div>
+                  <div style="font-size:0.75rem; color:#64748b;">IOM &amp; ACOG Targets</div>
+                </div>
+              </a>
+
+              <a href="/fitness/ovulation-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
+                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#fef3c7; color:#d97706; font-weight:800; font-size:0.85rem;">OVU</span>
+                <div>
+                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">Ovulation Calculator</div>
+                  <div style="font-size:0.75rem; color:#64748b;">Fertile Window &amp; Cycle</div>
+                </div>
+              </a>
+
+              <a href="/fitness/period-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
+                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#f3e8ff; color:#7e22ce; font-weight:800; font-size:0.85rem;">CYC</span>
+                <div>
+                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">Period Calculator</div>
+                  <div style="font-size:0.75rem; color:#64748b;">Menstrual Cycle Forecast</div>
+                </div>
+              </a>
+
+              <a href="/math/percentage-calculator" style="display:flex; align-items:center; gap:0.75rem; padding:0.85rem 1rem; border:1px solid #e2e8f0; border-radius:10px; text-decoration:none; color:#0f172a; background:#f8fafc; transition:all 0.15s ease;" onmouseover="this.style.borderColor='#93c5fd'; this.style.background='#ffffff';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc';">
+                <span style="display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#dbeafe; color:#1d4ed8; font-weight:800; font-size:0.85rem;">%</span>
+                <div>
+                  <div style="font-weight:700; font-size:0.875rem; color:#0f172a;">Percentage Calculator</div>
+                  <div style="font-size:0.75rem; color:#64748b;">Body Mass &amp; Change Solver</div>
                 </div>
               </a>
 
@@ -2883,8 +3026,7 @@ if (data.id === 'sec-heloc-calc') {
       `;
     }
 
-    // STRICT GUARANTEE: Ensure exactly 8 FAQs are present
-    data.faqs = ensureEightFaqs(data.faqs || [], data.title, data.category);
+    data.faqs = ensureEightFaqs(data.faqs || []);
 
     const stepsHtml = (data.steps || []).map((s, idx) => `
       <div class="seo-step-item">
@@ -3064,17 +3206,15 @@ if (data.id === 'sec-heloc-calc') {
     // Fetch data from curated DB or generate dynamic fallback
     const baseData = SEO_DATABASE[calcId] || generateFallbackGuide(calcId, category);
     const guideData = Object.assign({}, baseData, { id: baseData.id || calcId, catKey: category || baseData.catKey });
+    guideData.faqs = ensureEightFaqs(guideData.faqs || []);
 
-    // Strict 8 FAQs enforcement (preserve exact 6 curated FAQs for Factor Calculator)
-    if (calcId !== 'sec-factor-calc') {
-      guideData.faqs = ensureEightFaqs(guideData.faqs || [], guideData.title, guideData.category);
+    // Preserve pre-rendered SSR guide HTML on initial hydration; only replace if empty or switching tools
+    if (!container.innerHTML.trim() || window.__omniSwitchedCalc) {
+      container.innerHTML = buildGuideHtml(guideData);
     }
-
-    // Update HTML
-    container.innerHTML = buildGuideHtml(guideData);
     container.style.display = 'block';
 
-    // Only overwrite document <head> schemas when viewing a calculator route (preserve homepage FAQ schema on '/')
+    // Only update <head> JSON-LD when navigating interactively to another tool
     const hubEl = document.getElementById('view-zenith-hub');
     const onHub = hubEl && hubEl.classList.contains('active') && (window.location.pathname === '/' || window.location.pathname === '');
     if (!onHub) {
@@ -3090,17 +3230,16 @@ if (data.id === 'sec-heloc-calc') {
     initSeoGuides
   };
 
-  // Auto-init on DOMContentLoaded (or immediately if loaded after hydration) for the initial default calculators
+  // Auto-init on DOMContentLoaded: only hydrate active container if empty
   function initSeoGuides() {
-    const activeFin = document.querySelector('.fin-calc-unit[style*="display: block"], .fin-calc-unit[style*="display:block"]')?.id || 'sec-loan-calc';
-    const activeFit = document.querySelector('.fit-calc-unit[style*="display: block"], .fit-calc-unit[style*="display:block"]')?.id || 'sec-bf-calc';
-    const activeMath = document.querySelector('.math-calc-unit[style*="display: block"], .math-calc-unit[style*="display:block"]')?.id || 'sec-sci-calc';
-    const activeOther = document.querySelector('.other-calc-unit[style*="display: block"], .other-calc-unit[style*="display:block"]')?.id || 'sec-gpa-calc';
-    updateGuide(activeFin, 'financial');
-    updateGuide(activeFit, 'fitness');
-    updateGuide(activeMath, 'math');
-    updateGuide(activeOther, 'other');
-    updateGuide('sec-sci-calc', 'standard');
+    const activeFin = document.querySelector('.fin-calc-unit[style*="display: block"], .fin-calc-unit[style*="display:block"]')?.id;
+    const activeFit = document.querySelector('.fit-calc-unit[style*="display: block"], .fit-calc-unit[style*="display:block"]')?.id;
+    const activeMath = document.querySelector('.math-calc-unit[style*="display: block"], .math-calc-unit[style*="display:block"]')?.id;
+    const activeOther = document.querySelector('.other-calc-unit[style*="display: block"], .other-calc-unit[style*="display:block"]')?.id;
+    if (activeFin) updateGuide(activeFin, 'financial');
+    if (activeFit) updateGuide(activeFit, 'fitness');
+    if (activeMath) updateGuide(activeMath, 'math');
+    if (activeOther) updateGuide(activeOther, 'other');
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initSeoGuides);
