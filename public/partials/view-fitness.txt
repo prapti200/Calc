@@ -29,7 +29,7 @@
               type="search" 
               id="fit-catalog-search" 
               class="zenith-hero-search-input" 
-              placeholder="Search across 6 health, fitness & pregnancy tools (e.g. Body Fat, Protein, Ovulation)..." 
+              placeholder="Search across 10 health, fitness & pregnancy tools (e.g. Body Fat, Protein, Ovulation)..." 
               autocomplete="off"
               autocapitalize="none"
               autocorrect="off"
